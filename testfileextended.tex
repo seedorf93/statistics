@@ -1,0 +1,156 @@
+\documentclass[a4paper,12pt]{book}
+
+% ------------------ Basispakete ------------------
+\usepackage[utf8]{inputenc} % MiKTeX/pdfLaTeX
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+% ------------------ Farb-Schalter ------------------
+\newif\ifprobcoloring
+\probcoloringtrue          % <- auf \probcoloringfalse setzen für s/w
+
+\ifprobcoloring
+  % Dezente, druckfreundliche Teal-Palette
+  \definecolor{ProbBack}{RGB}{232,246,245}   % sehr hell
+  \definecolor{ProbLine}{RGB}{0,110,120}     % dunkel für Linien/Text
+  \definecolor{ProbLink}{RGB}{0,110,120}
+\else
+  % Graustufen-Fallback
+  \definecolor{ProbBack}{gray}{0.97}
+  \definecolor{ProbLine}{gray}{0.35}
+  \definecolor{ProbLink}{gray}{0.20}
+\fi
+
+% Hyperref an Palette koppeln
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = ProbLink,
+  urlcolor   = ProbLink,
+  citecolor  = ProbLink
+}
+
+% ------------------ Inline-Markierung ------------------
+% Text-inline für Worte/Sätze
+\newcommand{\probtext}[1]{\textcolor{ProbLine}{#1}}
+% Mathe-inline (sicher in Text- ODER Mathemodus)
+\newcommand{\prob}[1]{\ensuremath{\color{ProbLine}{#1}}}
+
+% ------------------ Abschnitt in Prob-Stil ------------------
+\newcommand{\probsection}[1]{%
+  \section{\textcolor{ProbLine}{#1}\,\textcolor{ProbLine!70}{\small\,(W-Theorie)}}}
+
+% ------------------ tcolorbox-Styles ------------------
+\tcbset{
+  probbase/.style={
+    colback=ProbBack, colframe=ProbLine,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  },
+  probtitle/.style={
+    fonttitle=\bfseries\color{ProbLine},
+    coltitle=ProbLine
+  }
+}
+
+% Kurze Notizbox
+\newtcolorbox{probnote}[1][]{probbase,probtitle,title={#1}}
+
+% Seitenleisten-Stil (nur linke Linie)
+\newtcolorbox{probside}[1][]{
+  enhanced, breakable,
+  colback=ProbBack, boxrule=0pt, frame hidden,
+  borderline west={1.2pt}{0pt}{ProbLine},
+  left=6mm, right=2mm, top=1mm, bottom=1mm,
+  before skip=6pt, after skip=6pt,
+  #1
+}
+
+% Nummerierte "Definition" und "Lemma" in Prob-Optik
+\newtcbtheorem[number within=chapter]{probdef}{Definition}{
+  probbase, probtitle,
+}{def}
+
+\newtcbtheorem[number within=chapter]{problemma}{Lemma}{
+  probbase, probtitle,
+}{lem}
+
+% ------------------ Blockweise Markierung: probchapter ------------------
+% Nutze diese Umgebung, um einen ganzen Abschnittsblock "getaggt" zu setzen.
+\usepackage{etoolbox}
+\newenvironment{probchapter}{
+  \begingroup
+  % Abschnittstitel innerhalb des Blocks einfärben
+  \titleformat{\section}{\Large\bfseries\color{ProbLine}}{\thesection}{1em}{}
+  \titleformat{\subsection}{\large\bfseries\color{ProbLine}}{\thesubsection}{0.8em}{}
+  % Leichter Hintergrund hinter dem gesamten Block (Rahmenloser Kasten)
+  \begin{tcolorbox}[colback=ProbBack,boxrule=0pt,enhanced,sharp corners,top=6pt,bottom=3pt,left=3pt,right=3pt,breakable]
+}{
+  \end{tcolorbox}
+  \endgroup
+}
+
+% ------------------ Dokument ------------------
+\begin{document}
+
+\tableofcontents
+
+\chapter{Einführung}
+Dies ist normales Statistik-Material. Wir sprechen über \probtext{Zufallsvariablen}
+und \prob{P(A\mid B)} im Fließtext. Links sind an die Prob-Farbe gekoppelt, z.\,B. \url{https://example.org}.
+
+\begin{probnote}[Hinweis]
+Dieser Kasten ist für kurze Einsprengsel aus der Wahrscheinlichkeitstheorie gedacht.
+\end{probnote}
+
+\begin{probside}
+Diese Seitenleiste markiert inhaltlich zugehörige Absätze, ohne den ganzen Text in eine Box zu sperren.
+\end{probside}
+
+\chapter{Grundlagen}
+
+\section{Statistik in der Praxis}
+Auch im Mathemodus funktioniert es:
+\[
+  \prob{P(A\mid B)} = \frac{\prob{P(A\cap B)}}{\prob{P(B)}}
+\]
+
+\begin{probdef}{Wahrscheinlichkeit}
+Eine Abbildung \prob{P} auf einer \probtext{$\sigma$-Algebra} mit \prob{P(\Omega)=1} und \prob{P} \probtext{$\sigma$-additiv}.
+\end{probdef}
+
+\begin{problemma}{Monotonie}
+Gilt \prob{A\subseteq B}, so ist \prob{P(A) \le P(B)}.
+\end{problemma}
+
+\probsection{Gesetz der großen Zahlen}
+Dieser Abschnitt ist als W-Theorie kenntlich gemacht (Titel eingefärbt + Zusatz).
+
+\begin{probnote}[Beispiel]
+Bei fairer Münze nähert sich die relative Häufigkeit \prob{\hat p_n} der wahren Wahrscheinlichkeit \prob{p=0.5} an.
+\end{probnote}
+
+\section{Blockweise Markierung mit \texttt{probchapter}}
+Manchmal willst du einen ganzen Teil sichtbar taggen:
+
+\begin{probchapter}
+\section{Zufallsvariablen}
+Eine Zufallsvariable ist eine messbare Abbildung \prob{X\colon \Omega\to\mathbb{R}}.
+
+\subsection{Erwartungswert}
+\[
+  \prob{\mathbb{E}[X]} = \int_{\Omega} X(\omega)\, d\prob{P}(\omega)
+\]
+
+\begin{probdef}{Erwartungswert (diskret)}
+Ist \prob{X} diskret mit Werten \prob{x_i} und \prob{p_i=P(X=x_i)}, dann
+\[
+  \prob{\mathbb{E}[X]} = \sum_i x_i\,\prob{p_i}.
+\]
+\end{probdef}
+\end{probchapter}
+
+\end{document}

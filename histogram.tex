@@ -1,0 +1,1209 @@
+\documentclass[8pt,a4paper,twoside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{math}
+\usepackage{pgf-pie}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{statistics}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15.34767pt}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Define theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{example}{Example}[chapter]
+\newtheorem{statexample}{Statexample}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[chapter]
+\newtheorem{note}{Note}[chapter]
+
+\theoremstyle{definition}
+\newtheorem{exercise}{Exercise}[chapter]
+
+\definecolor{ProbBack}{RGB}{232,246,245} % heller Hintergrund im Kasten
+\definecolor{ProbBackLight}{RGB}{248,252,251} % sehr heller Hintergrund für Beispiele
+\definecolor{ProbLine}{RGB}{0,110,120}   % dunkles Grün (Rahmen + Titelbalken)
+
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+
+% ==== Styles ====
+\tcbset{
+  probstyle/.style={
+    colback=Teal!6, colframe=Teal!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{probnote}[1][]{probstyle, title={#1}}
+
+% Text-inline (für normale Wörter/Sätze)
+\newcommand{\probtext}[1]{\textcolor{Teal!70!black}{#1}}
+
+% Mathe-inline (funktioniert im Textmodus UND im Mathemodus)
+\newcommand{\prob}[1]{\ensuremath{\color{Teal!70!black}{#1}}}
+
+% Abschnittstitel-Variante
+\newcommand{\probsection}[1]{%
+  \section{\textcolor{Teal!80!black}{#1}\,\textcolor{Teal!70}{\small\,(W-Theorie)}}}
+
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\newtcbtheorem[number within=chapter]{probdef}{Definition}{%
+  enhanced, breakable,
+  colback=ProbBack,       % Hintergrund im Textteil
+  colframe=ProbLine,      % Rahmenfarbe
+  colbacktitle=ProbLine,  % Hintergrund der Titelleiste = dunkelgrün
+  coltitle=white,         % Schrift im Titel = weiß
+  fonttitle=\bfseries,    % fett
+  title filled            % Titelleiste als Balken
+}{def}
+
+
+% Lemma
+\newtcbtheorem[number within=chapter]{problemma}{Lemma}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{lem}
+
+% Probability Theorem
+\newtcbtheorem[number within=chapter]{probtheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probthm}
+
+% ==== STATISTICS (BLUE) STYLES ====
+\definecolor{StatBack}{RGB}{232,242,254} % heller blauer Hintergrund im Kasten
+\definecolor{StatBackLight}{RGB}{248,251,254} % sehr heller blauer Hintergrund für Beispiele
+\definecolor{StatLine}{RGB}{0,84,164}     % dunkles Blau (Rahmen + Titelbalken)
+
+\tcbset{
+  statstyle/.style={
+    colback=Blue!6, colframe=Blue!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{statnote}[1][]{statstyle, title={#1}}
+\newtcolorbox{statbox}[1][]{statstyle, title={#1}}
+
+% Text-inline für Statistik (für normale Wörter/Sätze)
+\newcommand{\stattext}[1]{\textcolor{Blue!70!black}{#1}}
+
+% Mathe-inline für Statistik (funktioniert im Textmodus UND im Mathemodus)
+\newcommand{\stat}[1]{\ensuremath{\color{Blue!70!black}{#1}}}
+
+% Abschnittstitel-Variante für Statistik
+\newcommand{\statsection}[1]{%
+  \section{\textcolor{Blue!80!black}{#1}\,\textcolor{Blue!70}{\small\,(Statistik)}}}
+
+% Statistics Definition
+\newtcbtheorem[number within=chapter]{statdef}{Definition}{%
+  enhanced, breakable,
+  colback=StatBack,       % Hintergrund im Textteil
+  colframe=StatLine,      % Rahmenfarbe
+  colbacktitle=StatLine,  % Hintergrund der Titelleiste = dunkelblau
+  coltitle=white,         % Schrift im Titel = weiß
+  fonttitle=\bfseries,    % fett
+  title filled            % Titelleiste als Balken
+}{statdef}
+
+% Statistics Theorem
+\newtcbtheorem[number within=chapter]{stattheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statthm}
+
+% Statistics Lemma
+\newtcbtheorem[number within=chapter]{statlemma}{Lemma}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statlem}
+
+% Statistics Example
+\newtcbtheorem[number within=chapter]{statbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbsp}
+
+% Statistics Remark
+\newtcbtheorem[number within=chapter]{statbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbem}
+
+% Statistics Overview/Summary
+\newtcbtheorem[number within=chapter]{statübersicht}{Übersicht}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statüber}
+
+% Probability Example
+\newtcbtheorem[number within=chapter]{probbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probbsp}
+
+% Statistics Remark
+\newtcbtheorem[number within=chapter]{probbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probbem}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Title page information
+\title{Statistik\\[1em]
+\large Kursskript für Bachelor-Studierende}
+\author{Jan Daumann}
+\date{\today}
+\begin{document}
+\subsubsection{Histogramm}
+
+\begin{statdef}{Histogramm}{}\label{def:histogramm}
+Ein \emph{Histogramm} stellt die Verteilung metrischer Daten durch aneinandergrenzende Rechtecke dar. Die Breite entspricht dem Klassenintervall, die Höhe der Klassenhäufigkeit. Das Fehlen von Lücken betont die kontinuierliche Natur der Daten.
+\end{statdef}
+
+
+\begin{statbeispiel}{Kontinuierliche vs. diskrete Datenhäufigkeiten}{}
+\textbf{Szenario 1: Diskrete Daten (Anzahl Kinder pro Familie)}
+Bei diskreten Daten mit "überschaubar vielen" Werten funktioniert eine Häufigkeitstabelle \ref{def:haeufigkeitstabelle} mit den individuellen Werten und somit auch ein Balkendiagramm \ref{balkidi}.
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Anzahl Kinder} & \textbf{Häufigkeit} \\ \hline
+0 & 15 \\ \hline
+1 & 22 \\ \hline
+2 & 28 \\ \hline
+3 & 18 \\ \hline
+4 & 7 \\ \hline
+5+ & 3 \\ \hline
+\textbf{Gesamt} & 93 \\ \hline
+\end{tabular}
+\end{center}
+Jeder Wert ist bedeutsam und Häufigkeiten sind leicht interpretierbar.
+
+\textbf{Szenario 2: Kontinuierliche Daten (Studentengröße in cm)}
+Ohne Klasseneinteilung erhalten wir:
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Größe} & \textbf{Häuf.} & \textbf{Größe} & \textbf{Häuf.} & \textbf{Größe} & \textbf{Häuf.} \\ \hline
+164,2 & 1 & 167,8 & 1 & 171,3 & 1 \\ \hline
+164,7 & 1 & 168,1 & 1 & 171,5 & 1 \\ \hline
+165,0 & 2 & 168,4 & 1 & 171,7 & 1 \\ \hline
+165,3 & 1 & 168,9 & 1 & 172,0 & 2 \\ \hline
+165,8 & 1 & 169,2 & 1 & 172,3 & 1 \\ \hline
+166,1 & 1 & 169,6 & 1 & ... & ... \\ \hline
+\end{tabular}
+\end{center}
+Diese Tabelle hat je nach Rundung bis zu 50 Zeilen für nur 50 Studierende, wobei die meisten Häufigkeiten 1 wären! (Wir diskretisieren hier eigentlich durch Runden die stetige Skala).
+\end{statbeispiel}
+
+\subsubsection*{Hauptprobleme individueller Häufigkeiten bei kontinuierlichen Daten für die Anwendung eines Balkendiagramms}
+Wir fassen zusammen:
+
+\begin{enumerate}
+\item \textbf{Informationsüberflutung}: Zu viele Details verdecken Muster
+\begin{itemize}
+    \item Eine Tabelle mit 100+ eindeutigen Werten und meist Häufigkeit = 1 hat keinen Nutzen.
+    \item Unmöglich, die Gesamtform der Verteilung zu erkennen
+    \item Schwer erkennbar, wo die meisten Daten liegen
+\end{itemize}
+
+\item \textbf{Messpräzisions-Artefakte}: 
+\begin{itemize}
+    \item Größe „165,0 cm" vs „165,1 cm" – ist das ein bedeutsamer Unterschied?
+    \item Die meisten scheinbaren „Unterschiede" sind nur Messrundungen
+    \item Das Präzisionsniveau bestimmt, wie viele „eindeutige" Werte entstehen
+\end{itemize}
+
+\item \textbf{Stichprobengrößen-Abhängigkeit}:
+\begin{itemize}
+    \item Bei kleinen Stichproben: Meist Häufigkeiten von 1, wenig erkennbare Muster
+    \item Bei großen Stichproben: Tabelle wird unhandlich lang
+    \item Optimaler Bereich erfordert Klasseneinteilung unabhängig von der Stichprobengröße
+\end{itemize}
+
+\item \textbf{Keine klare Verteilungsform}:
+\begin{itemize}
+    \item Schwer erkennbar, ob Daten normal-, schief- oder bimodal verteilt sind
+    \item Ausreißer oder ungewöhnliche Muster nicht identifizierbar
+    \item Vergleich mit anderen Datensätzen erschwert
+\end{itemize}
+\end{enumerate}
+
+
+\begin{statbeispiel}{Dieselben Daten: Individuelle vs. klassierte Häufigkeiten}{}
+\textbf{Testergebnisse (von 40 Punkten) für 25 Studierende:}
+\begin{center}
+18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, \\
+\
+32, 33, 34, 35, 36, 37, 38, 12, 15, 16, 17, 39
+\end{center}
+
+\textbf{Individuelle Häufigkeitstabelle} (nicht hilfreich):
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+12:1 & 15:1 & 16:1 & 17:1 & 18:1 & 19:1 & 21:1 & 22:1 \\ \hline
+23:1 & 24:1 & 25:1 & 26:1 & 27:1 & 28:1 & 29:1 & 30:1 \\ \hline
+31:1 & 32:1 & 33:1 & 34:1 & 35:1 & 36:1 & 37:1 & 38:1 \\ \hline
+39:1 & & & & & & & \\ \hline
+\end{tabular}
+\end{center}
+\textbf{Analyse}: Unmöglich, ein Muster zu erkennen! Alle Häufigkeiten sind 1. Wie ist die Klassenleistung?
+
+\textbf{Klassierte Häufigkeitstabelle} (zeigt Muster):
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Punktebereich} & \textbf{Häufigkeit} & \textbf{Interpretation} \\ \hline
+{[}10, 20) & 6 & Schwächelnde Studierende (24\%) \\ \hline
+{[}20, 30) & 9 & Unterdurchschnittlich (36\%) \\ \hline
+{[}30, 40) & 10 & Überdurchschnittlich (40\%) \\ \hline
+\textbf{Gesamt} & 25 & Relativ ausgeglichene Verteilung \\ \hline
+\end{tabular}
+\end{center}
+\textbf{Analyse}: Relativ ausgeglichene Verteilung! Die Studierenden sind gleichmäßiger über die Punktebereiche verteilt: 24\% schwächelnd, 36\% unterdurchschnittlich, 40\% überdurchschnittlich.
+
+\textbf{Visueller Vergleich: Balkendiagramme und Häufigkeitskurven}
+
+Der Unterschied wird noch dramatischer, wenn wir die Daten sowohl als Balkendiagramme als auch als Häufigkeitskurven visualisieren:
+\begin{tikzpicture}
+% --- Einstellungen ---
+% Skalierung: x=1 -> 4 Punkte auf der Beschriftung (wie in deinem Design)
+% d.h. x-Koordinate = Wert/4
+\begin{scope}[yshift=0cm]
+  % Titel (optional)
+  \node[above] at (5,1.5) {Balkendiagramm mit zu vielen Bins!};
+
+  % Achsen
+  \draw[->] (0,0) -- (10,0) node[right] {Wert};
+  \draw[->] (0,0) -- (0,1.25) node[above] {H\"aufigkeit}; % horizontal über dem y-Pfeil
+
+  % x-Skala wie in deinem Beispiel (0..40 in 4er-Schritten)
+  \foreach \x in {0,2,4,6,8,10} {
+    \node[below] at (\x,-0.08) {\pgfmathparse{4*\x}\pgfmathprintnumber{\pgfmathresult}};
+    \draw (\x,0.02) -- (\x,-0.02);
+  }
+
+  % y-Skala: nur 0 und 1
+  \node[left]  at (-0.1,0) {0};
+  \node[left]  at (-0.1,1) {1};
+  \draw ( -0.03,1) -- (0.03,1);
+
+  % --- Daten-Balken ---
+  % Balkenbreite in x-Einheiten (schmaler Balken)
+  \def\barw{0.10}
+
+  % Liste deiner Werte:
+  \foreach \v in {12,15,16,17,18,19,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39} {
+    \pgfmathsetmacro{\x}{\v/4}
+    % Balken (Höhe = 1)
+    \draw[fill=gray!30, draw=black] (\x-\barw,0) rectangle (\x+\barw,1);
+    % Häufigkeit horizontal über dem Balken
+    \node[font=\scriptsize] at (\x,1.07) {1};
+    % Optional: Wert unter dem Balken (falls gewünscht, auskommentieren)
+    % \node[font=\tiny, below] at (\x,0) {\v};
+  }
+
+  % Optional: Rahmen/Labeling-Hilfe
+  % \node[below right] at (0,0) {\scriptsize (Skalierung: 1 auf x = 4 Punkte)};
+\end{scope}
+\end{tikzpicture}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.7]
+% BALKENDIAGRAMM-VERGLEICH
+% Klassierte Häufigkeiten - Balkendiagramm
+\begin{scope}[yshift=14cm]
+\node[above] at (6,4) {Klassierte Häufigkeiten: Klares Balkendiagramm-Muster};
+\draw[->] (0,0) -- (12,0) node[right] {Punktebereich};
+\draw[->] (0,0) -- (0,3) node[above] {Häufigkeit};
+% Skalenbeschriftungen für Klassen
+\node[below] at (2,-0.3) {10-19};
+\node[below] at (6,-0.3) {20-29};
+\node[below] at (10,-0.3) {30-39};
+% Klassierte Balken mit entsprechenden Höhen
+\fill[red!60] (0.5,0) rectangle (3.5,1.5);   % [10,20): Häuf. 6
+\fill[red!60] (4.5,0) rectangle (7.5,2.25);  % [20,30): Häuf. 9
+\fill[red!60] (8.5,0) rectangle (11.5,2.5);  % [30,40): Häuf. 10
+% Beschriftungen auf den Balken
+\node[white, font=\small] at (2,0.75) {6};
+\node[white, font=\small] at (6,1.125) {9};
+\node[white, font=\small] at (10,1.25) {10};
+\node[red, font=\scriptsize] at (13,3.3) {\begin{tabular}{l} Ausgeglichenes Muster! \\ Relativ gleichmäßig \\ 40\% überdurchschnittlich \end{tabular}};
+% Y-Achsen-Beschriftungen
+\node[left] at (-0.3,1.5) {6};
+\node[left] at (-0.3,2.25) {9};
+\node[left] at (-0.3,2.5) {10};
+\end{scope}
+
+% HÄUFIGKEITSKURVEN-VERGLEICH
+% Individuelle Häufigkeiten (zu detailliert)
+\begin{scope}[yshift=7cm]
+\node[above] at (5,4) {Individuelle Häufigkeiten: Uninterpretierbare Datenpunkte};
+\draw[->] (0,0) -- (10,0) node[right] {Testergebnis};
+\draw[->] (0,0) -- (0,3) node[above] {Häufigkeit};
+% Skalenbeschriftungen
+\foreach \x in {0,1,2,3,4,5,6,7,8,9,10} {
+    \node[below] at (\x,-0.2) {\pgfmathparse{4*\x}\pgfmathprintnumber{\pgfmathresult}};
+}
+% Alle Punkte bei Häufigkeit = 1 verbinden (flache Linie)
+\draw[blue, thick] (3,1) -- (3.75,1) -- (4,1) -- (4.25,1) -- (4.5,1) -- (4.75,1) -- (5.25,1) -- (5.5,1) -- (5.75,1) -- (6,1) -- (6.25,1) -- (6.5,1) -- (6.75,1) -- (7,1) -- (7.25,1) -- (7.5,1) -- (7.75,1) -- (8,1) -- (8.25,1) -- (8.5,1) -- (8.75,1) -- (9,1) -- (9.25,1) -- (9.5,1) -- (9.75,1);
+% Individuelle Punkte - alle Häufigkeit = 1, als Punkte auf der Linie hervorgehoben
+\foreach \x in {3, 3.75, 4, 4.25, 4.5, 4.75, 5.25, 5.5, 5.75, 6, 6.25, 6.5, 6.75, 7, 7.25, 7.5, 7.75, 8, 8.25, 8.5, 8.75, 9, 9.25, 9.5, 9.75} {
+    \fill[blue] (\x,1) circle (2pt);
+}
+\node[blue] at (11,1.65) {\begin{tabular}{l} Kein Muster erkennbar! \\ Flache Linie bei Häufigkeit = 1 \end{tabular}};
+% Y-Achsen-Beschriftungen
+\node[left] at (-0.3,1) {1};
+\node[left] at (-0.3,2) {2};
+\end{scope}
+
+% Klassierte Häufigkeiten (zeigt Muster)
+\begin{scope}[yshift=0cm]
+\node[above] at (5,3.5) {Klassierte Häufigkeiten: Klares Verteilungsmuster};
+\draw[->] (0,0) -- (10,0) node[right] {Testergebnis};
+\draw[->] (0,0) -- (0,3) node[above] {Häufigkeit};
+% Skalenbeschriftungen
+\foreach \x in {0,2,4,6,8,10} {
+    \node[below] at (\x,-0.2) {\pgfmathparse{4*\x}\pgfmathprintnumber{\pgfmathresult}};
+}
+% Klassenmittelpunkte und ihre Häufigkeiten
+% [10,20): Mittelpunkt 15, Häufigkeit 6
+% [20,30): Mittelpunkt 25, Häufigkeit 9  
+% [30,40): Mittelpunkt 35, Häufigkeit 10
+\fill[red] (3.75,1.5) circle (2pt);  % Mittelpunkt 15, Häuf. 6
+\fill[red] (6.25,2.25) circle (2pt);  % Mittelpunkt 25, Häuf. 9
+\fill[red] (8.75,2.5) circle (2pt);  % Mittelpunkt 35, Häuf. 10
+% Mit glatter Kurve verbinden, die ausgeglichene Verteilung zeigt
+\draw[red, thick, smooth] plot coordinates {(1,0.5) (3.75,1.5) (6.25,2.25) (8.75,2.5) (10,1.0)};
+\node[red, font=\scriptsize] at (12.5,1.55) {\begin{tabular}{l} Ausgeglichene \\ Verteilung! \\ Relativ gleichmäßige \\ Punkteverteilung \end{tabular}};
+% Y-Achsen-Beschriftungen
+\node[left] at (-0.3,1.5) {6};
+\node[left] at (-0.3,2.25) {9};
+\node[left] at (-0.3,2.5) {10};
+% Anmerkungen zur Kurve
+\node[font=\footnotesize, below right, red] at (3.75,1.5) {24\% schwächelnd};
+\node[font=\footnotesize, below, red] at (6.25,2.25) {36\% unterdurchschn.};
+\node[font=\footnotesize, above right, red] at (8.75,2.5) {40\% überdurchschn.};
+\end{scope}
+\end{tikzpicture}
+\caption{Häufigkeitskurven für dieselben Testergebnisdaten. Individuelle Häufigkeiten erzeugen bedeutungsloses Rauschen, während angemessene Klasseneinteilung ein klares pädagogisches Muster offenbart.}
+\label{fig:frequency-curves-german}
+\end{figure}
+
+\textbf{Zentrale Erkenntnis}: Dieselben exakten Daten erzählen zwei völlig unterschiedliche Geschichten:
+\begin{itemize}
+    \item \textbf{Individuelle Häufigkeiten}: „Jeder Studierende hat einzigartig abgeschnitten" (bedeutungslos)
+    \item \textbf{Klassierte Häufigkeiten}: „Die Studierenden sind relativ gleichmäßig verteilt: 24% schwächelnd, 36% unterdurchschnittlich, 40% überdurchschnittlich" (handlungsrelevant)
+\end{itemize}
+\end{statbeispiel}
+
+\subsubsection{Erstellung von Histogrammen: Schritt-für-Schritt}
+
+Die Erstellung eines Histogramms erfordert mehrere systematische Schritte:
+
+\paragraph{Schritt 1: Klassenanzahl bestimmen}
+
+Die optimale Anzahl der Klassen hängt von der Stichprobengröße ab. Häufig verwendete Regeln:
+
+\begin{statdef}{Regeln für die Klassenanzahl}{}
+
+\textbf{Einfache Regeln (basieren auf Stichprobengröße):}
+\begin{itemize}
+    \item \textbf{Sturges-Regel} (1926): $k = \lceil 1 + \log_2(n) \rceil$
+    \begin{itemize}
+        \item Klassisch und weit verbreitet
+        \item Funktioniert gut für normalverteilte Daten
+        \item Beispiel: Für $n = 60$: $k = 1 + \log_2(60) \approx 7$ Klassen
+    \end{itemize}
+    \item \textbf{Quadratwurzel-Regel}: $k = \lceil \sqrt{n} \rceil$
+    \begin{itemize}
+        \item Noch einfacher anzuwenden
+        \item Beispiel: Für $n = 100$: $k = 10$ Klassen
+    \end{itemize}
+\end{itemize}
+
+\textbf{Datenbasierte Regeln (berücksichtigen Verteilungsform):}
+\begin{itemize}
+    \item \textbf{Scott's Regel} (1979): Klassenbreite $h = \frac{3.5 \cdot s}{n^{1/3}}$
+    \begin{itemize}
+        \item $s$ = Stichproben-Standardabweichung
+        \item Minimiert integrierten mittleren quadratischen Fehler  
+        \item Optimal für normalverteilte Daten
+        \item Klassen: $k = \lceil \frac{\text{Spannweite}}{h} \rceil$
+    \end{itemize}
+    \item \textbf{Freedman-Diaconis-Regel} (1981): Klassenbreite $h = \frac{2 \cdot \text{IQR}}{n^{1/3}}$
+    \begin{itemize}
+        \item IQR = Interquartilsabstand (Q3 - Q1)
+        \item Robuster gegen Ausreißer als Scott's Regel
+        \item Funktioniert besser bei schiefen Verteilungen
+        \item Klassen: $k = \lceil \frac{\text{Spannweite}}{h} \rceil$
+    \end{itemize}
+\end{itemize}
+
+\textbf{Faustregeln für die Praxis:}
+\begin{itemize}
+    \item $n<30$: 5-7 Klassen (feste Wahl, da zu wenig Daten für Regeln)
+    \item $30 \leq n<200$: Sturges- oder Quadratwurzel-Regel
+    \item $n \geq 200$: Scott's oder Freedman-Diaconis-Regel (nutzen Verteilungsform)
+\end{itemize}
+\end{statdef}
+Man findet alle Regeln in allen gängigen Statistik-Bibliotheken für Programmiersprachen. Beispiel: 
+\paragraph{Schritt 2: Spannweite und Klassenbreite berechnen}
+
+\begin{statdef}{Klassenbreite}{}
+\begin{align}
+\text{Spannweite} &= x_{\text{max}} - x_{\text{min}} \\
+\
+\text{Klassenbreite} &= \frac{\text{Spannweite}}{k}
+\end{align}
+Die Klassenbreite wird meist auf eine "schöne" Zahl gerundet (1, 2, 5, 10, etc.).
+\end{statdef}
+
+\begin{statbemerkung}{Konventionen für das Runden von Klassenbreiten}{}
+In der Praxis müssen berechnete Klassenbreiten oft gerundet werden. Dabei gibt es etablierte Konventionen:
+
+\textbf{1. Runden auf "schöne" Zahlen}
+\begin{itemize}
+    \item \textbf{Bevorzugt}: 1, 2, 5, 10, 20, 50, 100, etc.
+    \item \textbf{Grund}: Leichter zu interpretieren und zu rechnen
+\
+\end{itemize}
+
+\textbf{2. Tendenz zum Aufrunden}
+\begin{itemize}
+    \item \textbf{Regel}: Leicht aufrunden, um alle Datenpunkte abzudecken
+    \item \textbf{Grund}: Verhindert, dass Werte „verloren gehen"
+\
+\end{itemize}
+
+\textbf{3. Präzision der Originaldaten berücksichtigen}
+\begin{itemize}
+    \item \textbf{Ganzzahlige Daten}: Ganze Klassenbreiten bevorzugt
+    \item \textbf{Dezimaldaten}: Entsprechende Dezimalstellen verwenden
+    \item \textbf{Hochpräzise Daten}: Angemessene, aber nicht übertriebene Präzision
+\end{itemize}
+\end{statbemerkung}
+
+\begin{statbeispiel}{Präzisionsbasiertes Runden von Klassenbreiten}{}
+\begin{itemize}
+    \item \textbf{Beispiel 1: Ganzzahlige Daten} (Prüfungspunkte) \\
+    Daten: 87, 92, 78, 85, 91, 73, 88, 90, 76, 83 \\
+    Berechnet: $\frac{19}{5} = 3.8$ \\
+    Begründung: Da Originaldaten ganzzahlig sind, ist eine ganzzahlige Klassenbreite sinnvoll
+
+    \item \textbf{Beispiel 2: Dezimaldaten} (Körpergewicht in kg) \\
+    Daten: 67.3, 72.8, 69.1, 74.2, 68.9, 71.5, 70.3, 73.1, 69.7, 72.4 \\
+    Berechnet: $\frac{6.9}{5} = 1.38$ \\
+    Begründung: Originaldaten mit einer Dezimalstelle. Die Klassenbreite sollte jedoch interpretierbar bleiben.
+
+    \item \textbf{Beispiel 3: Hochpräzise Daten} (Messwerte in mm) \\
+    Daten: 12.347, 12.891, 12.523, 12.764, 12.618, 12.429, 12.706 \\
+    Berechnet: $\frac{0.544}{4} = 0.136$ \\
+    Begründung: Bei drei Dezimalstellen sind ist eine präzise Klassenbreite angemessen. Diese kann auch auf zwei Stellen gerundet werden.
+
+    \item \textbf{Beispiel 4: Grobe Datenstruktur} (Alter in 10er-Schritten) \\
+    Daten: 20, 30, 40, 50, 60, 70, 30, 40, 50, 60 \\
+    Berechnet: $\frac{50}{4} = 12.5$ \\
+    Begründung: Da Daten bereits in 10er-Schritten
+\end{itemize}
+
+\textbf{Faustregel}: Je präziser die Originaldaten, desto präziser kann die Klassenbreite sein – aber immer noch auf „schöne" Zahlen gerundet.
+\end{statbeispiel}
+
+\paragraph{Schritt 3: Klassengrenzen festlegen}
+
+Dieser Schritt ist notwendig, dar Klassengrenzen eindeutig sein müssen. Ansonsten kann ein Datenwert zwei Klassen zugehörig sein.
+
+\begin{itemize}
+    \item \textbf{Linksseitig geschlossen}: $[a, b)$ bedeutet $a \leq x<b$
+    \item \textbf{Rechtsseitig geschlossen}: $(a, b]$ bedeutet $a<x \leq b$  
+    \item \textbf{Konsistenz}: Alle Klassen nach demselben Schema
+\end{itemize}
+
+\paragraph{Schritt 4: Daten den Klassen zuordnen}
+
+Jeder Datenwert muss genau einer Klasse zugeordnet werden. Aufgrund des vorherigen Schrittes ist das auch kein Problem.
+
+Wir schauen uns ein vollständiges Beispiel an.
+\begin{statbeispiel}{Komplettes Beispiel zur Histogramm-Erstellung}{}
+\textbf{Gegeben}: Körpergrößen von 20 Personen (in cm): \\
+\
+162, 158, 173, 169, 175, 164, 171, 168, 166, 174, \\
+\
+159, 172, 167, 170, 165, 163, 176, 160, 169, 171
+
+\textbf{Schritt 1}: Klassenanzahl nach Sturges-Regel: \\
+\
+
+\textbf{Schritt 2}: Spannweite und Klassenbreite: \\
+\
+Minimum: 158 cm, Maximum: 176 cm \\
+\
+Spannweite: $176 - 158 = 18$ cm \\
+\
+Klassenbreite: $18/5 = 3.6 \approx 4$ cm (gerundet)
+
+\textbf{Schritt 3}: Klassengrenzen (linksseitig geschlossen): \\
+\
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Klasse} & \textbf{Bereich} \\ \hline
+1 & [156, 160) \\ \hline
+2 & [160, 164) \\ \hline
+3 & [164, 168) \\ \hline
+4 & [168, 172) \\ \hline
+5 & [172, 176] \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Schritt 4}: Häufigkeiten zählen: \\
+\
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Klasse} & \textbf{Bereich} & \textbf{Häufigkeit} & \textbf{Relative Häufigkeit} \\
+\hline
+1 & [156, 160) & 3 & 15\% \\ \hline
+2 & [160, 164) & 4 & 20\% \\ \hline
+3 & [164, 168) & 5 & 25\% \\ \hline
+4 & [168, 172) & 6 & 30\% \\ \hline
+5 & [172, 176] & 2 & 10\% \\ \hline
+\textbf{Summe} &  & \textbf{20} & \textbf{100\%} \\
+\hline
+\end{tabular}
+\end{center}
+\end{statbeispiel}
+
+\paragraph{Häufigkeitsdichte bei unterschiedlichen Klassenbreiten}
+
+Wenn Klassen unterschiedliche Breiten haben, müssen die Balkenhöhen als \emph{Häufigkeitsdichte} berechnet werden:
+
+\begin{statdef}{Häufigkeitsdichte}{}
+\[
+\text{Häufigkeitsdichte} = \frac{\text{Häufigkeit}}{\text{Klassenbreite}}
+\]
+
+Damit bleibt die \textbf{Fläche} jedes Balkens proportional zur jeweiligen Häufigkeit.
+\end{statdef}
+
+
+\paragraph{Breitenregeln für Histogramme}
+
+Die optimale Klassenbreite für Histogramme kann durch verschiedene statistische Regeln bestimmt werden:
+
+\begin{statdef}{Breitenregeln für Histogramme}{}
+\begin{itemize}
+\item \textbf{Sturges-Regel}: $k = 1 + \log_2(n)$, daraus folgt $h = \frac{R}{k}$
+\item \textbf{Quadratwurzel-Regel}: $k = \sqrt{n}$, daraus folgt $h = \frac{R}{k}$
+\item \textbf{Scott's Regel}: $h = \frac{3.5 \times s}{n^{1/3}}$
+\item \textbf{Freedman-Diaconis-Regel}: $h = \frac{2 \times \text{IQR}}{n^{1/3}}$
+\item \textbf{Doane's Regel}: $h = \frac{R}{1 + \log_2(n) + \log_2(1 + |g_1|/\sigma_{g_1})}$
+\end{itemize}
+
+Dabei bedeuten:
+\begin{itemize}
+\item $k$ = Anzahl der Klassen
+\item $h$ = optimale Klassenbreite
+\item $n$ = Anzahl der Beobachtungen
+\item $R$ = Spannweite der Daten
+\item $s$ = Standardabweichung der Daten
+\item IQR = Interquartilsabstand
+\item $g_1$ = Schiefe der Verteilung
+\item $\sigma_{g_1}$ = Standardfehler der Schiefe
+\end{itemize}
+
+Diese Regeln helfen dabei, eine angemessene Anzahl von Klassen zu bestimmen, die weder zu wenig noch zu viel Detail zeigt.
+\end{statdef}
+
+\begin{statbeispiel}{Vergleich der Klassenanzahl-Regeln}{}
+\textbf{Datensatz}: Prüfungsergebnisse von $n = 60$ Studierenden \\
+\
+\textbf{Wertebereich}: 57-93 Punkte (Spannweite = 36) \\
+\
+\textbf{Standardabweichung}: $s = 8.8$ \\
+\
+\textbf{Interquartilsabstand}: IQR = 13
+
+\textbf{Anwendung der verschiedenen Regeln:}
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Regel} & \textbf{Berechnung} & \textbf{Klassen} & \textbf{Klassenbreite} \\
+\hline
+Sturges & $k = 1 + \log_2(60) = 7.9$ & 8 & $36/8 = 4.5$ \\ \hline
+Quadratwurzel & $k = \sqrt{60} = 7.7$ & 8 & $36/8 = 4.5$ \\ \hline
+Scott's & $h = \frac{3.5 \times 8.8}{60^{1/3}} = 7.9$ & $36/7.9 = 5$ & 7.9 \\ \hline
+Freedman-Diaconis & $h = \frac{2 \times 13}{60^{1/3}} = 6.6$ & $36/6.6 = 6$ & 6.6 \\
+\hline
+Doane's & $k = 1 + 5.91 + 0.62 = 7.5$ & 8 & $36/8 = 4.5$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Interpretation:}
+\begin{itemize}
+    \item \textbf{Sturges, Quadratwurzel und Doane's}: Identische Ergebnisse (8 Klassen)
+    \item \textbf{Scott's}: Weniger Klassen (5), dafür breitere Darstellung 
+    \item \textbf{Freedman-Diaconis}: Mittlerer Kompromiss (6 Klassen)
+    \item \textbf{Doane's Regel}: Berücksichtigt zusätzlich die Schiefe der Verteilung
+\end{itemize}
+
+\textbf{Empfehlung}: Bei normalverteilten Daten funktionieren alle Regeln gut. Bei Ausreißern oder schiefen Verteilungen sind Freedman-Diaconis und Doane's Regel robuster, da sie die Verteilungsform berücksichtigen.
+\end{statbeispiel}
+
+\begin{statbeispiel}{Vollständiges Beispiel: Prüfungsergebnisse}{}
+Betrachten wir 60 Prüfungsergebnisse (von 100 Punkten):
+\begin{center}
+\begin{tabular}{cccccccccc}
+62 & 74 & 81 & 56 & 78 & 71 & 85 & 67 & 74 & 82 \\
+\
+78 & 92 & 65 & 88 & 76 & 59 & 84 & 72 & 65 & 78 \\
+\
+69 & 85 & 77 & 83 & 64 & 87 & 73 & 68 & 71 & 76 \\
+\
+82 & 75 & 90 & 66 & 79 & 86 & 70 & 63 & 75 & 82 \\
+\
+80 & 58 & 78 & 61 & 75 & 60 & 57 & 72 & 68 & 85 \\
+\
+73 & 79 & 81 & 76 & 70 & 88 & 65 & 74 & 69 & 80
+\end{tabular}
+\end{center}
+
+\textbf{Grundstatistiken}:
+\begin{itemize}
+    \item $n = 60$ Beobachtungen
+    \item Minimum = 56, Maximum = 92
+    \item Spannweite = 92 - 56 = 36
+    \item Mittelwert = 74.28, Standardabweichung $s = 8.8$
+    \item Erstes Quartil $Q_1 = 67$, Drittes Quartil $Q_3 = 80$
+    \item IQR = $Q_3 - Q_1 = 13$
+\end{itemize}
+
+Hinweis: Mehrfachwerte sind vorhanden: 78 erscheint 5-mal, 75 erscheint 4-mal, 74 erscheint 4-mal, 82 erscheint 4-mal, 65 erscheint 4-mal, etc.
+
+\paragraph{1. Sturges-Regel}
+
+Klassenbreite: $h = \frac{36}{7} \approx 5.14 \approx 5$ (gerundet)
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Intervall} & \textbf{Werte (mit Häufigkeiten)} & \textbf{Häufigkeit} & \textbf{Rel. Häufigkeit} \\
+\hline
+{[}56, 61) & 56, 57, 58, 59, 60 & 5 & 8.3\% \\
+{[}61, 66) & 61, 62, 63, 64, 65(×4) & 8 & 13.3\% \\
+{[}66, 71) & 66, 67, 68(×2), 69(×2), 70(×2) & 8 & 13.3\% \\
+{[}71, 76) & 71(×2), 72(×2), 73(×2), 74(×4), 75(×4) & 14 & 23.3\% \\
+{[}76, 81) & 76(×3), 77, 78(×5), 79(×2), 80(×2) & 13 & 21.7\% \\
+{[}81, 86) & 81(×2), 82(×4), 83, 84, 85(×3) & 11 & 18.3\% \\
+{[}86, 93) & 86, 87, 88(×2), 90, 92 & 6 & 10.0\% \\
+\hline
+\textbf{Gesamt} & & 60 & 100.0\% \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar interval,
+    xlabel={Prüfungsergebnis},
+    ylabel={Häufigkeit},
+    ymin=0,
+    ymax=15,
+    xmin=55,
+    xmax=93,
+    xtick={56,61,66,71,76,81,86,93},
+    width=10cm,
+    height=6cm,
+    title={Histogramm nach Sturges-Regel (7 Klassen)}
+]
+\addplot[fill=blue!30] coordinates {(56,5) (61,8) (66,8) (71,14) (76,13) (81,11) (86,6) (93,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\paragraph{2. Scott's Regel}
+
+Anzahl Klassen: $k = \lceil \frac{36}{8} \rceil = 5$ Klassen
+
+\begin{center}
+\scriptsize
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Intervall} & \textbf{Werte (mit Häufigkeiten)} & \textbf{Häufigkeit} & \textbf{Rel. Häufigkeit} \\
+\hline
+{[}56, 64) & 56, 57, 58, 59, 60, 61, 62, 63 & 8 & 13.3\% \\
+{[}64, 72) & 64, 65(×4), 66, 67, 68(×2), 69(×2), 70(×2), 71(×2) & 15 & 25.0\% \\
+{[}72, 80) & 72(×2), 73(×2), 74(×4), 75(×4), 76(×3), 77, 78(×5), 79(×2) & 23 & 38.3\% \\
+{[}80, 88) & 80(×2), 81(×2), 82(×4), 83, 84, 85(×3), 86, 87 & 13 & 21.7\% \\
+{[}88, 96) & 88(×2), 90, 92 & 4 & 6.7\% \\
+\hline
+\textbf{Gesamt} & & 60 & 100.0\% \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar interval,
+    xlabel={Prüfungsergebnis},
+    ylabel={Häufigkeit},
+    ymin=0,
+    ymax=25,
+    xmin=55,
+    xmax=96,
+    xtick={56,64,72,80,88,96},
+    width=10cm,
+    height=6cm,
+    title={Histogramm nach Scott's Regel (5 Klassen)}
+]
+\addplot[fill=green!30] coordinates {(56,8) (64,15) (72,23) (80,13) (88,4) (96,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\paragraph{3. Freedman-Diaconis-Regel}
+
+Anzahl Klassen: $k = \lceil \frac{36}{7} \rceil = 6$ Klassen
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Intervall} & \textbf{Häufigkeit} & \textbf{Rel. Häufigkeit} \\
+\hline
+{[}56, 63) & 7 & 11.7\% \\
+\hline
+{[}63, 70) & 11 & 18.3\% \\
+\hline
+{[}70, 77) & 17 & 28.3\% \\
+\hline
+{[}77, 84) & 15 & 25.0\% \\
+\hline
+{[}84, 91) & 9 & 15.0\% \\
+\hline
+{[}91, 98] & 1 & 1.7\% \\
+\hline
+\textbf{Gesamt} & \textbf{60} & \textbf{100.0\%} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar interval,
+    xlabel={Prüfungsergebnis},
+    ylabel={Häufigkeit},
+    ymin=0,
+    ymax=20,
+    xmin=55,
+    xmax=98,
+    xtick={56,63,70,77,84,91,98},
+    width=10cm,
+    height=6cm,
+    title={Histogramm nach Freedman-Diaconis-Regel (6 Klassen)}
+]
+\addplot[fill=orange!30] coordinates {(56,7) (63,11) (70,19) (77,17) (84,8) (91,1) (98,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\paragraph{4. Doane's Regel}
+Doane's Regel ist eine Erweiterung der Sturges-Regel, die die Schiefe (Skewness) der Daten berücksichtigt:
+wobei $g_1$ die Schiefe und $\sigma_{g_1} = \sqrt{\frac{6(n-2)}{(n+1)(n+3)}}$ der Standardfehler der Schiefe ist.
+
+Die \textbf{Schiefe} wird berechnet als:
+wobei $\bar{x}$ der Mittelwert und $s$ die Standardabweichung der Stichprobe ist.
+
+\textbf{Berechnung für unser Beispiel:}
+\begin{itemize}
+    \item Mittelwert: $\bar{x} = 74.28$
+    \item Standardabweichung: $s = 8.91$ 
+    \item Schiefe: $g_1 = \frac{1}{60} \sum_{i=1}^{60} \left(\frac{x_i - 74.28}{8.91}\right)^3 = -0.1612$ (leicht linkssteil)
+    \item Standardfehler der Schiefe: $\sigma_{g_1} = \sqrt{\frac{6(60-2)}{(61)(63)}} = 0.3009$
+    \item $k = 1 + \log_2(60) + \log_2\left(1 + \frac{0.1612}{0.3009}\right) = 1 + 5.91 + 0.62 = 7.53 \approx 8$ Klassen
+\end{itemize}
+
+Anzahl Klassen: $k = 8$ (gerundet)
+Klassenbreite: $h = \frac{36}{8} = 4.5$
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Intervall} & \textbf{Häufigkeit} & \textbf{Rel. Häufigkeit} \\ \hline
+{[}56, 60{,}5) & 5 & 8.3\% \\
+\hline
+{[}60{,}5, 65) & 4 & 6.7\% \\
+\hline
+{[}65, 69{,}5) & 9 & 15.0\% \\
+\hline
+{[}69{,}5, 74) & 8 & 13.3\% \\
+\hline
+{[}74, 78{,}5) & 14 & 23.3\% \\
+\hline
+{[}78{,}5, 83) & 9 & 15.0\% \\
+\hline
+{[}83, 87{,}5) & 7 & 11.7\% \\
+\hline
+{[}87{,}5, 92] & 4 & 6.7\% \\
+\hline
+\textbf{Gesamt} & \textbf{60} & \textbf{100.0\%} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar interval,
+    xlabel={Prüfungsergebnis},
+    ylabel={Häufigkeit},
+    ymin=0,
+    ymax=15,
+    xmin=55,
+    xmax=95,
+    xtick={56,60.5,65,69.5,74,78.5,83,87.5,95},
+    width=10cm,
+    height=6cm,
+    title={Histogramm nach Doane's Regel (8 Klassen)}
+]
+\addplot[fill=red!30] coordinates {(56,5) (60.5,4) (65,9) (69.5,9) (74,14) (78.5,12) (83,6) (87.5,5) (92,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Interpretation}: Da Doane's Regel die Schiefe berücksichtigt, schlägt sie 8 Klassen vor (im Vergleich zu 7 bei Sturges). Die leichte Linksschiefe der Daten führt zu einer feineren Aufteilung, um die Verteilungsform besser darzustellen.
+
+\paragraph{5. Quadratwurzel-Regel}
+Die Quadratwurzel-Regel ist eine einfache Alternative zur Sturges-Regel:
+
+\textbf{Berechnung für unser Beispiel:}
+\begin{itemize}
+    \item $k = \lceil \sqrt{60} \rceil = \lceil 7.75 \rceil = 8$ Klassen
+    \item Klassenbreite: $h = \frac{36}{8} = 4.5$
+\end{itemize}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Intervall} & \textbf{Häufigkeit} & \textbf{Rel. Häufigkeit} \\
+\hline
+{[}56, 60{,}5) & 5 & 8.3\% \\
+\hline
+{[}60{,}5, 65) & 4 & 6.7\% \\
+\hline
+{[}65, 69{,}5) & 9 & 15.0\% \\
+\hline
+{[}69{,}5, 74) & 8 & 13.3\% \\
+\hline
+{[}74, 78{,}5) & 14 & 23.3\% \\
+\hline
+{[}78{,}5, 83) & 9 & 15.0\% \\
+\hline
+{[}83, 87{,}5) & 7 & 11.7\% \\
+\hline
+{[}87{,}5, 92] & 4 & 6.7\% \\
+\hline
+\textbf{Gesamt} & \textbf{60} & \textbf{100.0\%} \\
+\hline
+\end{tabular}
+\end{center}
+
+Die Quadratwurzel-Regel ergibt für diesen Datensatz ebenfalls 8 Klassen, genau wie Doane's Regel, jedoch ohne Berücksichtigung der Verteilungsform.
+
+\subsubsection{Vergleich aller Methoden}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+% Sturges (7 bins)
+\begin{scope}[xshift=0cm, yshift=7.5cm]
+\node[above, font=\footnotesize] at (2.5,4) {Sturges (7 Kl.)};
+\begin{axis}[
+    ybar interval,
+    xlabel={Punkte},
+    ylabel={Häuf.},
+    ymin=0,
+    ymax=15,
+    xmin=55,
+    xmax=93,
+    xtick={56,71,86},
+    width=5cm,
+    height=4cm,
+]
+\addplot[fill=blue!30] coordinates {(56,5) (61,8) (66,8) (71,14) (76,13) (81,11) (86,6) (93,0)};
+\end{axis}
+\end{scope}
+
+% Doane's Regel (8 bins) - zentral positioniert
+\begin{scope}[xshift=3.5cm, yshift=-7.5cm]
+\node[above, font=\footnotesize] at (2.5,4) {Doane's Regel (8 Kl.)};
+\begin{axis}[
+    ybar interval,
+    xlabel={Punkte},
+    ylabel={Häuf.},
+    ymin=0,
+    ymax=18,
+    xmin=55,
+    xmax=92,
+    xtick={56,69.5,83},
+    width=5cm,
+    height=4cm,
+]
+\addplot[fill=red!30] coordinates {(56,5) (60.5,4) (65,9) (69.5,9) (74,14) (78.5,12) (83,6) (87.5,5) (92,0)};
+\end{axis}
+\end{scope}
+
+
+
+% Freedman-Diaconis (6 bins)
+\begin{scope}[xshift=0cm, yshift=0cm]
+\node[above, font=\footnotesize] at (2.5,4) {Freedman-Diaconis (6 Kl.)};
+\begin{axis}[
+    ybar interval,
+    xlabel={Punkte},
+    ylabel={Häuf.},
+    ymin=0,
+    ymax=20,
+    xmin=55,
+    xmax=98,
+    xtick={56,70,84},
+    width=5cm,
+    height=4cm,
+]
+\addplot[fill=orange!30] coordinates {(56,7) (63,11) (70,19) (77,17) (84,8) (91,1) (98,0)};
+\end{axis}
+\end{scope}
+
+% Quadratwurzel (8 bins) 
+\begin{scope}[xshift=7cm, yshift=7.5cm]
+\node[above, font=\footnotesize] at (2.5,4) {Quadratwurzel (8 K.)};
+\begin{axis}[
+    ybar interval,
+    xlabel={Punkte},
+    ylabel={Häuf.},
+    ymin=0,
+    ymax=18,
+    xmin=55,
+    xmax=92,
+    xtick={56,69.5,83},
+    width=5cm,
+    height=4cm,
+]
+\addplot[fill=purple!30] coordinates {(56,5) (60.5,4) (65,9) (69.5,9) (74,14) (78.5,12) (83,6) (87.5,5) (92,0)};
+\end{axis}
+\end{scope}
+
+% Scott (5 bins)
+\begin{scope}[xshift=7cm, yshift=0cm]
+\node[above, font=\footnotesize] at (2.5,4) {Scott (5 Kl.)};
+\begin{axis}[
+    ybar interval,
+    xlabel={Punkte},
+    ylabel={Häuf.},
+    ymin=0,
+    ymax=25,
+    xmin=55,
+    xmax=96,
+    xtick={56,72,88},
+    width=5cm,
+    height=4cm,
+]
+\addplot[fill=green!30] coordinates {(56,8) (64,15) (72,23) (80,13) (88,4) (96,0)};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Übersicht aller Methoden:}
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Regel} & \textbf{Formel/Berechnung} & \textbf{Klassen} & \textbf{Klassenbreite} \\
+\hline
+Sturges & $k = 1 + \log_2(60) = 6.91$ & 7 & 5.1 \\
+\hline
+Scott's & $h = \frac{3.5 \times 8.91}{60^{1/3}} = 7.88$ & 5 & 7.9 \\
+\hline
+Freedman-Diaconis & $h = \frac{2 \times 13}{60^{1/3}} = 6.65$ & 6 & 6.7 \\
+\hline
+Quadratwurzel & $k = \sqrt{60} = 7.75$ & 8 & 4.5 \\
+\hline
+Doane's & $k = 1 + 5.91 + 0.62 = 7.53$ & 8 & 4.5 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Welche Klasseneinteilung ist optimal?} Für diesen Datensatz:
+\begin{itemize}
+    \item \textbf{Scott's Regel (5 Klassen)}: Klare Sicht auf die Verteilungsform ohne zu viele Details
+    \item \textbf{Freedman-Diaconis (6 Klassen)}: Gute Balance, robust gegen Ausreißer
+    \item \textbf{Sturges (7 Klassen)}: Detailliertere Ansicht, evtl. etwas zu fein für 60 Beobachtungen  
+    \item \textbf{Doane's Regel (8 Klassen)}: Berücksichtigt die Schiefe, ähnlich wie Quadratwurzel-Regel
+    \item \textbf{Quadratwurzel (8 Klassen)}: Sehr detailliert, zeigt Spitzenwerte deutlich
+\end{itemize}
+
+\textbf{Praktische Empfehlung}: Für diesen Datensatz mit klaren Mehrfachwerten und $n = 60$ scheinen 5-6 Klassen (Scott's oder Freedman-Diaconis) optimal. Doane's Regel ist besonders nützlich bei schiefen Verteilungen.
+\end{statbeispiel}
+
+\begin{remark}[Unterschied zwischen Balkendiagramm und Histogramm]
+Obwohl beide Diagrammtypen Balken verwenden, unterscheiden sie sich fundamental:
+
+\textbf{Balkendiagramm} (für nominale und ordinale Skalenniveaus):
+\begin{itemize}
+    \item \textbf{Lücken zwischen den Balken} - betont diskrete Kategorien
+    \item Reihenfolge der Kategorien oft beliebig (außer bei ordinalen Skalenniveaus)
+    \item Fragestellung: "Wie viele in jeder Kategorie?"
+    \item Beispiel: Anzahl Studenten pro Studienfach
+\end{itemize}
+
+\textbf{Histogramm} (für metrische Skalenniveaus):
+\begin{itemize}
+    \item \textbf{Keine Lücken zwischen den Balken} - betont Kontinuität
+    \item X-Achse ist echte Zahlenskala mit Klassenintervallen
+    \item Balkenbreite entspricht dem Klassenintervall
+    \item Fragestellung: "Wie ist die Verteilung über einen kontinuierlichen Bereich?"
+    \item Beispiel: Körpergrößenverteilung in 5cm-Klassen
+\end{itemize}
+
+Die fehlenden Lücken im Histogramm signalisieren, dass zwischen den Klassen theoretisch beliebig feine Abstufungen möglich sind.
+\end{remark}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar interval,
+    width=12cm,                    % Optimale Breite
+    height=8cm,                    % Verhältnis 3:2
+    enlargelimits=false,           % Keine zusätzlichen Ränder
+    ymin=0,                        % Y-Achse beginnt bei 0 (wichtig!)
+    ymax=30,                       % Etwas Platz über höchstem Balken
+    ylabel={Absolute Häufigkeit (Anzahl Personen)},
+    xlabel={Körpergröße (cm)},
+    xtick={160,165,170,175,180,185,190},
+    ytick={0,5,10,15,20,25,30},   % Klare Y-Werte in 5er-Schritten
+    xmin=160, xmax=190,
+    grid=major,                    % Gitternetz für bessere Ablesbarkeit
+    grid style={gray!20},          % Dezentes Grau
+    every axis plot/.append style={
+        fill=orange!60,            % Orange für kontinuierliche Daten
+        draw=orange!80             % Dunklerer Rand
+    }
+    ]
+\addplot coordinates {
+    (160,5) (165,12) (170,28) (175,20) (180,10) (185,5) (190,0)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Histogramm: Körpergrößenverteilung von 80 Personen (Klassenbreite: 5cm)}
+\end{figure}
+\begin{statbemerkung}{Ausblick: Dichtefunktionen}{}
+Histogramme sind die empirische Entsprechung zu \textbf{Dichtefunktionen}, die wir in Kapitel \ref{chap:wahrscheinlichkeitsverteilungen} bei stetigen Wahrscheinlichkeitsverteilungen kennenlernen werden. Während ein Histogramm die beobachtete Häufigkeitsdichte einer Stichprobe zeigt, beschreibt eine Dichtefunktion die theoretische Wahrscheinlichkeitsdichte der Grundgesamtheit.
+\end{statbemerkung}
+\end{document}

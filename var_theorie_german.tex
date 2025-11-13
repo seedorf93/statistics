@@ -1,0 +1,934 @@
+\documentclass[8pt,a4paper,twoside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{math}
+\usepackage{pgf-pie}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{statistics}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15.34767pt}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Define theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{example}{Example}[chapter]
+\newtheorem{statexample}{Statexample}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[chapter]
+\newtheorem{note}{Note}[chapter]
+
+\theoremstyle{definition}
+\newtheorem{exercise}{Exercise}[chapter]
+
+\definecolor{ProbBack}{RGB}{232,246,245}
+\definecolor{ProbBackLight}{RGB}{248,252,251}
+\definecolor{ProbLine}{RGB}{0,110,120}
+
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+
+% ==== Probability Theory (Teal) Styles ====
+\tcbset{
+  probstyle/.style={
+    colback=Teal!6, colframe=Teal!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{probnote}[1][]{probstyle, title={#1}}
+
+\newcommand{\probtext}[1]{\textcolor{Teal!70!black}{#1}}
+\newcommand{\prob}[1]{\ensuremath{\color{Teal!70!black}{#1}}}
+\newcommand{\probsection}[1]{%
+  \section{\textcolor{Teal!80!black}{#1}\,\textcolor{Teal!70}{\small\,(W-Theorie)}}}
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\newtcbtheorem[number within=chapter]{probdef}{Definition}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probdef}
+
+\newtcbtheorem[number within=chapter]{problemma}{Lemma}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{lem}
+
+\newtcbtheorem[number within=chapter]{probtheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probthm}
+
+% ==== Statistics (Blue) Styles ====
+\definecolor{StatBack}{RGB}{232,242,254}
+\definecolor{StatBackLight}{RGB}{248,251,254}
+\definecolor{StatLine}{RGB}{0,84,164}
+
+\tcbset{
+  statstyle/.style={
+    colback=Blue!6, colframe=Blue!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{statnote}[1][]{statstyle, title={#1}}
+\newtcolorbox{statbox}[1][]{statstyle, title={#1}}
+
+\newcommand{\stattext}[1]{\textcolor{Blue!70!black}{#1}}
+\newcommand{\stat}[1]{\ensuremath{\color{Blue!70!black}{#1}}}
+\newcommand{\statsection}[1]{%
+  \section{\textcolor{Blue!80!black}{#1}\,\textcolor{Blue!70}{\small\,(Statistik)}}}
+
+\newtcbtheorem[number within=chapter]{statdef}{Definition}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statdef}
+
+\newtcbtheorem[number within=chapter]{stattheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statthm}
+
+\newtcbtheorem[number within=chapter]{statlemma}{Lemma}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statlem}
+
+\newtcbtheorem[number within=chapter]{statbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbsp}
+
+\newtcbtheorem[number within=chapter]{statbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbem}
+
+\newtcbtheorem[number within=chapter]{statübersicht}{Übersicht}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statüber}
+
+\newtcbtheorem[number within=chapter]{probbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probbsp}
+
+\newtcbtheorem[number within=chapter]{probbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probbem}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Title page information
+\title{Value at Risk (VaR)\\[1em]
+\large Theoretische Grundlagen für FRM}
+\author{Ergänzung zum Statistik-Skript}
+\date{\today}
+
+\begin{document}
+\frontmatter
+
+\maketitle
+
+\chapter*{Vorwort}
+
+Dieses Dokument ergänzt das Statistik-Skript um theoretische Grundlagen zum \textbf{Value at Risk (VaR)}, einem zentralen Risikomaß im Finanzrisikomanagement. Es verknüpft die praktischen VaR-Konzepte aus dem FRM mit den statistischen und wahrscheinlichkeitstheoretischen Fundamenten aus dem Hauptskript.
+
+Das Dokument nutzt dieselben theorem-Umgebungen wie das Hauptskript:
+\begin{itemize}
+    \item \textcolor{Teal!70!black}{Grüne Boxen} für wahrscheinlichkeitstheoretische Konzepte
+    \item \textcolor{Blue!70!black}{Blaue Boxen} für statistische Anwendungen
+\end{itemize}
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{Value at Risk: Von der Praxis zur Theorie}
+
+\section{Einführung und Motivation}
+
+\begin{statbemerkung}{VaR im FRM-Kontext}{}
+Value at Risk (VaR) ist ein statistisches Risikomaß, das einen geschätzten Verlustwert bei einer gegebenen Eintrittswahrscheinlichkeit berechnet.
+
+\textbf{Praktisches Beispiel}: Eine Finanzinstitution hat einen Ein-Tages-VaR von \$2,5 Millionen bei 95\% Konfidenzniveau. Dies bedeutet: Es besteht eine 5\%-Wahrscheinlichkeit, dass der Verlust an einem beliebigen Tag mehr als \$2,5 Millionen beträgt.
+
+\textbf{Anwendungsbereich}:
+\begin{itemize}
+    \item Geeignet für: liquide Positionen, normale Marktbedingungen, kurze Zeiträume
+    \item Problematisch bei: nicht-normalen Bedingungen, illiquiden Positionen, langen Zeiträumen
+\end{itemize}
+\end{statbemerkung}
+
+\section{Mathematische Definition des VaR}
+
+\subsection{Formale Definition}
+
+\begin{probdef}{Value at Risk (VaR)}{}
+Sei $L_T$ eine Zufallsvariable, die den Verlust eines Portfolios über einen \textbf{festgelegten Zeitraum $T$} (z.B. 1 Tag, 10 Tage, 1 Monat) beschreibt. Der Value at Risk zum Konfidenzniveau $(1-\alpha)$ mit $\alpha \in (0,1)$ ist definiert als:
+
+\[
+\text{VaR}_{\alpha,T}(L_T) = \inf\{l \in \mathbb{R} : P(L_T > l) \leq \alpha\}
+\]
+
+Äquivalent über die Verteilungsfunktion $F_{L_T}$:
+\[
+\text{VaR}_{\alpha,T}(L_T) = F_{L_T}^{-1}(1-\alpha)
+\]
+
+wobei $F_{L_T}^{-1}$ die Inverse der Verteilungsfunktion (Quantilfunktion) ist.
+
+\textbf{Zwei Parameter des VaR}:
+\begin{enumerate}
+    \item \textbf{Konfidenzniveau $(1-\alpha)$}: Wahrscheinlichkeit, dass der Verlust den VaR nicht überschreitet (typisch: 95\%, 99\%)
+    \item \textbf{Zeithorizont $T$}: Zeitraum über den der Verlust betrachtet wird (typisch: 1 Tag, 10 Tage, 1 Monat)
+\end{enumerate}
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item VaR ist das $(1-\alpha)$-Quantil der $T$-Perioden-Verlustverteilung
+    \item Bei 95\% Konfidenzniveau und 1-Tages-Horizont: $\text{VaR}_{0.05, 1\text{d}} = F_{L_1}^{-1}(0.95)$
+    \item Es gilt: $P(L_T \leq \text{VaR}_{\alpha,T}) = 1-\alpha$
+\end{itemize}
+
+\textbf{Notation}: Häufig wird zur Vereinfachung $\text{VaR}_\alpha$ geschrieben, wenn der Zeithorizont $T$ aus dem Kontext klar ist.
+\end{probdef}
+
+\begin{probbemerkung}{Äquivalente Definitionen des VaR}{}
+Der Value at Risk lässt sich auf mehrere äquivalente Weisen definieren, die jeweils unterschiedliche Perspektiven bieten. \textbf{Wichtig}: Alle Definitionen beziehen sich auf einen \textbf{festgelegten Zeithorizont $T$}.
+
+\textbf{1. Als Quantil (Primärdefinition)}:
+\[
+\text{VaR}_{\alpha,T}(L_T) = F_{L_T}^{-1}(1-\alpha) = \inf\{l \in \mathbb{R} : F_{L_T}(l) \geq 1-\alpha\}
+\]
+\textit{Sprechend}: "Der VaR ist derjenige Verlustwert, den wir innerhalb des Zeitraums $T$ mit Wahrscheinlichkeit $(1-\alpha)$ nicht überschreiten."
+
+\textbf{2. Über Tail-Wahrscheinlichkeit}:
+\[
+\text{VaR}_{\alpha,T}(L_T) = \inf\{l \in \mathbb{R} : P(L_T > l) \leq \alpha\}
+\]
+\textit{Sprechend}: "Der VaR ist der kleinste Verlust, sodass die Wahrscheinlichkeit eines höheren Verlusts innerhalb von $T$ höchstens $\alpha$ beträgt."
+
+\textbf{3. Über Unterschreitungswahrscheinlichkeit}:
+\[
+P(L_T \leq \text{VaR}_{\alpha,T}) = 1-\alpha
+\]
+\textit{Sprechend}: "Mit Wahrscheinlichkeit $(1-\alpha)$ liegt der tatsächliche Verlust über den Zeitraum $T$ unter dem VaR."
+
+\textbf{4. Über Überschreitungswahrscheinlichkeit}:
+\[
+P(L_T > \text{VaR}_{\alpha,T}) = \alpha
+\]
+\textit{Sprechend}: "Mit Wahrscheinlichkeit $\alpha$ wird der VaR innerhalb des Zeitraums $T$ überschritten."
+
+\textbf{5. Als Konfidenzschwelle}:
+\[
+\text{VaR}_{\alpha,T} = \sup\{l \in \mathbb{R} : P(L_T \leq l) \leq 1-\alpha\}
+\]
+\textit{Sprechend}: "Der VaR ist die obere Grenze der Verluste mit kumulierter Wahrscheinlichkeit $(1-\alpha)$ über den Zeitraum $T$."
+
+\textbf{Praktisches Beispiel - 1-Tages-VaR$_{0.05, 1\text{d}}$ = \$100.000}:
+\begin{itemize}
+    \item "An 95\% der Tage verliere ich maximal \$100.000" (Definition 3)
+    \item "An 5\% der Tage verliere ich mehr als \$100.000" (Definition 4)
+    \item "\$100.000 ist das 95\%-Quantil meiner täglichen Verlustverteilung" (Definition 1)
+    \item "Die Wahrscheinlichkeit, an einem Tag mehr als \$100.000 zu verlieren, ist höchstens 5\%" (Definition 2)
+\end{itemize}
+
+\textbf{Wichtig}:
+\begin{itemize}
+    \item Alle fünf Definitionen sind mathematisch äquivalent, betonen aber unterschiedliche konzeptionelle Aspekte
+    \item Der VaR ist IMMER an einen Zeithorizont gebunden: 1-Tages-VaR $\neq$ 10-Tages-VaR $\neq$ 1-Monats-VaR
+    \item Ohne Angabe des Zeithorizonts ist ein VaR nicht vollständig spezifiziert
+\end{itemize}
+\end{probbemerkung}
+
+\begin{probbemerkung}{Verbindung zu Quantilen}{}
+Der VaR ist konzeptionell ein \textbf{Quantil der Verlustverteilung}. Für Renditen $R$ gilt die Beziehung:
+
+\[
+\text{VaR}_\alpha^{\text{Rendite}} = -Q_\alpha(R)
+\]
+
+wobei $Q_\alpha(R)$ das $\alpha$-Quantil der Renditeverteilung ist. Das Minuszeichen erscheint, weil negative Renditen Verluste darstellen.
+
+\textbf{Beispiel}: Bei 1000 monatlichen Renditen und 95\% Konfidenzniveau:
+\begin{itemize}
+    \item Das 5\%-Quantil der Renditeverteilung ist $-15,5\%$
+    \item Der VaR beträgt: $\text{VaR}_{0.95} = -(-15,5\%) = 15,5\%$
+    \item Bei \$1.000.000 Investment: VaR = \$155.000
+\end{itemize}
+\end{probbemerkung}
+
+\section{Zusammenhang mit Verteilungsfunktionen}
+
+\subsection{Theoretische Verteilungsfunktion}
+
+\begin{probdef}{Verteilungsfunktion der Verlustverteilung}{}
+Die Verteilungsfunktion der Verlustverteilung $F_{L_T}(x)$ gibt die Wahrscheinlichkeit an, dass der Verlust über den Zeitraum $T$ kleiner oder gleich $x$ ist:
+
+\[
+F_{L_T}(x) = P(L_T \leq x)
+\]
+
+Die Quantilfunktion (inverse Verteilungsfunktion) ist:
+\[
+F_{L_T}^{-1}(p) = \inf\{x \in \mathbb{R} : F_{L_T}(x) \geq p\}
+\]
+
+\textbf{VaR als Inverse}:
+\[
+\text{VaR}_{\alpha,T}(L_T) = F_{L_T}^{-1}(1-\alpha)
+\]
+\end{probdef}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\begin{axis}[
+    xlabel={Verlust $l$},
+    ylabel={$F_{L_T}(l)$},
+    title={Verteilungsfunktion und VaR},
+    grid=major,
+    xmin=-5, xmax=10,
+    ymin=0, ymax=1.1,
+    axis lines=center,
+    width=12cm,
+    height=8cm,
+    samples=100
+]
+% S-förmige Verteilungsfunktion (logistische Approximation)
+\addplot[blue, thick, smooth, domain=-5:10] {1/(1+exp(-0.8*(x-2)))};
+
+% VaR bei 95% markieren - x-Wert korrigiert auf 5.65 damit F_L(5.65) ≈ 0.95
+\addplot[red, thick, dashed] coordinates {(5.65, 0) (5.65, 0.95)};
+\addplot[red, thick, dashed] coordinates {(-5, 0.95) (5.65, 0.95)};
+\node[red] at (axis cs:5.65,-0.5) {$\text{VaR}_{0.95}$};
+\node[red] at (axis cs:-3,0.95) [above] {$1-\alpha = 0.95$};
+
+% Punkt markieren - liegt jetzt exakt auf der blauen Kurve
+\addplot[red, mark=*, mark size=3pt, only marks] coordinates {(5.65, 0.95)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Empirische Schätzung}
+
+\begin{statdef}{Empirischer VaR (Historische Simulation)}{}
+Gegeben seien $n$ historische Beobachtungen von Verlusten: $l_1, l_2, \ldots, l_n$. Der empirische VaR wird geschätzt durch das empirische $(1-\alpha)$-Quantil:
+
+\textbf{Vorgehen}:
+\begin{enumerate}
+    \item Ordne die Verluste aufsteigend: $l_{(1)} \leq l_{(2)} \leq \cdots \leq l_{(n)}$
+    \item Berechne die Position: $k = \lceil n \cdot (1-\alpha) \rceil$
+    \item Der empirische VaR ist: $\widehat{\text{VaR}}_\alpha = l_{(k)}$
+\end{enumerate}
+
+\textbf{Alternative Formel mit Interpolation}:
+\[
+\widehat{\text{VaR}}_\alpha = \begin{cases}
+l_{(k)} & \text{falls } n(1-\alpha) \text{ ganzzahlig} \\
+l_{(\lfloor k \rfloor)} + (k - \lfloor k \rfloor) \cdot (l_{(\lfloor k \rfloor + 1)} - l_{(\lfloor k \rfloor)}) & \text{sonst}
+\end{cases}
+\]
+\end{statdef}
+
+\begin{statbeispiel}{Berechnung des empirischen VaR}{}
+Gegeben: 1000 monatliche Renditen, sortiert in aufsteigender Reihenfolge.
+
+\textbf{Ziel}: VaR bei 95\% Konfidenzniveau berechnen
+
+\textbf{Schritt 1}: Position bestimmen
+\[
+k = 1000 \times (1 - 0.95) = 1000 \times 0.05 = 50
+\]
+
+\textbf{Schritt 2}: Die 50. schlechteste Rendite ablesen (unterer Tail)
+\[
+r_{(50)} = -15{,}5\%
+\]
+
+\textbf{Schritt 3}: VaR als positiven Verlustwert ausdrücken
+\[
+\text{VaR}_{0.95} = 15{,}5\%
+\]
+
+\textbf{Schritt 4}: Absoluter Verlust bei \$1.000.000 Investment
+\[
+\text{VaR}_{0.95} = 15{,}5\% \times \$1.000.000 = \$155.000
+\]
+
+\textbf{Interpretation}: In 5\% der Monate (50 von 1000) war der Verlust größer als \$155.000.
+\end{statbeispiel}
+
+\section{VaR und Dichtefunktionen}
+
+\subsection{Lower Tail der Verteilung}
+
+\begin{probdef}{Tail-Wahrscheinlichkeit}{}
+Die \textbf{Tail-Wahrscheinlichkeit} (Überschreitungswahrscheinlichkeit) zum VaR-Niveau über den Zeitraum $T$ ist:
+
+\[
+P(L_T > \text{VaR}_{\alpha,T}) = \alpha
+\]
+
+Für eine stetige Verlustverteilung mit Dichtefunktion $f_{L_T}(l)$ gilt:
+\[
+P(L_T > \text{VaR}_{\alpha,T}) = \int_{\text{VaR}_{\alpha,T}}^{\infty} f_{L_T}(l) \, dl = \alpha
+\]
+
+Äquivalent (unterer Tail bei Renditen über Zeitraum $T$):
+\[
+P(R_T < -\text{VaR}_{\alpha,T}) = \int_{-\infty}^{-\text{VaR}_{\alpha,T}} f_{R_T}(r) \, dr = \alpha
+\]
+\end{probdef}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\begin{axis}[
+    xlabel={Rendite $r$ (\%)},
+    ylabel={Dichte $f_R(r)$},
+    title={Renditeverteilung mit 5\%-Lower Tail},
+    grid=major,
+    xmin=-30, xmax=30,
+    ymin=0, ymax=0.045,
+    axis lines=center,
+    width=12cm,
+    height=8cm,
+    samples=100
+]
+% Normalverteilung mit Mittelwert 5, Standardabweichung 10
+\addplot[blue, thick, smooth, domain=-30:30] {exp(-((x-5)^2)/(2*100))/(sqrt(2*pi*100))};
+
+% Lower 5% tail schattieren
+\addplot[fill=red!30, opacity=0.7, domain=-30:-11.5, samples=50] {exp(-((x-5)^2)/(2*100))/(sqrt(2*pi*100))} \closedcycle;
+
+% VaR-Linie
+\addplot[red, thick, dashed] coordinates {(-11.5, 0) (-11.5, 0.025)};
+\node[red] at (axis cs:-11.5,-0.003) [below] {$-15{,}5\%$};
+\node[red] at (axis cs:-20,0.015) {Lower 5\%};
+\node[blue] at (axis cs:10,0.035) {$f_R(r)$};
+
+% Fläche beschriften
+\node at (axis cs:-20,0.001) [font=\small] {$\alpha = 5\%$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{probbemerkung}{Histogramm als empirische Dichte}{}
+Das Histogramm der 1000 monatlichen Renditen ist eine \textbf{empirische Approximation der Dichtefunktion} $f_R(r)$. Die unteren 5\% (50 von 1000 Beobachtungen) repräsentieren den schraffierten Bereich (lower tail) in der theoretischen Dichte.
+
+Nach dem \textbf{Gesetz der großen Zahlen} konvergiert die empirische Verteilung für $n \to \infty$ gegen die wahre Verteilung.
+\end{probbemerkung}
+
+\section{VaR unter verschiedenen Verteilungsannahmen}
+
+\subsection{Parametrischer VaR (Normalverteilung)}
+
+\begin{probdef}{VaR unter Normalverteilungsannahme}{}
+Angenommen, die Renditen $R$ folgen einer Normalverteilung:
+\[
+R \sim \mathcal{N}(\mu, \sigma^2)
+\]
+
+Dann gilt für den VaR:
+\[
+\text{VaR}_\alpha = -(\mu + \sigma \cdot z_\alpha)
+\]
+
+wobei $z_\alpha$ das $\alpha$-Quantil der Standardnormalverteilung ist.
+
+\textbf{Wichtige Quantile}:
+\begin{itemize}
+    \item 95\% Konfidenzniveau: $z_{0.05} \approx -1{,}645$ $\Rightarrow$ $\text{VaR}_{0.95} = -\mu + 1{,}645\sigma$
+    \item 99\% Konfidenzniveau: $z_{0.01} \approx -2{,}326$ $\Rightarrow$ $\text{VaR}_{0.99} = -\mu + 2{,}326\sigma$
+\end{itemize}
+\end{probdef}
+
+\begin{statbeispiel}{Parametrischer VaR-Vergleich}{}
+Portfolio mit monatlichen Renditen: $\mu = 1\%$, $\sigma = 8\%$, Investment = \$1.000.000
+
+\textbf{95\% VaR}:
+\[
+\text{VaR}_{0.95} = -(1\% - 1{,}645 \times 8\%) = 12{,}16\%
+\]
+Absoluter VaR: $\$121.600$
+
+\textbf{99\% VaR}:
+\[
+\text{VaR}_{0.99} = -(1\% - 2{,}326 \times 8\%) = 17{,}61\%
+\]
+Absoluter VaR: $\$176.100$
+
+\textbf{Vergleich mit empirischem VaR} (15,5\% aus Histogramm):
+\begin{itemize}
+    \item Empirischer VaR = 15,5\% liegt zwischen 95\%-VaR und 99\%-VaR
+    \item Deutet auf mögliche Fat Tails hin (Abweichung von Normalverteilung)
+\end{itemize}
+\end{statbeispiel}
+
+\subsection{Probleme bei Non-Normal Distributions}
+
+\begin{statbemerkung}{Fat Tails und VaR}{}
+Der VaR unter Normalverteilungsannahme kann das Risiko \textbf{unterschätzen}, wenn:
+
+\begin{itemize}
+    \item \textbf{Fat Tails}: Extreme Verluste treten häufiger auf als von Normalverteilung vorhergesagt
+    \item \textbf{Schiefe}: Asymmetrische Verteilung (z.B. linksschiefe Renditeverteilung)
+    \item \textbf{Kurtosis}: Excess Kurtosis $> 0$ bedeutet "dickere" Tails
+\end{itemize}
+
+\textbf{Alternative Verteilungen}:
+\begin{itemize}
+    \item \textbf{t-Verteilung}: Berücksichtigt Fat Tails (höhere Freiheitsgrade = näher an Normalverteilung)
+    \item \textbf{Generalized Pareto Distribution}: Speziell für Tail-Modellierung (Extreme Value Theory)
+    \item \textbf{Historische Simulation}: Keine Verteilungsannahme (wie im FRM-Beispiel)
+\end{itemize}
+
+\textbf{Warnung}: Bei nicht-normalen Verteilungen kann parametrischer VaR stark irreführend sein!
+\end{statbemerkung}
+
+\section{Schätzmethoden für VaR}
+
+\begin{statübersicht}{Drei Hauptansätze zur VaR-Schätzung}{}
+\begin{center}
+\begin{tabular}{p{3.5cm}p{4.5cm}p{4cm}p{2cm}}
+\toprule
+\textbf{Methode} & \textbf{Ansatz} & \textbf{Vorteile} & \textbf{Nachteile} \\
+\midrule
+\textbf{Historische Simulation} &
+Empirisches $(1-\alpha)$-Quantil aus vergangenen Daten &
+Keine Verteilungsannahme, einfach &
+Vergangenheit $\neq$ Zukunft, braucht viele Daten \\
+\midrule
+\textbf{Parametrisch (Varianz-Kovarianz)} &
+Annahme: $R \sim \mathcal{N}(\mu, \sigma^2)$, dann $\text{VaR} = -\mu + z_\alpha\sigma$ &
+Schnell, analytisch geschlossen &
+Nur für Normalverteilung, unterschätzt Fat Tails \\
+\midrule
+\textbf{Monte Carlo} &
+Simulation von Szenarien aus geschätztem Modell &
+Flexibel, komplexe Portfolios &
+Rechenintensiv, Modellrisiko \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Das FRM-Beispiel verwendet historische Simulation}: 1000 monatliche Renditen $\rightarrow$ empirisches 5\%-Quantil.
+\end{statübersicht}
+
+\section{Konfidenzniveau und Zeithorizont}
+
+\subsection{Interpretation des Konfidenzniveaus}
+
+\begin{statdef}{Konfidenzniveau beim VaR}{}
+Das \textbf{Konfidenzniveau} $(1-\alpha)$ gibt die Wahrscheinlichkeit an, dass der Verlust über den Zeitraum $T$ den VaR \textbf{nicht überschreitet}:
+
+\[
+P(L_T \leq \text{VaR}_{\alpha,T}) = 1 - \alpha
+\]
+
+Äquivalent: Die Wahrscheinlichkeit, dass der Verlust den VaR überschreitet, ist $\alpha$:
+\[
+P(L_T > \text{VaR}_{\alpha,T}) = \alpha
+\]
+
+\textbf{Typische Konfidenzniveaus}:
+\begin{itemize}
+    \item \textbf{95\%}: Häufig im Risikomanagement (1 von 20 Tagen überschritten)
+    \item \textbf{99\%}: Regulatorische Anforderungen (Basel-Akord: 1 von 100 Tagen)
+    \item \textbf{99,9\%}: Extremrisiko-Szenario (1 von 1000 Tagen)
+\end{itemize}
+\end{statdef}
+
+\begin{statbeispiel}{VaR über verschiedene Zeithorizonte}{}
+Portfolio mit täglicher Standardabweichung $\sigma_{\text{täglich}} = 2\%$
+
+\textbf{1-Tages-VaR} (95\%):
+\[
+\text{VaR}_{1\text{d}, 0.95} = 1{,}645 \times 2\% = 3{,}29\%
+\]
+
+\textbf{10-Tages-VaR} (95\%, unter Unabhängigkeitsannahme):
+\[
+\text{VaR}_{10\text{d}, 0.95} = \sqrt{10} \times \text{VaR}_{1\text{d}, 0.95} = \sqrt{10} \times 3{,}29\% = 10{,}4\%
+\]
+
+\textbf{Square-Root-of-Time Rule}:
+\[
+\text{VaR}_T = \sqrt{T} \times \text{VaR}_1
+\]
+
+\textbf{Achtung}: Diese Regel gilt nur unter der Annahme:
+\begin{itemize}
+    \item Unabhängige, identisch verteilte Renditen (i.i.d.)
+    \item Keine Autokorrelation
+    \item Bei Zeitreihen mit Clusterbildung (GARCH-Effekte) problematisch!
+\end{itemize}
+\end{statbeispiel}
+
+\section{Limitationen des VaR}
+
+\begin{statbemerkung}{Wann ist VaR problematisch?}{}
+Der VaR hat mehrere fundamentale Limitationen:
+
+\textbf{1. Keine Information über Tail-Verluste}
+\begin{itemize}
+    \item VaR sagt nichts über die \textbf{Höhe} der Verluste jenseits des VaR aus
+    \item Beispiel: VaR$_{0.95}$ = \$100.000, aber durchschnittlicher Verlust im 5\%-Tail könnte \$500.000 sein
+    \item $\Rightarrow$ \textbf{Expected Shortfall} (ES) als besseres Maß
+\end{itemize}
+
+\textbf{2. Nicht subadditiv}
+\begin{itemize}
+    \item Diversifikation kann VaR \textbf{erhöhen} (Paradoxon!)
+    \item Formal: $\text{VaR}(X + Y) \not\leq \text{VaR}(X) + \text{VaR}(Y)$ im Allgemeinen
+    \item Verstößt gegen Kohärenzaxiome nach Artzner et al. (1999)
+\end{itemize}
+
+\textbf{3. Empfindlich gegenüber Modellwahl}
+\begin{itemize}
+    \item Parametrisch: Stark abhängig von Verteilungsannahme
+    \item Historisch: Vergangenheit repräsentiert Zukunft nicht (strukturelle Brüche)
+\end{itemize}
+
+\textbf{4. Probleme bei "non-normal circumstances"}
+\begin{itemize}
+    \item \textbf{Illiquide Positionen}: Historische Daten spärlich oder verzerrt
+    \item \textbf{Lange Zeithorizonte}: Square-Root-Rule unzuverlässig
+    \item \textbf{Krisenzeiten}: Korrelationen steigen drastisch (Diversifikation versagt)
+\end{itemize}
+\end{statbemerkung}
+
+\section{Expected Shortfall (Conditional VaR)}
+
+\begin{probdef}{Expected Shortfall (ES)}{}
+Der \textbf{Expected Shortfall} (auch: Conditional Value at Risk, CVaR) ist der erwartete Verlust über den Zeitraum $T$, gegeben dass der VaR überschritten wurde:
+
+\[
+\text{ES}_{\alpha,T}(L_T) = \E[L_T \mid L_T > \text{VaR}_{\alpha,T}]
+\]
+
+Für stetige Verteilungen:
+\[
+\text{ES}_{\alpha,T} = \frac{1}{\alpha} \int_{\text{VaR}_{\alpha,T}}^{\infty} l \cdot f_{L_T}(l) \, dl
+\]
+
+\textbf{Eigenschaften}:
+\begin{itemize}
+    \item Immer $\text{ES}_{\alpha,T} \geq \text{VaR}_{\alpha,T}$
+    \item \textbf{Kohärentes Risikomaß} (subadditiv, monoton, homogen, translationsinvariant)
+    \item Gibt Information über durchschnittliche Tail-Verluste über den Zeitraum $T$
+\end{itemize}
+\end{probdef}
+
+\begin{statbeispiel}{ES vs. VaR bei den 1000 Renditen}{}
+Gegeben: 1000 monatliche Renditen, VaR$_{0.95}$ = 15,5\%
+
+\textbf{Expected Shortfall berechnen}:
+\begin{enumerate}
+    \item Identifiziere die 50 schlechtesten Renditen (untere 5\%)
+    \item Berechne deren Durchschnitt
+\end{enumerate}
+
+Angenommen, die 50 schlechtesten Renditen haben Durchschnitt $-22{,}3\%$:
+\[
+\text{ES}_{0.95} = 22{,}3\%
+\]
+
+Bei \$1.000.000 Investment:
+\begin{itemize}
+    \item VaR = \$155.000 (nur die Schwelle)
+    \item ES = \$223.000 (durchschnittlicher Verlust im 5\%-Tail)
+\end{itemize}
+
+\textbf{Interpretation}: Wenn wir in die schlechtesten 5\% der Fälle geraten, verlieren wir im Durchschnitt \$223.000, nicht nur \$155.000!
+\end{statbeispiel}
+
+\section{Verbindung zu zentralen statistischen Konzepten}
+
+\subsection{Gesetz der großen Zahlen}
+
+\begin{probtheorem}{Relevanz für VaR-Schätzung}{}
+Das \textbf{starke Gesetz der großen Zahlen} besagt:
+\[
+\hat{F}_n(x) \xrightarrow{n \to \infty} F(x) \quad \text{fast sicher}
+\]
+
+wobei $\hat{F}_n$ die empirische Verteilungsfunktion ist.
+
+\textbf{Konsequenz für VaR}:
+\[
+\widehat{\text{VaR}}_\alpha = \hat{F}_n^{-1}(1-\alpha) \xrightarrow{n \to \infty} F^{-1}(1-\alpha) = \text{VaR}_\alpha
+\]
+
+\textbf{Praktische Bedeutung}:
+\begin{itemize}
+    \item Bei 1000 Beobachtungen ist empirischer VaR eine gute Approximation
+    \item Bei 50 Beobachtungen sehr unsichere Schätzung
+    \item Gilt nur unter i.i.d.-Annahme!
+\end{itemize}
+\end{probtheorem}
+
+\subsection{Zentraler Grenzwertsatz (für Portfolio-VaR)}
+
+\begin{probtheorem}{CLT und Portfolio-VaR}{}
+Für ein Portfolio mit $n$ Assets mit Gewichten $w_i$ und Renditen $R_i$:
+\[
+R_P = \sum_{i=1}^n w_i R_i
+\]
+
+Unter bestimmten Bedingungen gilt nach dem \textbf{Zentralen Grenzwertsatz}:
+\[
+R_P \xrightarrow{n \to \infty} \mathcal{N}(\mu_P, \sigma_P^2)
+\]
+
+mit $\mu_P = \sum w_i \mu_i$ und $\sigma_P^2 = \mathbf{w}^T \boldsymbol{\Sigma} \mathbf{w}$ (Kovarianzmatrix).
+
+\textbf{Implikation}: Für große, diversifizierte Portfolios ist die Normalverteilungsannahme oft gerechtfertigt (Varianz-Kovarianz-Methode).
+
+\textbf{Aber}: CLT gilt nur für den "Bulk" der Verteilung, nicht für extreme Tails!
+\end{probtheorem}
+
+\section{Zusammenfassung: VaR in statistischem Kontext}
+
+\begin{statübersicht}{VaR-Konzepte und ihre statistischen Grundlagen}{}
+\begin{center}
+\begin{tabular}{p{4cm}p{5cm}p{5cm}}
+\toprule
+\textbf{VaR-Aspekt} & \textbf{Statistisches Konzept} & \textbf{Skript-Referenz} \\
+\midrule
+95\% VaR = 5\%-Quantil &
+Quantile und Perzentile &
+Kapitel 3 (Quantile) \\
+\midrule
+Lower tail (5\%) &
+Dichtefunktion, Wahrscheinlichkeitsverteilung &
+Kapitel 6 (Verteilungen) \\
+\midrule
+Empirischer VaR aus 1000 Renditen &
+Empirische Verteilungsfunktion, Histogramm &
+Kapitel 3 (Deskriptive Statistik) \\
+\midrule
+Parametrischer VaR &
+Normalverteilung, Erwartungswert, Varianz &
+Kapitel 6 (Stetige Verteilungen) \\
+\midrule
+VaR-Konvergenz bei großem $n$ &
+Gesetz der großen Zahlen, Glivenko-Cantelli &
+Kapitel 6 (Approximationen) \\
+\midrule
+Portfolio-VaR &
+Zentraler Grenzwertsatz, Kovarianz &
+Kapitel 5 (Bivariate Analyse), Kapitel 6 (CLT) \\
+\midrule
+Fat Tails Problem &
+Kurtosis, t-Verteilung, EVT &
+Kapitel 6 (Verteilungen) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{statübersicht}
+
+\begin{statbemerkung}{Von der Praxis zur Theorie: Ihr Lernpfad}{}
+Der FRM-Text ist \textbf{praktisch}: "Du hast 1000 Renditen, zieh das 5\%-Quantil ab, fertig."
+
+Das Statistik-Skript liefert die \textbf{theoretische Fundierung}:
+\begin{itemize}
+    \item \textbf{Warum} ist das 5\%-Quantil das richtige Maß?
+    \item \textbf{Wann} konvergiert der empirische VaR gegen den wahren VaR? (GGZ)
+    \item \textbf{Wie} hängt VaR mit Verteilungsfunktionen zusammen?
+    \item \textbf{Was} passiert bei nicht-normalen Verteilungen?
+\end{itemize}
+
+Für das FRM müssen Sie:
+\begin{enumerate}
+    \item \textbf{Praktisch}: VaR schnell aus Daten berechnen können
+    \item \textbf{Konzeptionell}: Limitationen verstehen (illiquid, non-normal, long-term)
+    \item \textbf{Theoretisch}: Alternative Maße kennen (ES, Stress Testing)
+\end{enumerate}
+
+Dieses Dokument verbindet beide Welten.
+\end{statbemerkung}
+
+\chapter{Weiterführende Themen}
+
+\section{Backtesting des VaR}
+
+\begin{statdef}{Backtesting}{}
+\textbf{Backtesting} überprüft, ob das VaR-Modell die tatsächlichen Verluste korrekt vorhersagt.
+
+\textbf{Kupiec-Test (Proportion of Failures Test)}:
+\begin{itemize}
+    \item $H_0$: Anzahl VaR-Überschreitungen $= n \cdot \alpha$ (erwartete Rate)
+    \item Teststatistik:
+    \[
+    LR = -2 \ln\left(\frac{(1-\alpha)^{n-x}\alpha^x}{(1-\hat{p})^{n-x}\hat{p}^x}\right) \sim \chi^2_1
+    \]
+    wobei $x$ = beobachtete Anzahl Überschreitungen, $\hat{p} = x/n$
+\end{itemize}
+
+\textbf{Beispiel}: 250 Handelstage, VaR$_{0.95}$, erwarten 12-13 Überschreitungen (5\%). Wenn 25 Überschreitungen $\Rightarrow$ Modell unterschätzt Risiko!
+\end{statdef}
+
+\section{Stress Testing und Scenario Analysis}
+
+\begin{statbemerkung}{Jenseits von VaR}{}
+Für "non-normal circumstances" (Krisen, illiquide Märkte) sind VaR-Modelle unzuverlässig.
+
+\textbf{Alternative Ansätze}:
+\begin{itemize}
+    \item \textbf{Stress Testing}: Historische Szenarien (z.B. 2008 Finanzkrise) auf aktuelles Portfolio anwenden
+    \item \textbf{Scenario Analysis}: "What-if"-Szenarien (z.B. Zinsen +2\%, Aktien -30\%)
+    \item \textbf{Extreme Value Theory (EVT)}: Modellierung der Tail-Verteilung mit Generalized Pareto Distribution
+\end{itemize}
+
+\textbf{Regulatorische Anforderungen}: Basel III verlangt sowohl VaR als auch Stressed VaR (auf Krisendaten kalibriert).
+\end{statbemerkung}
+
+\section{Ressourcen für vertieftes Studium}
+
+\begin{itemize}
+    \item \textbf{Bücher}:
+    \begin{itemize}
+        \item Jorion, P. (2006). \textit{Value at Risk: The New Benchmark for Managing Financial Risk}
+        \item McNeil, A. J., Frey, R., \& Embrechts, P. (2015). \textit{Quantitative Risk Management}
+    \end{itemize}
+
+    \item \textbf{FRM-spezifisch}:
+    \begin{itemize}
+        \item GARP FRM Study Materials (Part I: Quantitative Analysis, Part II: Market Risk)
+    \end{itemize}
+
+    \item \textbf{Mathematische Vertiefung}:
+    \begin{itemize}
+        \item Statistik-Skript: Kapitel 6 (Wahrscheinlichkeitsverteilungen), Kapitel 8 (Schätztheorie)
+    \end{itemize}
+\end{itemize}
+
+\backmatter
+
+\chapter*{Notation und Symbole}
+
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+\textbf{Symbol} & \textbf{Bedeutung} \\
+\midrule
+$L_T$ & Verlust-Zufallsvariable über Zeitraum $T$ \\
+$R_T$ & Rendite-Zufallsvariable über Zeitraum $T$ \\
+$T$ & Zeithorizont (z.B. 1 Tag, 10 Tage, 1 Monat) \\
+$\text{VaR}_{\alpha,T}$ & Value at Risk zum Niveau $\alpha$ und Zeithorizont $T$ \\
+$\text{ES}_{\alpha,T}$ & Expected Shortfall zum Niveau $\alpha$ und Zeithorizont $T$ \\
+$F_{L_T}(x)$ & Verteilungsfunktion der Verluste über Zeitraum $T$ \\
+$f_{L_T}(x)$ & Dichtefunktion der Verluste über Zeitraum $T$ \\
+$\hat{F}_n(x)$ & Empirische Verteilungsfunktion \\
+$Q_\alpha(X)$ & $\alpha$-Quantil der Verteilung von $X$ \\
+$\mu, \sigma^2$ & Erwartungswert, Varianz \\
+$\alpha$ & Tail-Wahrscheinlichkeit (z.B. 0,05 für 95\% Konfidenzniveau) \\
+$1-\alpha$ & Konfidenzniveau (z.B. 0,95 = 95\%) \\
+$z_\alpha$ & $\alpha$-Quantil der Standardnormalverteilung \\
+$n$ & Stichprobengröße \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

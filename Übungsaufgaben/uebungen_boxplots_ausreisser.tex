@@ -1,0 +1,999 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Übungsaufgaben: Boxplots und Ausreißererkennung}
+\author{}
+\date{}
+
+\newtheorem{aufgabe}{Aufgabe}
+
+\begin{document}
+
+\maketitle
+
+\section*{Übungsaufgaben zu Boxplots und Ausreißererkennung}
+
+\begin{aufgabe}[Fünf-Zahlen-Zusammenfassung]
+Die täglichen Verkaufszahlen eines Produkts über 15 Tage (in Stück):
+\begin{center}
+45, 52, 58, 62, 65, 68, 72, 75, 78, 82, 85, 88, 92, 95, 105
+\end{center}
+
+\textbf{a)} Bestimmen Sie die Fünf-Zahlen-Zusammenfassung:
+\begin{itemize}
+    \item Minimum
+    \item Erstes Quartil ($Q_1$)
+    \item Median ($Q_2$)
+    \item Drittes Quartil ($Q_3$)
+    \item Maximum
+\end{itemize}
+
+\textbf{b)} Berechnen Sie den Interquartilsabstand (IQR).
+
+\textbf{c)} Beschreiben Sie verbal, wie ein Boxplot für diese Daten aussehen würde (ohne ihn zu zeichnen).
+\end{aufgabe}
+
+\begin{aufgabe}[Boxplot-Interpretation]
+Ein Boxplot zeigt folgende Informationen für die Gehälter (in Tausend Euro) von Mitarbeitern:
+\begin{itemize}
+    \item Untere Antenne (Whisker): 28
+    \item Untere Kastenkante ($Q_1$): 35
+    \item Medianlinie ($Q_2$): 42
+    \item Obere Kastenkante ($Q_3$): 55
+    \item Obere Antenne (Whisker): 68
+    \item Ausreißer bei: 95, 120
+\end{itemize}
+
+\textbf{a)} Wie viel Prozent der Mitarbeiter verdienen zwischen 35 und 55 Tausend Euro?
+
+\textbf{b)} Berechnen Sie den IQR.
+
+\textbf{c)} Was sagt die Position der Medianlinie innerhalb des Kastens über die Verteilung aus?
+
+\textbf{d)} Interpretieren Sie die beiden Ausreißer im Kontext.
+\end{aufgabe}
+
+\begin{aufgabe}[1,5×IQR-Regel anwenden]
+Die Bearbeitungszeiten (in Minuten) für eine Aufgabe von 20 Personen (geordnet):
+\begin{center}
+8, 10, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 28, 30, 35, 40, 65
+\end{center}
+
+\textbf{a)} Berechnen Sie $Q_1$, $Q_2$ und $Q_3$.
+
+\textbf{b)} Berechnen Sie den IQR.
+
+\textbf{c)} Wenden Sie die 1,5×IQR-Regel an: Berechnen Sie die untere und obere Ausreißergrenze.
+
+\textbf{d)} Identifizieren Sie alle Ausreißer nach dieser Regel.
+
+\textbf{e)} Wie würden die Antennen (Whiskers) im Boxplot verlaufen?
+\end{aufgabe}
+
+\begin{aufgabe}[Ausreißer vs. Extremwerte]
+Gegeben sind die Punktzahlen in einem Test (von 100):
+\begin{center}
+15, 18, 22, 55, 58, 60, 62, 65, 68, 70, 72, 75, 78, 80, 82
+\end{center}
+
+\textbf{a)} Berechnen Sie $Q_1$, $Q_2$, $Q_3$ und IQR.
+
+\textbf{b)} Bestimmen Sie die Ausreißergrenzen nach der 1,5×IQR-Regel.
+
+\textbf{c)} Welche Werte sind Ausreißer?
+
+\textbf{d)} Diskutieren Sie: Sind die niedrigen Werte (15, 18, 22) tatsächlich „abnormal" oder einfach schlechte Leistungen? Was ist der Unterschied?
+
+\textbf{e)} Wie würde sich das Entfernen der niedrigen Werte auf Mittelwert und Median auswirken?
+\end{aufgabe}
+
+\begin{aufgabe}[Vergleich mehrerer Boxplots]
+Drei Schulklassen haben einen Test geschrieben. Ihre Fünf-Zahlen-Zusammenfassungen:
+
+\textbf{Klasse A}: Min=45, $Q_1$=60, Median=70, $Q_3$=80, Max=95
+
+\textbf{Klasse B}: Min=50, $Q_1$=55, Median=65, $Q_3$=75, Max=90
+
+\textbf{Klasse C}: Min=55, $Q_1$=68, Median=75, $Q_3$=82, Max=92
+
+\textbf{a)} Welche Klasse hat die größte Streuung? Begründen Sie anhand des IQR.
+
+\textbf{b)} Welche Klasse hat die beste durchschnittliche Leistung? Begründen Sie anhand des Medians.
+
+\textbf{c)} Vergleichen Sie die Position des Medians innerhalb der Box für jede Klasse. Was sagt dies über die Schiefe aus?
+
+\textbf{d)} Welche Klasse hat die homogensten Leistungen?
+\end{aufgabe}
+
+\begin{aufgabe}[Boxplot erstellen]
+Die monatlichen Ausgaben (in Euro) von 13 Studierenden für Lebensmittel:
+\begin{center}
+150, 180, 200, 220, 230, 240, 250, 260, 270, 290, 310, 350, 500
+\end{center}
+
+\textbf{a)} Bestimmen Sie die Fünf-Zahlen-Zusammenfassung.
+
+\textbf{b)} Berechnen Sie IQR und die Ausreißergrenzen.
+
+\textbf{c)} Gibt es Ausreißer?
+
+\textbf{d)} Beschreiben Sie detailliert, wie der Boxplot aussehen würde:
+\begin{itemize}
+    \item Wo liegt der Kasten?
+    \item Wo ist die Medianlinie?
+    \item Wo enden die Antennen?
+    \item Wo werden Ausreißer eingezeichnet?
+\end{itemize}
+
+\textbf{e)} Ist die Verteilung symmetrisch oder schief? Begründen Sie.
+\end{aufgabe}
+
+\begin{aufgabe}[Warum 1,5 bei der IQR-Regel?]
+\textbf{a)} Bei normalverteilten Daten umfasst der IQR etwa 1,35 Standardabweichungen. Die 1,5×IQR-Regel erstellt Grenzen bei etwa ±2,7 Standardabweichungen. Wie viel Prozent der normalverteilten Daten liegen innerhalb dieser Grenzen?
+
+\textbf{b)} Warum ist der Faktor 1,5 ein guter Kompromiss für die Ausreißererkennung?
+
+\textbf{c)} Was würde passieren, wenn wir stattdessen 1,0×IQR oder 2,0×IQR verwenden würden?
+
+\textbf{d)} Warum ist die IQR-Methode robuster als eine Methode basierend auf $\bar{x} \pm 2s$ (Mittelwert ± 2 Standardabweichungen)?
+\end{aufgabe}
+
+\begin{aufgabe}[Boxplot und Verteilungsform]
+Für drei verschiedene Datensätze wurden Boxplots erstellt:
+
+\textbf{Boxplot A}: Die Medianlinie liegt genau in der Mitte des Kastens. Die Antennen sind gleich lang.
+
+\textbf{Boxplot B}: Die Medianlinie liegt näher an $Q_1$. Die obere Antenne ist deutlich länger als die untere.
+
+\textbf{Boxplot C}: Die Medianlinie liegt näher an $Q_3$. Die untere Antenne ist länger als die obere.
+
+\textbf{a)} Welche Verteilungsform (symmetrisch, rechtsschief, linksschief) hat jeder Datensatz?
+
+\textbf{b)} Für welchen Datensatz erwarten Sie, dass Mittelwert $>$ Median?
+
+\textbf{c)} Für welchen Datensatz erwarten Sie, dass Mittelwert $<$ Median?
+
+\textbf{d)} Geben Sie für jeden Boxplot ein praktisches Beispiel.
+\end{aufgabe}
+
+\begin{aufgabe}[Ausreißer in der Praxis]
+Ein Online-Shop analysiert die Bestellwerte (in Euro) der letzten 50 Bestellungen:
+\begin{itemize}
+    \item $Q_1 = 25€$
+    \item Median $= 45€$
+    \item $Q_3 = 75€$
+    \item IQR $= 50€$
+\end{itemize}
+
+Drei Bestellungen fallen auf: 15€, 180€, und 250€.
+
+\textbf{a)} Berechnen Sie die Ausreißergrenzen.
+
+\textbf{b)} Welche der drei auffälligen Bestellungen sind statistisch Ausreißer?
+
+\textbf{c)} Diskutieren Sie: Sollte der Shop diese Ausreißer aus der Analyse entfernen? Was könnten sie bedeuten?
+
+\textbf{d)} Wie würden Mittelwert und Median unterschiedlich auf diese Ausreißer reagieren?
+\end{aufgabe}
+
+\begin{aufgabe}[Boxplot vs. Histogramm]
+\textbf{a)} Welche Informationen zeigt ein Boxplot, die ein Histogramm nicht zeigt?
+
+\textbf{b)} Welche Informationen zeigt ein Histogramm, die ein Boxplot nicht zeigt?
+
+\textbf{c)} In welchen Situationen würden Sie einen Boxplot einem Histogramm vorziehen?
+
+\textbf{d)} Wann ist ein Histogramm informativer als ein Boxplot?
+
+\textbf{e)} Warum ist es oft sinnvoll, beide Darstellungen zu verwenden?
+\end{aufgabe}
+
+\begin{aufgabe}[Komplexe Ausreißeranalyse]
+Die Reaktionszeiten (in Millisekunden) bei einem kognitiven Test von 25 Probanden (geordnet):
+\begin{center}
+180, 195, 205, 215, 225, 235, 245, 255, 265, 275, 285, 295, 305, \\
+315, 325, 335, 345, 355, 365, 380, 395, 420, 450, 520, 850
+\end{center}
+
+\textbf{a)} Erstellen Sie die Fünf-Zahlen-Zusammenfassung.
+
+\textbf{b)} Identifizieren Sie Ausreißer mit der 1,5×IQR-Regel.
+
+\textbf{c)} Berechnen Sie Mittelwert und Median mit allen Werten.
+
+\textbf{d)} Berechnen Sie Mittelwert und Median ohne die identifizierten Ausreißer.
+
+\textbf{e)} Vergleichen Sie die Ergebnisse: Welches Maß ist robuster? Warum?
+
+\textbf{f)} Was könnten die Ausreißer in diesem Kontext bedeuten (z.B. Probanden waren abgelenkt, haben nicht verstanden, etc.)?
+\end{aufgabe}
+
+\begin{aufgabe}[Mehrere Boxplots interpretieren]
+Ein Unternehmen vergleicht die monatlichen Verkaufszahlen von vier Filialen über ein Jahr (12 Monate). Die Boxplots zeigen:
+
+\textbf{Filiale A}: Kompakte Box, Median in der Mitte, keine Ausreißer
+
+\textbf{Filiale B}: Breite Box, Median näher an $Q_1$, mehrere obere Ausreißer
+
+\textbf{Filiale C}: Schmale Box, Median genau in der Mitte, ein unterer Ausreißer
+
+\textbf{Filiale D}: Sehr breite Box, Median näher an $Q_3$, keine Ausreißer
+
+\textbf{a)} Welche Filiale hat die stabilsten Verkaufszahlen?
+
+\textbf{b)} Welche Filiale hat gelegentlich sehr gute Verkaufsmonate (Spitzenreiter)?
+
+\textbf{c)} Welche Filiale hatte möglicherweise einen sehr schlechten Monat?
+
+\textbf{d)} Welche Filiale zeigt die größte Variabilität?
+
+\textbf{e)} Wenn Sie Filialleiter wären, welche Filiale würden Sie genauer untersuchen und warum?
+\end{aufgabe}
+
+\newpage
+\section*{Musterlösungen}
+
+\subsection*{Lösung zu Aufgabe 1: Fünf-Zahlen-Zusammenfassung}
+
+Daten (geordnet): 45, 52, 58, 62, 65, 68, 72, 75, 78, 82, 85, 88, 92, 95, 105
+
+$n = 15$
+
+\textbf{a)} Fünf-Zahlen-Zusammenfassung:
+
+\begin{itemize}
+    \item \textbf{Minimum}: 45
+    \item \textbf{$Q_1$} (25. Perzentil): Position $0{,}25 \times 15 = 3{,}75$ → aufrunden auf 4 → $Q_1 = 62$
+    \item \textbf{Median ($Q_2$)}: Position $\frac{15+1}{2} = 8$ → Median = 75
+    \item \textbf{$Q_3$} (75. Perzentil): Position $0{,}75 \times 15 = 11{,}25$ → aufrunden auf 12 → $Q_3 = 88$
+    \item \textbf{Maximum}: 105
+\end{itemize}
+
+\textbf{b)} Interquartilsabstand:
+
+\[
+IQR = Q_3 - Q_1 = 88 - 62 = 26
+\]
+
+\textbf{c)} Beschreibung des Boxplots:
+
+\begin{itemize}
+    \item Der Kasten (Box) erstreckt sich von 62 (untere Kante) bis 88 (obere Kante)
+    \item Die Medianlinie liegt bei 75, leicht über der Mitte des Kastens
+    \item Die untere Antenne reicht vom Kasten (62) hinunter zum Minimum (45)
+    \item Die obere Antenne reicht vom Kasten (88) hinauf zum Maximum (105)
+    \item Die Box hat eine Höhe von 26 Einheiten (IQR)
+    \item Der Median liegt nicht exakt in der Mitte zwischen $Q_1$ und $Q_3$ (näher an $Q_3$), was auf eine leichte Linksschiefe hindeutet
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 2: Boxplot-Interpretation}
+
+Gegeben: Unteres Whisker=28, $Q_1$=35, Median=42, $Q_3$=55, Oberes Whisker=68, Ausreißer: 95, 120
+
+\textbf{a)} Prozentsatz zwischen 35 und 55 Tausend Euro:
+
+Der Kasten (Box) zwischen $Q_1$ und $Q_3$ enthält per Definition die mittleren \textbf{50\%} der Daten.
+
+\textbf{b)} IQR:
+
+\[
+IQR = Q_3 - Q_1 = 55 - 35 = 20 \text{ Tausend Euro}
+\]
+
+\textbf{c)} Interpretation der Medianposition:
+
+Der Median (42) liegt zwischen $Q_1$ (35) und $Q_3$ (55).
+\begin{itemize}
+    \item Abstand von $Q_1$ zum Median: $42 - 35 = 7$
+    \item Abstand vom Median zu $Q_3$: $55 - 42 = 13$
+\end{itemize}
+
+Der Median liegt \textbf{näher an $Q_1$} als an $Q_3$. Dies deutet auf eine \textbf{rechtsschiefe Verteilung} hin:
+\begin{itemize}
+    \item Die untere Hälfte der Gehälter ist kompakter (kleinerer Bereich von 35-42)
+    \item Die obere Hälfte ist stärker gestreut (größerer Bereich von 42-55)
+    \item Dies ist typisch für Gehaltsverteilungen: Viele im unteren/mittleren Bereich, wenige Spitzenverdiener
+\end{itemize}
+
+\textbf{d)} Interpretation der Ausreißer:
+
+Die beiden Ausreißer bei 95 und 120 Tausend Euro sind wahrscheinlich:
+\begin{itemize}
+    \item \textbf{Führungskräfte} oder \textbf{Spezialisten} mit deutlich höheren Gehältern
+    \item \textbf{Nicht ungewöhnlich} in einem Unternehmenskontext mit Hierarchien
+    \item Sie bestätigen die rechtsschiefe Verteilung
+    \item Diese sollten \textbf{nicht einfach entfernt} werden - sie sind echte, wichtige Datenpunkte
+    \item Bei Gehaltsstudien sollte man eher den Median (42) als den Mittelwert angeben, da dieser robust gegen solche Ausreißer ist
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 3: 1,5×IQR-Regel anwenden}
+
+Daten: 8, 10, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 28, 30, 35, 40, 65
+
+$n = 20$
+
+\textbf{a)} Quartile:
+
+\textit{$Q_1$:} Position $0{,}25 \times 20 = 5$ → ganzzahlig, also $Q_1 = \frac{x_5 + x_6}{2} = \frac{15 + 16}{2} = 15{,}5$
+
+\textit{$Q_2$ (Median):} Position $0{,}5 \times 20 = 10$ → ganzzahlig, also $Q_2 = \frac{x_{10} + x_{11}}{2} = \frac{20 + 21}{2} = 20{,}5$
+
+\textit{$Q_3$:} Position $0{,}75 \times 20 = 15$ → ganzzahlig, also $Q_3 = \frac{x_{15} + x_{16}}{2} = \frac{26 + 28}{2} = 27$
+
+\textbf{b)} IQR:
+
+\[
+IQR = Q_3 - Q_1 = 27 - 15{,}5 = 11{,}5
+\]
+
+\textbf{c)} Ausreißergrenzen:
+
+\textit{Untere Grenze:}
+\[
+Q_1 - 1{,}5 \times IQR = 15{,}5 - 1{,}5 \times 11{,}5 = 15{,}5 - 17{,}25 = -1{,}75
+\]
+
+\textit{Obere Grenze:}
+\[
+Q_3 + 1{,}5 \times IQR = 27 + 1{,}5 \times 11{,}5 = 27 + 17{,}25 = 44{,}25
+\]
+
+\textbf{d)} Ausreißer:
+
+Prüfung aller Werte:
+\begin{itemize}
+    \item Alle Werte von 8 bis 40 liegen innerhalb der Grenzen $[-1{,}75, 44{,}25]$
+    \item \textbf{65 liegt über 44,25} → \textbf{Ausreißer!}
+\end{itemize}
+
+\textit{Antwort:} Der Wert 65 ist der einzige Ausreißer nach der 1,5×IQR-Regel.
+
+\textbf{e)} Antennen im Boxplot:
+
+\begin{itemize}
+    \item \textbf{Untere Antenne}: Reicht vom Kasten ($Q_1 = 15{,}5$) hinunter zum \textit{kleinsten Wert innerhalb der Grenzen} → bis 8 (nicht bis zur Grenze -1,75!)
+    \item \textbf{Obere Antenne}: Reicht vom Kasten ($Q_3 = 27$) hinauf zum \textit{größten Wert innerhalb der Grenzen} → bis 40 (nicht bis 65, da Ausreißer!)
+    \item Der Ausreißer 65 wird als einzelner Punkt oberhalb der oberen Antenne eingezeichnet
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 4: Ausreißer vs. Extremwerte}
+
+Daten: 15, 18, 22, 55, 58, 60, 62, 65, 68, 70, 72, 75, 78, 80, 82
+
+$n = 15$
+
+\textbf{a)} Quartile und IQR:
+
+\textit{$Q_1$:} Position 4 → $Q_1 = 55$
+
+\textit{$Q_2$:} Position 8 → $Q_2 = 65$
+
+\textit{$Q_3$:} Position 12 → $Q_3 = 75$
+
+\textit{IQR:} $75 - 55 = 20$
+
+\textbf{b)} Ausreißergrenzen:
+
+\textit{Untere Grenze:} $55 - 1{,}5 \times 20 = 55 - 30 = 25$
+
+\textit{Obere Grenze:} $75 + 1{,}5 \times 20 = 75 + 30 = 105$
+
+\textbf{c)} Ausreißer:
+
+\begin{itemize}
+    \item 15 liegt unter 25 → \textbf{Ausreißer}
+    \item 18 liegt unter 25 → \textbf{Ausreißer}
+    \item 22 liegt unter 25 → \textbf{Ausreißer}
+    \item Alle anderen Werte liegen innerhalb der Grenzen
+\end{itemize}
+
+\textbf{d)} Diskussion: Ausreißer vs. schlechte Leistung:
+
+\textit{Statistischer Ausreißer:}
+\begin{itemize}
+    \item Die Werte 15, 18, 22 sind statistisch Ausreißer nach der 1,5×IQR-Regel
+    \item Sie liegen weit vom Hauptteil der Daten entfernt
+\end{itemize}
+
+\textit{Bedeutung:}
+\begin{itemize}
+    \item Diese Werte sind \textbf{nicht „abnormal"} im Sinne von Messfehlern
+    \item Sie repräsentieren reale, schlechte Leistungen von Schülern
+    \item Es gibt eine große Lücke zwischen 22 und 55 (33 Punkte Differenz!)
+    \item Dies könnte auf zwei unterschiedliche Gruppen hindeuten: 3 Schüler, die den Stoff nicht verstanden haben, und 12 Schüler mit normalen bis guten Leistungen
+\end{itemize}
+
+\textit{Unterschied:}
+\begin{itemize}
+    \item \textbf{Statistischer Ausreißer}: Liegt weit vom Rest der Daten entfernt (mathematisches Kriterium)
+    \item \textbf{Abnormaler Wert}: Deutet auf Fehler, Messprobleme oder besondere Umstände hin
+    \item Nicht jeder statistische Ausreißer ist „abnormal" - hier sind es einfach schlechte Leistungen
+\end{itemize}
+
+\textbf{e)} Einfluss auf Lageparameter:
+
+\textit{Mit allen Werten:}
+\[
+\bar{x} = \frac{15+18+22+55+\ldots+82}{15} = \frac{915}{15} = 61
+\]
+Median = 65
+
+\textit{Ohne die drei niedrigen Werte (15, 18, 22):}
+\[
+\bar{x} = \frac{55+58+60+\ldots+82}{12} = \frac{860}{12} \approx 71{,}67
+\]
+Median = $\frac{68+70}{2} = 69$
+
+\textit{Vergleich:}
+\begin{itemize}
+    \item Mittelwert steigt von 61 auf 71,67 (Differenz: +10,67 Punkte, +17,5\%)
+    \item Median steigt von 65 auf 69 (Differenz: +4 Punkte, +6,2\%)
+    \item Der Mittelwert wird \textbf{stark} durch die niedrigen Werte beeinflusst
+    \item Der Median ist \textbf{robuster}, zeigt aber auch eine Veränderung
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 5: Vergleich mehrerer Boxplots}
+
+\textbf{Klasse A}: Min=45, $Q_1$=60, Med=70, $Q_3$=80, Max=95
+
+\textbf{Klasse B}: Min=50, $Q_1$=55, Med=65, $Q_3$=75, Max=90
+
+\textbf{Klasse C}: Min=55, $Q_1$=68, Med=75, $Q_3$=82, Max=92
+
+\textbf{a)} Größte Streuung:
+
+\textit{IQR berechnen:}
+\begin{itemize}
+    \item Klasse A: $IQR = 80 - 60 = 20$
+    \item Klasse B: $IQR = 75 - 55 = 20$
+    \item Klasse C: $IQR = 82 - 68 = 14$
+\end{itemize}
+
+\textit{Antwort:} \textbf{Klasse A und B} haben die gleiche Streuung (IQR = 20), die größer ist als Klasse C (IQR = 14).
+
+Zusätzlich kann man die Spannweite betrachten:
+\begin{itemize}
+    \item Klasse A: $95 - 45 = 50$
+    \item Klasse B: $90 - 50 = 40$
+    \item Klasse C: $92 - 55 = 37$
+\end{itemize}
+
+Klasse A hat die größte Gesamtspannweite.
+
+\textbf{b)} Beste durchschnittliche Leistung:
+
+Der Median zeigt die mittlere Leistung:
+\begin{itemize}
+    \item Klasse A: Median = 70
+    \item Klasse B: Median = 65
+    \item Klasse C: Median = 75
+\end{itemize}
+
+\textit{Antwort:} \textbf{Klasse C} hat die beste durchschnittliche Leistung (Median = 75).
+
+\textbf{c)} Schiefe:
+
+\textit{Klasse A:}
+\begin{itemize}
+    \item Abstand $Q_1$ zu Median: $70 - 60 = 10$
+    \item Abstand Median zu $Q_3$: $80 - 70 = 10$
+    \item Median liegt \textbf{genau in der Mitte} → \textbf{symmetrisch}
+\end{itemize}
+
+\textit{Klasse B:}
+\begin{itemize}
+    \item Abstand $Q_1$ zu Median: $65 - 55 = 10$
+    \item Abstand Median zu $Q_3$: $75 - 65 = 10$
+    \item Median liegt \textbf{genau in der Mitte} → \textbf{symmetrisch}
+\end{itemize}
+
+\textit{Klasse C:}
+\begin{itemize}
+    \item Abstand $Q_1$ zu Median: $75 - 68 = 7$
+    \item Abstand Median zu $Q_3$: $82 - 75 = 7$
+    \item Median liegt \textbf{genau in der Mitte} → \textbf{symmetrisch}
+\end{itemize}
+
+Alle drei Klassen zeigen eine symmetrische Verteilung innerhalb des Kastens.
+
+\textbf{d)} Homogenste Leistungen:
+
+\textbf{Klasse C} hat die homogensten Leistungen:
+\begin{itemize}
+    \item Kleinster IQR (14 vs. 20)
+    \item Kleinste Spannweite (37)
+    \item Höchstes Minimum (55)
+    \item Die Leistungen sind eng um den Median gruppiert
+    \item Weniger Unterschiede zwischen den Schülern
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 6: Boxplot erstellen}
+
+Daten: 150, 180, 200, 220, 230, 240, 250, 260, 270, 290, 310, 350, 500
+
+$n = 13$
+
+\textbf{a)} Fünf-Zahlen-Zusammenfassung:
+
+\begin{itemize}
+    \item \textbf{Minimum}: 150
+    \item \textbf{$Q_1$}: Position 4 → $Q_1 = 220$
+    \item \textbf{Median}: Position 7 → Median = 250
+    \item \textbf{$Q_3$}: Position 10 → $Q_3 = 290$
+    \item \textbf{Maximum}: 500
+\end{itemize}
+
+\textbf{b)} IQR und Ausreißergrenzen:
+
+\textit{IQR:} $290 - 220 = 70$
+
+\textit{Untere Grenze:} $220 - 1{,}5 \times 70 = 220 - 105 = 115$
+
+\textit{Obere Grenze:} $290 + 1{,}5 \times 70 = 290 + 105 = 395$
+
+\textbf{c)} Ausreißer:
+
+Der Wert \textbf{500 liegt über 395} → \textbf{Ausreißer!}
+
+Alle anderen Werte (150 bis 350) liegen innerhalb der Grenzen.
+
+\textbf{d)} Beschreibung des Boxplots:
+
+\begin{itemize}
+    \item \textbf{Kasten}: Von 220€ (untere Kante) bis 290€ (obere Kante), Höhe = 70€
+    \item \textbf{Medianlinie}: Bei 250€, liegt etwas über der Mitte des Kastens (näher an $Q_1$)
+    \begin{itemize}
+        \item Abstand von $Q_1$: $250 - 220 = 30€$
+        \item Abstand zu $Q_3$: $290 - 250 = 40€$
+        \item Median liegt näher an der unteren Kante
+    \end{itemize}
+    \item \textbf{Untere Antenne}: Vom Kasten (220€) hinunter zum kleinsten Wert innerhalb der Grenzen → bis 150€
+    \item \textbf{Obere Antenne}: Vom Kasten (290€) hinauf zum größten Wert innerhalb der Grenzen → bis 350€ (nicht bis 500, da Ausreißer!)
+    \item \textbf{Ausreißer}: Ein einzelner Punkt bei 500€, deutlich oberhalb der oberen Antenne
+\end{itemize}
+
+\textbf{e)} Verteilungsform:
+
+Die Verteilung ist \textbf{rechtsschief}:
+\begin{itemize}
+    \item Der Median liegt näher an $Q_1$ (30€) als an $Q_3$ (40€)
+    \item Die obere Antenne ist länger (von 290 bis 350 = 60€) als die untere (von 220 bis 150 = 70€)
+    \item Es gibt einen oberen Ausreißer (500€), keinen unteren
+    \item Dies ist typisch: Die meisten Studierenden geben moderate Beträge aus, einzelne Personen deutlich mehr
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 7: Warum 1,5 bei der IQR-Regel?}
+
+\textbf{a)} Prozentsatz bei Normalverteilung:
+
+Bei normalverteilten Daten:
+\begin{itemize}
+    \item Der IQR umfasst etwa 1,35 Standardabweichungen (von $-0{,}675\sigma$ bis $+0{,}675\sigma$)
+    \item Die 1,5×IQR-Regel erstellt Grenzen bei etwa $\pm 2{,}7\sigma$
+    \item Bei einer Normalverteilung liegen etwa \textbf{99,3\%} der Daten innerhalb von $\pm 2{,}7\sigma$
+    \item Nur etwa 0,7\% werden als potenzielle Ausreißer identifiziert
+\end{itemize}
+
+\textbf{b)} Warum ist 1,5 ein guter Kompromiss?
+
+\begin{itemize}
+    \item \textbf{Nicht zu sensitiv}: Bei 99,3\% werden nur echte Extremwerte als Ausreißer markiert, nicht normale Variabilität
+    \item \textbf{Nicht zu unempfindlich}: Die Regel ist streng genug, um tatsächlich ungewöhnliche Werte zu identifizieren
+    \item \textbf{Robustheit}: Die IQR-Methode basiert auf Quartilen, die selbst robust gegen Ausreißer sind
+    \item \textbf{Praktische Erfahrung}: Der Faktor 1,5 hat sich in der Praxis über Jahrzehnte bewährt
+    \item \textbf{Balance}: Gutes Gleichgewicht zwischen Typ-I-Fehler (normale Werte als Ausreißer markieren) und Typ-II-Fehler (echte Ausreißer übersehen)
+\end{itemize}
+
+\textbf{c)} Alternative Faktoren:
+
+\textit{Mit Faktor 1,0×IQR:}
+\begin{itemize}
+    \item Grenzen bei etwa $\pm 1{,}35\sigma$ (bei Normalverteilung)
+    \item Etwa 18\% der Daten würden als Ausreißer markiert
+    \item \textbf{Viel zu sensitiv}: Viele normale Werte würden fälschlicherweise als Ausreißer gelten
+    \item Übermäßige False-Positive-Rate
+\end{itemize}
+
+\textit{Mit Faktor 2,0×IQR:}
+\begin{itemize}
+    \item Grenzen bei etwa $\pm 3{,}6\sigma$ (bei Normalverteilung)
+    \item Etwa 99,97\% der Daten wären „normal"
+    \item \textbf{Zu unempfindlich}: Nur extreme Extremwerte würden als Ausreißer gelten
+    \item Man würde viele echte Ausreißer übersehen
+\end{itemize}
+
+\textbf{d)} Robustheit gegenüber $\bar{x} \pm 2s$:
+
+Die IQR-Methode ist robuster, weil:
+
+\textit{Problem mit $\bar{x} \pm 2s$:}
+\begin{itemize}
+    \item \textbf{Mittelwert $\bar{x}$} wird stark von Ausreißern beeinflusst
+    \item \textbf{Standardabweichung $s$} wird ebenfalls stark von Ausreißern beeinflusst
+    \item \textbf{Teufelskreis}: Ausreißer vergrößern $s$, wodurch die Grenzen weiter nach außen verschoben werden, wodurch die Ausreißer nicht mehr als solche erkannt werden!
+    \item Bei stark schiefen Verteilungen funktioniert die Methode schlecht
+\end{itemize}
+
+\textit{Vorteile der IQR-Methode:}
+\begin{itemize}
+    \item \textbf{Quartile sind robust}: $Q_1$ und $Q_3$ werden kaum von Ausreißern beeinflusst
+    \item \textbf{IQR ist robust}: Der Abstand $Q_3 - Q_1$ bleibt stabil, auch bei Ausreißern
+    \item \textbf{Funktioniert bei allen Verteilungen}: Nicht nur bei symmetrischen/normalverteilten Daten
+    \item \textbf{Keine Verzerrung durch Ausreißer}: Die Grenzen werden korrekt berechnet, unabhängig von Extremwerten
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 8: Boxplot und Verteilungsform}
+
+\textbf{a)} Verteilungsformen:
+
+\textit{Boxplot A: Median in der Mitte, gleiche Antennenlängen}
+\[
+\text{Verteilungsform: } \textbf{Symmetrisch}
+\]
+
+\textit{Boxplot B: Median näher an $Q_1$, obere Antenne länger}
+\[
+\text{Verteilungsform: } \textbf{Rechtsschief} \text{ (positive Schiefe)}
+\]
+Die obere Hälfte der Daten ist stärker gestreut als die untere.
+
+\textit{Boxplot C: Median näher an $Q_3$, untere Antenne länger}
+\[
+\text{Verteilungsform: } \textbf{Linksschief} \text{ (negative Schiefe)}
+\]
+Die untere Hälfte der Daten ist stärker gestreut als die obere.
+
+\textbf{b)} Mittelwert $>$ Median:
+
+\textbf{Boxplot B} (rechtsschief): Hier erwarten wir Mittelwert $>$ Median.
+
+\textit{Begründung:}
+\begin{itemize}
+    \item Bei rechtsschiefen Verteilungen gibt es einige sehr hohe Werte
+    \item Diese ziehen den Mittelwert nach rechts (nach oben)
+    \item Der Median bleibt robust in der Mitte der Daten
+    \item Typische Beziehung: Modus $<$ Median $<$ Mittelwert
+\end{itemize}
+
+\textbf{c)} Mittelwert $<$ Median:
+
+\textbf{Boxplot C} (linksschief): Hier erwarten wir Mittelwert $<$ Median.
+
+\textit{Begründung:}
+\begin{itemize}
+    \item Bei linksschiefen Verteilungen gibt es einige sehr niedrige Werte
+    \item Diese ziehen den Mittelwert nach links (nach unten)
+    \item Der Median bleibt robust in der Mitte der Daten
+    \item Typische Beziehung: Mittelwert $<$ Median $<$ Modus
+\end{itemize}
+
+\textbf{d)} Praktische Beispiele:
+
+\textit{Boxplot A (symmetrisch):}
+\begin{itemize}
+    \item \textbf{Körpergröße}: Normalverteilt um einen Durchschnitt
+    \item \textbf{IQ-Werte}: Per Definition symmetrisch verteilt
+    \item \textbf{Produktionszeiten} (standardisierter Prozess): Gleichmäßig um einen Zielwert
+\end{itemize}
+
+\textit{Boxplot B (rechtsschief):}
+\begin{itemize}
+    \item \textbf{Einkommen}: Viele verdienen moderat, wenige sehr viel
+    \item \textbf{Immobilienpreise}: Viele normale Häuser, wenige Luxusvillen
+    \item \textbf{Wartezeiten}: Meist kurz, gelegentlich sehr lang
+\end{itemize}
+
+\textit{Boxplot C (linksschief):}
+\begin{itemize}
+    \item \textbf{Lebensalter bei Tod}: Die meisten erreichen hohes Alter, wenige sterben früh
+    \item \textbf{Prüfungsergebnisse} (leichte Prüfung): Die meisten schneiden gut ab, wenige versagen
+    \item \textbf{Produktqualität}: Die meisten Produkte sind gut, wenige sind Ausschuss
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 9: Ausreißer in der Praxis}
+
+Gegeben: $Q_1 = 25€$, Median $= 45€$, $Q_3 = 75€$, IQR $= 50€$
+
+Auffällige Bestellungen: 15€, 180€, 250€
+
+\textbf{a)} Ausreißergrenzen:
+
+\textit{Untere Grenze:}
+\[
+Q_1 - 1{,}5 \times IQR = 25 - 1{,}5 \times 50 = 25 - 75 = -50€
+\]
+
+\textit{Obere Grenze:}
+\[
+Q_3 + 1{,}5 \times IQR = 75 + 1{,}5 \times 50 = 75 + 75 = 150€
+\]
+
+\textbf{b)} Statistische Ausreißer:
+
+\begin{itemize}
+    \item 15€ liegt über -50€ → \textbf{kein Ausreißer} (innerhalb der Grenzen)
+    \item 180€ liegt über 150€ → \textbf{Ausreißer}
+    \item 250€ liegt über 150€ → \textbf{Ausreißer}
+\end{itemize}
+
+\textbf{c)} Entfernung aus der Analyse?
+
+\textit{Nein, nicht einfach entfernen!} Diskussion:
+
+\textit{Die Bestellung von 15€:}
+\begin{itemize}
+    \item Kein statistischer Ausreißer, aber ungewöhnlich niedrig
+    \item Könnte ein einzelnes günstiges Produkt sein
+    \item Sollte behalten werden
+\end{itemize}
+
+\textit{Die Bestellungen von 180€ und 250€:}
+\begin{itemize}
+    \item Statistisch Ausreißer, aber wahrscheinlich \textbf{legitime Großbestellungen}
+    \item Könnten Geschäftskunden sein
+    \item Könnten Kunden sein, die viele Produkte auf einmal kaufen
+    \item \textbf{Wichtig für den Shop}: Hohe Umsätze!
+    \item Sollten \textbf{nicht entfernt} werden, da sie echte, wertvolle Kunden repräsentieren
+\end{itemize}
+
+\textit{Empfehlung:}
+\begin{itemize}
+    \item Behalten Sie die Ausreißer in der Analyse
+    \item Analysieren Sie die Ausreißer separat: Was haben diese Kunden gekauft?
+    \item Nutzen Sie den Median (45€) für „typische" Bestellwerte
+    \item Berichten Sie den Mittelwert und Median getrennt
+    \item Identifizieren Sie Strategien, um mehr Großbestellungen zu generieren
+\end{itemize}
+
+\textbf{d)} Reaktion von Mittelwert und Median:
+
+\textit{Mit allen Werten (angenommen 50 Bestellungen, davon 47 zwischen 15€ und 150€):}
+
+Schätzung: Wenn die 47 „normalen" Bestellungen durchschnittlich 45€ betragen:
+\[
+\bar{x} \approx \frac{47 \times 45 + 180 + 250}{50} = \frac{2115 + 430}{50} = \frac{2545}{50} = 50{,}9€
+\]
+
+Median bleibt bei etwa 45€ (da nur 3 von 50 Werten Ausreißer sind).
+
+\textit{Vergleich:}
+\begin{itemize}
+    \item \textbf{Mittelwert (50,9€)}: Wird durch die zwei Großbestellungen nach oben gezogen
+    \item \textbf{Median (45€)}: Bleibt stabil und zeigt die „typische" Bestellung
+    \item Differenz: Der Mittelwert liegt etwa 13\% über dem Median
+    \item Dies zeigt die rechtsschiefe Verteilung der Bestellwerte
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 10: Boxplot vs. Histogramm}
+
+\textbf{a)} Informationen, die nur Boxplot zeigt:
+
+\begin{itemize}
+    \item \textbf{Quartile}: Direkte visuelle Darstellung von $Q_1$, Median, $Q_3$
+    \item \textbf{IQR}: Sofort erkennbar als Kastenhöhe
+    \item \textbf{Ausreißer}: Klar markiert als einzelne Punkte
+    \item \textbf{Kompakte Zusammenfassung}: Fünf-Zahlen-Zusammenfassung auf einen Blick
+    \item \textbf{Schiefe}: Schnell erkennbar durch Position des Medians im Kasten
+    \item \textbf{Vergleichbarkeit}: Mehrere Datensätze leicht nebeneinander darstellbar
+\end{itemize}
+
+\textbf{b)} Informationen, die nur Histogramm zeigt:
+
+\begin{itemize}
+    \item \textbf{Genaue Verteilungsform}: Detaillierte Form der Dichte (unimodal, bimodal, multimodal)
+    \item \textbf{Häufigkeiten}: Wie viele Datenpunkte in jedem Bereich liegen
+    \item \textbf{Lücken in den Daten}: Bereiche ohne Beobachtungen
+    \item \textbf{Mehrere Gipfel}: Bimodale oder multimodale Verteilungen
+    \item \textbf{Feinere Details}: Die genaue Verteilung innerhalb der Quartile
+    \item \textbf{Asymmetrien im Detail}: Nicht nur „rechts-" oder „linksschief", sondern die genaue Form
+\end{itemize}
+
+\textbf{c)} Wann Boxplot vorziehen?
+
+\begin{itemize}
+    \item \textbf{Vergleich mehrerer Gruppen}: Z.B. Gehälter in 10 verschiedenen Abteilungen
+    \item \textbf{Schnelle Übersicht}: Wenn nur Median und Streuung interessieren
+    \item \textbf{Ausreißer-Fokus}: Wenn Identifikation von Extremwerten wichtig ist
+    \item \textbf{Platzbeschränkung}: Boxplots sind kompakter
+    \item \textbf{Ordinal-skalierte Daten}: Wo Histogramme weniger sinnvoll sind
+    \item \textbf{Große Datensätze}: Boxplots bleiben übersichtlich
+\end{itemize}
+
+\textbf{d)} Wann Histogramm informativer?
+
+\begin{itemize}
+    \item \textbf{Verteilungsform wichtig}: Wenn Sie wissen müssen, ob die Daten normalverteilt, bimodal, etc. sind
+    \item \textbf{Einzelner Datensatz}: Detaillierte Analyse einer Verteilung
+    \item \textbf{Dichte-Schätzung}: Für stetige Verteilungen
+    \item \textbf{Erkennung von Mustern}: Mehrere Gipfel, ungewöhnliche Formen
+    \item \textbf{Hypothesentests vorbereiten}: Z.B. Prüfung auf Normalverteilung
+    \item \textbf{Metrische Daten mit vielen Werten}: Wo die Verteilungsform informativ ist
+\end{itemize}
+
+\textbf{e)} Warum beide verwenden?
+
+\begin{itemize}
+    \item \textbf{Komplementäre Informationen}: Boxplot zeigt Zusammenfassung, Histogramm zeigt Details
+    \item \textbf{Vollständiges Bild}: Kombination gibt sowohl Überblick als auch Tiefe
+    \item \textbf{Verschiedene Zielgruppen}: Boxplot für Schnellübersicht, Histogramm für detaillierte Analyse
+    \item \textbf{Validierung}: Histogramm kann ungewöhnliche Muster zeigen, die im Boxplot verborgen sind
+    \item \textbf{Präsentation}: Boxplot für Vergleiche, Histogramm für Einzelanalyse
+\end{itemize}
+
+\textit{Beispiel:} Ein bimodaler Datensatz (zwei Gipfel) würde im Boxplot normal aussehen, aber das Histogramm würde die zwei Gruppen zeigen.
+
+\subsection*{Lösung zu Aufgabe 11: Komplexe Ausreißeranalyse}
+
+Daten: 180, 195, 205, 215, 225, 235, 245, 255, 265, 275, 285, 295, 305, 315, 325, 335, 345, 355, 365, 380, 395, 420, 450, 520, 850
+
+$n = 25$
+
+\textbf{a)} Fünf-Zahlen-Zusammenfassung:
+
+\begin{itemize}
+    \item \textbf{Minimum}: 180
+    \item \textbf{$Q_1$}: Position $0{,}25 \times 25 = 6{,}25$ → aufrunden auf 7 → $Q_1 = 245$
+    \item \textbf{Median}: Position 13 → Median = 305
+    \item \textbf{$Q_3$}: Position $0{,}75 \times 25 = 18{,}75$ → aufrunden auf 19 → $Q_3 = 365$
+    \item \textbf{Maximum}: 850
+\end{itemize}
+
+\textbf{b)} Ausreißer mit 1,5×IQR-Regel:
+
+\textit{IQR:} $365 - 245 = 120$
+
+\textit{Untere Grenze:} $245 - 1{,}5 \times 120 = 245 - 180 = 65$
+
+\textit{Obere Grenze:} $365 + 1{,}5 \times 120 = 365 + 180 = 545$
+
+\textit{Ausreißer:}
+\begin{itemize}
+    \item Alle Werte von 180 bis 520 liegen innerhalb der Grenzen
+    \item \textbf{850 liegt über 545} → \textbf{Ausreißer!}
+\end{itemize}
+
+\textbf{c)} Lageparameter mit allen Werten:
+
+\textit{Mittelwert:}
+\[
+\bar{x} = \frac{180+195+\ldots+520+850}{25} = \frac{8355}{25} = 334{,}2 \text{ ms}
+\]
+
+\textit{Median:} 305 ms (bereits berechnet)
+
+\textbf{d)} Lageparameter ohne Ausreißer (ohne 850):
+
+\textit{Mittelwert:}
+\[
+\bar{x}_{\text{ohne}} = \frac{8355 - 850}{24} = \frac{7505}{24} \approx 312{,}7 \text{ ms}
+\]
+
+\textit{Median:} $\frac{305 + 315}{2} = 310$ ms (bei 24 Werten ist der Median zwischen Position 12 und 13)
+
+\textbf{e)} Vergleich:
+
+\begin{center}
+\begin{tabular}{l|c|c|c}
+& Mit 850 & Ohne 850 & Differenz \\ \hline
+Mittelwert & 334,2 ms & 312,7 ms & -21,5 ms (-6,4\%) \\
+Median & 305 ms & 310 ms & +5 ms (+1,6\%) \\
+\end{tabular}
+\end{center}
+
+\textit{Interpretation:}
+\begin{itemize}
+    \item Der \textbf{Mittelwert} ändert sich deutlich: -21,5 ms (-6,4\%)
+    \item Der \textbf{Median} ändert sich kaum: +5 ms (+1,6\%)
+    \item Der Median ist \textbf{viel robuster} gegen Ausreißer
+    \item Ein einzelner extremer Wert (850) zieht den Mittelwert stark nach oben
+    \item Der Median repräsentiert die „typische" Reaktionszeit besser
+\end{itemize}
+
+\textbf{f)} Bedeutung der Ausreißer:
+
+Mögliche Erklärungen für 850 ms:
+\begin{itemize}
+    \item \textbf{Ablenkung}: Proband war während des Tests abgelenkt
+    \item \textbf{Unverständnis}: Proband hat die Aufgabe nicht verstanden
+    \item \textbf{Technisches Problem}: Verzögerung bei der Aufzeichnung
+    \item \textbf{Ermüdung}: Proband war müde oder unkonzentriert
+    \item \textbf{Individuelle Unterschiede}: Einige Menschen sind einfach langsamer (aber 850 vs. ~300 ist extrem)
+\end{itemize}
+
+\textit{Empfehlung:}
+\begin{itemize}
+    \item Untersuchen Sie den Kontext: Was ist bei diesem Probanden passiert?
+    \item Wenn es ein Messfehler oder Ablenkung war: Ausschließen ist gerechtfertigt
+    \item Wenn es eine echte kognitive Einschränkung ist: Behalten, aber separat analysieren
+    \item Berichten Sie sowohl mit als auch ohne Ausreißer
+    \item Verwenden Sie den Median für die „typische" Reaktionszeit
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 12: Mehrere Boxplots interpretieren}
+
+\textbf{Filiale A}: Kompakte Box, Median in der Mitte, keine Ausreißer
+
+\textbf{Filiale B}: Breite Box, Median näher an $Q_1$, mehrere obere Ausreißer
+
+\textbf{Filiale C}: Schmale Box, Median genau in der Mitte, ein unterer Ausreißer
+
+\textbf{Filiale D}: Sehr breite Box, Median näher an $Q_3$, keine Ausreißer
+
+\textbf{a)} Stabilste Verkaufszahlen:
+
+\textbf{Filiale C} hat die stabilsten Verkaufszahlen:
+\begin{itemize}
+    \item \textbf{Schmale Box} = kleiner IQR = geringe Streuung
+    \item Die Verkaufszahlen variieren wenig von Monat zu Monat
+    \item Der eine untere Ausreißer ist wahrscheinlich eine Ausnahme
+    \item Vorhersagbare, konsistente Leistung
+\end{itemize}
+
+\textbf{b)} Gelegentlich sehr gute Monate:
+
+\textbf{Filiale B}:
+\begin{itemize}
+    \item \textbf{Mehrere obere Ausreißer} zeigen Spitzenmonate
+    \item Möglicherweise saisonale Effekte oder erfolgreiche Promotions
+    \item Die Filiale hat Potenzial für sehr hohe Verkäufe
+    \item Median näher an $Q_1$ bedeutet: Meiste Monate sind im unteren Bereich, aber einige sind ausgezeichnet
+\end{itemize}
+
+\textbf{c)} Sehr schlechter Monat:
+
+\textbf{Filiale C}:
+\begin{itemize}
+    \item \textbf{Ein unterer Ausreißer} zeigt einen ungewöhnlich schlechten Monat
+    \item Könnte auf ein besonderes Ereignis zurückzuführen sein (z.B. Renovierung, Lieferprobleme)
+    \item Ansonsten stabile Leistung
+\end{itemize}
+
+\textbf{d)} Größte Variabilität:
+
+\textbf{Filiale D}:
+\begin{itemize}
+    \item \textbf{Sehr breite Box} = großer IQR = hohe Streuung
+    \item Die Verkaufszahlen schwanken stark von Monat zu Monat
+    \item Median näher an $Q_3$ bedeutet: Viele Monate mit hohen Verkäufen, aber auch einige mit deutlich niedrigeren
+    \item Unvorhersehbare Leistung
+\end{itemize}
+
+\textbf{e)} Genauere Untersuchung:
+
+Als Filialleiter würde ich untersuchen:
+
+\textit{Priorität 1 - Filiale B:}
+\begin{itemize}
+    \item \textbf{Warum?} Die oberen Ausreißer zeigen Potenzial
+    \item \textbf{Frage}: Was lief in den Spitzenmonaten anders? Kann man das replizieren?
+    \item \textbf{Ziel}: Die Spitzenleistungen zur Norm machen
+    \item \textbf{Chance}: Große Verbesserungsmöglichkeit
+\end{itemize}
+
+\textit{Priorität 2 - Filiale D:}
+\begin{itemize}
+    \item \textbf{Warum?} Die hohe Variabilität deutet auf instabile Prozesse hin
+    \item \textbf{Frage}: Was verursacht die großen Schwankungen?
+    \item \textbf{Ziel}: Stabilisierung der Verkäufe
+    \item \textbf{Problem}: Schwer planbar, möglicherweise Managementprobleme
+\end{itemize}
+
+\textit{Filiale C:}
+\begin{itemize}
+    \item Den einen Ausreißermonat analysieren: Was ist passiert?
+    \item Ansonsten: Gute, stabile Leistung - als Vorbild nutzen
+\end{itemize}
+
+\textit{Filiale A:}
+\begin{itemize}
+    \item Stabile, mittlere Leistung
+    \item Kein dringender Handlungsbedarf
+    \item Könnte als Benchmark dienen
+\end{itemize}
+
+\end{document}

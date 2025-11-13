@@ -1,0 +1,768 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtheorem{aufgabe}{Aufgabe}
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\title{Übungen zur zweidimensionalen deskriptiven Statistik}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{aufgabe}[Kovarianz berechnen]
+Gegeben sind die folgenden Daten von 6 Personen bezüglich ihrer täglichen Lernzeit (in Stunden) und ihrer Prüfungspunkte:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Person} & \textbf{Lernzeit (h)} & \textbf{Punkte} \\
+\hline
+1 & 2 & 65 \\
+2 & 3 & 70 \\
+3 & 4 & 75 \\
+4 & 5 & 80 \\
+5 & 6 & 85 \\
+6 & 7 & 90 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{a)} Berechnen Sie die Mittelwerte $\bar{x}$ und $\bar{y}$.
+
+\textbf{b)} Berechnen Sie die Kovarianz $s_{xy}$.
+
+\textbf{c)} Interpretieren Sie das Vorzeichen der Kovarianz.
+\end{aufgabe}
+
+\begin{aufgabe}[Korrelationskoeffizient]
+Für die gleichen Daten aus Aufgabe 1:
+
+\textbf{a)} Berechnen Sie die Standardabweichungen $s_x$ und $s_y$.
+
+\textbf{b)} Berechnen Sie den Korrelationskoeffizienten $r_{xy}$.
+
+\textbf{c)} Interpretieren Sie den Korrelationskoeffizienten hinsichtlich Stärke und Richtung des Zusammenhangs.
+
+\textbf{d)} Warum ist der Korrelationskoeffizient informativer als die Kovarianz?
+\end{aufgabe}
+
+\begin{aufgabe}[Assoziation vs. Kausalität]
+In einer Studie wird festgestellt, dass die Anzahl der Störche in einer Region stark mit der Geburtenrate korreliert ($r = 0{,}85$).
+
+\textbf{a)} Bedeutet diese hohe Korrelation, dass Störche Babys bringen? Begründen Sie Ihre Antwort.
+
+\textbf{b)} Nennen Sie eine mögliche Störvariable (Confounder), die beide Variablen beeinflusst.
+
+\textbf{c)} Geben Sie zwei weitere Beispiele für Scheinkorrelationen mit möglichen Störvariablen.
+\end{aufgabe}
+
+\begin{aufgabe}[Streudiagramm-Interpretation]
+Betrachten Sie die folgenden Beschreibungen von Streudiagrammen. Schätzen Sie jeweils den ungefähren Korrelationskoeffizienten (Bereich angeben):
+
+\textbf{a)} Die Punkte liegen fast exakt auf einer aufsteigenden Geraden.
+
+\textbf{b)} Die Punkte zeigen keinen erkennbaren Trend und sind zufällig verteilt.
+
+\textbf{c)} Die Punkte folgen grob einer absteigenden Linie, streuen aber deutlich.
+
+\textbf{d)} Die Punkte folgen einem starken aufsteigenden Trend mit geringer Streuung.
+\end{aufgabe}
+
+\begin{aufgabe}[Negative Korrelation]
+Ein Automobilhersteller untersucht den Zusammenhang zwischen dem Alter eines Gebrauchtwagens (in Jahren) und seinem Verkaufspreis (in Tausend Euro). Die Daten von 5 Fahrzeugen sind:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Fahrzeug} & \textbf{Alter (Jahre)} & \textbf{Preis (Tsd. €)} \\
+\hline
+1 & 1 & 28 \\
+2 & 3 & 22 \\
+3 & 5 & 16 \\
+4 & 7 & 10 \\
+5 & 9 & 4 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{a)} Berechnen Sie den Korrelationskoeffizienten $r_{xy}$.
+
+\textbf{b)} Interpretieren Sie das Ergebnis im Sachkontext.
+\end{aufgabe}
+
+\begin{aufgabe}[Lineare Regression - Grundlagen]
+Für die Daten aus Aufgabe 1 (Lernzeit und Punkte):
+
+\textbf{a)} Berechnen Sie die Regressionskoeffizienten $\hat{\beta}_1$ (Steigung) und $\hat{\beta}_0$ (Achsenabschnitt).
+
+\textbf{b)} Geben Sie die Regressionsgleichung $\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$ an.
+
+\textbf{c)} Interpretieren Sie $\hat{\beta}_1$ im Sachkontext.
+
+\textbf{d)} Was sagt $\hat{\beta}_0$ aus? Ist diese Interpretation hier sinnvoll?
+\end{aufgabe}
+
+\begin{aufgabe}[Vorhersage mit Regression]
+Verwenden Sie die Regressionsgleichung aus Aufgabe 6.
+
+\textbf{a)} Sagen Sie die Prüfungspunkte für eine Person vorher, die 4{,}5 Stunden lernt.
+
+\textbf{b)} Eine Person hat 8 Stunden gelernt. Welche Punktzahl würden Sie vorhersagen?
+
+\textbf{c)} Ist die Vorhersage in Teil b) vertrauenswürdig? Begründen Sie (Stichwort: Extrapolation).
+\end{aufgabe}
+
+\begin{aufgabe}[Bestimmtheitsmaß]
+Für die Daten aus Aufgabe 1:
+
+\textbf{a)} Berechnen Sie das Bestimmtheitsmaß $R^2$.
+
+\textbf{b)} Interpretieren Sie den Wert von $R^2$ in Prozent.
+
+\textbf{c)} Was bedeutet der verbleibende Anteil (1 - $R^2$)?
+
+\textbf{d)} Kann $R^2$ negativ sein? Begründen Sie.
+\end{aufgabe}
+
+\begin{aufgabe}[Residuen analysieren]
+Eine Regression ergibt die Gleichung $\hat{y} = 50 + 5x$. Für drei Beobachtungen gilt:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{$x$} & \textbf{$y$ (beobachtet)} & \textbf{$\hat{y}$ (vorhergesagt)} \\
+\hline
+3 & 68 & ? \\
+5 & 74 & ? \\
+7 & 88 & ? \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{a)} Berechnen Sie die vorhergesagten Werte $\hat{y}$ für alle drei Beobachtungen.
+
+\textbf{b)} Berechnen Sie die Residuen $e_i = y_i - \hat{y}_i$.
+
+\textbf{c)} Was bedeutet es, wenn ein Residuum positiv ist? Was bedeutet ein negatives Residuum?
+
+\textbf{d)} Welche Eigenschaft haben die Residuen im Durchschnitt?
+\end{aufgabe}
+
+\begin{aufgabe}[Kontingenztabelle]
+In einer Umfrage wurden 200 Personen nach ihrem Geschlecht und ihrer Zufriedenheit mit dem Arbeitsplatz befragt:
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+& \textbf{Männlich} & \textbf{Weiblich} & \textbf{Gesamt} \\
+\hline
+Zufrieden & 45 & 65 & 110 \\
+Unzufrieden & 35 & 25 & 60 \\
+Neutral & 20 & 10 & 30 \\
+\hline
+\textbf{Gesamt} & 100 & 100 & 200 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{a)} Berechnen Sie die relativen Häufigkeiten (in \%) für jede Zelle bezogen auf die Gesamtstichprobe.
+
+\textbf{b)} Berechnen Sie die bedingten Häufigkeiten: Wie viel Prozent der Männer sind zufrieden? Wie viel Prozent der Frauen?
+
+\textbf{c)} Gibt es einen Unterschied in der Zufriedenheit zwischen Männern und Frauen? Beschreiben Sie.
+\end{aufgabe}
+
+\begin{aufgabe}[Zweidimensionale Häufigkeitstabelle]
+Bei 100 Studierenden wurden die Lernstunden (gruppiert) und Prüfungsergebnisse (gruppiert) erfasst:
+
+\begin{center}
+\begin{tabular}{|c||c|c|c||c|}
+\hline
+\multirow{2}{*}{\textbf{Stunden}} & \multicolumn{3}{c||}{\textbf{Punktebereiche}} & \multirow{2}{*}{\textbf{Gesamt}} \\
+\cline{2-4}
+ & 50-70 & 70-85 & 85-100 & \\
+\hline
+\hline
+0-3 & 25 & 10 & 0 & 35 \\
+3-6 & 10 & 30 & 10 & 50 \\
+6-9 & 0 & 5 & 10 & 15 \\
+\hline
+\hline
+\textbf{Gesamt} & 35 & 45 & 20 & 100 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{a)} In welcher Zelle liegt die höchste Häufigkeit? Was bedeutet das?
+
+\textbf{b)} Welcher Zusammenhang zwischen Lernstunden und Punkten ist erkennbar?
+
+\textbf{c)} Berechnen Sie die bedingte Verteilung für Studierende, die 3-6 Stunden lernen.
+\end{aufgabe}
+
+\begin{aufgabe}[Korrelation und $R^2$ Zusammenhang]
+Gegeben sind drei Korrelationskoeffizienten:
+
+\begin{itemize}
+\item Fall A: $r_{xy} = 0{,}9$
+\item Fall B: $r_{xy} = -0{,}6$
+\item Fall C: $r_{xy} = 0{,}3$
+\end{itemize}
+
+\textbf{a)} Berechnen Sie jeweils das Bestimmtheitsmaß $R^2$.
+
+\textbf{b)} Welcher Fall hat die beste Anpassung? Begründen Sie.
+
+\textbf{c)} Welche Rolle spielt das Vorzeichen von $r$ für $R^2$?
+\end{aufgabe}
+
+\begin{aufgabe}[Kovarianz und Einheiten]
+Die Kovarianz zwischen Körpergröße (in cm) und Gewicht (in kg) beträgt $s_{xy} = 80$ cm$\cdot$kg.
+
+\textbf{a)} Was passiert mit der Kovarianz, wenn die Körpergröße in Metern statt in cm gemessen wird?
+
+\textbf{b)} Was passiert mit dem Korrelationskoeffizienten bei Einheitenwechsel?
+
+\textbf{c)} Warum ist dies ein Vorteil des Korrelationskoeffizienten gegenüber der Kovarianz?
+\end{aufgabe}
+
+\begin{aufgabe}[Praktische Anwendung]
+Ein Immobilienmakler sammelt Daten über Wohnfläche (in m²) und Mietpreis (in €) von 8 Wohnungen:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Wohnung} & \textbf{Fläche (m²)} & \textbf{Miete (€)} \\
+\hline
+1 & 45 & 600 \\
+2 & 55 & 700 \\
+3 & 65 & 850 \\
+4 & 75 & 950 \\
+5 & 50 & 650 \\
+6 & 70 & 900 \\
+7 & 60 & 750 \\
+8 & 80 & 1000 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{a)} Berechnen Sie den Korrelationskoeffizienten.
+
+\textbf{b)} Erstellen Sie die Regressionsgleichung zur Vorhersage der Miete anhand der Fläche.
+
+\textbf{c)} Welche Miete würden Sie für eine 68 m² Wohnung vorhersagen?
+
+\textbf{d)} Berechnen Sie $R^2$ und interpretieren Sie es im Kontext.
+\end{aufgabe}
+
+\begin{aufgabe}[Interpretation von Korrelationen]
+Klassifizieren Sie die folgenden Korrelationskoeffizienten nach Stärke (sehr schwach, schwach, mittel, stark, sehr stark):
+
+\textbf{a)} $r = 0{,}15$
+
+\textbf{b)} $r = -0{,}72$
+
+\textbf{c)} $r = 0{,}48$
+
+\textbf{d)} $r = -0{,}91$
+
+\textbf{e)} $r = 0{,}05$
+\end{aufgabe}
+
+\newpage
+\section*{Musterlösungen}
+
+\subsection*{Lösung zu Aufgabe 1: Kovarianz berechnen}
+
+\textbf{a)} Mittelwerte berechnen:
+
+\[
+\bar{x} = \frac{2+3+4+5+6+7}{6} = \frac{27}{6} = 4{,}5 \text{ Stunden}
+\]
+
+\[
+\bar{y} = \frac{65+70+75+80+85+90}{6} = \frac{465}{6} = 77{,}5 \text{ Punkte}
+\]
+
+\textbf{b)} Kovarianz berechnen:
+
+Zunächst berechnen wir die Abweichungen:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$x_i$ & $y_i$ & $(x_i - \bar{x})$ & $(y_i - \bar{y})$ \\
+\hline
+2 & 65 & $-2{,}5$ & $-12{,}5$ \\
+3 & 70 & $-1{,}5$ & $-7{,}5$ \\
+4 & 75 & $-0{,}5$ & $-2{,}5$ \\
+5 & 80 & $0{,}5$ & $2{,}5$ \\
+6 & 85 & $1{,}5$ & $7{,}5$ \\
+7 & 90 & $2{,}5$ & $12{,}5$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\[
+s_{xy} = \frac{1}{n-1} \sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})
+\]
+
+\[
+= \frac{1}{5} [(-2{,}5)(-12{,}5) + (-1{,}5)(-7{,}5) + (-0{,}5)(-2{,}5) + (0{,}5)(2{,}5) + (1{,}5)(7{,}5) + (2{,}5)(12{,}5)]
+\]
+
+\[
+= \frac{1}{5} [31{,}25 + 11{,}25 + 1{,}25 + 1{,}25 + 11{,}25 + 31{,}25] = \frac{87{,}5}{5} = 17{,}5
+\]
+
+\textbf{c)} Interpretation: Die Kovarianz ist positiv ($s_{xy} = 17{,}5 > 0$). Dies bedeutet, dass ein positiver linearer Zusammenhang besteht: Personen mit höherer Lernzeit tendieren dazu, auch höhere Prüfungspunkte zu erreichen.
+
+\subsection*{Lösung zu Aufgabe 2: Korrelationskoeffizient}
+
+\textbf{a)} Standardabweichungen berechnen:
+
+\[
+s_x = \sqrt{\frac{1}{n-1} \sum_{i=1}^n (x_i - \bar{x})^2}
+\]
+
+\[
+= \sqrt{\frac{1}{5} [(-2{,}5)^2 + (-1{,}5)^2 + (-0{,}5)^2 + (0{,}5)^2 + (1{,}5)^2 + (2{,}5)^2]}
+\]
+
+\[
+= \sqrt{\frac{1}{5} [6{,}25 + 2{,}25 + 0{,}25 + 0{,}25 + 2{,}25 + 6{,}25]} = \sqrt{\frac{17{,}5}{5}} = \sqrt{3{,}5} \approx 1{,}87
+\]
+
+\[
+s_y = \sqrt{\frac{1}{5} [(-12{,}5)^2 + (-7{,}5)^2 + (-2{,}5)^2 + (2{,}5)^2 + (7{,}5)^2 + (12{,}5)^2]}
+\]
+
+\[
+= \sqrt{\frac{1}{5} [156{,}25 + 56{,}25 + 6{,}25 + 6{,}25 + 56{,}25 + 156{,}25]} = \sqrt{\frac{437{,}5}{5}} = \sqrt{87{,}5} \approx 9{,}35
+\]
+
+\textbf{b)} Korrelationskoeffizient:
+
+\[
+r_{xy} = \frac{s_{xy}}{s_x \cdot s_y} = \frac{17{,}5}{1{,}87 \cdot 9{,}35} = \frac{17{,}5}{17{,}48} \approx 1{,}00
+\]
+
+\textbf{c)} Interpretation: Der Korrelationskoeffizient $r_{xy} \approx 1{,}00$ zeigt einen nahezu perfekten positiven linearen Zusammenhang. Dies ist ein sehr starker Zusammenhang: Je mehr jemand lernt, desto höher sind die Prüfungspunkte, und die Beziehung ist fast exakt linear.
+
+\textbf{d)} Vorteile des Korrelationskoeffizienten:
+\begin{itemize}
+\item Der Korrelationskoeffizient ist einheitenlos (dimensionslos)
+\item Er ist normiert auf den Bereich $[-1, 1]$ und damit universell interpretierbar
+\item Die Kovarianz $s_{xy} = 17{,}5$ ist einheitenabhängig (h$\cdot$Punkte) und schwer zu interpretieren
+\item Bei Einheitenwechsel (z.B. Minuten statt Stunden) ändert sich die Kovarianz, aber $r$ bleibt gleich
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 3: Assoziation vs. Kausalität}
+
+\textbf{a)} Nein, diese hohe Korrelation bedeutet nicht, dass Störche Babys bringen! Korrelation (Assoziation) bedeutet nicht automatisch Kausalität. Nur weil zwei Variablen gemeinsam variieren, heißt das nicht, dass eine die andere verursacht.
+
+\textbf{b)} Mögliche Störvariable (Confounder): Ländlichkeit der Region.
+\begin{itemize}
+\item In ländlichen Regionen gibt es mehr Störche (mehr Natur, Nistplätze)
+\item In ländlichen Regionen gibt es traditionell höhere Geburtenraten (größere Familien)
+\item Die Störvariable „Ländlichkeit" beeinflusst beide Merkmale
+\end{itemize}
+
+\textbf{c)} Weitere Beispiele für Scheinkorrelationen:
+\begin{itemize}
+\item \textbf{Schuhgröße und Lesefähigkeit}: Störvariable ist das Alter. Ältere Kinder haben größere Schuhe und bessere Lesefähigkeiten.
+\item \textbf{Eiscremeverkauf und Ertrinkungsfälle}: Störvariable ist die Temperatur/Jahreszeit. Im Sommer steigen beide (mehr Eiscreme, mehr Baden).
+\item \textbf{Feuerwehreinsätze und Brandschäden}: Bei größeren Bränden gibt es sowohl mehr Einsätze als auch mehr Schäden.
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 4: Streudiagramm-Interpretation}
+
+\textbf{a)} Fast exakt auf aufsteigender Geraden: $r \approx 0{,}9$ bis $1{,}0$ (sehr starker positiver Zusammenhang)
+
+\textbf{b)} Kein erkennbarer Trend, zufällig verteilt: $r \approx 0$ (kein linearer Zusammenhang)
+
+\textbf{c)} Grob absteigende Linie mit Streuung: $r \approx -0{,}4$ bis $-0{,}6$ (mittlerer negativer Zusammenhang)
+
+\textbf{d)} Starker aufsteigender Trend, geringe Streuung: $r \approx 0{,}7$ bis $0{,}9$ (starker bis sehr starker positiver Zusammenhang)
+
+\subsection*{Lösung zu Aufgabe 5: Negative Korrelation}
+
+\textbf{a)} Berechnung des Korrelationskoeffizienten:
+
+Mittelwerte:
+\[
+\bar{x} = \frac{1+3+5+7+9}{5} = \frac{25}{5} = 5 \text{ Jahre}
+\]
+
+\[
+\bar{y} = \frac{28+22+16+10+4}{5} = \frac{80}{5} = 16 \text{ Tsd. €}
+\]
+
+Kovarianz:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$x_i$ & $y_i$ & $(x_i - \bar{x})$ & $(y_i - \bar{y})$ & $(x_i - \bar{x})(y_i - \bar{y})$ \\
+\hline
+1 & 28 & $-4$ & $12$ & $-48$ \\
+3 & 22 & $-2$ & $6$ & $-12$ \\
+5 & 16 & $0$ & $0$ & $0$ \\
+7 & 10 & $2$ & $-6$ & $-12$ \\
+9 & 4 & $4$ & $-12$ & $-48$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\[
+s_{xy} = \frac{1}{4} \cdot (-48 - 12 + 0 - 12 - 48) = \frac{-120}{4} = -30
+\]
+
+Standardabweichungen:
+\[
+s_x = \sqrt{\frac{1}{4} \cdot (16 + 4 + 0 + 4 + 16)} = \sqrt{\frac{40}{4}} = \sqrt{10} \approx 3{,}16
+\]
+
+\[
+s_y = \sqrt{\frac{1}{4} \cdot (144 + 36 + 0 + 36 + 144)} = \sqrt{\frac{360}{4}} = \sqrt{90} \approx 9{,}49
+\]
+
+\[
+r_{xy} = \frac{-30}{3{,}16 \cdot 9{,}49} = \frac{-30}{30} = -1{,}00
+\]
+
+\textbf{b)} Interpretation: Der Korrelationskoeffizient $r = -1{,}00$ zeigt einen perfekten negativen linearen Zusammenhang. Je älter das Fahrzeug, desto niedriger der Verkaufspreis. Die Beziehung ist exakt linear: Pro Jahr Alter sinkt der Preis um einen konstanten Betrag (hier 3 Tsd. €).
+
+\subsection*{Lösung zu Aufgabe 6: Lineare Regression - Grundlagen}
+
+\textbf{a)} Regressionskoeffizienten berechnen (mit Daten aus Aufgabe 1):
+
+Aus Aufgabe 1 und 2 kennen wir bereits:
+\begin{itemize}
+\item $\bar{x} = 4{,}5$, $\bar{y} = 77{,}5$
+\item $s_{xy} = 17{,}5$
+\item $s_x \approx 1{,}87$, also $s_x^2 \approx 3{,}5$
+\end{itemize}
+
+Steigung:
+\[
+\hat{\beta}_1 = \frac{s_{xy}}{s_x^2} = \frac{17{,}5}{3{,}5} = 5
+\]
+
+Achsenabschnitt:
+\[
+\hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x} = 77{,}5 - 5 \cdot 4{,}5 = 77{,}5 - 22{,}5 = 55
+\]
+
+\textbf{b)} Regressionsgleichung:
+\[
+\hat{y} = 55 + 5x
+\]
+
+\textbf{c)} Interpretation von $\hat{\beta}_1$: Die Steigung $\hat{\beta}_1 = 5$ bedeutet: Pro zusätzliche Stunde Lernzeit steigt die erwartete Punktzahl um 5 Punkte.
+
+\textbf{d)} Interpretation von $\hat{\beta}_0$: Der y-Achsenabschnitt $\hat{\beta}_0 = 55$ würde bedeuten, dass eine Person ohne Lernzeit (0 Stunden) 55 Punkte erreichen würde. Diese Interpretation ist hier sinnvoll, da 55 Punkte ein plausibler Basiswert sein könnte (Raten, Vorwissen). Allerdings liegt $x = 0$ außerhalb unseres Datenbereichs (2-7 Stunden), daher ist Vorsicht geboten.
+
+\subsection*{Lösung zu Aufgabe 7: Vorhersage mit Regression}
+
+Mit der Regressionsgleichung $\hat{y} = 55 + 5x$:
+
+\textbf{a)} Vorhersage für $x = 4{,}5$ Stunden:
+\[
+\hat{y} = 55 + 5 \cdot 4{,}5 = 55 + 22{,}5 = 77{,}5 \text{ Punkte}
+\]
+
+\textbf{b)} Vorhersage für $x = 8$ Stunden:
+\[
+\hat{y} = 55 + 5 \cdot 8 = 55 + 40 = 95 \text{ Punkte}
+\]
+
+\textbf{c)} Vertrauenswürdigkeit der Vorhersage in b): Die Vorhersage für 8 Lernstunden ist weniger vertrauenswürdig! Dies ist ein Fall von \textbf{Extrapolation}. Unser Datenbereich umfasst nur Lernzeiten von 2 bis 7 Stunden. Wir wissen nicht, ob der lineare Zusammenhang auch außerhalb dieses Bereichs gilt. Es könnte sein, dass bei sehr hohen Lernzeiten (8+ Stunden) Ermüdungseffekte auftreten und der Zusammenhang nicht mehr linear ist. Interpolation (innerhalb des Datenbereichs wie in Teil a) ist zuverlässiger als Extrapolation.
+
+\subsection*{Lösung zu Aufgabe 8: Bestimmtheitsmaß}
+
+\textbf{a)} Bestimmtheitsmaß berechnen:
+
+Aus Aufgabe 2 wissen wir: $r_{xy} \approx 1{,}00$
+
+\[
+R^2 = r_{xy}^2 = (1{,}00)^2 = 1{,}00
+\]
+
+\textbf{b)} Interpretation: $R^2 = 1{,}00 = 100\%$ bedeutet, dass 100\% der Variation in den Prüfungspunkten durch die Lernzeit erklärt werden. Die Regression passt perfekt zu den Daten.
+
+\textbf{c)} Verbleibender Anteil: $1 - R^2 = 1 - 1{,}00 = 0 = 0\%$ ist die unerklärte Variation. In diesem Fall gibt es keine unerklärte Variation - alle Datenpunkte liegen exakt auf der Regressionsgeraden. In der Praxis bedeutet $(1 - R^2)$ den Anteil der Variation, der durch andere Faktoren (nicht durch $X$) oder zufällige Schwankungen verursacht wird.
+
+\textbf{d)} $R^2$ kann nicht negativ sein! Da $R^2 = r^2$ (Quadrat des Korrelationskoeffizienten), und Quadrate immer nicht-negativ sind, gilt stets $0 \leq R^2 \leq 1$. Selbst bei negativer Korrelation ($r < 0$) ist $R^2$ positiv (z.B. $r = -0{,}8 \Rightarrow R^2 = 0{,}64$).
+
+\subsection*{Lösung zu Aufgabe 9: Residuen analysieren}
+
+Mit der Regressionsgleichung $\hat{y} = 50 + 5x$:
+
+\textbf{a)} Vorhergesagte Werte berechnen:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$x$ & $y$ (beobachtet) & $\hat{y} = 50 + 5x$ \\
+\hline
+3 & 68 & $50 + 5 \cdot 3 = 65$ \\
+5 & 74 & $50 + 5 \cdot 5 = 75$ \\
+7 & 88 & $50 + 5 \cdot 7 = 85$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{b)} Residuen berechnen:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$x$ & $y$ & $\hat{y}$ & $e_i = y_i - \hat{y}_i$ \\
+\hline
+3 & 68 & 65 & $68 - 65 = 3$ \\
+5 & 74 & 75 & $74 - 75 = -1$ \\
+7 & 88 & 85 & $88 - 85 = 3$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{c)} Bedeutung der Residuen:
+\begin{itemize}
+\item \textbf{Positives Residuum} ($e_i > 0$): Der beobachtete Wert liegt über der Regressionsgeraden. Die Regression unterschätzt den tatsächlichen Wert.
+\item \textbf{Negatives Residuum} ($e_i < 0$): Der beobachtete Wert liegt unter der Regressionsgeraden. Die Regression überschätzt den tatsächlichen Wert.
+\end{itemize}
+
+\textbf{d)} Eigenschaft der Residuen: Die Summe (und damit der Durchschnitt) der Residuen ist bei der KQ-Methode immer null:
+\[
+\sum_{i=1}^n e_i = 0 \quad \text{bzw.} \quad \bar{e} = 0
+\]
+In unserem Beispiel: $3 + (-1) + 3 = 5 \neq 0$ (hier nur wegen Rundung oder weil nur 3 Datenpunkte gezeigt werden).
+
+\subsection*{Lösung zu Aufgabe 10: Kontingenztabelle}
+
+\textbf{a)} Relative Häufigkeiten (bezogen auf $n = 200$):
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+& \textbf{Männlich} & \textbf{Weiblich} & \textbf{Gesamt} \\
+\hline
+Zufrieden & $45/200 = 22{,}5\%$ & $65/200 = 32{,}5\%$ & $55\%$ \\
+Unzufrieden & $35/200 = 17{,}5\%$ & $25/200 = 12{,}5\%$ & $30\%$ \\
+Neutral & $20/200 = 10\%$ & $10/200 = 5\%$ & $15\%$ \\
+\hline
+\textbf{Gesamt} & $50\%$ & $50\%$ & $100\%$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{b)} Bedingte Häufigkeiten:
+
+Anteil zufriedener Männer (bedingt auf Geschlecht männlich):
+\[
+P(\text{Zufrieden} | \text{Männlich}) = \frac{45}{100} = 45\%
+\]
+
+Anteil zufriedener Frauen (bedingt auf Geschlecht weiblich):
+\[
+P(\text{Zufrieden} | \text{Weiblich}) = \frac{65}{100} = 65\%
+\]
+
+\textbf{c)} Unterschied: Ja, es gibt einen deutlichen Unterschied. 65\% der Frauen sind zufrieden, aber nur 45\% der Männer. Frauen zeigen in dieser Stichprobe eine höhere Zufriedenheit mit dem Arbeitsplatz. Umgekehrt sind 35\% der Männer unzufrieden, aber nur 25\% der Frauen.
+
+\subsection*{Lösung zu Aufgabe 11: Zweidimensionale Häufigkeitstabelle}
+
+\textbf{a)} Höchste Häufigkeit: Die Zelle mit 30 Studierenden liegt bei 3-6 Lernstunden und 70-85 Punkten. Das bedeutet: Die meisten Studierenden (30 von 100) lernen mittelmäßig viel (3-6 Stunden) und erreichen mittlere bis gute Ergebnisse (70-85 Punkte).
+
+\textbf{b)} Erkennbarer Zusammenhang:
+\begin{itemize}
+\item Bei 0-3 Stunden Lernzeit: Die meisten (25) erreichen nur 50-70 Punkte
+\item Bei 3-6 Stunden: Die meisten (30) erreichen 70-85 Punkte
+\item Bei 6-9 Stunden: Die meisten (10) erreichen 85-100 Punkte
+\item Es zeigt sich ein positiver Zusammenhang: Mehr Lernstunden führen tendenziell zu höheren Punktzahlen
+\end{itemize}
+
+\textbf{c)} Bedingte Verteilung für 3-6 Stunden:
+
+Von den 50 Studierenden mit 3-6 Lernstunden:
+\begin{itemize}
+\item $10/50 = 20\%$ erreichen 50-70 Punkte
+\item $30/50 = 60\%$ erreichen 70-85 Punkte
+\item $10/50 = 20\%$ erreichen 85-100 Punkte
+\end{itemize}
+
+Die bedingte Verteilung zeigt, dass die meisten (60\%) dieser Gruppe mittlere Ergebnisse erzielen.
+
+\subsection*{Lösung zu Aufgabe 12: Korrelation und $R^2$ Zusammenhang}
+
+\textbf{a)} Bestimmtheitsmaß berechnen:
+
+\begin{itemize}
+\item Fall A: $R^2 = (0{,}9)^2 = 0{,}81 = 81\%$
+\item Fall B: $R^2 = (-0{,}6)^2 = 0{,}36 = 36\%$
+\item Fall C: $R^2 = (0{,}3)^2 = 0{,}09 = 9\%$
+\end{itemize}
+
+\textbf{b)} Beste Anpassung: Fall A hat mit $R^2 = 81\%$ die beste Anpassung. Die Regression erklärt 81\% der Variation - das ist der höchste Wert. Fall C hat mit nur 9\% die schlechteste Anpassung.
+
+\textbf{c)} Rolle des Vorzeichens: Das Vorzeichen von $r$ spielt für $R^2$ keine Rolle! Da $R^2 = r^2$, werden negative Korrelationen quadriert und damit positiv. $R^2$ gibt nur die Stärke des Zusammenhangs an, nicht die Richtung. Für die Richtung (positiv/negativ) muss man $r$ selbst betrachten.
+
+Beispiel: $r = 0{,}6$ und $r = -0{,}6$ haben beide $R^2 = 0{,}36$, aber unterschiedliche Richtungen des Zusammenhangs.
+
+\subsection*{Lösung zu Aufgabe 13: Kovarianz und Einheiten}
+
+\textbf{a)} Einheitenwechsel bei Kovarianz:
+
+Wenn Körpergröße in Metern statt in cm gemessen wird (Division durch 100):
+\[
+s_{xy}^{\text{neu}} = \frac{80}{100} = 0{,}8 \text{ m} \cdot \text{kg}
+\]
+
+Die Kovarianz ändert sich proportional zur Skalierung: Sie wird um Faktor 100 kleiner.
+
+\textbf{b)} Korrelationskoeffizient bei Einheitenwechsel:
+
+Der Korrelationskoeffizient bleibt unverändert! Da:
+\[
+r = \frac{s_{xy}}{s_x \cdot s_y}
+\]
+
+Wenn $x$ durch 100 geteilt wird:
+\begin{itemize}
+\item $s_{xy}$ wird durch 100 geteilt
+\item $s_x$ wird durch 100 geteilt
+\item $s_y$ bleibt gleich
+\end{itemize}
+
+\[
+r^{\text{neu}} = \frac{s_{xy}/100}{(s_x/100) \cdot s_y} = \frac{s_{xy}}{s_x \cdot s_y} = r^{\text{alt}}
+\]
+
+\textbf{c)} Vorteil des Korrelationskoeffizienten:
+
+Der Korrelationskoeffizient ist einheitenfrei (dimensionslos) und invariant gegenüber linearen Transformationen (Skalierung). Daher ist er:
+\begin{itemize}
+\item Universell interpretierbar (immer zwischen -1 und 1)
+\item Vergleichbar über verschiedene Kontexte
+\item Unabhängig von der Wahl der Maßeinheiten
+\end{itemize}
+
+Die Kovarianz hingegen hängt von den Einheiten ab und ist schwer zu interpretieren („Ist 80 cm·kg viel oder wenig?").
+
+\subsection*{Lösung zu Aufgabe 14: Praktische Anwendung}
+
+\textbf{a)} Korrelationskoeffizient berechnen:
+
+Mittelwerte:
+\[
+\bar{x} = \frac{45+55+65+75+50+70+60+80}{8} = \frac{500}{8} = 62{,}5 \text{ m}^2
+\]
+
+\[
+\bar{y} = \frac{600+700+850+950+650+900+750+1000}{8} = \frac{6400}{8} = 800 \text{ €}
+\]
+
+Abweichungen und Produkte:
+\begin{center}
+\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$x_i$ & $y_i$ & $(x_i - \bar{x})$ & $(y_i - \bar{y})$ & $(x_i - \bar{x})(y_i - \bar{y})$ \\
+\hline
+45 & 600 & $-17{,}5$ & $-200$ & 3500 \\
+55 & 700 & $-7{,}5$ & $-100$ & 750 \\
+65 & 850 & $2{,}5$ & $50$ & 125 \\
+75 & 950 & $12{,}5$ & $150$ & 1875 \\
+50 & 650 & $-12{,}5$ & $-150$ & 1875 \\
+70 & 900 & $7{,}5$ & $100$ & 750 \\
+60 & 750 & $-2{,}5$ & $-50$ & 125 \\
+80 & 1000 & $17{,}5$ & $200$ & 3500 \\
+\hline
+\end{tabular}
+\end{center}
+
+\[
+s_{xy} = \frac{1}{7} \cdot 12500 = 1785{,}71
+\]
+
+\[
+s_x^2 = \frac{1}{7}[(-17{,}5)^2 + (-7{,}5)^2 + (2{,}5)^2 + (12{,}5)^2 + (-12{,}5)^2 + (7{,}5)^2 + (-2{,}5)^2 + (17{,}5)^2]
+\]
+\[
+= \frac{1}{7}[306{,}25 + 56{,}25 + 6{,}25 + 156{,}25 + 156{,}25 + 56{,}25 + 6{,}25 + 306{,}25] = \frac{1050}{7} = 150
+\]
+\[
+s_x = \sqrt{150} \approx 12{,}25
+\]
+
+\[
+s_y^2 = \frac{1}{7}[40000 + 10000 + 2500 + 22500 + 22500 + 10000 + 2500 + 40000] = \frac{150000}{7} = 21428{,}57
+\]
+\[
+s_y = \sqrt{21428{,}57} \approx 146{,}41
+\]
+
+\[
+r_{xy} = \frac{1785{,}71}{12{,}25 \cdot 146{,}41} = \frac{1785{,}71}{1793{,}52} \approx 0{,}996
+\]
+
+\textbf{b)} Regressionsgleichung:
+
+\[
+\hat{\beta}_1 = \frac{s_{xy}}{s_x^2} = \frac{1785{,}71}{150} = 11{,}90 \text{ €/m}^2
+\]
+
+\[
+\hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x} = 800 - 11{,}90 \cdot 62{,}5 = 800 - 743{,}75 = 56{,}25 \text{ €}
+\]
+
+Regressionsgleichung: $\hat{y} = 56{,}25 + 11{,}90 \cdot x$
+
+\textbf{c)} Vorhersage für 68 m²:
+
+\[
+\hat{y} = 56{,}25 + 11{,}90 \cdot 68 = 56{,}25 + 809{,}20 = 865{,}45 \text{ €}
+\]
+
+Die vorhergesagte Miete für eine 68 m² Wohnung beträgt etwa 865 €.
+
+\textbf{d)} $R^2$ und Interpretation:
+
+\[
+R^2 = r^2 = (0{,}996)^2 = 0{,}992 = 99{,}2\%
+\]
+
+Interpretation: 99,2\% der Variation in den Mietpreisen wird durch die Wohnfläche erklärt. Die Wohnfläche ist ein exzellenter Prädiktor für den Mietpreis - die Regression passt hervorragend zu den Daten.
+
+\subsection*{Lösung zu Aufgabe 15: Interpretation von Korrelationen}
+
+Klassifikation nach der Interpretationstabelle ($|r|$-Werte):
+
+\textbf{a)} $r = 0{,}15$: $|r| = 0{,}15$ liegt im Bereich 0,0-0,2 $\rightarrow$ \textbf{Sehr schwacher Zusammenhang}
+
+\textbf{b)} $r = -0{,}72$: $|r| = 0{,}72$ liegt im Bereich 0,6-0,8 $\rightarrow$ \textbf{Starker (negativer) Zusammenhang}
+
+\textbf{c)} $r = 0{,}48$: $|r| = 0{,}48$ liegt im Bereich 0,4-0,6 $\rightarrow$ \textbf{Mittlerer Zusammenhang}
+
+\textbf{d)} $r = -0{,}91$: $|r| = 0{,}91$ liegt im Bereich 0,8-1,0 $\rightarrow$ \textbf{Sehr starker (negativer) Zusammenhang}
+
+\textbf{e)} $r = 0{,}05$: $|r| = 0{,}05$ liegt im Bereich 0,0-0,2 $\rightarrow$ \textbf{Sehr schwacher Zusammenhang}
+
+\end{document}

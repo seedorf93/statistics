@@ -1,0 +1,523 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+
+\title{Übungsaufgaben: Wahrscheinlichkeitsraum und\\Univariate/Multivariate Zufallsvariablen\\
+\large{Mit Praxisbezug zur Statistik}}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Aufgabe 1: Wahrscheinlichkeitsraum bei Produkttests}
+
+Ein Technologieunternehmen testet neu produzierte Smartphones. Jedes Gerät durchläuft einen Qualitätstest, bei dem drei Eigenschaften geprüft werden: Display (D), Akku (A) und Kamera (K). Für jede Eigenschaft wird festgestellt, ob sie funktioniert (1) oder nicht (0). Das Unternehmen hat aus historischen Daten ermittelt, dass die Wahrscheinlichkeit für ein fehlerfreies Gerät (alle drei Komponenten funktionieren) bei 85\% liegt.
+
+\subsection*{Aufgabenstellung}
+
+\begin{enumerate}
+    \item[(a)] Beschreiben Sie den Wahrscheinlichkeitsraum $(\Omega, \mathcal{F}, P)$ für dieses Zufallsexperiment:
+    \begin{itemize}
+        \item Geben Sie $\Omega$ explizit an (alle möglichen Ergebnisse).
+        \item Erklären Sie in eigenen Worten, was $P$ in diesem Kontext bedeutet.
+        \item Was bedeutet die Bedingung $P(\Omega) = 1$ praktisch?
+    \end{itemize}
+
+    \item[(b)] Betrachten Sie das Ereignis $E =$ „mindestens eine Komponente ist defekt".
+    \begin{itemize}
+        \item Geben Sie $E$ als Teilmenge von $\Omega$ an.
+        \item Wenn $P(\{111\}) = 0{,}85$, was ist dann $P(E)$? Begründen Sie Ihre Antwort.
+    \end{itemize}
+
+    \item[(c)] Definieren Sie eine Zufallsvariable $X: \Omega \to \mathbb{R}$, die die Gesamtzahl der defekten Komponenten zählt. Ist dies eine univariate oder multivariate Zufallsvariable? Begründen Sie.
+
+    \item[(d)] Definieren Sie nun drei separate Zufallsvariablen:
+    \begin{align*}
+    X_D(\omega) &= \text{Status des Displays (0 oder 1)} \\
+    X_A(\omega) &= \text{Status des Akkus (0 oder 1)} \\
+    X_K(\omega) &= \text{Status der Kamera (0 oder 1)}
+    \end{align*}
+    Bilden diese drei Zufallsvariablen zusammen einen Zufallsvektor? Wenn ja, geben Sie seine formale Notation an.
+
+    \item[(e)] \textbf{Statistischer Kontext}: In der Praxis würde ein Statistiker eine große Stichprobe von z.B. 1000 Smartphones testen. Erklären Sie, wie die Testergebnisse als „Realisierungen" der Zufallsvariable $X$ aus (c) aufgefasst werden können. Warum ist diese Sichtweise nützlich für die statistische Analyse?
+
+    \item[(f)] \textbf{Univariat vs. Multivariat}:
+    \begin{itemize}
+        \item Wenn Sie nur analysieren, wie viele Smartphones komplett fehlerfrei sind, ist das eine univariate oder multivariate Analyse?
+        \item Wenn Sie untersuchen, ob es einen Zusammenhang zwischen Display-Defekten und Akku-Defekten gibt – welche Art von Analyse ist das?
+    \end{itemize}
+\end{enumerate}
+
+\newpage
+
+\subsection*{Lösung}
+
+\begin{enumerate}
+    \item[(a)] \textbf{Wahrscheinlichkeitsraum}:
+
+    \textbf{Ergebnisraum $\Omega$}: Jede Komponente kann funktionieren (1) oder nicht (0), daher:
+    \[
+    \Omega = \{000, 001, 010, 011, 100, 101, 110, 111\}
+    \]
+    (8 Elementarereignisse; z.B. $011$ bedeutet: Display defekt, Akku und Kamera funktionieren)
+
+    \textbf{Wahrscheinlichkeitsmaß $P$}: $P$ ordnet jedem möglichen Ereignis (Teilmenge von $\Omega$) eine Wahrscheinlichkeit zwischen 0 und 1 zu. Es beschreibt, wie wahrscheinlich verschiedene Testergebnisse in der Realität sind, basierend auf der Produktionsqualität.
+
+    Beispiel: $P(\{111\}) = 0{,}85$ bedeutet, dass 85\% aller produzierten Smartphones fehlerfrei sind.
+
+    \textbf{Bedingung $P(\Omega) = 1$}: Dies bedeutet, dass die Wahrscheinlichkeit, dass \emph{irgendein} Ergebnis aus $\Omega$ eintritt, gleich 1 (=100\%) ist. Praktisch: Jedes getestete Smartphone muss eines der 8 möglichen Ergebnismuster zeigen – es gibt keine anderen Möglichkeiten.
+
+    \item[(b)] \textbf{Ereignis „mindestens eine defekte Komponente"}:
+
+    $E$ ist das Komplement von „alle funktionieren":
+    \[
+    E = \{000, 001, 010, 011, 100, 101, 110\} = \Omega \setminus \{111\}
+    \]
+
+    \textbf{Wahrscheinlichkeit}: Da $P(\{111\}) = 0{,}85$ und $P(\Omega) = 1$:
+    \[
+    P(E) = P(\Omega) - P(\{111\}) = 1 - 0{,}85 = 0{,}15
+    \]
+
+    \textbf{Interpretation}: 15\% der Smartphones haben mindestens einen Defekt.
+
+    \item[(c)] \textbf{Zufallsvariable $X$ (Anzahl defekter Komponenten)}:
+
+    \begin{center}
+    \begin{tabular}{|c|c|}
+    \hline
+    $\omega$ & $X(\omega)$ \\
+    \hline
+    111 & 0 \\
+    110 & 1 \\
+    101 & 1 \\
+    011 & 1 \\
+    100 & 2 \\
+    010 & 2 \\
+    001 & 2 \\
+    000 & 3 \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    Dies ist eine \textbf{univariate Zufallsvariable}, weil sie nur \emph{ein einziges Merkmal} misst: die Gesamtzahl der Defekte. Die Abbildung ist $X: \Omega \to \mathbb{R}$ (genauer: $X: \Omega \to \{0,1,2,3\}$).
+
+    \item[(d)] \textbf{Zufallsvektor}:
+
+    Ja, die drei Zufallsvariablen $X_D$, $X_A$ und $X_K$ bilden zusammen einen Zufallsvektor:
+    \[
+    \mathbf{X} = (X_D, X_A, X_K): \Omega \to \{0,1\}^3
+    \]
+
+    Beispiel: Für $\omega = 101$ gilt:
+    \[
+    \mathbf{X}(101) = (X_D(101), X_A(101), X_K(101)) = (1, 0, 1)
+    \]
+
+    Dies ist eine \textbf{dreidimensionale multivariate Zufallsvariable}, weil sie drei Merkmale gleichzeitig beschreibt.
+
+    \textbf{Beziehung zu $X$}: Beachten Sie, dass $X = 3 - (X_D + X_A + X_K)$, d.h., die univariate Variable $X$ kann aus dem Zufallsvektor berechnet werden, aber der Zufallsvektor enthält mehr Information (welche spezifischen Komponenten defekt sind).
+
+    \item[(e)] \textbf{Statistischer Kontext – Realisierungen}:
+
+    Bei einem Test von 1000 Smartphones erhält man 1000 Beobachtungen:
+    \[
+    x_1, x_2, \dots, x_{1000}
+    \]
+    wobei jedes $x_i \in \{0, 1, 2, 3\}$ die Anzahl der Defekte beim $i$-ten Smartphone ist.
+
+    \textbf{Interpretation als Realisierungen}:
+    \begin{itemize}
+        \item Jedes getestete Smartphone entspricht einer „Durchführung" des Zufallsexperiments.
+        \item Jeder beobachtete Wert $x_i$ ist eine \emph{Realisierung} der Zufallsvariable $X$.
+        \item Mathematisch: $x_i = X(\omega_i)$, wobei $\omega_i$ das zufällige Ergebnis beim $i$-ten Test ist.
+    \end{itemize}
+
+    \textbf{Nutzen dieser Sichtweise}:
+    \begin{itemize}
+        \item \textbf{Wahrscheinlichkeitstheorie anwendbar}: Wenn wir $X$ als Zufallsvariable modellieren, können wir Konzepte wie Erwartungswert, Varianz und Verteilungen nutzen.
+
+        \item \textbf{Vorhersagen treffen}: Die Verteilung von $X$ (bestimmt durch $P$) ermöglicht Aussagen wie „Mit 95\% Wahrscheinlichkeit haben weniger als 20\% der Smartphones Defekte."
+
+        \item \textbf{Qualitätssicherung}: Man kann statistische Tests verwenden, um zu prüfen, ob sich die Produktionsqualität verändert hat.
+
+        \item \textbf{Unterscheidung Signal vs. Rauschen}: Die Wahrscheinlichkeitstheorie hilft, zufällige Schwankungen von systematischen Problemen zu unterscheiden.
+    \end{itemize}
+
+    \textbf{Beispiel}: Wenn in der Stichprobe 180 von 1000 Smartphones mindestens einen Defekt haben, ist das eine Realisierung. Die Zufallsvariable $X$ und ihre Verteilung erlauben uns zu beurteilen, ob dies mit $P(X > 0) = 0{,}15$ konsistent ist oder auf ein Produktionsproblem hindeutet.
+
+    \item[(f)] \textbf{Univariat vs. Multivariat}:
+
+    \begin{itemize}
+        \item \textbf{Anzahl fehlerfreier Smartphones}: Dies ist eine \textbf{univariate Analyse}, weil nur ein einzelnes Merkmal betrachtet wird – ob ein Smartphone fehlerfrei ist oder nicht (binäres Merkmal). Man könnte eine Zufallsvariable $Y$ definieren mit:
+        \[
+        Y(\omega) = \begin{cases}
+        1, & \omega = 111 \\
+        0, & \text{sonst}
+        \end{cases}
+        \]
+        Dann zählt man einfach die Anzahl der 1en in der Stichprobe.
+
+        \item \textbf{Zusammenhang Display-Defekte und Akku-Defekte}: Dies ist eine \textbf{multivariate Analyse}, weil zwei Merkmale gleichzeitig betrachtet werden ($X_D$ und $X_A$). Man untersucht die \emph{gemeinsame Verteilung} und mögliche Korrelationen zwischen beiden Variablen.
+
+        Praktische Frage: „Treten Display- und Akku-Defekte unabhängig voneinander auf, oder gibt es eine Tendenz, dass beide zusammen auftreten?" (was z.B. auf ein Problem in der Lieferkette hindeuten könnte)
+    \end{itemize}
+\end{enumerate}
+
+\newpage
+
+\section*{Aufgabe 2: Medizinische Diagnostik – Blutdruckmessung}
+
+In einer medizinischen Studie wird bei Patienten der Blutdruck gemessen. Für jeden Patienten werden zwei Werte erfasst: systolischer Blutdruck (SBP) in mmHg und diastolischer Blutdruck (DBP) in mmHg. Ein Patient gilt als:
+\begin{itemize}
+    \item Normal: SBP $< 120$ und DBP $< 80$
+    \item Erhöht: SBP $\in [120, 140)$ oder DBP $\in [80, 90)$
+    \item Hoch: SBP $\geq 140$ oder DBP $\geq 90$
+\end{itemize}
+
+\subsection*{Aufgabenstellung}
+
+\begin{enumerate}
+    \item[(a)] Betrachten Sie zunächst nur die Klassifikation eines einzelnen Patienten (Normal/Erhöht/Hoch). Geben Sie einen geeigneten Ergebnisraum $\Omega_1$ für dieses vereinfachte Zufallsexperiment an.
+
+    \item[(b)] Definieren Sie eine Zufallsvariable $C: \Omega_1 \to \mathbb{R}$, die die Klassifikation numerisch kodiert:
+    \[
+    C = \begin{cases}
+    0, & \text{Normal} \\
+    1, & \text{Erhöht} \\
+    2, & \text{Hoch}
+    \end{cases}
+    \]
+    Ist dies eine univariate oder multivariate Zufallsvariable? Begründen Sie.
+
+    \item[(c)] Betrachten Sie nun das vollständige Experiment mit beiden Messwerten. Definieren Sie einen Zufallsvektor:
+    \[
+    \mathbf{B} = (S, D): \Omega_2 \to \mathbb{R}^2
+    \]
+    wobei $S$ der systolische und $D$ der diastolische Blutdruck ist. Was ist der Ergebnisraum $\Omega_2$ in diesem Fall?
+
+    \item[(d)] \textbf{Vergleich der Modellierungen}:
+    \begin{itemize}
+        \item Die Variable $C$ aus (b) fasst die Information in eine Zahl zusammen.
+        \item Der Vektor $\mathbf{B}$ aus (c) behält beide Messwerte separat.
+        \item Geben Sie ein Beispiel, bei dem zwei Patienten denselben $C$-Wert haben, aber unterschiedliche $\mathbf{B}$-Werte. Was geht bei der Reduktion auf $C$ verloren?
+    \end{itemize}
+
+    \item[(e)] \textbf{Statistische Analyse}: Ein Kardiologe untersucht 500 Patienten.
+    \begin{itemize}
+        \item Wenn er nur wissen möchte, wie viel Prozent der Patienten „Hoch" klassifiziert werden – ist das eine univariate oder multivariate Analyse?
+        \item Wenn er untersuchen möchte, ob systolischer und diastolischer Blutdruck korreliert sind – welche Art von Analyse ist das?
+        \item Welcher der beiden Ansätze (Zufallsvariable $C$ oder Zufallsvektor $\mathbf{B}$) ist für welche Fragestellung geeigneter?
+    \end{itemize}
+
+    \item[(f)] \textbf{Wahrscheinlichkeitsraum}: Nehmen Sie an, aus epidemiologischen Daten ist bekannt, dass $P(C = 0) = 0{,}6$, $P(C = 1) = 0{,}25$ und $P(C = 2) = 0{,}15$.
+    \begin{itemize}
+        \item Überprüfen Sie, ob dies ein gültiges Wahrscheinlichkeitsmaß ist.
+        \item Interpretieren Sie diese Wahrscheinlichkeiten im Kontext der öffentlichen Gesundheit.
+        \item Wenn in einer Stichprobe von 500 Patienten 90 als „Hoch" klassifiziert werden, ist das konsistent mit $P(C = 2) = 0{,}15$?
+    \end{itemize}
+\end{enumerate}
+
+\newpage
+
+\subsection*{Lösung}
+
+\begin{enumerate}
+    \item[(a)] \textbf{Ergebnisraum $\Omega_1$ (vereinfacht)}:
+    \[
+    \Omega_1 = \{\text{Normal}, \text{Erhöht}, \text{Hoch}\}
+    \]
+    oder kodiert: $\Omega_1 = \{N, E, H\}$
+
+    \item[(b)] \textbf{Zufallsvariable $C$}:
+
+    \begin{center}
+    \begin{tabular}{|c|c|}
+    \hline
+    $\omega \in \Omega_1$ & $C(\omega)$ \\
+    \hline
+    Normal & 0 \\
+    Erhöht & 1 \\
+    Hoch & 2 \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    Dies ist eine \textbf{univariate Zufallsvariable}, weil sie nur ein einziges Merkmal erfasst: die Blutdruck-Kategorie des Patienten. Die Abbildung ist $C: \Omega_1 \to \{0, 1, 2\} \subset \mathbb{R}$.
+
+    \textbf{Bemerkung}: Obwohl die Klassifikation ursprünglich auf \emph{zwei} Messwerten basiert, abstrahiert $C$ dies zu einem einzigen kategorialen Merkmal.
+
+    \item[(c)] \textbf{Zufallsvektor $\mathbf{B}$}:
+
+    Der Ergebnisraum ist:
+    \[
+    \Omega_2 = \{(s, d) \mid s, d \in \mathbb{R}^+\}
+    \]
+    (theoretisch alle positiven reellen Zahlen; praktisch würde man den Bereich auf physiologisch mögliche Werte einschränken, z.B. $s \in [60, 250]$ und $d \in [40, 150]$)
+
+    Der Zufallsvektor ist:
+    \[
+    \mathbf{B}: \Omega_2 \to \mathbb{R}^2, \quad \mathbf{B}(\omega) = (S(\omega), D(\omega))
+    \]
+
+    Dies ist eine \textbf{bivariate (zweidimensionale) Zufallsvariable}.
+
+    \item[(d)] \textbf{Vergleich der Modellierungen}:
+
+    \textbf{Beispiel}:
+    \begin{itemize}
+        \item Patient A: SBP = 125, DBP = 82 $\Rightarrow$ Erhöht $\Rightarrow$ $C = 1$, $\mathbf{B} = (125, 82)$
+        \item Patient B: SBP = 138, DBP = 88 $\Rightarrow$ Erhöht $\Rightarrow$ $C = 1$, $\mathbf{B} = (138, 88)$
+    \end{itemize}
+
+    Beide haben $C = 1$, aber sehr unterschiedliche tatsächliche Blutdruckwerte.
+
+    \textbf{Was geht verloren bei Reduktion auf $C$}:
+    \begin{itemize}
+        \item \textbf{Quantitative Information}: Patient B ist näher an der „Hoch"-Kategorie als Patient A, aber $C$ unterscheidet das nicht.
+
+        \item \textbf{Verhältnis SBP/DBP}: Manche Patienten haben isolierte systolische Hypertonie (hoher SBP, normaler DBP), andere isolierte diastolische Hypertonie – $C$ erfasst diese Unterschiede nicht.
+
+        \item \textbf{Granularität für Verlaufsbeobachtung}: Bei Folgeuntersuchungen: Ein Patient mit initial (138, 88) auf (132, 84) zeigt Verbesserung innerhalb der Kategorie „Erhöht" – $C$ würde beide Male $C=1$ liefern und keine Änderung anzeigen.
+
+        \item \textbf{Statistische Analysemöglichkeiten}: Mit $\mathbf{B}$ kann man Korrelationen, Regressionsanalysen etc. durchführen, mit $C$ nur kategoriale Analysen.
+    \end{itemize}
+
+    \item[(e)] \textbf{Statistische Analyse}:
+
+    \begin{itemize}
+        \item \textbf{Prozentsatz „Hoch"-Klassifizierung}: Dies ist eine \textbf{univariate Analyse}. Man betrachtet nur ein Merkmal: die Klassifikation (oder konkret: den Anteil mit $C = 2$). Man könnte eine Indikatorvariable $I = \mathbb{1}_{\{C=2\}}$ definieren und deren Mittelwert berechnen.
+
+        \item \textbf{Korrelation SBP und DBP}: Dies ist eine \textbf{multivariate Analyse} (genauer: bivariat). Man untersucht die gemeinsame Verteilung von zwei kontinuierlichen Variablen und ihre Abhängigkeitsstruktur. Hier würde man mit dem Zufallsvektor $\mathbf{B} = (S, D)$ arbeiten.
+
+        \item \textbf{Geeignetheit der Ansätze}:
+        \begin{itemize}
+            \item Für die erste Fragestellung (Prozentsatz „Hoch") ist $C$ vollkommen ausreichend und sogar einfacher.
+            \item Für die zweite Fragestellung (Korrelation) ist $\mathbf{B}$ zwingend notwendig – mit $C$ allein könnte man die Korrelation nicht untersuchen.
+        \end{itemize}
+    \end{itemize}
+
+    \textbf{Allgemeine Regel}: Die Wahl zwischen univariater und multivariater Modellierung hängt von der Forschungsfrage ab. Multivariate Modelle enthalten mehr Information, sind aber auch komplexer zu analysieren.
+
+    \item[(f)] \textbf{Wahrscheinlichkeitsraum}:
+
+    \textbf{Gültigkeit des Wahrscheinlichkeitsmaßes}:
+    \begin{itemize}
+        \item Bedingung 1: Alle Wahrscheinlichkeiten sind nicht-negativ: $P(C=0) = 0{,}6 \geq 0$, $P(C=1) = 0{,}25 \geq 0$, $P(C=2) = 0{,}15 \geq 0$ \checkmark
+
+        \item Bedingung 2: Summe ist 1:
+        \[
+        P(C=0) + P(C=1) + P(C=2) = 0{,}6 + 0{,}25 + 0{,}15 = 1{,}0 \text{ \checkmark}
+        \]
+    \end{itemize}
+
+    Ja, dies ist ein gültiges Wahrscheinlichkeitsmaß.
+
+    \textbf{Interpretation im Gesundheitskontext}:
+    \begin{itemize}
+        \item 60\% der Bevölkerung haben normalen Blutdruck – dies ist die Mehrheit und wünschenswert.
+        \item 25\% haben erhöhten Blutdruck – diese Gruppe benötigt Lebensstiländerungen und Monitoring.
+        \item 15\% haben hohen Blutdruck – diese Gruppe benötigt wahrscheinlich medikamentöse Behandlung.
+    \end{itemize}
+
+    Diese Verteilung könnte politische Entscheidungen beeinflussen (z.B. Präventionsprogramme für die 25\% mit erhöhtem Blutdruck).
+
+    \textbf{Konsistenz der Stichprobe}:
+
+    Erwartete Anzahl bei $n=500$: $500 \times 0{,}15 = 75$ Patienten mit „Hoch"
+
+    Beobachtet: 90 Patienten
+
+    Beobachtete Häufigkeit: $90/500 = 0{,}18 = 18\%$
+
+    \textbf{Beurteilung}: Die Abweichung (18\% statt 15\%) ist nicht dramatisch und könnte durch Zufallsschwankungen entstehen. Um dies formal zu testen, könnte man einen statistischen Test verwenden (z.B. Binomialtest oder $\chi^2$-Test).
+
+    Grobe Einschätzung: Bei 500 Patienten und $P=0{,}15$ beträgt die Standardabweichung etwa $\sqrt{500 \cdot 0{,}15 \cdot 0{,}85} \approx 8$. Die Abweichung von 90 zu 75 ist also etwa $15/8 \approx 1{,}9$ Standardabweichungen – an der Grenze des Erwartbaren, aber nicht ungewöhnlich genug für starke Bedenken.
+
+    \textbf{Praktische Interpretation}: Die Stichprobe ist weitgehend konsistent mit dem theoretischen Modell, könnte aber auch auf eine leicht höhere Rate von Bluthochdruck in dieser speziellen Population hindeuten (z.B. wenn die Studie in einer Region mit überdurchschnittlichem Bluthochdruck durchgeführt wurde).
+\end{enumerate}
+
+\newpage
+
+\section*{Aufgabe 3: Finanzmarktanalyse – Aktienrenditen}
+
+Ein Finanzanalyst beobachtet die täglichen Renditen (in \%) von drei Technologieaktien: A, B und C. Für einen einzelnen Handelstag kann die Rendite jeder Aktie positiv (+), neutral (0) oder negativ (-) sein.
+
+\subsection*{Aufgabenstellung}
+
+\begin{enumerate}
+    \item[(a)] Wenn der Analyst nur an Aktie A interessiert ist:
+    \begin{itemize}
+        \item Geben Sie den Ergebnisraum $\Omega_A$ an.
+        \item Definieren Sie eine Zufallsvariable $R_A: \Omega_A \to \mathbb{R}$, die die tatsächliche Rendite in Prozent misst.
+        \item Ist dies eine univariate oder multivariate Analyse?
+    \end{itemize}
+
+    \item[(b)] Wenn der Analyst alle drei Aktien gleichzeitig betrachtet:
+    \begin{itemize}
+        \item Wie viele Elementarereignisse hat der vereinfachte Ergebnisraum $\Omega_{ABC}$, wenn jede Aktie nur als +, 0 oder - klassifiziert wird?
+        \item Definieren Sie einen Zufallsvektor $\mathbf{R} = (R_A, R_B, R_C)$, der die tatsächlichen Renditen der drei Aktien erfasst. In welchen Raum bildet dieser Vektor ab?
+    \end{itemize}
+
+    \item[(c)] Der Analyst definiert eine neue Zufallsvariable $P: \Omega_{ABC} \to \mathbb{N}_0$, die zählt, wie viele der drei Aktien an einem Tag eine positive Rendite haben. Ist $P$ univariat oder multivariat? Begründen Sie Ihre Antwort.
+
+    \item[(d)] \textbf{Univariate Analyse}: Der Analyst möchte nur wissen, ob das Gesamtportfolio (gleichgewichtete Investition in A, B und C) an einem Tag gewachsen oder geschrumpft ist. Definieren Sie eine geeignete univariate Zufallsvariable für diese Fragestellung.
+
+    \item[(e)] \textbf{Multivariate Analyse}: Der Analyst möchte untersuchen, ob die Renditen von A und B tendenziell in die gleiche Richtung gehen (positive Korrelation) oder gegenläufig sind (negative Korrelation). Welche Zufallsvariablen benötigt er dafür? Ist das eine univariate oder multivariate Analyse?
+
+    \item[(f)] \textbf{Praktische Reflexion}:
+    \begin{itemize}
+        \item Ein Investor sagt: „Ich brauche nur eine Zahl – meine Gesamtrendite." Ein Portfoliomanager sagt: „Ich muss die Korrelationsstruktur zwischen den Aktien verstehen."
+        \item Erklären Sie, warum die erste Person mit einer univariaten Analyse auskommt, die zweite aber multivariate Methoden benötigt.
+        \item Welche Risiken übersieht der Investor möglicherweise durch die univariate Betrachtung?
+    \end{itemize}
+\end{enumerate}
+
+\newpage
+
+\subsection*{Lösung}
+
+\begin{enumerate}
+    \item[(a)] \textbf{Nur Aktie A}:
+
+    \textbf{Ergebnisraum $\Omega_A$}:
+
+    Vereinfacht: $\Omega_A = \{+, 0, -\}$
+
+    Realistisch: $\Omega_A = \mathbb{R}$ (alle reellen Zahlen, obwohl extreme Werte wie $\pm 50\%$ pro Tag selten sind)
+
+    \textbf{Zufallsvariable $R_A$}:
+    \[
+    R_A: \Omega_A \to \mathbb{R}
+    \]
+
+    Im vereinfachten Modell könnte man z.B. definieren:
+    \[
+    R_A(\omega) = \begin{cases}
+    +2, & \omega = + \\
+    0, & \omega = 0 \\
+    -2, & \omega = -
+    \end{cases}
+    \]
+
+    Im realistischen Modell ist $R_A$ die Identitätsfunktion: $R_A(\omega) = \omega$ (die beobachtete Rendite ist direkt der Wert der Zufallsvariable).
+
+    \textbf{Univariat oder multivariat?} Dies ist eine \textbf{univariate Analyse}, weil nur ein Merkmal (Rendite von Aktie A) betrachtet wird.
+
+    \item[(b)] \textbf{Alle drei Aktien}:
+
+    \textbf{Anzahl Elementarereignisse}:
+
+    Jede Aktie hat 3 Zustände (+, 0, -), daher: $3^3 = 27$ Elementarereignisse
+
+    Beispiele: $(+,+,+)$, $(+,0,-)$, $(-,-,-)$, etc.
+
+    \textbf{Zufallsvektor $\mathbf{R}$}:
+    \[
+    \mathbf{R} = (R_A, R_B, R_C): \Omega_{ABC} \to \mathbb{R}^3
+    \]
+
+    Dieser Vektor bildet in den \textbf{dreidimensionalen reellen Raum} $\mathbb{R}^3$ ab.
+
+    Beispiel: Wenn an einem Tag Aktie A um 2,5\% steigt, Aktie B um 0,3\% fällt und Aktie C um 1,8\% steigt, dann:
+    \[
+    \mathbf{R}(\omega) = (2{,}5, -0{,}3, 1{,}8)
+    \]
+
+    \item[(c)] \textbf{Zufallsvariable $P$ (Anzahl positiver Aktien)}:
+
+    $P$ ist eine \textbf{univariate Zufallsvariable}, obwohl sie auf Informationen über drei Aktien basiert.
+
+    \textbf{Begründung}:
+    \begin{itemize}
+        \item $P$ ist eine Funktion $P: \Omega_{ABC} \to \{0, 1, 2, 3\} \subset \mathbb{R}$
+        \item $P$ liefert nur \emph{einen einzigen Wert}: die Anzahl
+        \item $P$ aggregiert die Information aus drei Merkmalen zu einem einzigen Merkmal
+    \end{itemize}
+
+    Beispiele:
+    \begin{itemize}
+        \item $P(+, +, +) = 3$
+        \item $P(+, 0, -) = 1$
+        \item $P(-, -, -) = 0$
+        \item $P(+, +, 0) = 2$
+    \end{itemize}
+
+    \textbf{Wichtige Einsicht}: Univariat vs. multivariat hängt davon ab, wie viele Merkmale man \emph{gleichzeitig} betrachtet, nicht davon, wie viele Datenquellen man hat. $P$ reduziert drei Quellen auf ein einziges Merkmal.
+
+    \item[(d)] \textbf{Univariate Analyse – Gesamtportfolio}:
+
+    Eine geeignete Zufallsvariable ist die durchschnittliche Rendite:
+    \[
+    R_{\text{Portfolio}}: \Omega_{ABC} \to \mathbb{R}, \quad R_{\text{Portfolio}}(\omega) = \frac{R_A(\omega) + R_B(\omega) + R_C(\omega)}{3}
+    \]
+
+    Alternative (gewichtetes Portfolio):
+    \[
+    R_{\text{Portfolio}}(\omega) = w_A \cdot R_A(\omega) + w_B \cdot R_B(\omega) + w_C \cdot R_C(\omega)
+    \]
+    wobei $w_A + w_B + w_C = 1$ (z.B. jeweils $1/3$ für gleichgewichtet)
+
+    Dies ist eine \textbf{univariate Zufallsvariable}, weil sie nur einen einzigen Wert liefert: die Gesamtrendite des Portfolios.
+
+    \item[(e)] \textbf{Multivariate Analyse – Korrelation}:
+
+    Für die Korrelationsanalyse zwischen A und B benötigt der Analyst beide Zufallsvariablen:
+    \[
+    R_A \text{ und } R_B
+    \]
+    oder als Vektor: $(R_A, R_B): \Omega \to \mathbb{R}^2$
+
+    Dies ist definitiv eine \textbf{multivariate (bivariate) Analyse}, weil:
+    \begin{itemize}
+        \item Zwei Merkmale \emph{gleichzeitig} betrachtet werden
+        \item Die \emph{gemeinsame Verteilung} und \emph{Abhängigkeitsstruktur} analysiert wird
+        \item Korrelation ein intrinsisch multivariates Konzept ist (man kann die Korrelation einer einzelnen Variable nicht definieren)
+    \end{itemize}
+
+    \textbf{Konkret}: Man würde viele Beobachtungspaare $(r_A^{(1)}, r_B^{(1)}), (r_A^{(2)}, r_B^{(2)}), \ldots$ sammeln und deren Kovarianz/Korrelation berechnen.
+
+    \item[(f)] \textbf{Praktische Reflexion}:
+
+    \textbf{Warum Investor mit univariat auskommt}:
+    \begin{itemize}
+        \item Der Investor interessiert sich nur für das \emph{Endergebnis}: „Wie viel habe ich verdient oder verloren?"
+        \item Dafür reicht die Gesamtrendite $R_{\text{Portfolio}}$ – eine univariate Größe
+        \item Vereinfachung: Komplexität wird reduziert auf eine einzige Metrik
+    \end{itemize}
+
+    \textbf{Warum Portfoliomanager multivariat benötigt}:
+    \begin{itemize}
+        \item Der Manager will das Portfolio \emph{optimieren}
+        \item Kernfrage: „Wie diversifiziere ich am besten?"
+        \item Dafür muss er wissen: \emph{Wie bewegen sich die Aktien relativ zueinander?}
+        \item Wenn $R_A$ und $R_B$ stark positiv korreliert sind, bieten sie wenig Diversifikation
+        \item Wenn $R_A$ und $R_B$ negativ korreliert sind, reduziert das Risiko (wenn A fällt, steigt oft B)
+        \item Diese Information ist nur durch multivariate Analyse zugänglich
+    \end{itemize}
+
+    \textbf{Risiken der univariaten Betrachtung}:
+    \begin{itemize}
+        \item \textbf{Versteckte Risiken}: Zwei Portfolios können dieselbe erwartete Gesamtrendite haben, aber sehr unterschiedliche Risikoprofile. Ein Portfolio aus stark korrelierten Aktien ist viel riskanter als eines aus unkorrelierten Aktien.
+
+        \item \textbf{Beispiel}:
+        \begin{itemize}
+            \item Portfolio 1: Drei Technologieaktien (hoch korreliert) – erwartete Rendite 10\%
+            \item Portfolio 2: Tech, Pharma, Energie (niedrig korreliert) – erwartete Rendite 10\%
+        \end{itemize}
+        Beide haben univariat dieselbe erwartete Rendite, aber Portfolio 2 ist wesentlich stabiler (geringere Varianz).
+
+        \item \textbf{Extremszenarien}: Bei stark korrelierten Aktien können alle gleichzeitig crashen – der Investor weiß dies nicht, wenn er nur die Gesamtrendite betrachtet.
+
+        \item \textbf{Optimierungspotential verpasst}: Ohne Korrelationsanalyse kann der Investor nicht erkennen, dass eine Umgewichtung bei gleichem Erwartungswert das Risiko reduzieren könnte.
+    \end{itemize}
+
+    \textbf{Fazit}: Die univariate Analyse ist einfacher und für manchen Zweck ausreichend, aber die multivariate Analyse enthüllt die Struktur hinter den Daten und ermöglicht bessere Entscheidungen bei Risikomanagement und Optimierung. Dies ist ein Hauptgrund, warum professionelle Portfoliomanager komplexe multivariate Modelle verwenden.
+\end{enumerate}
+
+\end{document}

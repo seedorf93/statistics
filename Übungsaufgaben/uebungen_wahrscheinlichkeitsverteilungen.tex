@@ -1,0 +1,1439 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtheorem{aufgabe}{Aufgabe}
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\title{Übungen zu Wahrscheinlichkeitsverteilungen\\[0.5em]
+\large Die Wahrscheinlichkeitstheorie als Fundament der Statistik}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Vorbemerkung}
+
+Diese Übungen sollen verdeutlichen, dass die Wahrscheinlichkeitstheorie das theoretische Fundament der Statistik bildet. Während die deskriptive Statistik empirische Daten beschreibt, liefert die Wahrscheinlichkeitstheorie die mathematischen Modelle, mit denen wir von Stichproben auf Grundgesamtheiten schließen können.
+
+\bigskip
+
+\begin{aufgabe}[Von empirischen Häufigkeiten zu Wahrscheinlichkeiten]
+Ein Würfel wird 600-mal geworfen. Die Ergebnisse sind:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Augenzahl} & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+\textbf{Absolute Häufigkeit} & 95 & 102 & 98 & 101 & 105 & 99 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{a)} Berechnen Sie die relativen Häufigkeiten für jede Augenzahl.
+
+\textbf{b)} Wie lautet die theoretische Wahrscheinlichkeitsverteilung eines fairen Würfels?
+
+\textbf{c)} Vergleichen Sie die empirischen relativen Häufigkeiten mit den theoretischen Wahrscheinlichkeiten. Was stellen Sie fest?
+
+\textbf{d)} Welches fundamentale Theorem der Wahrscheinlichkeitstheorie erklärt diesen Zusammenhang? Formulieren Sie es in Worten.
+
+\textbf{e)} Warum ist diese Verbindung zwischen relativer Häufigkeit und Wahrscheinlichkeit so wichtig für die statistische Inferenz?
+\end{aufgabe}
+
+\begin{aufgabe}[Vom arithmetischen Mittel zum Erwartungswert]
+In einer Stichprobe von 8 Glühbirnen wurden folgende Lebensdauern (in Stunden) gemessen:
+\[
+1050, 980, 1120, 1010, 1080, 950, 1040, 1070
+\]
+
+\textbf{a)} Berechnen Sie das arithmetische Mittel $\bar{x}$ der Stichprobe.
+
+\textbf{b)} Berechnen Sie die Stichprobenvarianz $s^2$.
+
+\textbf{c)} Es wird vermutet, dass die Lebensdauer exponentialverteilt ist: $X \sim \text{Exp}(\lambda)$. Der Maximum-Likelihood-Schätzer für $\lambda$ ist $\hat{\lambda} = \frac{1}{\bar{x}}$. Berechnen Sie $\hat{\lambda}$.
+
+\textbf{d)} Für die Exponentialverteilung gilt: $\E[X] = \frac{1}{\lambda}$ und $\Var(X) = \frac{1}{\lambda^2}$. Berechnen Sie den geschätzten Erwartungswert und die geschätzte Varianz der Grundgesamtheit.
+
+\textbf{e)} Erklären Sie: Warum ist $\bar{x}$ ein Schätzer für $\mu = \E[X]$? Welche Rolle spielt hier das Gesetz der großen Zahlen?
+
+\textbf{f)} Ist die Exponentialverteilung ein gutes Modell für diese Daten? Begründen Sie anhand der Werte von $\bar{x}$ und $s$.
+\end{aufgabe}
+
+\begin{aufgabe}[Vom Histogramm zur Dichtefunktion]
+Die Körpergrößen von 200 erwachsenen Frauen wurden gemessen. Das normierte Histogramm (Fläche = 1) zeigt eine glockenförmige, symmetrische Verteilung mit Maximum bei 165 cm.
+
+Stichprobenstatistiken: $\bar{x} = 165{,}2$ cm, $s = 6{,}8$ cm
+
+\textbf{a)} Welche theoretische Wahrscheinlichkeitsverteilung erscheint als Modell geeignet?
+
+\textbf{b)} Schätzen Sie die Parameter dieser Verteilung aus den Stichprobendaten.
+
+\textbf{c)} In der deskriptiven Statistik haben wir gelernt: „Ca. 68\% der Werte liegen innerhalb von $\bar{x} \pm s$". In der Wahrscheinlichkeitstheorie gibt es eine analoge Aussage für die Normalverteilung. Formulieren Sie diese.
+
+\textbf{d)} Berechnen Sie mit Ihrem geschätzten Modell: Welcher Anteil der Frauen ist größer als 172 cm? (Verwenden Sie die Standardnormalverteilung.)
+
+\textbf{e)} Wie würden Sie empirisch überprüfen, ob die Normalverteilungsannahme gerechtfertigt ist? Nennen Sie zwei Methoden.
+
+\textbf{f)} Warum ist die Normalverteilung so wichtig in der Statistik, auch wenn die Rohdaten nicht normalverteilt sind? (Stichwort: Zentraler Grenzwertsatz)
+\end{aufgabe}
+
+\begin{aufgabe}[Bernoulli-Experiment und Qualitätskontrolle]
+Eine Produktionslinie produziert elektronische Bauteile. In einer Stichprobe von 200 Bauteilen sind 18 defekt.
+
+\textbf{a)} Definieren Sie eine geeignete Zufallsvariable $X$ für ein einzelnes Bauteil. Welche Wahrscheinlichkeitsverteilung folgt $X$?
+
+\textbf{b)} Schätzen Sie den Parameter $p$ (Ausschussrate) aus der Stichprobe.
+
+\textbf{c)} Berechnen Sie für Ihr Modell $\E[X]$ und $\Var(X)$.
+
+\textbf{d)} Bei der Inspektion werden nun 50 Bauteile geprüft. Sei $Y$ die Anzahl defekter Bauteile. Welche Verteilung hat $Y$? Geben Sie alle Parameter an.
+
+\textbf{e)} Berechnen Sie $\E[Y]$ und $\Var(Y)$.
+
+\textbf{f)} Wie hoch ist die Wahrscheinlichkeit, dass unter 50 Bauteilen höchstens 3 defekt sind?
+
+\textbf{g)} Erklären Sie die Beziehung zwischen Bernoulli- und Binomialverteilung. Warum ist die Binomialverteilung die Summe von Bernoulli-Experimenten?
+\end{aufgabe}
+
+\begin{aufgabe}[Z-Standardisierung: Theorie und Praxis]
+IQ-Werte sind in der Population normalverteilt mit $\mu = 100$ und $\sigma = 15$.
+
+\textbf{a)} Eine Person hat einen IQ von 121. Berechnen Sie den standardisierten Wert (z-Score). Was bedeutet er?
+
+\textbf{b)} In der deskriptiven Statistik haben wir die empirische Z-Standardisierung $z_i = \frac{x_i - \bar{x}}{s}$ kennengelernt. Worin besteht der Unterschied zur theoretischen Z-Standardisierung $Z = \frac{X - \mu}{\sigma}$?
+
+\textbf{c)} Berechnen Sie: Welcher Anteil der Population hat einen IQ über 121?
+
+\textbf{d)} Eine Stichprobe von $n = 25$ Personen wird gezogen mit Mittelwert $\bar{X}$. Wie ist $\bar{X}$ verteilt? Geben Sie Erwartungswert und Varianz an.
+
+\textbf{e)} In der Stichprobe wird $\bar{x} = 106$ gemessen. Berechnen Sie den standardisierten Wert $z = \frac{\bar{x} - \mu}{\sigma/\sqrt{n}}$. Was bedeutet dieser Wert?
+
+\textbf{f)} Warum steht im Nenner $\sigma/\sqrt{n}$ und nicht einfach $\sigma$? Erklären Sie anhand der Varianz von $\bar{X}$.
+
+\textbf{g)} Diese Standardisierung ist fundamental für Hypothesentests. Erklären Sie warum.
+\end{aufgabe}
+
+\begin{aufgabe}[t-Verteilung vs. Normalverteilung]
+Ein Forscher untersucht die Wirksamkeit eines neuen Medikaments. Bei $n = 12$ Patienten wird die Verbesserung der Symptome gemessen.
+
+Stichprobendaten: $\bar{x} = 8{,}5$, $s = 3{,}2$
+
+\textbf{a)} Warum kann der Forscher nicht einfach die Normalverteilung verwenden, obwohl die Symptomverbesserung normalverteilt ist?
+
+\textbf{b)} Der Forscher kennt $\bar{x}$ und $s$ aus der Stichprobe. Was kennt er nicht? Warum ist das ein Problem?
+
+\textbf{c)} Welche Verteilung muss verwendet werden? Wie viele Freiheitsgrade hat sie?
+
+\textbf{d)} Vergleichen Sie das 95\%-Quantil der t-Verteilung mit $df = 11$ mit dem entsprechenden Quantil der Standardnormalverteilung. Was fällt auf?
+
+\textbf{e)} Berechnen Sie die Teststatistik $t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}}$, wenn getestet wird, ob $\mu > 0$ (d.h. $\mu_0 = 0$).
+
+\textbf{f)} Für große Stichproben ($n \geq 30$) sind t- und Normalverteilung praktisch identisch. Warum ist das so?
+
+\textbf{g)} In der Praxis wird fast immer die t-Verteilung verwendet. Warum?
+\end{aufgabe}
+
+\begin{aufgabe}[Poisson-Verteilung und seltene Ereignisse]
+In einem Call-Center gehen durchschnittlich 4 Anrufe pro Minute ein. Die Anzahl der Anrufe in einer Minute folgt einer Poisson-Verteilung.
+
+\textbf{a)} Geben Sie die Wahrscheinlichkeitsverteilung $X \sim \text{Pois}(\lambda)$ an und bestimmen Sie $\lambda$.
+
+\textbf{b)} Berechnen Sie $\E[X]$ und $\Var(X)$. Was fällt auf?
+
+\textbf{c)} Berechnen Sie die Wahrscheinlichkeit, dass in einer zufällig gewählten Minute genau 3 Anrufe eingehen.
+
+\textbf{d)} Berechnen Sie die Wahrscheinlichkeit für höchstens 2 Anrufe in einer Minute.
+
+\textbf{e)} Nach 100 beobachteten Minuten wurden insgesamt 420 Anrufe gezählt. Schätzen Sie $\lambda$ aus dieser empirischen Beobachtung.
+
+\textbf{f)} Die Poisson-Verteilung beschreibt „seltene Ereignisse in festem Intervall". Nennen Sie drei weitere praktische Anwendungen.
+
+\textbf{g)} Für große $\lambda$ kann die Poisson-Verteilung durch die Normalverteilung approximiert werden. Welche Normalverteilung? Ab welchem $\lambda$ ist die Approximation gut?
+\end{aufgabe}
+
+\begin{aufgabe}[Binomialverteilung und Normalapproximation]
+Bei einer Umfrage unter 400 Personen sind 40\% für eine bestimmte politische Maßnahme.
+
+\textbf{a)} Sei $X$ die Anzahl der Befürworter unter den 400 Personen. Wie ist $X$ exakt verteilt?
+
+\textbf{b)} Berechnen Sie $\E[X]$ und $\Var(X)$.
+
+\textbf{c)} Prüfen Sie die Bedingungen für die Normalapproximation: $np \geq 10$ und $n(1-p) \geq 10$.
+
+\textbf{d)} Approximieren Sie $X$ durch eine Normalverteilung. Geben Sie die Parameter an.
+
+\textbf{e)} Berechnen Sie mit der Normalapproximation (mit Stetigkeitskorrektur): $P(X \leq 150)$.
+
+\textbf{f)} Warum ist die Stetigkeitskorrektur notwendig? Erklären Sie den Unterschied zwischen diskreten und stetigen Verteilungen.
+
+\textbf{g)} Der Satz von de Moivre-Laplace besagt, dass die standardisierte Binomialverteilung gegen die Standardnormalverteilung konvergiert. Formulieren Sie diesen Satz mathematisch.
+
+\textbf{h)} Dieser Satz ist ein Vorläufer des Zentralen Grenzwertsatzes. Warum ist er wichtig für die Statistik?
+\end{aufgabe}
+
+\begin{aufgabe}[Von der Verteilungsfunktion zur Wahrscheinlichkeit]
+Sei $X \sim N(50, 100)$ (also $\mu = 50$, $\sigma^2 = 100$, d.h. $\sigma = 10$).
+
+\textbf{a)} Was ist der Unterschied zwischen Dichtefunktion $f(x)$ und Verteilungsfunktion $F(x)$?
+
+\textbf{b)} Berechnen Sie $P(X \leq 60)$ durch Standardisierung.
+
+\textbf{c)} Berechnen Sie $P(45 \leq X \leq 65)$.
+
+\textbf{d)} Berechnen Sie $P(X > 70)$.
+
+\textbf{e)} In der deskriptiven Statistik haben wir die empirische Verteilungsfunktion $\hat{F}_n(x)$ kennengelernt. Welcher Zusammenhang besteht zur theoretischen Verteilungsfunktion $F(x)$?
+
+\textbf{f)} Der Satz von Glivenko-Cantelli besagt, dass $\hat{F}_n(x)$ gegen $F(x)$ konvergiert. Warum ist das wichtig für die Statistik?
+
+\textbf{g)} Nennen Sie einen statistischen Test, der auf dem Vergleich von $\hat{F}_n(x)$ und $F(x)$ basiert.
+\end{aufgabe}
+
+\begin{aufgabe}[Hypergeometrische vs. Binomialverteilung]
+Eine Urne enthält 100 Kugeln, davon 30 rot und 70 blau.
+
+\textbf{Szenario A (ohne Zurücklegen)}: Es werden 10 Kugeln gezogen ohne Zurücklegen.
+
+\textbf{Szenario B (mit Zurücklegen)}: Es werden 10 Kugeln gezogen mit Zurücklegen.
+
+\textbf{a)} Sei $X_A$ die Anzahl roter Kugeln in Szenario A. Wie ist $X_A$ verteilt? Geben Sie alle Parameter an.
+
+\textbf{b)} Berechnen Sie $\E[X_A]$ und $\Var(X_A)$.
+
+\textbf{c)} Sei $X_B$ die Anzahl roter Kugeln in Szenario B. Wie ist $X_B$ verteilt?
+
+\textbf{d)} Berechnen Sie $\E[X_B]$ und $\Var(X_B)$.
+
+\textbf{e)} Vergleichen Sie die Erwartungswerte. Was stellen Sie fest?
+
+\textbf{f)} Vergleichen Sie die Varianzen. Welche ist größer? Warum ergibt das intuitiv Sinn?
+
+\textbf{g)} Wann kann die Hypergeometrische Verteilung durch die Binomialverteilung approximiert werden? (Faustregel: $n/N < 0{,}05$)
+
+\textbf{h)} In der Praxis werden oft Stichproben ohne Zurücklegen gezogen (z.B. Qualitätskontrolle, Umfragen). Warum verwendet man trotzdem meist die Binomialverteilung?
+\end{aufgabe}
+
+\begin{aufgabe}[Das Gesetz der großen Zahlen]
+Ein fairer Würfel wird $n$-mal geworfen. Sei $\bar{X}_n$ der Durchschnitt der geworfenen Augenzahlen.
+
+\textbf{a)} Für einen einzelnen Wurf ist $X \sim$ diskrete Gleichverteilung auf $\{1, 2, 3, 4, 5, 6\}$. Berechnen Sie $\E[X]$ und $\Var(X)$.
+
+\textbf{b)} Was sagt das (schwache) Gesetz der großen Zahlen über $\bar{X}_n$ für $n \to \infty$ aus?
+
+\textbf{c)} Nach $n = 10$ Würfen ist $\bar{x}_{10} = 4{,}2$. Nach $n = 100$ Würfen ist $\bar{x}_{100} = 3{,}65$. Nach $n = 1000$ Würfen ist $\bar{x}_{1000} = 3{,}51$. Was beobachten Sie?
+
+\textbf{d)} Berechnen Sie $\E[\bar{X}_n]$ und $\Var(\bar{X}_n)$. Was passiert mit $\Var(\bar{X}_n)$ für $n \to \infty$?
+
+\textbf{e)} Das Gesetz der großen Zahlen rechtfertigt die Verwendung von relativen Häufigkeiten als Schätzer für Wahrscheinlichkeiten. Erklären Sie diesen Zusammenhang.
+
+\textbf{f)} Erklären Sie den Unterschied zwischen dem Gesetz der großen Zahlen (Konvergenz des Mittelwerts) und dem Zentralen Grenzwertsatz (Konvergenz der Verteilung).
+
+\textbf{g)} Warum ist das Gesetz der großen Zahlen fundamental für die gesamte statistische Inferenz?
+\end{aufgabe}
+
+\begin{aufgabe}[Zentraler Grenzwertsatz (konzeptionell)]
+Ein Zufallsgenerator erzeugt gleichverteilte Zufallszahlen auf $[0, 10]$, also $X_i \sim U(0, 10)$.
+
+\textbf{a)} Berechnen Sie $\E[X_i]$ und $\Var(X_i)$.
+
+\textbf{b)} Nun werden jeweils $n = 30$ solche Zufallszahlen gezogen und der Mittelwert $\bar{X}_{30}$ berechnet. Wie ist $\bar{X}_{30}$ (approximativ) verteilt?
+
+\textbf{c)} Berechnen Sie $\E[\bar{X}_{30}]$ und $\Var(\bar{X}_{30})$.
+
+\textbf{d)} Schätzen Sie: $P(\bar{X}_{30} > 6)$.
+
+\textbf{e)} Die Originalverteilung $U(0, 10)$ ist rechteckig (uniform), aber $\bar{X}_{30}$ ist (approximativ) normalverteilt. Warum ist das so?
+
+\textbf{f)} Was sagt der Zentrale Grenzwertsatz aus? Formulieren Sie ihn in Worten.
+
+\textbf{g)} Warum ist der Zentrale Grenzwertsatz so wichtig für die Statistik? Nennen Sie drei konkrete Anwendungen.
+
+\textbf{h)} Bei vielen statistischen Verfahren (z.B. t-Tests, Konfidenzintervalle) wird angenommen, dass $\bar{X}$ normalverteilt ist. Warum ist diese Annahme oft gerechtfertigt, selbst wenn die Originaldaten nicht normalverteilt sind?
+\end{aufgabe}
+
+\begin{aufgabe}[Von Parametern zu Schätzern]
+Eine Zufallsvariable $X$ folgt einer Normalverteilung $N(\mu, \sigma^2)$ mit unbekannten Parametern.
+
+\textbf{a)} Was ist der Unterschied zwischen einem Parameter und einem Schätzer?
+
+\textbf{b)} Eine Stichprobe $x_1, \ldots, x_n$ wird gezogen. Wie schätzen Sie $\mu$ und $\sigma^2$?
+
+\textbf{c)} Sind $\bar{X}$ und $S^2$ Zufallsvariablen oder feste Zahlen? Erklären Sie den Unterschied zwischen $\bar{X}$ (als Zufallsvariable) und $\bar{x}$ (als realisierter Wert).
+
+\textbf{d)} Was bedeutet es, dass $\bar{X}$ ein erwartungstreuer Schätzer für $\mu$ ist? Formulieren Sie es mathematisch.
+
+\textbf{e)} Warum verwenden wir bei der Stichprobenvarianz $s^2 = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2$ den Faktor $\frac{1}{n-1}$ statt $\frac{1}{n}$?
+
+\textbf{f)} Bei der Exponentialverteilung ist der ML-Schätzer $\hat{\lambda} = \frac{1}{\bar{x}}$, nicht $\frac{1}{s}$. Was bedeutet das?
+
+\textbf{g)} Erklären Sie: Die Wahrscheinlichkeitstheorie definiert das Modell (z.B. $N(\mu, \sigma^2)$), die Statistik schätzt die Parameter aus Daten. Dies ist das Fundament der statistischen Inferenz.
+\end{aufgabe}
+
+\begin{aufgabe}[Vom Konfidenzintervall zur Wahrscheinlichkeitsaussage]
+Eine Stichprobe von $n = 25$ Messungen ergibt $\bar{x} = 50{,}2$ und $s = 8{,}4$. Es wird angenommen, dass die Daten normalverteilt sind.
+
+\textbf{a)} Der wahre Parameter $\mu$ ist unbekannt. Warum können wir nicht einfach sagen: „$\mu = 50{,}2$"?
+
+\textbf{b)} Stattdessen konstruieren wir ein 95\%-Konfidenzintervall. Welche Verteilung müssen wir verwenden? Warum?
+
+\textbf{c)} Das 95\%-Konfidenzintervall für $\mu$ bei unbekanntem $\sigma$ ist:
+\[
+\bar{x} \pm t_{n-1, 0{,}025} \cdot \frac{s}{\sqrt{n}}
+\]
+Bestimmen Sie $t_{24, 0{,}025} \approx 2{,}064$ und berechnen Sie das Intervall.
+
+\textbf{d)} Interpretieren Sie das Konfidenzintervall. Was bedeutet „95\% Konfidenz"?
+
+\textbf{e)} Das Konfidenzintervall basiert auf der Verteilung des Schätzers $\bar{X}$. Welche Verteilung hat $T = \frac{\bar{X} - \mu}{S/\sqrt{n}}$?
+
+\textbf{f)} Schreiben Sie die Wahrscheinlichkeitsaussage, die dem Konfidenzintervall zugrunde liegt:
+\[
+P\left( -t_{n-1, 0{,}025} \leq \frac{\bar{X} - \mu}{S/\sqrt{n}} \leq t_{n-1, 0{,}025} \right) = 0{,}95
+\]
+Formen Sie diese Ungleichung nach $\mu$ um.
+
+\textbf{g)} Erklären Sie: Das Konfidenzintervall verbindet Wahrscheinlichkeitstheorie (Verteilung von $\bar{X}$) mit statistischer Inferenz (Schätzung von $\mu$). Dies zeigt, wie die WT das Fundament der Statistik ist.
+\end{aufgabe}
+
+\begin{aufgabe}[Hypothesentest und Wahrscheinlichkeit]
+Ein Hersteller behauptet, dass seine Batterien eine mittlere Lebensdauer von $\mu = 500$ Stunden haben. Eine Stichprobe von $n = 36$ Batterien ergibt $\bar{x} = 485$ Stunden und $s = 40$ Stunden.
+
+\textbf{a)} Formulieren Sie die Nullhypothese $H_0$ und die Alternativhypothese $H_1$ (zweiseitiger Test).
+
+\textbf{b)} Berechnen Sie die Teststatistik $t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}}$.
+
+\textbf{c)} Unter der Annahme, dass $H_0$ wahr ist: Wie ist die Teststatistik $T$ verteilt?
+
+\textbf{d)} Bestimmen Sie den kritischen Wert für ein Signifikanzniveau von $\alpha = 0{,}05$ (zweiseitig). Vergleichen Sie mit der Teststatistik.
+
+\textbf{e)} Was ist Ihre Entscheidung? Verwerfen Sie $H_0$?
+
+\textbf{f)} Der p-Wert ist die Wahrscheinlichkeit, unter $H_0$ einen mindestens so extremen Wert wie den beobachteten zu erhalten. Schätzen Sie den p-Wert.
+
+\textbf{g)} Ein Hypothesentest ist eine Entscheidungsregel basierend auf Wahrscheinlichkeiten. Erklären Sie, wie die Wahrscheinlichkeitsverteilung der Teststatistik (hier: t-Verteilung) es uns ermöglicht, eine Aussage über die Hypothese zu treffen.
+
+\textbf{h)} Was würde passieren, wenn wir keine Wahrscheinlichkeitstheorie hätten? Könnten wir dann überhaupt fundierte statistische Schlüsse ziehen?
+\end{aufgabe}
+
+\newpage
+\section*{Musterlösungen}
+
+\subsection*{Lösung zu Aufgabe 1: Von empirischen Häufigkeiten zu Wahrscheinlichkeiten}
+
+\textbf{a)} Relative Häufigkeiten:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Augenzahl} & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+\textbf{Relative Häufigkeit} & $\frac{95}{600} = 0{,}158$ & $\frac{102}{600} = 0{,}170$ & $\frac{98}{600} = 0{,}163$ & $\frac{101}{600} = 0{,}168$ & $\frac{105}{600} = 0{,}175$ & $\frac{99}{600} = 0{,}165$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{b)} Theoretische Wahrscheinlichkeitsverteilung eines fairen Würfels:
+
+Bei einem fairen Würfel hat jede Augenzahl die gleiche Wahrscheinlichkeit:
+\[
+P(X = k) = \frac{1}{6} \approx 0{,}167 \quad \text{für } k \in \{1, 2, 3, 4, 5, 6\}
+\]
+
+\textbf{c)} Vergleich:
+
+Die empirischen relativen Häufigkeiten (zwischen 0,158 und 0,175) liegen alle sehr nahe an der theoretischen Wahrscheinlichkeit von $\frac{1}{6} \approx 0{,}167$. Die geringen Abweichungen sind auf zufällige Schwankungen zurückzuführen.
+
+\textbf{d)} Gesetz der großen Zahlen:
+
+„Für eine große Anzahl von Wiederholungen eines Zufallsexperiments nähert sich die relative Häufigkeit eines Ereignisses seiner theoretischen Wahrscheinlichkeit an."
+
+Mathematisch: $\frac{n_i}{n} \to P(A)$ für $n \to \infty$
+
+\textbf{e)} Bedeutung für statistische Inferenz:
+
+Diese Verbindung ist fundamental, weil sie es uns ermöglicht:
+\begin{itemize}
+\item Wahrscheinlichkeiten aus beobachteten Daten zu schätzen
+\item Von Stichprobenbeobachtungen auf theoretische Modelle zu schließen
+\item Die Güte unserer Wahrscheinlichkeitsmodelle empirisch zu überprüfen
+\end{itemize}
+
+Ohne diese Verbindung gäbe es keine Brücke zwischen Theorie und Praxis!
+
+\subsection*{Lösung zu Aufgabe 2: Vom arithmetischen Mittel zum Erwartungswert}
+
+\textbf{a)} Arithmetisches Mittel:
+\[
+\bar{x} = \frac{1050 + 980 + 1120 + 1010 + 1080 + 950 + 1040 + 1070}{8} = \frac{8300}{8} = 1037{,}5 \text{ Stunden}
+\]
+
+\textbf{b)} Stichprobenvarianz:
+\begin{align*}
+s^2 &= \frac{1}{n-1} \sum_{i=1}^n (x_i - \bar{x})^2\\
+&= \frac{1}{7}\left[(1050-1037{,}5)^2 + (980-1037{,}5)^2 + \cdots + (1070-1037{,}5)^2\right]\\
+&= \frac{1}{7}\left[156{,}25 + 3306{,}25 + 6806{,}25 + 756{,}25 + 1806{,}25 + 7656{,}25 + 6{,}25 + 1056{,}25\right]\\
+&= \frac{21550}{7} = 3078{,}57 \text{ Stunden}^2
+\end{align*}
+
+Also $s = \sqrt{3078{,}57} \approx 55{,}5$ Stunden.
+
+\textbf{c)} ML-Schätzer für $\lambda$:
+\[
+\hat{\lambda} = \frac{1}{\bar{x}} = \frac{1}{1037{,}5} \approx 0{,}000964 \text{ pro Stunde} = \frac{1}{1037{,}5 \text{ h}}
+\]
+
+\textbf{d)} Geschätzter Erwartungswert und Varianz:
+\[
+\hat{\mu} = \E[X] = \frac{1}{\hat{\lambda}} = 1037{,}5 \text{ Stunden}
+\]
+\[
+\widehat{\Var(X)} = \frac{1}{\hat{\lambda}^2} = (1037{,}5)^2 \approx 1{,}076{,}406 \text{ Stunden}^2
+\]
+
+\textbf{e)} Warum ist $\bar{x}$ ein Schätzer für $\mu$?
+
+Das Gesetz der großen Zahlen besagt: Für unabhängige, identisch verteilte Zufallsvariablen $X_1, \ldots, X_n$ mit $\E[X_i] = \mu$ gilt:
+\[
+\bar{X}_n = \frac{1}{n}\sum_{i=1}^n X_i \xrightarrow{n \to \infty} \mu
+\]
+
+Das Stichprobenmittel $\bar{x}$ ist eine Realisierung der Zufallsvariable $\bar{X}$, die im Mittel gegen den wahren Erwartungswert $\mu$ konvergiert.
+
+\textbf{f)} Ist die Exponentialverteilung ein gutes Modell?
+
+Bei der Exponentialverteilung gilt: $\E[X] = \Var(X) = \frac{1}{\lambda}$.
+
+In unseren Daten: $\bar{x} = 1037{,}5$ aber $s^2 = 3078{,}57$.
+
+Die Varianz ist etwa 3-mal so groß wie der Mittelwert, was nicht zur Exponentialverteilung passt (dort sollten beide etwa gleich sein). Die Exponentialverteilung ist vermutlich kein gutes Modell für diese Daten.
+
+\subsection*{Lösung zu Aufgabe 3: Vom Histogramm zur Dichtefunktion}
+
+\textbf{a)} Geeignetes Modell:
+
+Die Normalverteilung $X \sim N(\mu, \sigma^2)$ ist geeignet, da:
+\begin{itemize}
+\item Das Histogramm glockenförmig ist
+\item Die Verteilung symmetrisch ist
+\item Körpergrößen typischerweise normalverteilt sind
+\end{itemize}
+
+\textbf{b)} Parameterschätzung:
+\[
+\hat{\mu} = \bar{x} = 165{,}2 \text{ cm}
+\]
+\[
+\hat{\sigma} = s = 6{,}8 \text{ cm}
+\]
+
+Modell: $X \sim N(165{,}2, (6{,}8)^2)$
+
+\textbf{c)} Analoge Aussage für Normalverteilung:
+
+„Bei einer Normalverteilung liegen ca. 68\% der Werte innerhalb von $\mu \pm \sigma$, 95\% innerhalb von $\mu \pm 2\sigma$ und 99,7\% innerhalb von $\mu \pm 3\sigma$."
+
+Dies ist die 68-95-99,7-Regel (Sigma-Regel).
+
+\textbf{d)} Anteil größer als 172 cm:
+
+Standardisierung:
+\[
+Z = \frac{172 - 165{,}2}{6{,}8} = \frac{6{,}8}{6{,}8} = 1
+\]
+\[
+P(X > 172) = P(Z > 1) = 1 - \Phi(1) = 1 - 0{,}841 = 0{,}159
+\]
+
+Etwa 15,9\% der Frauen sind größer als 172 cm.
+
+\textbf{e)} Empirische Überprüfung der Normalverteilungsannahme:
+
+\begin{itemize}
+\item \textbf{Q-Q-Plot (Quantil-Quantil-Plot)}: Vergleicht empirische Quantile mit theoretischen Normalverteilungsquantilen. Bei Normalverteilung liegen die Punkte auf einer Geraden.
+\item \textbf{Kolmogorov-Smirnov-Test}: Vergleicht die empirische Verteilungsfunktion $\hat{F}_n(x)$ mit der theoretischen Verteilungsfunktion $F(x)$ der Normalverteilung.
+\item \textbf{Histogramm}: Visueller Vergleich mit überlagerten Normalverteilungskurve.
+\item \textbf{Schiefe und Wölbung}: Bei Normalverteilung sollte Schiefe $\approx 0$ und Exzess $\approx 0$ sein.
+\end{itemize}
+
+\textbf{f)} Bedeutung der Normalverteilung (Zentraler Grenzwertsatz):
+
+Selbst wenn die Originaldaten nicht normalverteilt sind, ist die Verteilung des Stichprobenmittels $\bar{X}$ für große $n$ approximativ normalverteilt:
+\[
+\bar{X} \approx N\left(\mu, \frac{\sigma^2}{n}\right)
+\]
+
+Dies ermöglicht:
+\begin{itemize}
+\item Hypothesentests auch bei nicht-normalverteilten Daten
+\item Konstruktion von Konfidenzintervallen
+\item Anwendung vieler statistischer Verfahren
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 4: Bernoulli-Experiment und Qualitätskontrolle}
+
+\textbf{a)} Zufallsvariable und Verteilung:
+\[
+X = \begin{cases}
+1 & \text{falls Bauteil defekt}\\
+0 & \text{falls Bauteil in Ordnung}
+\end{cases}
+\]
+
+$X$ folgt einer Bernoulli-Verteilung: $X \sim \text{Ber}(p)$
+
+\textbf{b)} Schätzung von $p$:
+\[
+\hat{p} = \frac{\text{Anzahl defekter Bauteile}}{n} = \frac{18}{200} = 0{,}09 = 9\%
+\]
+
+\textbf{c)} Erwartungswert und Varianz:
+\[
+\E[X] = p = 0{,}09
+\]
+\[
+\Var(X) = p(1-p) = 0{,}09 \cdot 0{,}91 = 0{,}0819
+\]
+
+\textbf{d)} Verteilung von $Y$:
+
+$Y$ ist die Summe von 50 unabhängigen Bernoulli-Experimenten:
+\[
+Y = X_1 + X_2 + \cdots + X_{50}
+\]
+
+$Y$ folgt einer Binomialverteilung: $Y \sim B(n, p) = B(50, 0{,}09)$
+
+\textbf{e)} Erwartungswert und Varianz von $Y$:
+\[
+\E[Y] = np = 50 \cdot 0{,}09 = 4{,}5
+\]
+\[
+\Var(Y) = np(1-p) = 50 \cdot 0{,}09 \cdot 0{,}91 = 4{,}095
+\]
+
+\textbf{f)} Wahrscheinlichkeit für höchstens 3 Defekte:
+\[
+P(Y \leq 3) = \sum_{k=0}^{3} \binom{50}{k} (0{,}09)^k (0{,}91)^{50-k}
+\]
+\begin{align*}
+P(Y = 0) &= (0{,}91)^{50} = 0{,}0071\\
+P(Y = 1) &= 50 \cdot 0{,}09 \cdot (0{,}91)^{49} = 0{,}0349\\
+P(Y = 2) &= \binom{50}{2} (0{,}09)^2 (0{,}91)^{48} = 0{,}0801\\
+P(Y = 3) &= \binom{50}{3} (0{,}09)^3 (0{,}91)^{47} = 0{,}1213
+\end{align*}
+\[
+P(Y \leq 3) = 0{,}0071 + 0{,}0349 + 0{,}0801 + 0{,}1213 = 0{,}2434
+\]
+
+Etwa 24,3\% Wahrscheinlichkeit.
+
+\textbf{g)} Beziehung Bernoulli-Binomial:
+
+Die Binomialverteilung ist die Summe von $n$ unabhängigen, identisch verteilten Bernoulli-Experimenten:
+\[
+Y = X_1 + X_2 + \cdots + X_n \quad \text{mit } X_i \sim \text{Ber}(p)
+\]
+
+Dann gilt: $Y \sim B(n, p)$
+
+\textbf{Erwartungswert}: $\E[Y] = \E[X_1 + \cdots + X_n] = n \cdot \E[X_i] = n \cdot p$
+
+\textbf{Varianz}: $\Var(Y) = \Var(X_1 + \cdots + X_n) = n \cdot \Var(X_i) = n \cdot p(1-p)$ (bei Unabhängigkeit)
+
+Dies zeigt die fundamentale Verbindung zwischen beiden Verteilungen.
+
+\subsection*{Lösung zu Aufgabe 5: Z-Standardisierung: Theorie und Praxis}
+
+\textbf{a)} Z-Score berechnen:
+\[
+z = \frac{x - \mu}{\sigma} = \frac{121 - 100}{15} = \frac{21}{15} = 1{,}4
+\]
+
+\textbf{Bedeutung}: Der IQ liegt 1,4 Standardabweichungen über dem Populationsmittelwert.
+
+\textbf{b)} Unterschied empirische vs. theoretische Standardisierung:
+
+\begin{itemize}
+\item \textbf{Theoretisch}: $Z = \frac{X - \mu}{\sigma}$ verwendet die wahren Populationsparameter $\mu$ und $\sigma$
+\item \textbf{Empirisch}: $z_i = \frac{x_i - \bar{x}}{s}$ verwendet Stichprobenschätzer $\bar{x}$ und $s$
+\end{itemize}
+
+In der Praxis sind $\mu$ und $\sigma$ meist unbekannt, daher verwendet man die empirische Version.
+
+\textbf{c)} Anteil mit IQ > 121:
+\[
+P(X > 121) = P(Z > 1{,}4) = 1 - \Phi(1{,}4) = 1 - 0{,}919 = 0{,}081
+\]
+
+Etwa 8,1\% der Population hat einen IQ über 121.
+
+\textbf{d)} Verteilung von $\bar{X}$:
+
+Für $n = 25$ gilt:
+\[
+\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right) = N\left(100, \frac{15^2}{25}\right) = N(100, 9)
+\]
+
+\textbf{Erwartungswert}: $\E[\bar{X}] = \mu = 100$
+
+\textbf{Varianz}: $\Var(\bar{X}) = \frac{\sigma^2}{n} = \frac{225}{25} = 9$
+
+\textbf{Standardabweichung}: $\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}} = \frac{15}{5} = 3$
+
+\textbf{e)} Standardisierter Wert für Stichprobenmittel:
+\[
+z = \frac{\bar{x} - \mu}{\sigma/\sqrt{n}} = \frac{106 - 100}{15/\sqrt{25}} = \frac{6}{3} = 2
+\]
+
+\textbf{Bedeutung}: Das Stichprobenmittel liegt 2 Standardabweichungen (des Stichprobenmittels!) über dem erwarteten Wert. Dies ist relativ ungewöhnlich ($P(Z > 2) \approx 0{,}025 = 2{,}5\%$).
+
+\textbf{f)} Warum $\sigma/\sqrt{n}$ im Nenner?
+
+Die Varianz des Stichprobenmittels ist:
+\[
+\Var(\bar{X}) = \Var\left(\frac{1}{n}\sum_{i=1}^n X_i\right) = \frac{1}{n^2} \sum_{i=1}^n \Var(X_i) = \frac{1}{n^2} \cdot n \sigma^2 = \frac{\sigma^2}{n}
+\]
+
+Daher ist die Standardabweichung:
+\[
+\sigma_{\bar{X}} = \sqrt{\Var(\bar{X})} = \sqrt{\frac{\sigma^2}{n}} = \frac{\sigma}{\sqrt{n}}
+\]
+
+Das $\sqrt{n}$ im Nenner reflektiert, dass der Mittelwert mit wachsendem $n$ stabiler wird.
+
+\textbf{g)} Bedeutung für Hypothesentests:
+
+Die Standardisierung ermöglicht:
+\begin{itemize}
+\item Transformation auf Standardnormalverteilung $N(0,1)$
+\item Verwendung von Wahrscheinlichkeitstabellen
+\item Berechnung von p-Werten
+\item Vergleich mit kritischen Werten
+\item Entscheidung über Hypothesen basierend auf Wahrscheinlichkeiten
+\end{itemize}
+
+Ohne diese Standardisierung könnten wir keine quantitativen Aussagen über die Signifikanz unserer Beobachtungen treffen!
+
+\subsection*{Lösung zu Aufgabe 6: t-Verteilung vs. Normalverteilung}
+
+\textbf{a)} Warum nicht Normalverteilung?
+
+Obwohl die Symptomverbesserung normalverteilt sein mag, ist die Populationsstandardabweichung $\sigma$ unbekannt. Wir kennen nur die Stichprobenstandardabweichung $s = 3{,}2$.
+
+\textbf{b)} Was ist unbekannt?
+
+Der Forscher kennt:
+\begin{itemize}
+\item Stichprobenmittel: $\bar{x} = 8{,}5$
+\item Stichprobenstandardabweichung: $s = 3{,}2$
+\end{itemize}
+
+Er kennt NICHT:
+\begin{itemize}
+\item Populationsmittel: $\mu$ (das wollen wir schätzen/testen)
+\item Populationsstandardabweichung: $\sigma$
+\end{itemize}
+
+\textbf{Problem}: $s$ ist eine Zufallsvariable (variiert von Stichprobe zu Stichprobe). Würden wir $s$ als $\sigma$ behandeln, würden wir die zusätzliche Unsicherheit ignorieren.
+
+\textbf{c)} Zu verwendende Verteilung:
+
+t-Verteilung mit $df = n - 1 = 12 - 1 = 11$ Freiheitsgraden.
+
+\textbf{d)} Vergleich der Quantile:
+
+\begin{itemize}
+\item t-Verteilung ($df = 11$): $t_{11, 0{,}025} = 2{,}201$ (zweiseitig, 95\%)
+\item Standardnormalverteilung: $z_{0{,}025} = 1{,}960$
+\end{itemize}
+
+Die t-Verteilung hat schwerere Ränder (größere Quantile), was breitere Konfidenzintervalle bedeutet. Dies reflektiert die zusätzliche Unsicherheit durch die Schätzung von $\sigma$.
+
+\textbf{e)} Teststatistik berechnen:
+\[
+t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}} = \frac{8{,}5 - 0}{3{,}2/\sqrt{12}} = \frac{8{,}5}{3{,}2/3{,}464} = \frac{8{,}5}{0{,}924} = 9{,}20
+\]
+
+\textbf{f)} Konvergenz für große $n$:
+
+Mit steigenden Freiheitsgraden gilt: $t_\nu \xrightarrow{\nu \to \infty} N(0,1)$
+
+Grund: Für große $n$ wird $s$ ein sehr guter Schätzer für $\sigma$ (geringe Schwankung), daher verschwindet die zusätzliche Unsicherheit.
+
+\textbf{g)} Warum fast immer t-Verteilung?
+
+In der Praxis ist $\sigma$ fast nie bekannt! Typische Situationen:
+\begin{itemize}
+\item Neue Medikamentenstudien
+\item Qualitätskontrolle neuer Produkte
+\item Umfragen
+\item Experimente
+\end{itemize}
+
+Nur in seltenen Fällen (standardisierte Tests, historische Daten, Simulationen) ist $\sigma$ bekannt. Daher ist die t-Verteilung der Standard in der angewandten Statistik!
+
+\subsection*{Lösung zu Aufgabe 7: Poisson-Verteilung und seltene Ereignisse}
+
+\textbf{a)} Wahrscheinlichkeitsverteilung:
+
+$X \sim \text{Pois}(\lambda)$ mit $\lambda = 4$ Anrufe pro Minute
+
+Wahrscheinlichkeitsfunktion:
+\[
+P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!} = \frac{4^k e^{-4}}{k!}
+\]
+
+\textbf{b)} Erwartungswert und Varianz:
+\[
+\E[X] = \lambda = 4
+\]
+\[
+\Var(X) = \lambda = 4
+\]
+
+\textbf{Besonderheit}: Bei der Poisson-Verteilung sind Erwartungswert und Varianz identisch!
+
+\textbf{c)} Wahrscheinlichkeit für genau 3 Anrufe:
+\[
+P(X = 3) = \frac{4^3 e^{-4}}{3!} = \frac{64 \cdot e^{-4}}{6} = \frac{64 \cdot 0{,}0183}{6} = 0{,}195
+\]
+
+Etwa 19,5\% Wahrscheinlichkeit.
+
+\textbf{d)} Wahrscheinlichkeit für höchstens 2 Anrufe:
+\begin{align*}
+P(X \leq 2) &= P(X = 0) + P(X = 1) + P(X = 2)\\
+&= e^{-4} + 4e^{-4} + \frac{16e^{-4}}{2}\\
+&= e^{-4}(1 + 4 + 8)\\
+&= 13 \cdot 0{,}0183 = 0{,}238
+\end{align*}
+
+Etwa 23,8\% Wahrscheinlichkeit.
+
+\textbf{e)} Schätzung von $\lambda$:
+\[
+\hat{\lambda} = \frac{\text{Gesamtzahl Anrufe}}{\text{Anzahl Minuten}} = \frac{420}{100} = 4{,}2 \text{ Anrufe pro Minute}
+\]
+
+Der geschätzte Wert liegt nahe am angenommenen $\lambda = 4$.
+
+\textbf{f)} Weitere Anwendungen der Poisson-Verteilung:
+
+\begin{itemize}
+\item Anzahl Verkehrsunfälle pro Tag auf einer Strecke
+\item Anzahl radioaktiver Zerfälle pro Sekunde
+\item Anzahl Druckfehler pro Seite in einem Buch
+\item Anzahl Website-Besucher pro Stunde
+\item Anzahl Maschinenfehler pro Schicht
+\item Anzahl Erdbeben pro Jahr in einer Region
+\end{itemize}
+
+\textbf{g)} Normalapproximation der Poisson-Verteilung:
+
+Für große $\lambda$ gilt:
+\[
+X \sim \text{Pois}(\lambda) \approx N(\lambda, \lambda)
+\]
+
+\textbf{Faustregel}: Die Approximation ist gut für $\lambda \geq 10$.
+
+Für unser Beispiel mit $\lambda = 4$ ist die Approximation noch nicht ideal.
+
+\subsection*{Lösung zu Aufgabe 8: Binomialverteilung und Normalapproximation}
+
+\textbf{a)} Exakte Verteilung:
+
+$X \sim B(n, p) = B(400, 0{,}4)$
+
+\textbf{b)} Erwartungswert und Varianz:
+\[
+\E[X] = np = 400 \cdot 0{,}4 = 160
+\]
+\[
+\Var(X) = np(1-p) = 400 \cdot 0{,}4 \cdot 0{,}6 = 96
+\]
+
+Standardabweichung: $\sigma_X = \sqrt{96} \approx 9{,}8$
+
+\textbf{c)} Bedingungen prüfen:
+\[
+np = 160 \geq 10 \quad \checkmark
+\]
+\[
+n(1-p) = 240 \geq 10 \quad \checkmark
+\]
+
+Beide Bedingungen sind erfüllt, die Normalapproximation ist anwendbar.
+
+\textbf{d)} Normalapproximation:
+\[
+X \approx N(\mu, \sigma^2) = N(160, 96)
+\]
+
+\textbf{e)} Berechnung mit Stetigkeitskorrektur:
+
+Wir approximieren $P(X \leq 150)$ durch:
+\[
+P(X \leq 150) \approx P(Y \leq 150{,}5)
+\]
+
+wobei $Y \sim N(160, 96)$.
+
+Standardisierung:
+\[
+Z = \frac{150{,}5 - 160}{\sqrt{96}} = \frac{-9{,}5}{9{,}8} = -0{,}97
+\]
+\[
+P(Y \leq 150{,}5) = \Phi(-0{,}97) = 0{,}166
+\]
+
+Etwa 16,6\% Wahrscheinlichkeit.
+
+\textbf{f)} Warum Stetigkeitskorrektur?
+
+\begin{itemize}
+\item Die Binomialverteilung ist diskret: $X \in \{0, 1, 2, \ldots, 400\}$
+\item Die Normalverteilung ist stetig: $Y$ kann jeden reellen Wert annehmen
+\item Bei der diskreten Verteilung entspricht „$X = 150$" einem „Balken" von 149,5 bis 150,5
+\item Bei der stetigen Verteilung ist $P(Y = 150) = 0$
+\item Die Korrektur $\pm 0{,}5$ berücksichtigt, dass der diskrete Wert ein Intervall repräsentiert
+\end{itemize}
+
+\textbf{g)} Satz von de Moivre-Laplace:
+
+Sei $X \sim B(n, p)$. Dann gilt für $n \to \infty$:
+\[
+\frac{X - np}{\sqrt{np(1-p)}} \xrightarrow{d} N(0, 1)
+\]
+
+Äquivalent: $X \approx N(np, np(1-p))$ für große $n$.
+
+\textbf{h)} Bedeutung für die Statistik:
+
+Der Satz von de Moivre-Laplace ist ein Spezialfall des Zentralen Grenzwertsatzes. Er zeigt:
+\begin{itemize}
+\item Diskrete Verteilungen können durch stetige approximiert werden
+\item Summen von Bernoulli-Variablen sind asymptotisch normalverteilt
+\item Die Normalverteilung ist universell als Grenzverteilung
+\item Er ermöglicht einfachere Berechnungen bei großen $n$
+\item Er ist historisch einer der ersten Konvergenzsätze
+\end{itemize}
+
+Dies ist fundamental für die gesamte Inferenzstatistik!
+
+\subsection*{Lösung zu Aufgabe 9: Von der Verteilungsfunktion zur Wahrscheinlichkeit}
+
+\textbf{a)} Unterschied Dichte- und Verteilungsfunktion:
+
+\begin{itemize}
+\item \textbf{Dichtefunktion} $f(x)$: Beschreibt die „Wahrscheinlichkeitsdichte" an jedem Punkt. Die Fläche unter der Kurve über einem Intervall gibt die Wahrscheinlichkeit an.
+\[
+P(a \leq X \leq b) = \int_a^b f(x) \, dx
+\]
+
+\item \textbf{Verteilungsfunktion} $F(x) = P(X \leq x)$: Gibt direkt die kumulierte Wahrscheinlichkeit bis zum Wert $x$ an.
+\[
+F(x) = \int_{-\infty}^x f(t) \, dt
+\]
+\end{itemize}
+
+\textbf{b)} Berechnung von $P(X \leq 60)$:
+
+Standardisierung:
+\[
+Z = \frac{60 - 50}{10} = 1
+\]
+\[
+P(X \leq 60) = P(Z \leq 1) = \Phi(1) = 0{,}841
+\]
+
+\textbf{c)} Berechnung von $P(45 \leq X \leq 65)$:
+
+Standardisierung:
+\[
+Z_1 = \frac{45 - 50}{10} = -0{,}5, \quad Z_2 = \frac{65 - 50}{10} = 1{,}5
+\]
+\[
+P(45 \leq X \leq 65) = \Phi(1{,}5) - \Phi(-0{,}5) = 0{,}933 - 0{,}309 = 0{,}624
+\]
+
+\textbf{d)} Berechnung von $P(X > 70)$:
+
+Standardisierung:
+\[
+Z = \frac{70 - 50}{10} = 2
+\]
+\[
+P(X > 70) = 1 - P(X \leq 70) = 1 - \Phi(2) = 1 - 0{,}977 = 0{,}023
+\]
+
+\textbf{e)} Zusammenhang empirische und theoretische Verteilungsfunktion:
+
+Die empirische Verteilungsfunktion ist:
+\[
+\hat{F}_n(x) = \frac{1}{n} \sum_{i=1}^n \mathbb{1}_{x_i \leq x}
+\]
+
+Sie schätzt die theoretische Verteilungsfunktion $F(x)$ aus Daten.
+
+\textbf{f)} Satz von Glivenko-Cantelli:
+
+Für $n \to \infty$ konvergiert $\hat{F}_n(x)$ gleichmäßig gegen $F(x)$:
+\[
+\sup_x |\hat{F}_n(x) - F(x)| \xrightarrow{n \to \infty} 0
+\]
+
+\textbf{Bedeutung}: Die empirische Verteilungsfunktion ist ein konsistenter Schätzer für die theoretische Verteilungsfunktion. Dies rechtfertigt:
+\begin{itemize}
+\item Die Verwendung von Stichprobendaten zur Schätzung von Verteilungen
+\item Grafische Anpassungstests (Q-Q-Plots)
+\item Nichtparametrische Methoden
+\end{itemize}
+
+\textbf{g)} Statistischer Test:
+
+Der \textbf{Kolmogorov-Smirnov-Test} basiert auf der Teststatistik:
+\[
+D_n = \sup_x |\hat{F}_n(x) - F_0(x)|
+\]
+
+Er testet, ob die Daten aus einer hypothetischen Verteilung $F_0$ stammen.
+
+\subsection*{Lösung zu Aufgabe 10: Hypergeometrische vs. Binomialverteilung}
+
+\textbf{a)} Verteilung $X_A$ (ohne Zurücklegen):
+
+$X_A \sim \text{Hyp}(N, K, n)$ mit:
+\begin{itemize}
+\item $N = 100$ (Gesamtzahl Kugeln)
+\item $K = 30$ (Anzahl roter Kugeln)
+\item $n = 10$ (gezogene Kugeln)
+\end{itemize}
+
+\textbf{b)} Erwartungswert und Varianz von $X_A$:
+\[
+\E[X_A] = n \cdot \frac{K}{N} = 10 \cdot \frac{30}{100} = 3
+\]
+\[
+\Var(X_A) = n \cdot \frac{K}{N} \cdot \frac{N-K}{N} \cdot \frac{N-n}{N-1} = 10 \cdot 0{,}3 \cdot 0{,}7 \cdot \frac{90}{99} = 2{,}1 \cdot 0{,}909 = 1{,}909
+\]
+
+\textbf{c)} Verteilung $X_B$ (mit Zurücklegen):
+
+$X_B \sim B(n, p)$ mit:
+\begin{itemize}
+\item $n = 10$ (Anzahl Ziehungen)
+\item $p = \frac{30}{100} = 0{,}3$ (Wahrscheinlichkeit rot)
+\end{itemize}
+
+\textbf{d)} Erwartungswert und Varianz von $X_B$:
+\[
+\E[X_B] = np = 10 \cdot 0{,}3 = 3
+\]
+\[
+\Var(X_B) = np(1-p) = 10 \cdot 0{,}3 \cdot 0{,}7 = 2{,}1
+\]
+
+\textbf{e)} Vergleich der Erwartungswerte:
+\[
+\E[X_A] = \E[X_B] = 3
+\]
+
+Die Erwartungswerte sind identisch! Die erwartete Anzahl roter Kugeln hängt nicht davon ab, ob mit oder ohne Zurücklegen gezogen wird.
+
+\textbf{f)} Vergleich der Varianzen:
+\[
+\Var(X_A) = 1{,}909 < \Var(X_B) = 2{,}1
+\]
+
+Die Varianz ohne Zurücklegen ist kleiner!
+
+\textbf{Intuition}: Beim Ziehen ohne Zurücklegen ändert sich die Zusammensetzung der Urne. Dies führt zu einer Abhängigkeit zwischen den Ziehungen, die die Variabilität reduziert. Der Korrekturfaktor $\frac{N-n}{N-1} = \frac{90}{99} \approx 0{,}909$ (< 1) reduziert die Varianz.
+
+\textbf{g)} Approximation Hypergeometrisch $\approx$ Binomial:
+
+Wenn $n/N < 0{,}05$ (Stichprobe ist klein im Vergleich zur Grundgesamtheit), dann:
+\[
+\text{Hyp}(N, K, n) \approx B\left(n, \frac{K}{N}\right)
+\]
+
+In unserem Fall: $n/N = 10/100 = 0{,}1 > 0{,}05$, daher ist die Approximation nicht ideal.
+
+\textbf{h)} Verwendung in der Praxis:
+
+Obwohl Stichproben meist ohne Zurücklegen gezogen werden, verwendet man oft die Binomialverteilung, weil:
+\begin{itemize}
+\item Bei großen Populationen ($N$ groß, $n/N$ klein) ist die Approximation sehr gut
+\item Die Binomialverteilung ist einfacher zu berechnen
+\item Für kleine $n/N$ macht es praktisch keinen Unterschied
+\item Beispiel: Umfrage mit $n = 1000$ bei $N = 80$ Mio. Einwohnern: $n/N = 0{,}0000125 \ll 0{,}05$
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 11: Das Gesetz der großen Zahlen}
+
+\textbf{a)} Erwartungswert und Varianz eines Würfelwurfs:
+\[
+\E[X] = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = \frac{21}{6} = 3{,}5
+\]
+\[
+\E[X^2] = \frac{1^2 + 2^2 + 3^2 + 4^2 + 5^2 + 6^2}{6} = \frac{91}{6} \approx 15{,}167
+\]
+\[
+\Var(X) = \E[X^2] - (\E[X])^2 = 15{,}167 - (3{,}5)^2 = 15{,}167 - 12{,}25 = 2{,}917
+\]
+
+\textbf{b)} Aussage des Gesetzes der großen Zahlen:
+
+Für $n \to \infty$ konvergiert das Stichprobenmittel $\bar{X}_n$ in Wahrscheinlichkeit gegen den Erwartungswert:
+\[
+\bar{X}_n \xrightarrow{P} \E[X] = 3{,}5
+\]
+
+Oder präziser: Für jedes $\varepsilon > 0$:
+\[
+\lim_{n \to \infty} P(|\bar{X}_n - 3{,}5| > \varepsilon) = 0
+\]
+
+\textbf{c)} Beobachtung:
+
+\begin{itemize}
+\item $n = 10$: $\bar{x}_{10} = 4{,}2$ (Abweichung: $+0{,}7$)
+\item $n = 100$: $\bar{x}_{100} = 3{,}65$ (Abweichung: $+0{,}15$)
+\item $n = 1000$: $\bar{x}_{1000} = 3{,}51$ (Abweichung: $+0{,}01$)
+\end{itemize}
+
+Mit steigendem $n$ nähert sich $\bar{x}_n$ dem theoretischen Erwartungswert $\mu = 3{,}5$ an. Die Abweichungen werden kleiner.
+
+\textbf{d)} Erwartungswert und Varianz von $\bar{X}_n$:
+\[
+\E[\bar{X}_n] = \E\left[\frac{1}{n}\sum_{i=1}^n X_i\right] = \frac{1}{n} \sum_{i=1}^n \E[X_i] = \frac{1}{n} \cdot n \cdot 3{,}5 = 3{,}5
+\]
+\[
+\Var(\bar{X}_n) = \Var\left(\frac{1}{n}\sum_{i=1}^n X_i\right) = \frac{1}{n^2} \sum_{i=1}^n \Var(X_i) = \frac{1}{n^2} \cdot n \cdot 2{,}917 = \frac{2{,}917}{n}
+\]
+
+Für $n \to \infty$ gilt: $\Var(\bar{X}_n) \to 0$
+
+Die Streuung des Mittelwerts verschwindet mit wachsendem $n$!
+
+\textbf{e)} Relative Häufigkeiten als Schätzer:
+
+Sei $A$ ein Ereignis mit Wahrscheinlichkeit $P(A)$. Definiere:
+\[
+X_i = \begin{cases}
+1 & \text{falls } A \text{ bei } i\text{-ter Wiederholung eintritt}\\
+0 & \text{sonst}
+\end{cases}
+\]
+
+Dann ist $X_i \sim \text{Ber}(P(A))$ mit $\E[X_i] = P(A)$.
+
+Die relative Häufigkeit ist:
+\[
+\hat{p}_n = \frac{\text{Anzahl Eintreten von } A}{n} = \frac{1}{n}\sum_{i=1}^n X_i = \bar{X}_n
+\]
+
+Nach dem Gesetz der großen Zahlen:
+\[
+\hat{p}_n \xrightarrow{n \to \infty} \E[X_i] = P(A)
+\]
+
+Dies rechtfertigt die Schätzung von Wahrscheinlichkeiten durch relative Häufigkeiten!
+
+\textbf{f)} Unterschied Gesetz der großen Zahlen vs. Zentraler Grenzwertsatz:
+
+\begin{itemize}
+\item \textbf{Gesetz der großen Zahlen}: $\bar{X}_n \to \mu$ (Punktkonvergenz des Mittelwerts)
+\item \textbf{Zentraler Grenzwertsatz}: $\frac{\bar{X}_n - \mu}{\sigma/\sqrt{n}} \to N(0,1)$ (Konvergenz der Verteilung)
+\end{itemize}
+
+Das GGZ sagt, „wohin" der Mittelwert konvergiert. Der ZGS sagt, „wie" die Verteilung um diesen Wert aussieht.
+
+\textbf{g)} Fundamentale Bedeutung für statistische Inferenz:
+
+Das Gesetz der großen Zahlen ist das theoretische Fundament für:
+\begin{itemize}
+\item Schätzung von Parametern aus Stichproben
+\item Konsistenz von Schätzern
+\item Monte-Carlo-Methoden
+\item Simulation und Approximation
+\item Die Verbindung zwischen Theorie (Wahrscheinlichkeit) und Empirie (relative Häufigkeit)
+\end{itemize}
+
+Ohne das GGZ gäbe es keine Rechtfertigung dafür, aus endlichen Stichproben auf Populationsparameter zu schließen!
+
+\subsection*{Lösung zu Aufgabe 12: Zentraler Grenzwertsatz (konzeptionell)}
+
+\textbf{a)} Erwartungswert und Varianz der Gleichverteilung:
+
+Für $X_i \sim U(0, 10)$:
+\[
+\E[X_i] = \frac{a + b}{2} = \frac{0 + 10}{2} = 5
+\]
+\[
+\Var(X_i) = \frac{(b - a)^2}{12} = \frac{100}{12} = 8{,}33
+\]
+
+\textbf{b)} Verteilung von $\bar{X}_{30}$:
+
+Nach dem Zentralen Grenzwertsatz ist für große $n$ (hier $n = 30$):
+\[
+\bar{X}_{30} \approx N\left(\mu, \frac{\sigma^2}{n}\right)
+\]
+
+Mit $\mu = 5$ und $\sigma^2 = 8{,}33$:
+\[
+\bar{X}_{30} \approx N\left(5, \frac{8{,}33}{30}\right) = N(5, 0{,}278)
+\]
+
+\textbf{c)} Erwartungswert und Varianz:
+\[
+\E[\bar{X}_{30}] = \mu = 5
+\]
+\[
+\Var(\bar{X}_{30}) = \frac{\sigma^2}{n} = \frac{8{,}33}{30} = 0{,}278
+\]
+\[
+\sigma_{\bar{X}_{30}} = \sqrt{0{,}278} \approx 0{,}527
+\]
+
+\textbf{d)} Schätzung von $P(\bar{X}_{30} > 6)$:
+
+Standardisierung:
+\[
+Z = \frac{6 - 5}{0{,}527} = \frac{1}{0{,}527} \approx 1{,}90
+\]
+\[
+P(\bar{X}_{30} > 6) = P(Z > 1{,}90) = 1 - \Phi(1{,}90) = 1 - 0{,}971 = 0{,}029
+\]
+
+Etwa 2,9\% Wahrscheinlichkeit.
+
+\textbf{e)} Warum wird $\bar{X}_{30}$ normalverteilt?
+
+Der Zentrale Grenzwertsatz besagt: Die Summe (bzw. der Mittelwert) von unabhängigen, identisch verteilten Zufallsvariablen ist approximativ normalverteilt, unabhängig von der Originalverteilung!
+
+Obwohl $X_i \sim U(0,10)$ rechteckig ist, ist $\bar{X}_{30} = \frac{1}{30}\sum_{i=1}^{30} X_i$ durch Mittelung glockenförmig (normalverteilt).
+
+\textbf{f)} Zentraler Grenzwertsatz in Worten:
+
+„Seien $X_1, X_2, \ldots, X_n$ unabhängige, identisch verteilte Zufallsvariablen mit Erwartungswert $\mu$ und Varianz $\sigma^2 < \infty$. Dann konvergiert die standardisierte Summe (bzw. der standardisierte Mittelwert) gegen die Standardnormalverteilung:
+\[
+\frac{\bar{X}_n - \mu}{\sigma/\sqrt{n}} \xrightarrow{d} N(0, 1) \quad \text{für } n \to \infty
+\]
+
+Oder äquivalent: $\bar{X}_n \approx N(\mu, \sigma^2/n)$ für große $n$."
+
+\textbf{g)} Bedeutung für die Statistik:
+
+Der ZGS ist fundamental für:
+
+\begin{itemize}
+\item \textbf{Hypothesentests}: Teststatistiken basierend auf $\bar{X}$ sind approximativ normalverteilt
+\item \textbf{Konfidenzintervalle}: Konstruktion von Intervallen für $\mu$ auch bei unbekannter Originalverteilung
+\item \textbf{Stichprobentheorie}: Rechtfertigung der Normalverteilungsannahme für große Stichproben
+\item \textbf{Qualitätskontrolle}: Kontrollgrenzen basieren auf Normalapproximation
+\item \textbf{Umfragen und Wahlprognosen}: Schätzung von Anteilen mit Normalapproximation
+\item \textbf{Asymptotische Theorie}: Basis für viele theoretische Resultate
+\end{itemize}
+
+\textbf{h)} Warum ist die Normalverteilungsannahme oft gerechtfertigt?
+
+Viele statistische Verfahren setzen voraus, dass $\bar{X}$ normalverteilt ist. Dies ist oft gerechtfertigt, weil:
+\begin{itemize}
+\item Der ZGS garantiert, dass $\bar{X} \approx N(\mu, \sigma^2/n)$ für große $n$ (typisch $n \geq 30$)
+\item Dies gilt unabhängig von der Form der Originalverteilung
+\item Selbst bei schiefen oder mehrgipfligen Verteilungen wird $\bar{X}$ normalverteilt
+\item Einzige Voraussetzung: $\sigma^2 < \infty$ (endliche Varianz)
+\end{itemize}
+
+Der ZGS ist der Grund, warum die Normalverteilung in der Statistik so zentral ist!
+
+\subsection*{Lösung zu Aufgabe 13: Von Parametern zu Schätzern}
+
+\textbf{a)} Unterschied Parameter vs. Schätzer:
+
+\begin{itemize}
+\item \textbf{Parameter} ($\mu$, $\sigma^2$): Feste, aber unbekannte Eigenschaften der Grundgesamtheit
+\item \textbf{Schätzer} ($\bar{X}$, $S^2$): Zufallsvariablen (Funktionen der Stichprobe), die Parameter schätzen
+\item \textbf{Schätzwert} ($\bar{x}$, $s^2$): Konkrete realisierte Werte des Schätzers
+\end{itemize}
+
+\textbf{b)} Schätzung von $\mu$ und $\sigma^2$:
+
+\textbf{Für $\mu$}:
+\[
+\hat{\mu} = \bar{X} = \frac{1}{n}\sum_{i=1}^n X_i
+\]
+
+Realisierter Wert: $\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$
+
+\textbf{Für $\sigma^2$}:
+\[
+\hat{\sigma}^2 = S^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2
+\]
+
+Realisierter Wert: $s^2 = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2$
+
+\textbf{c)} Zufallsvariable vs. realisierter Wert:
+
+\begin{itemize}
+\item \textbf{$\bar{X}$ (Großbuchstabe)}: Zufallsvariable, die von Stichprobe zu Stichprobe variiert. Hat eine Verteilung, Erwartungswert, Varianz.
+\item \textbf{$\bar{x}$ (Kleinbuchstabe)}: Konkreter Zahlenwert, der in einer bestimmten Stichprobe realisiert wurde.
+\end{itemize}
+
+\textbf{Beispiel}: Bei drei Stichproben könnte man $\bar{x}_1 = 52{,}3$, $\bar{x}_2 = 48{,}7$, $\bar{x}_3 = 51{,}1$ erhalten (verschiedene Realisierungen von $\bar{X}$).
+
+\textbf{d)} Erwartungstreue:
+
+Ein Schätzer $\hat{\theta}$ ist erwartungstreu für $\theta$, wenn:
+\[
+\E[\hat{\theta}] = \theta
+\]
+
+Für $\bar{X}$:
+\[
+\E[\bar{X}] = \E\left[\frac{1}{n}\sum_{i=1}^n X_i\right] = \frac{1}{n}\sum_{i=1}^n \E[X_i] = \frac{1}{n} \cdot n\mu = \mu
+\]
+
+Im Durchschnitt (über alle möglichen Stichproben) liefert $\bar{X}$ den wahren Wert $\mu$.
+
+\textbf{e)} Warum $\frac{1}{n-1}$ statt $\frac{1}{n}$?
+
+Mit $\frac{1}{n}$ würde gelten:
+\[
+\E\left[\frac{1}{n}\sum_{i=1}^n (X_i - \bar{X})^2\right] = \frac{n-1}{n}\sigma^2 \neq \sigma^2
+\]
+
+Der Schätzer wäre verzerrt (systematische Unterschätzung).
+
+Mit $\frac{1}{n-1}$ (Bessel-Korrektur):
+\[
+\E\left[\frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2\right] = \sigma^2
+\]
+
+Der Schätzer ist erwartungstreu.
+
+\textbf{Intuition}: Wir „verlieren" einen Freiheitsgrad, weil wir $\bar{x}$ aus denselben Daten schätzen müssen.
+
+\textbf{f)} Exponentialverteilung: ML-Schätzer $\hat{\lambda} = \frac{1}{\bar{x}}$:
+
+Dies zeigt: Der optimale Schätzer hängt von der Verteilungsannahme ab!
+\begin{itemize}
+\item Bei der Exponentialverteilung ist $\E[X] = \frac{1}{\lambda}$, daher $\lambda = \frac{1}{\E[X]}$
+\item Der ML-Schätzer ist $\hat{\lambda} = \frac{1}{\bar{X}}$ (nicht $\frac{1}{S}$!)
+\item Die Standardabweichung $s$ spielt hier keine direkte Rolle
+\end{itemize}
+
+Dies verdeutlicht, dass verschiedene Verteilungen verschiedene Schätzer erfordern.
+
+\textbf{g)} Wahrscheinlichkeitstheorie als Fundament:
+
+\textbf{Wahrscheinlichkeitstheorie}:
+\begin{itemize}
+\item Definiert das Modell: $X \sim N(\mu, \sigma^2)$
+\item Beschreibt die theoretische Verteilung
+\item Gibt Parameter vor (meist unbekannt)
+\end{itemize}
+
+\textbf{Statistik}:
+\begin{itemize}
+\item Sammelt Daten: $x_1, \ldots, x_n$
+\item Schätzt Parameter: $\hat{\mu} = \bar{x}$, $\hat{\sigma}^2 = s^2$
+\item Testet Hypothesen über Parameter
+\item Konstruiert Konfidenzintervalle
+\end{itemize}
+
+\textbf{Die Verbindung}: Die WT liefert die theoretischen Werkzeuge (Verteilungen, Erwartungswerte, Varianzen), mit denen die Statistik aus Daten Schlüsse zieht. Ohne WT gäbe es keine mathematische Basis für statistische Inferenz!
+
+\subsection*{Lösung zu Aufgabe 14: Vom Konfidenzintervall zur Wahrscheinlichkeitsaussage}
+
+\textbf{a)} Warum nicht „$\mu = 50{,}2$"?
+
+$\bar{x} = 50{,}2$ ist nur eine Schätzung basierend auf einer Stichprobe. Es gibt Unsicherheit:
+\begin{itemize}
+\item Verschiedene Stichproben führen zu verschiedenen $\bar{x}$-Werten
+\item $\bar{x}$ schwankt zufällig um $\mu$
+\item Wir können nicht sicher sein, dass $\bar{x} = \mu$
+\end{itemize}
+
+Ein Konfidenzintervall quantifiziert diese Unsicherheit.
+
+\textbf{b)} Zu verwendende Verteilung:
+
+\textbf{t-Verteilung} mit $df = n - 1 = 24$ Freiheitsgraden.
+
+\textbf{Grund}: $\sigma$ ist unbekannt, wir verwenden $s$. Die Teststatistik
+\[
+T = \frac{\bar{X} - \mu}{S/\sqrt{n}}
+\]
+folgt einer $t_{24}$-Verteilung.
+
+\textbf{c)} Konfidenzintervall berechnen:
+
+Mit $t_{24, 0{,}025} = 2{,}064$:
+\[
+\bar{x} \pm t_{24, 0{,}025} \cdot \frac{s}{\sqrt{n}} = 50{,}2 \pm 2{,}064 \cdot \frac{8{,}4}{\sqrt{25}} = 50{,}2 \pm 2{,}064 \cdot 1{,}68
+\]
+\[
+= 50{,}2 \pm 3{,}47 = [46{,}73; 53{,}67]
+\]
+
+\textbf{d)} Interpretation des Konfidenzintervalls:
+
+„Wenn wir das Verfahren zur Konstruktion des Intervalls sehr oft wiederholen würden (mit verschiedenen Stichproben), würden 95\% der so konstruierten Intervalle den wahren Parameter $\mu$ überdecken."
+
+\textbf{Wichtig}: Nicht „$\mu$ liegt mit 95\% Wahrscheinlichkeit in $[46{,}73; 53{,}67]$", sondern „das Verfahren hat eine 95\%ige Überdeckungswahrscheinlichkeit".
+
+\textbf{e)} Verteilung von $T$:
+
+Unter der Normalverteilungsannahme für die Daten:
+\[
+T = \frac{\bar{X} - \mu}{S/\sqrt{n}} \sim t_{n-1} = t_{24}
+\]
+
+\textbf{f)} Wahrscheinlichkeitsaussage und Umformung:
+
+Ausgangspunkt:
+\[
+P\left( -t_{24, 0{,}025} \leq \frac{\bar{X} - \mu}{S/\sqrt{n}} \leq t_{24, 0{,}025} \right) = 0{,}95
+\]
+
+Umformung:
+\begin{align*}
+&-t_{24, 0{,}025} \leq \frac{\bar{X} - \mu}{S/\sqrt{n}} \leq t_{24, 0{,}025}\\
+&-t_{24, 0{,}025} \cdot \frac{S}{\sqrt{n}} \leq \bar{X} - \mu \leq t_{24, 0{,}025} \cdot \frac{S}{\sqrt{n}}\\
+&-\bar{X} - t_{24, 0{,}025} \cdot \frac{S}{\sqrt{n}} \leq -\mu \leq -\bar{X} + t_{24, 0{,}025} \cdot \frac{S}{\sqrt{n}}\\
+&\bar{X} - t_{24, 0{,}025} \cdot \frac{S}{\sqrt{n}} \leq \mu \leq \bar{X} + t_{24, 0{,}025} \cdot \frac{S}{\sqrt{n}}
+\end{align*}
+
+Also:
+\[
+P\left( \bar{X} - t_{24, 0{,}025} \cdot \frac{S}{\sqrt{n}} \leq \mu \leq \bar{X} + t_{24, 0{,}025} \cdot \frac{S}{\sqrt{n}} \right) = 0{,}95
+\]
+
+\textbf{g)} Verbindung WT und Statistik:
+
+\textbf{Wahrscheinlichkeitstheorie liefert}:
+\begin{itemize}
+\item Die Verteilung von $\bar{X}$ unter Normalverteilungsannahme
+\item Die t-Verteilung für die Teststatistik
+\item Quantile der t-Verteilung
+\end{itemize}
+
+\textbf{Statistik verwendet}:
+\begin{itemize}
+\item Diese Verteilungstheorie
+\item Realisierte Stichprobenwerte $\bar{x}$, $s$
+\item Um ein Intervall für den unbekannten Parameter $\mu$ zu konstruieren
+\end{itemize}
+
+Ohne die Wahrscheinlichkeitstheorie (t-Verteilung, Quantile) gäbe es keine theoretische Grundlage für die „95\% Konfidenz"!
+
+\subsection*{Lösung zu Aufgabe 15: Hypothesentest und Wahrscheinlichkeit}
+
+\textbf{a)} Hypothesen:
+\[
+H_0: \mu = 500 \quad \text{(Nullhypothese)}
+\]
+\[
+H_1: \mu \neq 500 \quad \text{(Alternative, zweiseitig)}
+\]
+
+\textbf{b)} Teststatistik:
+\[
+t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}} = \frac{485 - 500}{40/\sqrt{36}} = \frac{-15}{40/6} = \frac{-15}{6{,}67} = -2{,}25
+\]
+
+\textbf{c)} Verteilung unter $H_0$:
+
+Unter der Annahme, dass $H_0$ wahr ist (also $\mu = 500$):
+\[
+T = \frac{\bar{X} - 500}{S/\sqrt{n}} \sim t_{n-1} = t_{35}
+\]
+
+Da $n = 36$ groß ist, gilt auch: $t_{35} \approx N(0,1)$.
+
+\textbf{d)} Kritischer Wert:
+
+Für $\alpha = 0{,}05$ (zweiseitig) und $df = 35$:
+\[
+t_{35, 0{,}025} \approx 2{,}030
+\]
+
+Ablehnungsbereich: $|t| > 2{,}030$
+
+Beobachtete Teststatistik: $|t| = |-2{,}25| = 2{,}25 > 2{,}030$
+
+\textbf{e)} Entscheidung:
+
+Da $|t| = 2{,}25 > 2{,}030$ (kritischer Wert), verwerfen wir $H_0$ auf dem 5\%-Niveau.
+
+\textbf{Schluss}: Es gibt signifikante Evidenz, dass die mittlere Lebensdauer von 500 Stunden abweicht.
+
+\textbf{f)} Schätzung des p-Werts:
+
+Der p-Wert ist:
+\[
+p = P(|T| > 2{,}25 | H_0) = 2 \cdot P(T > 2{,}25)
+\]
+
+Mit $t_{35} \approx N(0,1)$:
+\[
+P(Z > 2{,}25) \approx 1 - \Phi(2{,}25) \approx 1 - 0{,}988 = 0{,}012
+\]
+\[
+p \approx 2 \cdot 0{,}012 = 0{,}024
+\]
+
+Der p-Wert liegt bei ca. 2,4\% (< 5\%), was die Ablehnung von $H_0$ bestätigt.
+
+\textbf{g)} Wahrscheinlichkeitsverteilung ermöglicht Hypothesentest:
+
+Die Wahrscheinlichkeitstheorie liefert:
+\begin{itemize}
+\item Die \textbf{Nullverteilung}: Verteilung der Teststatistik unter $H_0$ (hier: $t_{35}$)
+\item \textbf{Kritische Werte}: Quantile der Verteilung für gegebenes $\alpha$
+\item \textbf{p-Wert}: Wahrscheinlichkeit, unter $H_0$ mindestens so extreme Werte zu beobachten
+\end{itemize}
+
+Damit können wir:
+\begin{itemize}
+\item Entscheiden, ob der beobachtete Wert „ungewöhnlich" ist
+\item Das Signifikanzniveau kontrollieren ($\alpha = 0{,}05$ bedeutet 5\% Fehlerwahrscheinlichkeit)
+\item Quantitative Aussagen über die Evidenz gegen $H_0$ machen
+\end{itemize}
+
+\textbf{h)} Ohne Wahrscheinlichkeitstheorie?
+
+Ohne WT hätten wir:
+\begin{itemize}
+\item Keine Verteilung der Teststatistik
+\item Keine kritischen Werte
+\item Keine p-Werte
+\item Keine quantifizierbare Fehlerwahrscheinlichkeit
+\item Keine fundierte Basis für Entscheidungen
+\end{itemize}
+
+Wir könnten nur sagen: „$\bar{x} = 485$ ist kleiner als 500", aber nicht, ob dieser Unterschied \textbf{signifikant} ist oder durch Zufall entstanden sein könnte.
+
+\textbf{Fazit}: Die Wahrscheinlichkeitstheorie ist das unverzichtbare Fundament der statistischen Inferenz. Ohne sie gäbe es keine rigorose, quantitative Basis für das Schließen von Stichproben auf Grundgesamtheiten!
+
+\end{document}

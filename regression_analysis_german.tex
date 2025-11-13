@@ -1,0 +1,1126 @@
+\documentclass[8pt,a4paper,twoside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{math}
+\usepackage{pgf-pie}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{statistics}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15.34767pt}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Define theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{example}{Example}[chapter]
+\newtheorem{statexample}{Statexample}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[chapter]
+\newtheorem{note}{Note}[chapter]
+
+\theoremstyle{definition}
+\newtheorem{exercise}{Exercise}[chapter]
+
+\definecolor{ProbBack}{RGB}{232,246,245} % heller Hintergrund im Kasten
+\definecolor{ProbBackLight}{RGB}{248,252,251} % sehr heller Hintergrund für Beispiele
+\definecolor{ProbLine}{RGB}{0,110,120}   % dunkles Grün (Rahmen + Titelbalken)
+
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+
+% ==== Styles ====
+\tcbset{
+  probstyle/.style={
+    colback=Teal!6, colframe=Teal!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{probnote}[1][]{probstyle, title={#1}}
+
+% Text-inline (für normale Wörter/Sätze)
+\newcommand{\probtext}[1]{\textcolor{Teal!70!black}{#1}}
+
+% Mathe-inline (funktioniert im Textmodus UND im Mathemodus)
+\newcommand{\prob}[1]{\ensuremath{\color{Teal!70!black}{#1}}}
+
+% Abschnittstitel-Variante
+\newcommand{\probsection}[1]{%
+  \section{\textcolor{Teal!80!black}{#1}\,\textcolor{Teal!70}{\small\,(W-Theorie)}}}
+
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\newtcbtheorem[number within=chapter]{probdef}{Definition}{%
+  enhanced, breakable,
+  colback=ProbBack,       % Hintergrund im Textteil
+  colframe=ProbLine,      % Rahmenfarbe
+  colbacktitle=ProbLine,  % Hintergrund der Titelleiste = dunkelgrün
+  coltitle=white,         % Schrift im Titel = weiß
+  fonttitle=\bfseries,    % fett
+  title filled            % Titelleiste als Balken
+}{probdef}
+
+
+% Lemma
+\newtcbtheorem[number within=chapter]{problemma}{Lemma}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{lem}
+
+% Probability Theorem
+\newtcbtheorem[number within=chapter]{probtheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probthm}
+
+% ==== STATISTICS (BLUE) STYLES ====
+\definecolor{StatBack}{RGB}{232,242,254} % heller blauer Hintergrund im Kasten
+\definecolor{StatBackLight}{RGB}{248,251,254} % sehr heller blauer Hintergrund für Beispiele
+\definecolor{StatLine}{RGB}{0,84,164}     % dunkles Blau (Rahmen + Titelbalken)
+
+\tcbset{
+  statstyle/.style={
+    colback=Blue!6, colframe=Blue!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{statnote}[1][]{statstyle, title={#1}}
+\newtcolorbox{statbox}[1][]{statstyle, title={#1}}
+
+% Text-inline für Statistik (für normale Wörter/Sätze)
+\newcommand{\stattext}[1]{\textcolor{Blue!70!black}{#1}}
+
+% Mathe-inline für Statistik (funktioniert im Textmodus UND im Mathemodus)
+\newcommand{\stat}[1]{\ensuremath{\color{Blue!70!black}{#1}}}
+
+% Abschnittstitel-Variante für Statistik
+\newcommand{\statsection}[1]{%
+  \section{\textcolor{Blue!80!black}{#1}\,\textcolor{Blue!70}{\small\,(Statistik)}}}
+
+% Statistics Definition
+\newtcbtheorem[number within=chapter]{statdef}{Definition}{%
+  enhanced, breakable,
+  colback=StatBack,       % Hintergrund im Textteil
+  colframe=StatLine,      % Rahmenfarbe
+  colbacktitle=StatLine,  % Hintergrund der Titelleiste = dunkelblau
+  coltitle=white,         % Schrift im Titel = weiß
+  fonttitle=\bfseries,    % fett
+  title filled            % Titelleiste als Balken
+}{statdef}
+
+% Statistics Theorem
+\newtcbtheorem[number within=chapter]{stattheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statthm}
+
+% Statistics Lemma
+\newtcbtheorem[number within=chapter]{statlemma}{Lemma}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statlem}
+
+% Statistics Example
+\newtcbtheorem[number within=chapter]{statbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbsp}
+
+% Statistics Remark
+\newtcbtheorem[number within=chapter]{statbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbem}
+
+% Statistics Overview/Summary
+\newtcbtheorem[number within=chapter]{statübersicht}{Übersicht}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statüber}
+
+% Probability Example
+\newtcbtheorem[number within=chapter]{probbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probbsp}
+
+% Statistics Remark
+\newtcbtheorem[number within=chapter]{probbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probbem}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Title page information
+\title{Regressionsanalyse\\[1em]
+\large Kursskript für Bachelor-Studierende}
+\author{Jan Daumann}
+\date{\today}
+
+\begin{document}
+\frontmatter
+
+\maketitle
+
+\chapter*{Vorwort}
+
+Dieses Kursskript bietet eine systematische Einführung in die Regressionsanalyse auf Bachelor-Niveau.
+Es behandelt grundlegende Methoden der linearen und logistischen Regression und zeigt,
+wie das Skalenniveau der abhängigen Variable die Wahl des Regressionsmodells bestimmt.
+
+Das Material ist darauf ausgelegt, Studierenden ein solides Verständnis für die wichtigsten
+Regressionsverfahren zu vermitteln und sie für praktische Anwendungen in der Datenanalyse
+zu qualifizieren.
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{Einführung in die Regressionsanalyse}\label{chap:einfuehrung}
+
+\section{Was ist Regressionsanalyse?}
+
+Die Regressionsanalyse ist eine der wichtigsten statistischen Methoden zur Untersuchung von Zusammenhängen zwischen Variablen. Sie ermöglicht es, den Einfluss einer oder mehrerer \textbf{unabhängiger Variablen} (Prädiktoren, erklärende Variablen) auf eine \textbf{abhängige Variable} (Kriterium, Zielvariable) zu quantifizieren und zu modellieren.
+
+\begin{statdef}{Regressionsanalyse}{regdef}
+Die \textbf{Regressionsanalyse} ist ein statistisches Verfahren zur Modellierung der Beziehung zwischen einer abhängigen Variable $Y$ und einer oder mehreren unabhängigen Variablen $X_1, X_2, \ldots, X_k$.
+
+Ziel ist es:
+\begin{enumerate}
+    \item Den \textbf{funktionalen Zusammenhang} zwischen $Y$ und den $X_i$ zu beschreiben
+    \item Die \textbf{Stärke des Einflusses} der einzelnen Prädiktoren zu quantifizieren
+    \item \textbf{Vorhersagen} für $Y$ bei gegebenen Werten der $X_i$ zu treffen
+    \item Hypothesen über kausale Zusammenhänge zu \textbf{testen}
+\end{enumerate}
+\end{statdef}
+
+\section{Grundlegende Notation}
+
+In diesem Skript verwenden wir folgende Notation:
+
+\begin{itemize}
+    \item $Y$ = abhängige Variable (Kriterium)
+    \item $X, X_1, X_2, \ldots, X_k$ = unabhängige Variablen (Prädiktoren)
+    \item $n$ = Stichprobenumfang (Anzahl Beobachtungen)
+    \item $y_i$ = beobachteter Wert von $Y$ für Beobachtung $i$
+    \item $\hat{y}_i$ = vorhergesagter Wert von $Y$ für Beobachtung $i$
+    \item $\beta_0, \beta_1, \ldots, \beta_k$ = Regressionskoeffizienten (Parameter)
+    \item $\hat{\beta}_0, \hat{\beta}_1, \ldots, \hat{\beta}_k$ = geschätzte Regressionskoeffizienten
+    \item $\varepsilon_i$ = Fehlerterm (Residuum) für Beobachtung $i$
+\end{itemize}
+
+\section{Skalenniveau und Modellwahl}
+
+Die Wahl des geeigneten Regressionsmodells hängt entscheidend vom \textbf{Skalenniveau der abhängigen Variable} $Y$ ab. Das Skalenniveau der unabhängigen Variablen bestimmt hingegen primär, wie diese kodiert werden müssen.
+
+\begin{statübersicht}{Regressionsarten nach Skalenniveau}{regarten}
+Die folgende Tabelle gibt einen Überblick über die wichtigsten Regressionsarten in Abhängigkeit vom Skalenniveau der abhängigen und unabhängigen Variablen:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Abhängige Variable (Y)} & \textbf{Unabhängige Variable (X)} & \textbf{Regressionsart} & \textbf{Beispiel} \\
+\midrule
+Metrisch & Metrisch & Einfache lineare Regression & Einkommen $\sim$ Alter \\
+Metrisch & Mehrere (metrisch/kategorial) & Multiple lineare Regression & Einkommen $\sim$ Alter + Geschlecht \\
+Metrisch & Nominal (kategorial) & Lineare Regression mit Dummies & Einkommen $\sim$ Geschlecht (0/1) \\
+Metrisch & Ordinal & Lineare Regression (wenn sinnvoll) & Einkommen $\sim$ Bildung (1–3) \\
+Binär (0/1) & Metrisch oder kategorial & Binäre logistische Regression & Besteht $\sim$ Lernzeit + Geschlecht \\
+Nominal ($>2$) & Metrisch oder kategorial & Multinomiale log. Regression & Verkehrsmittel $\sim$ Einkommen \\
+Ordinal & Metrisch oder kategorial & Ordinale logistische Regression & Zufriedenheit $\sim$ Service \\
+Zählvariable & Metrisch oder kategorial & Poisson-/Negative Binomial & Anzahl Kontakte $\sim$ Werbung \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Interpretation:}
+\begin{itemize}
+    \item Das \textbf{Skalenniveau von $Y$} bestimmt den \textbf{Modelltyp}
+    \item Das \textbf{Skalenniveau von $X$} bestimmt die \textbf{Kodierung} (metrisch, Dummy, ordinal)
+    \item Mehrere $X$-Variablen unterschiedlicher Art können gleichzeitig verwendet werden
+\end{itemize}
+\end{statübersicht}
+
+\begin{statbemerkung}{Empfehlung für Bachelor-Niveau}{bachempf}
+Für ein Bachelor-Skript sind folgende Regressionsarten gut behandelbar:
+
+\textbf{Ausführlich empfohlen:}
+\begin{itemize}
+    \item Einfache lineare Regression (Grundlage für alles)
+    \item Multiple lineare Regression (praxisrelevant)
+    \item Lineare Regression mit Dummy-Variablen (sehr häufig)
+\end{itemize}
+
+\textbf{Solide behandelbar:}
+\begin{itemize}
+    \item Binäre logistische Regression (wichtig für dichotome Outcomes)
+    \item Polynomiale Regression (nichtlineare Zusammenhänge)
+\end{itemize}
+
+\textbf{Optional/knapp:}
+\begin{itemize}
+    \item Poisson-Regression (nur wenn relevant)
+    \item Ordinale logistische Regression (komplex)
+\end{itemize}
+
+Multinomiale Regression, Cox-Regression und GAMs sind für Bachelor-Niveau zu anspruchsvoll.
+\end{statbemerkung}
+
+\chapter{Einfache lineare Regression}\label{chap:einfache_regression}
+
+Die einfache lineare Regression untersucht den linearen Zusammenhang zwischen einer metrischen abhängigen Variable $Y$ und einer metrischen unabhängigen Variable $X$.
+
+\section{Das lineare Modell}
+
+\begin{statdef}{Einfaches lineares Regressionsmodell}{einfreg}
+Das \textbf{einfache lineare Regressionsmodell} hat die Form:
+\[
+Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i, \quad i = 1, \ldots, n
+\]
+wobei:
+\begin{itemize}
+    \item $Y_i$ = beobachteter Wert der abhängigen Variable
+    \item $X_i$ = beobachteter Wert der unabhängigen Variable
+    \item $\beta_0$ = Achsenabschnitt (Intercept)
+    \item $\beta_1$ = Steigungsparameter (Slope)
+    \item $\varepsilon_i$ = Fehlerterm (Residuum)
+\end{itemize}
+
+\textbf{Annahmen an den Fehlerterm:}
+\begin{enumerate}
+    \item $\E[\varepsilon_i] = 0$ (Erwartungstreue)
+    \item $\Var(\varepsilon_i) = \sigma^2$ (Homoskedastizität)
+    \item $\Cov(\varepsilon_i, \varepsilon_j) = 0$ für $i \neq j$ (Unkorrelierte Fehler)
+    \item Optional: $\varepsilon_i \sim \normal(0, \sigma^2)$ (Normalverteilung, für Inferenz)
+\end{enumerate}
+\end{statdef}
+
+\subsection{Interpretation der Parameter}
+
+\begin{itemize}
+    \item \textbf{$\beta_0$ (Intercept):} Der erwartete Wert von $Y$, wenn $X = 0$
+    \item \textbf{$\beta_1$ (Slope):} Die erwartete Änderung von $Y$, wenn $X$ um eine Einheit steigt
+\end{itemize}
+
+\begin{statbeispiel}{Einkommen und Alter}{bsp_einkommen}
+Angenommen, wir modellieren das Einkommen (in Tausend Euro) in Abhängigkeit vom Alter (in Jahren):
+\[
+\text{Einkommen}_i = \beta_0 + \beta_1 \cdot \text{Alter}_i + \varepsilon_i
+\]
+
+Wenn die geschätzten Koeffizienten $\hat{\beta}_0 = 10$ und $\hat{\beta}_1 = 0{,}8$ sind, bedeutet das:
+\begin{itemize}
+    \item Eine Person mit Alter 0 hätte ein erwartetes Einkommen von 10.000€ (meist nicht sinnvoll interpretierbar)
+    \item Jedes zusätzliche Lebensjahr erhöht das erwartete Einkommen um 800€
+\end{itemize}
+\end{statbeispiel}
+
+\section{Kleinste-Quadrate-Schätzung (OLS)}
+
+Die Parameter $\beta_0$ und $\beta_1$ sind in der Regel unbekannt und müssen aus den Daten geschätzt werden. Die gebräuchlichste Methode ist die \textbf{Kleinste-Quadrate-Methode} (Ordinary Least Squares, OLS).
+
+\begin{statdef}{Kleinste-Quadrate-Schätzer}{ols}
+Die \textbf{Kleinste-Quadrate-Schätzer} $\hat{\beta}_0$ und $\hat{\beta}_1$ minimieren die Summe der quadrierten Residuen:
+\[
+\text{SSR} = \sum_{i=1}^n (y_i - \hat{y}_i)^2 = \sum_{i=1}^n (y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i)^2
+\]
+
+Die Schätzer lauten:
+\[
+\hat{\beta}_1 = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^n (x_i - \bar{x})^2} = \frac{s_{XY}}{s_X^2}
+\]
+\[
+\hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x}
+\]
+wobei $\bar{x}$ und $\bar{y}$ die Stichprobenmittelwerte von $X$ und $Y$ sind.
+\end{statdef}
+
+\begin{statbemerkung}{Interpretation der OLS-Formel}{olsinterpret}
+\begin{itemize}
+    \item $\hat{\beta}_1$ entspricht dem Verhältnis der Kovarianz $s_{XY}$ zur Varianz $s_X^2$
+    \item Die Regressionsgerade verläuft durch den Punkt $(\bar{x}, \bar{y})$
+    \item Die Residuen summieren sich zu Null: $\sum_{i=1}^n (y_i - \hat{y}_i) = 0$
+\end{itemize}
+\end{statbemerkung}
+
+\section{Bestimmtheitsmaß $R^2$}
+
+Das Bestimmtheitsmaß $R^2$ misst die Güte der Anpassung des Regressionsmodells an die Daten.
+
+\begin{statdef}{Bestimmtheitsmaß}{rsquared}
+Das \textbf{Bestimmtheitsmaß} $R^2$ ist definiert als:
+\[
+R^2 = 1 - \frac{\text{SSR}}{\text{SST}} = \frac{\text{SSE}}{\text{SST}}
+\]
+wobei:
+\begin{itemize}
+    \item $\text{SST} = \sum_{i=1}^n (y_i - \bar{y})^2$ = totale Quadratsumme (Total Sum of Squares)
+    \item $\text{SSE} = \sum_{i=1}^n (\hat{y}_i - \bar{y})^2$ = erklärte Quadratsumme (Explained Sum of Squares)
+    \item $\text{SSR} = \sum_{i=1}^n (y_i - \hat{y}_i)^2$ = Residuenquadratsumme (Residual Sum of Squares)
+\end{itemize}
+
+Es gilt: $\text{SST} = \text{SSE} + \text{SSR}$
+
+$R^2$ liegt immer zwischen 0 und 1:
+\begin{itemize}
+    \item $R^2 = 0$: Das Modell erklärt keine Varianz (alle $\hat{y}_i = \bar{y}$)
+    \item $R^2 = 1$: Das Modell erklärt die gesamte Varianz (perfekte Anpassung)
+\end{itemize}
+
+\textbf{Interpretation:} $R^2 = 0{,}75$ bedeutet, dass 75\% der Varianz von $Y$ durch $X$ erklärt werden.
+\end{statdef}
+
+\begin{statbemerkung}{Grenzen von $R^2$}{r2limits}
+\begin{itemize}
+    \item $R^2$ steigt automatisch mit der Anzahl der Prädiktoren (auch bei irrelevanten Variablen)
+    \item Ein hohes $R^2$ garantiert nicht, dass das Modell gut ist (Overfitting möglich)
+    \item Ein niedriges $R^2$ bedeutet nicht, dass das Modell nutzlos ist
+    \item Bei Zeitreihen oder Paneldaten kann $R^2$ irreführend sein
+\end{itemize}
+\end{statbemerkung}
+
+\section{Inferenz in der einfachen Regression}
+
+Unter der zusätzlichen Annahme, dass $\varepsilon_i \sim \normal(0, \sigma^2)$, können wir statistische Tests und Konfidenzintervalle für die Parameter konstruieren.
+
+\begin{stattheorem}{Verteilung der Schätzer}{vertschätzer}
+Unter den klassischen Regressionsannahmen gilt:
+\[
+\hat{\beta}_1 \sim \normal\left(\beta_1, \frac{\sigma^2}{\sum_{i=1}^n (x_i - \bar{x})^2}\right)
+\]
+\[
+\hat{\beta}_0 \sim \normal\left(\beta_0, \sigma^2 \left(\frac{1}{n} + \frac{\bar{x}^2}{\sum_{i=1}^n (x_i - \bar{x})^2}\right)\right)
+\]
+
+Für die Praxis wird $\sigma^2$ durch $s^2 = \frac{\text{SSR}}{n-2}$ geschätzt.
+\end{stattheorem}
+
+\begin{statdef}{t-Test für Regressionskoeffizienten}{ttest}
+Um die Nullhypothese $H_0: \beta_1 = 0$ zu testen, verwenden wir die Teststatistik:
+\[
+t = \frac{\hat{\beta}_1}{\text{SE}(\hat{\beta}_1)} \sim t_{n-2}
+\]
+wobei $\text{SE}(\hat{\beta}_1)$ der geschätzte Standardfehler von $\hat{\beta}_1$ ist.
+
+Ein signifikanter Test ($p < \alpha$) bedeutet, dass $X$ einen statistisch nachweisbaren Einfluss auf $Y$ hat.
+\end{statdef}
+
+\chapter{Multiple lineare Regression}\label{chap:multiple_regression}
+
+Die multiple lineare Regression erweitert das einfache Modell auf mehrere unabhängige Variablen.
+
+\section{Das multiple lineare Modell}
+
+\begin{statdef}{Multiples lineares Regressionsmodell}{multreg}
+Das \textbf{multiple lineare Regressionsmodell} mit $k$ Prädiktoren hat die Form:
+\[
+Y_i = \beta_0 + \beta_1 X_{i1} + \beta_2 X_{i2} + \cdots + \beta_k X_{ik} + \varepsilon_i
+\]
+
+In Matrixschreibweise:
+\[
+\mathbf{Y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}
+\]
+wobei:
+\begin{itemize}
+    \item $\mathbf{Y}$ = $(n \times 1)$-Vektor der beobachteten Werte
+    \item $\mathbf{X}$ = $(n \times (k+1))$-Designmatrix (erste Spalte: Einsen)
+    \item $\boldsymbol{\beta}$ = $((k+1) \times 1)$-Parametervektor
+    \item $\boldsymbol{\varepsilon}$ = $(n \times 1)$-Fehlervektor
+\end{itemize}
+\end{statdef}
+
+\subsection{Interpretation der Koeffizienten}
+
+\begin{statbemerkung}{Partielle Regressionskoeffizienten}{partkoeff}
+In der multiplen Regression misst $\beta_j$ den \textbf{partiellen Effekt} von $X_j$ auf $Y$,
+\textbf{unter Kontrolle aller anderen Prädiktoren}.
+
+Das bedeutet: $\beta_j$ gibt an, um wie viel sich $Y$ ändert, wenn $X_j$ um eine Einheit steigt
+und alle anderen $X_i$ ($i \neq j$) konstant bleiben (ceteris paribus).
+\end{statbemerkung}
+
+\begin{statbeispiel}{Einkommen mit mehreren Prädiktoren}{bsp_mult}
+\[
+\text{Einkommen} = \beta_0 + \beta_1 \cdot \text{Alter} + \beta_2 \cdot \text{Berufserfahrung} + \beta_3 \cdot \text{Geschlecht} + \varepsilon
+\]
+
+Wenn $\hat{\beta}_1 = 0{,}5$, bedeutet das:
+\begin{itemize}
+    \item Ein Jahr mehr Alter erhöht das Einkommen um 500€,
+    \item \textbf{bei gleicher Berufserfahrung und gleichem Geschlecht}
+\end{itemize}
+\end{statbeispiel}
+
+\section{OLS-Schätzung in Matrixform}
+
+\begin{statdef}{Kleinste-Quadrate-Schätzer (Matrixform)}{olsmatrix}
+Der KQ-Schätzer für $\boldsymbol{\beta}$ lautet:
+\[
+\hat{\boldsymbol{\beta}} = (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{Y}
+\]
+
+Voraussetzung: $\mathbf{X}^\top \mathbf{X}$ muss invertierbar sein (d.\,h. die Spalten von $\mathbf{X}$ sind linear unabhängig).
+\end{statdef}
+
+\section{Bestimmtheitsmaß und adjustiertes $R^2$}
+
+\begin{statdef}{Adjustiertes Bestimmtheitsmaß}{adjr2}
+Das \textbf{adjustierte Bestimmtheitsmaß} $\bar{R}^2$ korrigiert $R^2$ für die Anzahl der Prädiktoren:
+\[
+\bar{R}^2 = 1 - \frac{\text{SSR}/(n-k-1)}{\text{SST}/(n-1)} = 1 - (1 - R^2) \frac{n-1}{n-k-1}
+\]
+
+Im Gegensatz zu $R^2$ kann $\bar{R}^2$ beim Hinzufügen irrelevanter Variablen sinken.
+Es ist daher besser für Modellvergleiche geeignet.
+\end{statdef}
+
+\section{Multikollinearität}
+
+\begin{statdef}{Multikollinearität}{multikoll}
+\textbf{Multikollinearität} liegt vor, wenn zwei oder mehr unabhängige Variablen hoch miteinander korreliert sind.
+
+\textbf{Folgen:}
+\begin{itemize}
+    \item Große Standardfehler der Schätzer $\hat{\beta}_j$
+    \item Instabile Schätzungen (kleine Datenänderungen $\Rightarrow$ große Änderungen in $\hat{\beta}$)
+    \item Schwierige Interpretation der partiellen Effekte
+\end{itemize}
+
+\textbf{Diagnose:}
+\begin{itemize}
+    \item Korrelationsmatrix der Prädiktoren
+    \item Variance Inflation Factor (VIF): $\text{VIF}_j = \frac{1}{1 - R_j^2}$, wobei $R_j^2$ das $R^2$ aus der Regression von $X_j$ auf alle anderen Prädiktoren ist
+    \item Faustregel: VIF $> 10$ deutet auf problematische Multikollinearität hin
+\end{itemize}
+
+\textbf{Lösungen:}
+\begin{itemize}
+    \item Entfernen einer der korrelierten Variablen
+    \item Variablen kombinieren (z.\,B. durch Hauptkomponentenanalyse)
+    \item Mehr Daten sammeln
+\end{itemize}
+\end{statdef}
+
+\chapter{Dummy-Variablen}\label{chap:dummy}
+
+Kategoriale (nominale oder ordinale) unabhängige Variablen können nicht direkt in ein Regressionsmodell eingehen. Sie müssen zunächst in \textbf{Dummy-Variablen} umkodiert werden.
+
+\section{Kodierung kategorialer Variablen}
+
+\begin{statdef}{Dummy-Variable}{dummy}
+Eine \textbf{Dummy-Variable} (auch Indikatorvariable) ist eine binäre Variable, die anzeigt, ob eine bestimmte Kategorie vorliegt oder nicht.
+
+Für eine kategoriale Variable mit $m$ Ausprägungen werden $m-1$ Dummy-Variablen erstellt. Eine Kategorie dient als \textbf{Referenzkategorie} und wird durch $D_1 = D_2 = \cdots = D_{m-1} = 0$ kodiert.
+\end{statdef}
+
+\begin{statbeispiel}{Geschlecht als Dummy-Variable}{dummy_geschlecht}
+Die Variable „Geschlecht" mit den Ausprägungen „männlich" und „weiblich" kann wie folgt kodiert werden:
+\[
+D_{\text{männlich}} = \begin{cases}
+1, & \text{falls männlich} \\
+0, & \text{falls weiblich}
+\end{cases}
+\]
+
+Das Regressionsmodell lautet dann:
+\[
+\text{Einkommen}_i = \beta_0 + \beta_1 \cdot \text{Alter}_i + \beta_2 \cdot D_{\text{männlich},i} + \varepsilon_i
+\]
+
+\textbf{Interpretation:}
+\begin{itemize}
+    \item $\beta_0$ = erwartetes Einkommen einer Frau mit Alter 0
+    \item $\beta_2$ = Einkommensunterschied zwischen Männern und Frauen bei gleichem Alter
+    \item Referenzkategorie ist „weiblich"
+\end{itemize}
+\end{statbeispiel}
+
+\begin{statbeispiel}{Mehrere Kategorien}{dummy_mehrere}
+Angenommen, die Variable „Bildungsabschluss" hat drei Ausprägungen:
+\begin{itemize}
+    \item Kein Abschluss
+    \item Mittlere Reife
+    \item Abitur
+\end{itemize}
+
+Wir kodieren zwei Dummy-Variablen (Referenz: „Kein Abschluss"):
+\[
+D_{\text{Mittlere Reife}} = \begin{cases}
+1, & \text{falls Mittlere Reife} \\
+0, & \text{sonst}
+\end{cases}
+\]
+\[
+D_{\text{Abitur}} = \begin{cases}
+1, & \text{falls Abitur} \\
+0, & \text{sonst}
+\end{cases}
+\]
+
+Das Modell:
+\[
+Y_i = \beta_0 + \beta_1 D_{\text{Mittlere Reife},i} + \beta_2 D_{\text{Abitur},i} + \varepsilon_i
+\]
+
+\textbf{Interpretation:}
+\begin{itemize}
+    \item $\beta_0$ = erwarteter Wert für Personen ohne Abschluss
+    \item $\beta_1$ = Unterschied zwischen Mittlerer Reife und keinem Abschluss
+    \item $\beta_2$ = Unterschied zwischen Abitur und keinem Abschluss
+\end{itemize}
+\end{statbeispiel}
+
+\section{Dummy-Variable-Trap}
+
+\begin{statbemerkung}{Dummy-Variable-Trap}{dummytrap}
+Wenn eine kategoriale Variable mit $m$ Ausprägungen vorliegt, dürfen \textbf{nur} $m-1$ Dummy-Variablen ins Modell aufgenommen werden.
+
+Andernfalls entsteht \textbf{perfekte Multikollinearität} (die Dummy-Variablen summieren sich zur Konstanten 1), und die Matrix $\mathbf{X}^\top \mathbf{X}$ ist nicht invertierbar.
+
+\textbf{Beispiel:} Wenn $D_{\text{weiblich}} + D_{\text{männlich}} = 1$ für alle Beobachtungen, ist eine der beiden Variablen redundant.
+\end{statbemerkung}
+
+\section{Interaktionen mit Dummy-Variablen}
+
+\begin{statdef}{Interaktionsterm}{interaktion}
+Ein \textbf{Interaktionsterm} zwischen einer metrischen Variable $X$ und einer Dummy-Variable $D$ ermöglicht es, unterschiedliche Steigungen für verschiedene Gruppen zu modellieren.
+
+\textbf{Modell mit Interaktion:}
+\[
+Y_i = \beta_0 + \beta_1 X_i + \beta_2 D_i + \beta_3 (X_i \cdot D_i) + \varepsilon_i
+\]
+
+\textbf{Interpretation:}
+\begin{itemize}
+    \item Wenn $D_i = 0$: $Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i$
+    \item Wenn $D_i = 1$: $Y_i = (\beta_0 + \beta_2) + (\beta_1 + \beta_3) X_i + \varepsilon_i$
+\end{itemize}
+
+$\beta_3$ misst den Unterschied in der Steigung zwischen den beiden Gruppen.
+\end{statdef}
+
+\begin{statbeispiel}{Einkommensunterschiede nach Geschlecht}{interaktion_geschlecht}
+\[
+\text{Einkommen} = \beta_0 + \beta_1 \cdot \text{Alter} + \beta_2 \cdot D_{\text{männlich}} + \beta_3 \cdot (\text{Alter} \cdot D_{\text{männlich}}) + \varepsilon
+\]
+
+Wenn $\hat{\beta}_0 = 15$, $\hat{\beta}_1 = 0{,}5$, $\hat{\beta}_2 = 5$ und $\hat{\beta}_3 = 0{,}2$, dann:
+\begin{itemize}
+    \item Frauen: Einkommen = $15 + 0{,}5 \cdot \text{Alter}$
+    \item Männer: Einkommen = $(15+5) + (0{,}5+0{,}2) \cdot \text{Alter} = 20 + 0{,}7 \cdot \text{Alter}$
+\end{itemize}
+
+Männer haben sowohl einen höheren Basiswert als auch eine steilere Einkommenskurve über das Alter.
+\end{statbeispiel}
+
+\chapter{Binäre logistische Regression}\label{chap:logistische_regression}
+
+Wenn die abhängige Variable $Y$ \textbf{binär} ist (z.\,B. 0 = „nein", 1 = „ja"), ist die lineare Regression ungeeignet. Stattdessen verwenden wir die \textbf{logistische Regression}.
+
+\section{Warum nicht lineare Regression?}
+
+\begin{statbemerkung}{Probleme der linearen Regression für binäre $Y$}{linregbinär}
+Bei binärer abhängiger Variable führt die lineare Regression zu Problemen:
+\begin{itemize}
+    \item Vorhergesagte Werte $\hat{y}_i$ können außerhalb $[0,1]$ liegen
+    \item Residuen sind nicht normalverteilt (nur Werte 0 oder 1 möglich)
+    \item Homoskedastizität ist verletzt
+    \item Interpretation als Wahrscheinlichkeit ist fragwürdig
+\end{itemize}
+\end{statbemerkung}
+
+\section{Das logistische Modell}
+
+\begin{statdef}{Binäres logistisches Regressionsmodell}{logitmod}
+Das \textbf{logistische Regressionsmodell} modelliert die Wahrscheinlichkeit, dass $Y = 1$, in Abhängigkeit von den Prädiktoren:
+\[
+\Prob(Y_i = 1 \mid X_i) = p_i = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X_{i1} + \cdots + \beta_k X_{ik})}}
+\]
+
+Äquivalent dazu:
+\[
+\text{logit}(p_i) = \log\left(\frac{p_i}{1-p_i}\right) = \beta_0 + \beta_1 X_{i1} + \cdots + \beta_k X_{ik}
+\]
+
+Die \textbf{Logit-Funktion} transformiert Wahrscheinlichkeiten $p \in [0,1]$ in reelle Zahlen $\in (-\infty, +\infty)$.
+\end{statdef}
+
+\subsection{Die logistische Funktion}
+
+Die Umkehrung der Logit-Funktion ist die \textbf{logistische Funktion}:
+\[
+p = \frac{1}{1 + e^{-z}} = \frac{e^z}{1 + e^z}
+\]
+wobei $z = \beta_0 + \beta_1 X_1 + \cdots + \beta_k X_k$.
+
+Diese Funktion hat folgende Eigenschaften:
+\begin{itemize}
+    \item $p \in [0,1]$ für alle $z \in \R$
+    \item $p = 0{,}5$ wenn $z = 0$
+    \item $p \to 1$ wenn $z \to +\infty$
+    \item $p \to 0$ wenn $z \to -\infty$
+    \item S-förmiger Verlauf
+\end{itemize}
+
+\section{Interpretation der Koeffizienten}
+
+\begin{statbemerkung}{Interpretation von $\beta_j$ im Logit-Modell}{logitinterpret}
+Im logistischen Modell ist die Interpretation der Koeffizienten \textbf{nicht} direkt als marginale Effekte möglich.
+
+Stattdessen:
+\begin{itemize}
+    \item $\beta_j > 0$: Ein Anstieg von $X_j$ erhöht die Wahrscheinlichkeit $\Prob(Y=1)$
+    \item $\beta_j < 0$: Ein Anstieg von $X_j$ verringert die Wahrscheinlichkeit $\Prob(Y=1)$
+    \item $\beta_j = 0$: $X_j$ hat keinen Einfluss
+\end{itemize}
+
+Für eine präzisere Interpretation nutzt man \textbf{Odds Ratios}.
+\end{statbemerkung}
+
+\section{Odds und Odds Ratio}
+
+\begin{statdef}{Odds}{odds}
+Die \textbf{Odds} (Chancenverhältnis) sind definiert als:
+\[
+\text{Odds} = \frac{p}{1-p}
+\]
+wobei $p = \Prob(Y=1)$.
+
+\textbf{Interpretation:}
+\begin{itemize}
+    \item Odds = 1 $\Rightarrow$ $p = 0{,}5$ (gleich wahrscheinlich)
+    \item Odds = 2 $\Rightarrow$ $p = 2/3 \approx 0{,}67$
+    \item Odds = 0,5 $\Rightarrow$ $p = 1/3 \approx 0{,}33$
+\end{itemize}
+\end{statdef}
+
+\begin{statdef}{Odds Ratio (OR)}{oddsratio}
+Das \textbf{Odds Ratio} misst, wie sich die Odds ändern, wenn $X_j$ um eine Einheit steigt:
+\[
+\text{OR}_j = e^{\beta_j}
+\]
+
+\textbf{Interpretation:}
+\begin{itemize}
+    \item OR = 1: Kein Effekt ($\beta_j = 0$)
+    \item OR $> 1$: Erhöhung der Odds (positiver Effekt)
+    \item OR $< 1$: Verringerung der Odds (negativer Effekt)
+    \item OR = 2: Die Odds verdoppeln sich, wenn $X_j$ um 1 steigt
+    \item OR = 0{,}5: Die Odds halbieren sich, wenn $X_j$ um 1 steigt
+\end{itemize}
+\end{statdef}
+
+\begin{statbeispiel}{Bestehen einer Prüfung}{logit_prüfung}
+Angenommen, wir modellieren die Wahrscheinlichkeit, eine Prüfung zu bestehen, in Abhängigkeit von der Lernzeit (in Stunden):
+\[
+\text{logit}(p) = -2 + 0{,}3 \cdot \text{Lernzeit}
+\]
+
+Das Odds Ratio für Lernzeit ist:
+\[
+\text{OR} = e^{0{,}3} \approx 1{,}35
+\]
+
+\textbf{Interpretation:} Jede zusätzliche Stunde Lernen erhöht die Odds des Bestehens um 35\%.
+
+Konkret:
+\begin{itemize}
+    \item Bei 5 Stunden: $\text{logit}(p) = -2 + 0{,}3 \cdot 5 = -0{,}5 \Rightarrow p = \frac{1}{1+e^{0{,}5}} \approx 0{,}38$
+    \item Bei 10 Stunden: $\text{logit}(p) = -2 + 0{,}3 \cdot 10 = 1 \Rightarrow p = \frac{1}{1+e^{-1}} \approx 0{,}73$
+\end{itemize}
+\end{statbeispiel}
+
+\section{Schätzung: Maximum Likelihood}
+
+Im Gegensatz zur linearen Regression werden die Parameter in der logistischen Regression nicht mit OLS, sondern mit der \textbf{Maximum-Likelihood-Methode} (ML) geschätzt.
+
+\begin{statdef}{Maximum-Likelihood-Schätzung (konzeptionell)}{ml}
+Die ML-Methode sucht die Parameter $\hat{\beta}_0, \hat{\beta}_1, \ldots, \hat{\beta}_k$, die die \textbf{Likelihood-Funktion} maximieren:
+\[
+L(\boldsymbol{\beta}) = \prod_{i=1}^n p_i^{y_i} (1-p_i)^{1-y_i}
+\]
+wobei $p_i = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X_{i1} + \cdots + \beta_k X_{ik})}}$.
+
+In der Praxis wird die \textbf{Log-Likelihood} maximiert:
+\[
+\ell(\boldsymbol{\beta}) = \sum_{i=1}^n \left[ y_i \log(p_i) + (1-y_i) \log(1-p_i) \right]
+\]
+
+Die Lösung erfolgt numerisch (z.\,B. Newton-Raphson-Verfahren).
+\end{statdef}
+
+\begin{statbemerkung}{ML vs. OLS}{mlvsols}
+\begin{itemize}
+    \item ML-Schätzer sind \textbf{asymptotisch} (bei großem $n$) effizient und normalverteilt
+    \item Es gibt keine geschlossene Formel wie bei OLS
+    \item Standardfehler und $p$-Werte basieren auf asymptotischer Theorie
+    \item Bei kleinen Stichproben können die Ergebnisse instabil sein
+\end{itemize}
+\end{statbemerkung}
+
+\section{Modellgüte}
+
+Im Gegensatz zur linearen Regression gibt es kein $R^2$ im klassischen Sinne. Stattdessen werden \textbf{Pseudo-$R^2$-Maße} verwendet.
+
+\begin{statdef}{McFadden's Pseudo-$R^2$}{mcfadden}
+Ein häufig verwendetes Gütemaß ist \textbf{McFadden's Pseudo-$R^2$}:
+\[
+R^2_{\text{McFadden}} = 1 - \frac{\ell(\hat{\boldsymbol{\beta}})}{\ell(\text{Null-Modell})}
+\]
+wobei das Null-Modell nur den Intercept enthält (alle $\beta_j = 0$ für $j \geq 1$).
+
+Werte zwischen 0{,}2 und 0{,}4 gelten als gute Anpassung.
+\end{statdef}
+
+Weitere Gütemaße:
+\begin{itemize}
+    \item \textbf{Akaike Information Criterion (AIC)}: $\text{AIC} = -2\ell + 2k$
+    \item \textbf{Bayesian Information Criterion (BIC)}: $\text{BIC} = -2\ell + k \log(n)$
+    \item Kleinere Werte von AIC/BIC sind besser
+    \item \textbf{Klassifikationsmatrix}: Vergleich von vorhergesagten und tatsächlichen Klassen
+\end{itemize}
+
+\chapter{Polynomiale Regression}\label{chap:polynomiale_regression}
+
+Wenn der Zusammenhang zwischen $Y$ und $X$ \textbf{nichtlinear} ist, kann eine polynomiale Regression verwendet werden.
+
+\section{Das polynomiale Modell}
+
+\begin{statdef}{Polynomiales Regressionsmodell}{polyreg}
+Ein \textbf{polynomiales Regressionsmodell} $p$-ten Grades hat die Form:
+\[
+Y_i = \beta_0 + \beta_1 X_i + \beta_2 X_i^2 + \cdots + \beta_p X_i^p + \varepsilon_i
+\]
+
+Häufigste Fälle:
+\begin{itemize}
+    \item \textbf{Quadratisch} ($p=2$): $Y = \beta_0 + \beta_1 X + \beta_2 X^2 + \varepsilon$
+    \item \textbf{Kubisch} ($p=3$): $Y = \beta_0 + \beta_1 X + \beta_2 X^2 + \beta_3 X^3 + \varepsilon$
+\end{itemize}
+
+Obwohl der Zusammenhang zwischen $Y$ und $X$ nichtlinear ist, ist das Modell \textbf{linear in den Parametern} $\beta_j$. Daher kann OLS angewendet werden.
+\end{statdef}
+
+\begin{statbeispiel}{Umsatz und Werbeausgaben}{poly_umsatz}
+Angenommen, der Umsatz steigt zunächst mit den Werbeausgaben, flacht dann aber ab (abnehmende Grenzertrag):
+\[
+\text{Umsatz} = \beta_0 + \beta_1 \cdot \text{Werbung} + \beta_2 \cdot \text{Werbung}^2 + \varepsilon
+\]
+
+Wenn $\hat{\beta}_1 > 0$ und $\hat{\beta}_2 < 0$, ergibt sich eine nach oben geöffnete Parabel mit Maximum bei:
+\[
+X^* = -\frac{\hat{\beta}_1}{2\hat{\beta}_2}
+\]
+\end{statbeispiel}
+
+\section{Interpretation und Vorsicht}
+
+\begin{statbemerkung}{Interpretationsprobleme bei Polynomen}{polyinterpret}
+\begin{itemize}
+    \item Die Koeffizienten $\beta_1, \beta_2, \ldots$ sind \textbf{nicht direkt interpretierbar}
+    \item Der marginale Effekt von $X$ auf $Y$ hängt vom Wert von $X$ ab:
+    \[
+    \frac{\partial Y}{\partial X} = \beta_1 + 2\beta_2 X + 3\beta_3 X^2 + \cdots
+    \]
+    \item Polynome können außerhalb des Datenbereichs stark oszillieren (\textbf{Extrapolation gefährlich})
+    \item Höhere Grade ($p > 3$) führen oft zu Overfitting
+\end{itemize}
+
+\textbf{Empfehlung:} Polynome nur bis Grad 2 oder 3 verwenden. Für komplexere Verläufe: Splines oder GAMs.
+\end{statbemerkung}
+
+\chapter{Zusammenfassung und Ausblick}\label{chap:zusammenfassung}
+
+\section{Zusammenfassung}
+
+In diesem Skript haben wir die wichtigsten Regressionsverfahren für Bachelor-Studierende behandelt:
+
+\begin{enumerate}
+    \item \textbf{Einfache lineare Regression}: Grundlage für alle Regressionsmodelle
+    \item \textbf{Multiple lineare Regression}: Mehrere Prädiktoren, partielle Effekte
+    \item \textbf{Dummy-Variablen}: Integration kategorialer Variablen
+    \item \textbf{Binäre logistische Regression}: Modellierung binärer abhängiger Variablen
+    \item \textbf{Polynomiale Regression}: Nichtlineare Zusammenhänge
+\end{enumerate}
+
+\begin{statübersicht}{Entscheidungsbaum: Welches Modell?}{entscheidung}
+\textbf{Frage 1: Welches Skalenniveau hat die abhängige Variable $Y$?}
+
+\begin{itemize}
+    \item \textbf{Metrisch} $\Rightarrow$ Lineare Regression (einfach oder multipel)
+    \begin{itemize}
+        \item Falls nichtlinearer Zusammenhang: Polynomiale Regression
+        \item Falls kategoriale Prädiktoren: Dummy-Variablen verwenden
+    \end{itemize}
+    \item \textbf{Binär (0/1)} $\Rightarrow$ Logistische Regression
+    \item \textbf{Nominal ($>2$ Kategorien)} $\Rightarrow$ Multinomiale logistische Regression (nicht in diesem Skript)
+    \item \textbf{Ordinal} $\Rightarrow$ Ordinale logistische Regression (nicht in diesem Skript)
+    \item \textbf{Zählvariable} $\Rightarrow$ Poisson-Regression (nicht in diesem Skript)
+\end{itemize}
+
+\textbf{Frage 2: Wie viele unabhängige Variablen?}
+\begin{itemize}
+    \item Eine $\Rightarrow$ Einfache Regression
+    \item Mehrere $\Rightarrow$ Multiple Regression
+\end{itemize}
+
+\textbf{Frage 3: Gibt es kategoriale Prädiktoren?}
+\begin{itemize}
+    \item Ja $\Rightarrow$ Dummy-Kodierung verwenden
+    \item Interaktionen? $\Rightarrow$ Interaktionsterme hinzufügen
+\end{itemize}
+\end{statübersicht}
+
+\section{Weiterführende Themen (über Bachelor-Niveau hinaus)}
+
+Folgende Themen gehen über den Umfang eines Bachelor-Skripts hinaus, sind aber für weiterführende Studien wichtig:
+
+\begin{itemize}
+    \item \textbf{Multinomiale logistische Regression}: Nominale abhängige Variable mit $>2$ Kategorien
+    \item \textbf{Ordinale logistische Regression}: Ordinale abhängige Variable
+    \item \textbf{Poisson-Regression und Negative Binomial}: Zählvariablen
+    \item \textbf{Generalized Linear Models (GLM)}: Einheitlicher Rahmen für viele Regressionsmodelle
+    \item \textbf{Generalized Additive Models (GAM)}: Flexible nichtlineare Modelle
+    \item \textbf{Survival-Analyse / Cox-Regression}: Zeit bis zum Ereignis
+    \item \textbf{Panel-Regression}: Mehrere Beobachtungen pro Einheit über die Zeit
+    \item \textbf{Hierarchische / Mixed-Effects-Modelle}: Geschachtelte Datenstrukturen
+    \item \textbf{Regularisierung (Ridge, Lasso)}: Umgang mit vielen Prädiktoren
+\end{itemize}
+
+\section{Praktische Hinweise}
+
+\begin{statbemerkung}{Tipps für die Praxis}{praxistipps}
+\begin{enumerate}
+    \item \textbf{Explorative Datenanalyse zuerst}: Streudiagramme, Korrelationen, Verteilungen prüfen
+    \item \textbf{Annahmen überprüfen}: Linearität, Normalverteilung der Residuen, Homoskedastizität
+    \item \textbf{Multikollinearität vermeiden}: VIF prüfen, korrelierte Prädiktoren entfernen
+    \item \textbf{Nicht überinterpretieren}: Korrelation $\neq$ Kausalität
+    \item \textbf{Modellvergleiche}: Adjustiertes $R^2$, AIC, BIC verwenden
+    \item \textbf{Validierung}: Test-Daten oder Kreuzvalidierung nutzen
+    \item \textbf{Software nutzen}: R, Python (statsmodels, scikit-learn), SPSS, Stata
+\end{enumerate}
+\end{statbemerkung}
+
+\appendix
+
+\chapter{Übungsaufgaben}
+
+\section{Einfache lineare Regression}
+
+\begin{exercise}
+Gegeben seien folgende Daten zu Alter und Einkommen (in Tausend Euro):
+
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+Alter & Einkommen \\
+\midrule
+25 & 30 \\
+30 & 35 \\
+35 & 40 \\
+40 & 50 \\
+45 & 55 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+    \item Berechnen Sie die KQ-Schätzer $\hat{\beta}_0$ und $\hat{\beta}_1$
+    \item Interpretieren Sie die Koeffizienten
+    \item Berechnen Sie das Bestimmtheitsmaß $R^2$
+    \item Sagen Sie das Einkommen für eine 50-jährige Person vorher
+\end{enumerate}
+\end{exercise}
+
+\section{Dummy-Variablen}
+
+\begin{exercise}
+Eine Studie untersucht den Einfluss von Geschlecht und Bildung auf das Einkommen. Die Variable „Bildung" hat drei Ausprägungen: Hauptschule, Realschule, Gymnasium.
+
+\begin{enumerate}
+    \item Wie viele Dummy-Variablen werden für „Bildung" benötigt?
+    \item Formulieren Sie das Regressionsmodell mit Dummy-Variablen
+    \item Interpretieren Sie die Koeffizienten, wenn Hauptschule die Referenzkategorie ist
+\end{enumerate}
+\end{exercise}
+
+\section{Logistische Regression}
+
+\begin{exercise}
+In einer Studie wird untersucht, ob Studierende eine Prüfung bestehen (1) oder nicht (0), in Abhängigkeit von der Lernzeit in Stunden. Das geschätzte Modell lautet:
+\[
+\text{logit}(p) = -3 + 0{,}4 \cdot \text{Lernzeit}
+\]
+
+\begin{enumerate}
+    \item Berechnen Sie die Wahrscheinlichkeit, dass ein Studierender mit 5 Stunden Lernzeit besteht
+    \item Berechnen Sie das Odds Ratio für Lernzeit
+    \item Interpretieren Sie das Odds Ratio
+    \item Bei wie vielen Stunden Lernzeit beträgt die Bestehenswahr\-schein\-lich\-keit 50\%?
+\end{enumerate}
+\end{exercise}
+
+\chapter{Formelsammlung}
+
+\section{Einfache lineare Regression}
+
+\textbf{Modell:}
+\[
+Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i
+\]
+
+\textbf{KQ-Schätzer:}
+\[
+\hat{\beta}_1 = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^n (x_i - \bar{x})^2}, \quad \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x}
+\]
+
+\textbf{Bestimmtheitsmaß:}
+\[
+R^2 = 1 - \frac{\text{SSR}}{\text{SST}} = \frac{\text{SSE}}{\text{SST}}
+\]
+
+\section{Multiple lineare Regression}
+
+\textbf{Modell (Matrixform):}
+\[
+\mathbf{Y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}
+\]
+
+\textbf{KQ-Schätzer:}
+\[
+\hat{\boldsymbol{\beta}} = (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{Y}
+\]
+
+\textbf{Adjustiertes $R^2$:}
+\[
+\bar{R}^2 = 1 - (1 - R^2) \frac{n-1}{n-k-1}
+\]
+
+\section{Logistische Regression}
+
+\textbf{Modell:}
+\[
+\text{logit}(p) = \log\left(\frac{p}{1-p}\right) = \beta_0 + \beta_1 X_1 + \cdots + \beta_k X_k
+\]
+
+\textbf{Wahrscheinlichkeit:}
+\[
+p = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X_1 + \cdots + \beta_k X_k)}}
+\]
+
+\textbf{Odds Ratio:}
+\[
+\text{OR}_j = e^{\beta_j}
+\]
+
+\textbf{McFadden's Pseudo-$R^2$:}
+\[
+R^2_{\text{McFadden}} = 1 - \frac{\ell(\hat{\boldsymbol{\beta}})}{\ell(\text{Null-Modell})}
+\]
+
+\backmatter
+
+\chapter*{Literaturempfehlungen}
+
+Für weiterführende Studien zur Regressionsanalyse werden folgende Werke empfohlen:
+
+\begin{itemize}
+    \item Fahrmeir, L., Heumann, C., Künstler, R., Pigeot, I., \& Tutz, G. (2016). \textit{Statistik: Der Weg zur Datenanalyse}. Springer.
+    \item Wooldridge, J. M. (2020). \textit{Introductory Econometrics: A Modern Approach}. Cengage Learning.
+    \item Agresti, A. (2018). \textit{An Introduction to Categorical Data Analysis}. Wiley.
+    \item James, G., Witten, D., Hastie, T., \& Tibshirani, R. (2021). \textit{An Introduction to Statistical Learning}. Springer.
+\end{itemize}
+
+\end{document}

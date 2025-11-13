@@ -1,0 +1,442 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+
+\title{Übungsaufgaben: Univariate und Multivariate\\Zufallsvariablen und Analyse\\
+\large{Mit Praxisbezug zur Statistik}}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Aufgabe 1: Smartphone-Qualitätstests}
+
+Ein Technologieunternehmen testet neu produzierte Smartphones. Jedes Gerät durchläuft einen Qualitätstest, bei dem drei Eigenschaften geprüft werden: Display (D), Akku (A) und Kamera (K). Für jede Eigenschaft wird festgestellt, ob sie funktioniert (1) oder nicht (0).
+
+\subsection*{Aufgabenstellung}
+
+\begin{enumerate}
+    \item[(a)] Definieren Sie eine Zufallsvariable $X: \Omega \to \mathbb{R}$, die die Gesamtzahl der defekten Komponenten zählt. Ist dies eine univariate oder multivariate Zufallsvariable? Begründen Sie.
+
+    \item[(b)] Definieren Sie nun drei separate Zufallsvariablen:
+    \begin{align*}
+    X_D(\omega) &= \text{Status des Displays (0 oder 1)} \\
+    X_A(\omega) &= \text{Status des Akkus (0 oder 1)} \\
+    X_K(\omega) &= \text{Status der Kamera (0 oder 1)}
+    \end{align*}
+    Bilden diese drei Zufallsvariablen zusammen einen Zufallsvektor? Wenn ja, geben Sie seine formale Notation an.
+
+    \item[(c)] \textbf{Statistischer Kontext}: In der Praxis würde ein Statistiker eine große Stichprobe von z.B. 1000 Smartphones testen. Erklären Sie, wie die Testergebnisse als „Realisierungen" der Zufallsvariable $X$ aus (a) aufgefasst werden können. Warum ist diese Sichtweise nützlich für die statistische Analyse?
+
+    \item[(d)] \textbf{Univariat vs. Multivariat}:
+    \begin{itemize}
+        \item Wenn Sie nur analysieren, wie viele Smartphones komplett fehlerfrei sind, ist das eine univariate oder multivariate Analyse?
+        \item Wenn Sie untersuchen, ob es einen Zusammenhang zwischen Display-Defekten und Akku-Defekten gibt – welche Art von Analyse ist das?
+    \end{itemize}
+
+    \item[(e)] Vergleichen Sie die univariate Zufallsvariable $X$ (Gesamtzahl Defekte) mit dem multivariaten Zufallsvektor $\mathbf{X} = (X_D, X_A, X_K)$. Welche enthält mehr Information? Geben Sie ein konkretes Beispiel.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Lösung}
+
+\begin{enumerate}
+    \item[(a)] \textbf{Zufallsvariable $X$ (Anzahl defekter Komponenten)}:
+
+    Dies ist eine \textbf{univariate Zufallsvariable}, weil sie nur \emph{ein einziges Merkmal} misst: die Gesamtzahl der Defekte. Die Abbildung ist $X: \Omega \to \mathbb{R}$ (genauer: $X: \Omega \to \{0,1,2,3\}$).
+
+    \textbf{Begründung}: Obwohl die Information aus drei verschiedenen Komponenten stammt, aggregiert $X$ diese zu einer einzigen Zahl. Eine univariate Zufallsvariable liefert pro Durchführung des Experiments genau einen Wert.
+
+    \item[(b)] \textbf{Zufallsvektor}:
+
+    Ja, die drei Zufallsvariablen $X_D$, $X_A$ und $X_K$ bilden zusammen einen Zufallsvektor:
+    \[
+    \mathbf{X} = (X_D, X_A, X_K): \Omega \to \{0,1\}^3
+    \]
+
+    Dies ist eine \textbf{dreidimensionale multivariate Zufallsvariable}, weil sie drei Merkmale gleichzeitig beschreibt.
+
+    \textbf{Beispiel}: Für ein Smartphone mit funktionierendem Display, defektem Akku und funktionierender Kamera gilt:
+    \[
+    \mathbf{X}(\omega) = (1, 0, 1)
+    \]
+
+    \item[(c)] \textbf{Statistischer Kontext – Realisierungen}:
+
+    Bei einem Test von 1000 Smartphones erhält man 1000 Beobachtungen:
+    \[
+    x_1, x_2, \dots, x_{1000}
+    \]
+    wobei jedes $x_i \in \{0, 1, 2, 3\}$ die Anzahl der Defekte beim $i$-ten Smartphone ist.
+
+    \textbf{Interpretation als Realisierungen}:
+    \begin{itemize}
+        \item Jedes getestete Smartphone entspricht einer „Durchführung" des Zufallsexperiments.
+        \item Jeder beobachtete Wert $x_i$ ist eine \emph{Realisierung} der Zufallsvariable $X$.
+        \item Mathematisch: $x_i = X(\omega_i)$, wobei $\omega_i$ das zufällige Ergebnis beim $i$-ten Test ist.
+    \end{itemize}
+
+    \textbf{Nutzen dieser Sichtweise}:
+    \begin{itemize}
+        \item \textbf{Wahrscheinlichkeitstheorie anwendbar}: Wenn wir $X$ als Zufallsvariable modellieren, können wir Konzepte wie Erwartungswert, Varianz und Verteilungen nutzen.
+
+        \item \textbf{Vorhersagen treffen}: Die Verteilung von $X$ ermöglicht Aussagen wie „Mit 95\% Wahrscheinlichkeit haben weniger als 20\% der Smartphones Defekte."
+
+        \item \textbf{Qualitätssicherung}: Man kann statistische Tests verwenden, um zu prüfen, ob sich die Produktionsqualität verändert hat.
+
+        \item \textbf{Unterscheidung Signal vs. Rauschen}: Die Wahrscheinlichkeitstheorie hilft, zufällige Schwankungen von systematischen Problemen zu unterscheiden.
+    \end{itemize}
+
+    \item[(d)] \textbf{Univariat vs. Multivariat}:
+
+    \begin{itemize}
+        \item \textbf{Anzahl fehlerfreier Smartphones}: Dies ist eine \textbf{univariate Analyse}, weil nur ein einzelnes Merkmal betrachtet wird – ob ein Smartphone fehlerfrei ist oder nicht (binäres Merkmal). Man könnte eine Zufallsvariable $Y$ definieren mit:
+        \[
+        Y(\omega) = \begin{cases}
+        1, & \text{alle Komponenten funktionieren} \\
+        0, & \text{sonst}
+        \end{cases}
+        \]
+        Dann zählt man einfach die Anzahl der 1en in der Stichprobe.
+
+        \item \textbf{Zusammenhang Display-Defekte und Akku-Defekte}: Dies ist eine \textbf{multivariate Analyse}, weil zwei Merkmale gleichzeitig betrachtet werden ($X_D$ und $X_A$). Man untersucht die \emph{gemeinsame Verteilung} und mögliche Korrelationen zwischen beiden Variablen.
+
+        Praktische Frage: „Treten Display- und Akku-Defekte unabhängig voneinander auf, oder gibt es eine Tendenz, dass beide zusammen auftreten?" (was z.B. auf ein Problem in der Lieferkette hindeuten könnte)
+    \end{itemize}
+
+    \item[(e)] \textbf{Vergleich: $X$ vs. $\mathbf{X}$}:
+
+    Der Zufallsvektor $\mathbf{X} = (X_D, X_A, X_K)$ enthält \textbf{mehr Information} als die univariate Variable $X$.
+
+    \textbf{Konkretes Beispiel}:
+    \begin{itemize}
+        \item Smartphone 1: Display defekt, Akku und Kamera funktionieren $\Rightarrow$ $\mathbf{X} = (0, 1, 1)$, $X = 1$
+        \item Smartphone 2: Display und Akku funktionieren, Kamera defekt $\Rightarrow$ $\mathbf{X} = (1, 1, 0)$, $X = 1$
+    \end{itemize}
+
+    Beide Smartphones haben $X = 1$ (einen Defekt), aber die Art des Defekts ist unterschiedlich. Der Zufallsvektor $\mathbf{X}$ unterscheidet dies, die skalare Variable $X$ nicht.
+
+    \textbf{Praktische Konsequenz}: Wenn man feststellt, dass Display-Defekte besonders häufig sind, kann man gezielt bei der Display-Produktion nach Problemen suchen. Diese Information geht bei der Reduktion auf $X$ verloren.
+
+    \textbf{Beziehung}: Man kann $X$ aus $\mathbf{X}$ berechnen: $X = 3 - (X_D + X_A + X_K)$, aber nicht umgekehrt.
+\end{enumerate}
+
+\newpage
+
+\section*{Aufgabe 2: Medizinische Diagnostik – Blutdruckmessung}
+
+In einer medizinischen Studie wird bei Patienten der Blutdruck gemessen. Für jeden Patienten werden zwei Werte erfasst: systolischer Blutdruck (SBP) in mmHg und diastolischer Blutdruck (DBP) in mmHg. Ein Patient gilt als:
+\begin{itemize}
+    \item Normal: SBP $< 120$ und DBP $< 80$
+    \item Erhöht: SBP $\in [120, 140)$ oder DBP $\in [80, 90)$
+    \item Hoch: SBP $\geq 140$ oder DBP $\geq 90$
+\end{itemize}
+
+\subsection*{Aufgabenstellung}
+
+\begin{enumerate}
+    \item[(a)] Definieren Sie eine univariate Zufallsvariable $C$, die die Klassifikation numerisch kodiert (0 = Normal, 1 = Erhöht, 2 = Hoch). Begründen Sie, warum dies univariat ist.
+
+    \item[(b)] Definieren Sie einen bivariaten Zufallsvektor $\mathbf{B} = (S, D)$, wobei $S$ der systolische und $D$ der diastolische Blutdruck ist. In welchen Raum bildet dieser Vektor ab?
+
+    \item[(c)] \textbf{Vergleich der Modellierungen}:
+    \begin{itemize}
+        \item Geben Sie ein Beispiel, bei dem zwei Patienten denselben $C$-Wert haben, aber unterschiedliche $\mathbf{B}$-Werte.
+        \item Was geht bei der Reduktion von $\mathbf{B}$ auf $C$ verloren?
+    \end{itemize}
+
+    \item[(d)] \textbf{Statistische Analyse}: Ein Kardiologe untersucht 500 Patienten.
+    \begin{itemize}
+        \item Wenn er nur wissen möchte, wie viel Prozent der Patienten „Hoch" klassifiziert werden – ist das eine univariate oder multivariate Analyse?
+        \item Wenn er untersuchen möchte, ob systolischer und diastolischer Blutdruck korreliert sind – welche Art von Analyse ist das?
+        \item Welcher der beiden Ansätze (Zufallsvariable $C$ oder Zufallsvektor $\mathbf{B}$) ist für welche Fragestellung geeigneter?
+    \end{itemize}
+
+    \item[(e)] \textbf{Informationsgehalt}: Angenommen, Sie haben Zugang zu den vollständigen Daten $\mathbf{B} = (S, D)$ für alle 500 Patienten. Können Sie daraus die Klassifikation $C$ für jeden Patienten berechnen? Umgekehrt: Wenn Sie nur $C$ kennen, können Sie $\mathbf{B}$ rekonstruieren? Was bedeutet das für den Informationsgehalt?
+\end{enumerate}
+
+\newpage
+
+\subsection*{Lösung}
+
+\begin{enumerate}
+    \item[(a)] \textbf{Univariate Zufallsvariable $C$}:
+
+    \[
+    C: \Omega \to \{0, 1, 2\}, \quad C(\omega) = \begin{cases}
+    0, & \text{Normal} \\
+    1, & \text{Erhöht} \\
+    2, & \text{Hoch}
+    \end{cases}
+    \]
+
+    Dies ist \textbf{univariat}, weil $C$ nur ein einziges Merkmal erfasst: die Blutdruck-Kategorie des Patienten. Die Abbildung liefert pro Patient genau einen Wert.
+
+    \textbf{Bemerkung}: Obwohl die Klassifikation ursprünglich auf \emph{zwei} Messwerten (SBP und DBP) basiert, abstrahiert $C$ dies zu einem einzigen kategorialen Merkmal.
+
+    \item[(b)] \textbf{Bivariater Zufallsvektor $\mathbf{B}$}:
+
+    \[
+    \mathbf{B} = (S, D): \Omega \to \mathbb{R}^2
+    \]
+
+    Dieser Vektor bildet in den \textbf{zweidimensionalen reellen Raum} $\mathbb{R}^2$ ab (oder praktischer: in $\mathbb{R}^+ \times \mathbb{R}^+$, da Blutdruckwerte positiv sind).
+
+    Beispiel: Ein Patient mit SBP = 125 mmHg und DBP = 82 mmHg hat:
+    \[
+    \mathbf{B}(\omega) = (125, 82)
+    \]
+
+    Dies ist eine \textbf{bivariate (zweidimensionale) Zufallsvariable}, weil sie zwei Merkmale gleichzeitig beschreibt.
+
+    \item[(c)] \textbf{Vergleich der Modellierungen}:
+
+    \textbf{Beispiel}:
+    \begin{itemize}
+        \item Patient A: SBP = 125, DBP = 82 $\Rightarrow$ $C = 1$ (Erhöht), $\mathbf{B} = (125, 82)$
+        \item Patient B: SBP = 138, DBP = 88 $\Rightarrow$ $C = 1$ (Erhöht), $\mathbf{B} = (138, 88)$
+    \end{itemize}
+
+    Beide haben $C = 1$, aber sehr unterschiedliche tatsächliche Blutdruckwerte.
+
+    \textbf{Was geht verloren bei Reduktion auf $C$}:
+    \begin{itemize}
+        \item \textbf{Quantitative Information}: Patient B ist näher an der „Hoch"-Kategorie als Patient A, aber $C$ unterscheidet das nicht.
+
+        \item \textbf{Verhältnis SBP/DBP}: Manche Patienten haben isolierte systolische Hypertonie (hoher SBP, normaler DBP), andere isolierte diastolische Hypertonie – $C$ erfasst diese Unterschiede nicht.
+
+        \item \textbf{Granularität für Verlaufsbeobachtung}: Bei Folgeuntersuchungen: Ein Patient mit initial (138, 88) auf (132, 84) zeigt Verbesserung innerhalb der Kategorie „Erhöht" – $C$ würde beide Male $C=1$ liefern und keine Änderung anzeigen.
+
+        \item \textbf{Statistische Analysemöglichkeiten}: Mit $\mathbf{B}$ kann man Korrelationen, Regressionsanalysen etc. durchführen, mit $C$ nur kategoriale Analysen.
+    \end{itemize}
+
+    \item[(d)] \textbf{Statistische Analyse}:
+
+    \begin{itemize}
+        \item \textbf{Prozentsatz „Hoch"-Klassifizierung}: Dies ist eine \textbf{univariate Analyse}. Man betrachtet nur ein Merkmal: die Klassifikation (oder konkret: den Anteil mit $C = 2$). Man könnte eine Indikatorvariable definieren:
+        \[
+        I(\omega) = \begin{cases}
+        1, & C(\omega) = 2 \\
+        0, & \text{sonst}
+        \end{cases}
+        \]
+        und deren Mittelwert über die Stichprobe berechnen.
+
+        \item \textbf{Korrelation SBP und DBP}: Dies ist eine \textbf{multivariate Analyse} (genauer: bivariat). Man untersucht die gemeinsame Verteilung von zwei kontinuierlichen Variablen und ihre Abhängigkeitsstruktur. Hier würde man mit dem Zufallsvektor $\mathbf{B} = (S, D)$ arbeiten.
+
+        \item \textbf{Geeignetheit der Ansätze}:
+        \begin{itemize}
+            \item Für die erste Fragestellung (Prozentsatz „Hoch") ist $C$ vollkommen ausreichend und sogar einfacher.
+            \item Für die zweite Fragestellung (Korrelation) ist $\mathbf{B}$ zwingend notwendig – mit $C$ allein könnte man die Korrelation zwischen SBP und DBP nicht untersuchen.
+        \end{itemize}
+    \end{itemize}
+
+    \textbf{Allgemeine Regel}: Die Wahl zwischen univariater und multivariater Modellierung hängt von der Forschungsfrage ab. Multivariate Modelle enthalten mehr Information, sind aber auch komplexer zu analysieren.
+
+    \item[(e)] \textbf{Informationsgehalt}:
+
+    \textbf{Von $\mathbf{B}$ zu $C$}: Ja, wenn man $\mathbf{B} = (S, D)$ kennt, kann man $C$ eindeutig berechnen:
+    \begin{itemize}
+        \item Falls $S < 120$ und $D < 80$: $C = 0$
+        \item Falls $S \geq 140$ oder $D \geq 90$: $C = 2$
+        \item Sonst: $C = 1$
+    \end{itemize}
+
+    \textbf{Von $C$ zu $\mathbf{B}$}: Nein! Wenn man nur $C = 1$ kennt, weiß man, dass der Patient „Erhöht" klassifiziert ist, aber die konkreten Werte $(S, D)$ könnten überall im Bereich liegen:
+    \begin{itemize}
+        \item $(122, 75)$, $(135, 87)$, $(125, 82)$, etc. – alle ergeben $C = 1$
+    \end{itemize}
+
+    \textbf{Bedeutung für den Informationsgehalt}:
+    \begin{itemize}
+        \item $\mathbf{B}$ enthält \emph{strikt mehr Information} als $C$
+        \item $C$ ist eine \emph{Aggregation} oder \emph{Vergröberung} von $\mathbf{B}$
+        \item Mathematisch: $C$ ist eine Funktion von $\mathbf{B}$, aber $\mathbf{B}$ ist keine Funktion von $C$
+        \item Die Abbildung von $\mathbf{B}$ auf $C$ ist \emph{nicht injektiv} (verschiedene $\mathbf{B}$-Werte können auf denselben $C$-Wert abgebildet werden)
+    \end{itemize}
+
+    \textbf{Praktische Konsequenz}: Je nach Analyseziel kann die Vergröberung zu $C$ sinnvoll sein (Vereinfachung) oder problematisch (Informationsverlust). In explorativen Analysen sollte man mit den detaillierteren Daten $\mathbf{B}$ beginnen.
+\end{enumerate}
+
+\newpage
+
+\section*{Aufgabe 3: Finanzmarktanalyse – Aktienrenditen}
+
+Ein Finanzanalyst beobachtet die täglichen Renditen (in \%) von drei Technologieaktien: A, B und C. Für jeden Handelstag werden die tatsächlichen Renditen gemessen.
+
+\subsection*{Aufgabenstellung}
+
+\begin{enumerate}
+    \item[(a)] Definieren Sie einen Zufallsvektor $\mathbf{R} = (R_A, R_B, R_C)$, der die tatsächlichen Renditen der drei Aktien erfasst. In welchen Raum bildet dieser Vektor ab? Ist dies univariat oder multivariat?
+
+    \item[(b)] Der Analyst definiert eine neue Zufallsvariable $P$, die zählt, wie viele der drei Aktien an einem Tag eine positive Rendite haben. Ist $P$ univariat oder multivariat? Begründen Sie Ihre Antwort sorgfältig.
+
+    \item[(c)] \textbf{Univariate Analyse}: Der Analyst möchte nur wissen, ob das Gesamtportfolio (gleichgewichtete Investition in A, B und C) an einem Tag gewachsen oder geschrumpft ist. Definieren Sie eine geeignete univariate Zufallsvariable für diese Fragestellung.
+
+    \item[(d)] \textbf{Multivariate Analyse}: Der Analyst möchte untersuchen, ob die Renditen von A und B tendenziell in die gleiche Richtung gehen (positive Korrelation) oder gegenläufig sind (negative Korrelation).
+    \begin{itemize}
+        \item Welche Zufallsvariablen benötigt er dafür?
+        \item Ist das eine univariate oder multivariate Analyse?
+        \item Warum kann man Korrelation nicht mit einer univariaten Variable untersuchen?
+    \end{itemize}
+
+    \item[(e)] \textbf{Praktische Reflexion}:
+    \begin{itemize}
+        \item Ein Investor sagt: „Ich brauche nur eine Zahl – meine Gesamtrendite."
+        \item Ein Portfoliomanager sagt: „Ich muss die Korrelationsstruktur zwischen den Aktien verstehen."
+        \item Erklären Sie, warum die erste Person mit einer univariaten Analyse auskommt, die zweite aber multivariate Methoden benötigt.
+        \item Welche Risiken übersieht der Investor möglicherweise durch die univariate Betrachtung?
+    \end{itemize}
+\end{enumerate}
+
+\newpage
+
+\subsection*{Lösung}
+
+\begin{enumerate}
+    \item[(a)] \textbf{Zufallsvektor $\mathbf{R}$}:
+
+    \[
+    \mathbf{R} = (R_A, R_B, R_C): \Omega \to \mathbb{R}^3
+    \]
+
+    Dieser Vektor bildet in den \textbf{dreidimensionalen reellen Raum} $\mathbb{R}^3$ ab.
+
+    Beispiel: Wenn an einem Tag Aktie A um 2,5\% steigt, Aktie B um 0,3\% fällt und Aktie C um 1,8\% steigt, dann:
+    \[
+    \mathbf{R}(\omega) = (2{,}5, -0{,}3, 1{,}8)
+    \]
+
+    Dies ist \textbf{multivariat} (genauer: trivariat), weil drei Merkmale gleichzeitig betrachtet werden.
+
+    \item[(b)] \textbf{Zufallsvariable $P$ (Anzahl positiver Aktien)}:
+
+    $P$ ist eine \textbf{univariate Zufallsvariable}, obwohl sie auf Informationen über drei Aktien basiert.
+
+    \textbf{Detaillierte Begründung}:
+    \begin{itemize}
+        \item $P$ ist eine Funktion $P: \Omega \to \{0, 1, 2, 3\} \subset \mathbb{R}$
+        \item $P$ liefert nur \emph{einen einzigen Wert}: die Anzahl positiver Renditen
+        \item $P$ aggregiert die Information aus drei Merkmalen zu einem einzigen Merkmal
+        \item Pro Beobachtung (pro Tag) gibt $P$ genau eine Zahl aus
+    \end{itemize}
+
+    \textbf{Formale Definition}:
+    \[
+    P(\omega) = \mathbb{1}_{R_A(\omega) > 0} + \mathbb{1}_{R_B(\omega) > 0} + \mathbb{1}_{R_C(\omega) > 0}
+    \]
+
+    \textbf{Wichtige Einsicht}: Univariat vs. multivariat hängt davon ab, wie viele Merkmale man \emph{gleichzeitig und separat} betrachtet, nicht davon, wie viele Datenquellen in die Berechnung eingehen. $P$ reduziert drei Quellen auf ein einziges aggregiertes Merkmal.
+
+    \textbf{Analogie}: Die Körpergröße eines Menschen ist univariat, obwohl sie von vielen Faktoren (Gene, Ernährung, etc.) beeinflusst wird – entscheidend ist, dass das Ergebnis eine einzige Zahl ist.
+
+    \item[(c)] \textbf{Univariate Analyse – Gesamtportfolio}:
+
+    Eine geeignete Zufallsvariable ist die durchschnittliche Rendite:
+    \[
+    R_{\text{Portfolio}}: \Omega \to \mathbb{R}, \quad R_{\text{Portfolio}}(\omega) = \frac{R_A(\omega) + R_B(\omega) + R_C(\omega)}{3}
+    \]
+
+    Alternative (gewichtetes Portfolio):
+    \[
+    R_{\text{Portfolio}}(\omega) = w_A \cdot R_A(\omega) + w_B \cdot R_B(\omega) + w_C \cdot R_C(\omega)
+    \]
+    wobei $w_A + w_B + w_C = 1$ (z.B. jeweils $1/3$ für gleichgewichtet)
+
+    Dies ist eine \textbf{univariate Zufallsvariable}, weil sie nur einen einzigen Wert liefert: die Gesamtrendite des Portfolios. Die Betrachtung dieser einen Zahl ist ausreichend, um die Frage „Gewinn oder Verlust heute?" zu beantworten.
+
+    \item[(d)] \textbf{Multivariate Analyse – Korrelation}:
+
+    \textbf{Benötigte Zufallsvariablen}:
+
+    Für die Korrelationsanalyse zwischen A und B benötigt der Analyst beide Zufallsvariablen:
+    \[
+    R_A \text{ und } R_B
+    \]
+    oder als Vektor: $(R_A, R_B): \Omega \to \mathbb{R}^2$
+
+    \textbf{Art der Analyse}: Dies ist definitiv eine \textbf{multivariate (bivariate) Analyse}.
+
+    \textbf{Warum multivariat?}
+    \begin{itemize}
+        \item Zwei Merkmale werden \emph{gleichzeitig} betrachtet
+        \item Die \emph{gemeinsame Verteilung} und \emph{Abhängigkeitsstruktur} wird analysiert
+        \item Man untersucht nicht $R_A$ allein und auch nicht $R_B$ allein, sondern deren \emph{Beziehung}
+    \end{itemize}
+
+    \textbf{Warum Korrelation nicht univariat sein kann}:
+
+    Korrelation misst, wie zwei Variablen \emph{zusammen} variieren:
+    \[
+    \text{Corr}(R_A, R_B) = \frac{\text{Cov}(R_A, R_B)}{\sigma_{R_A} \cdot \sigma_{R_B}}
+    \]
+
+    Diese Definition \emph{benötigt} beide Variablen. Man kann die Korrelation einer einzelnen Variable nicht definieren – der Begriff ist inhärent multivariat.
+
+    \textbf{Konkret}: Man sammelt Beobachtungspaare über viele Tage:
+    \[
+    (r_A^{(1)}, r_B^{(1)}), (r_A^{(2)}, r_B^{(2)}), \ldots, (r_A^{(n)}, r_B^{(n)})
+    \]
+    und untersucht, ob hohe Werte von $r_A$ tendenziell mit hohen Werten von $r_B$ einhergehen (positive Korrelation) oder mit niedrigen Werten (negative Korrelation).
+
+    \item[(e)] \textbf{Praktische Reflexion}:
+
+    \textbf{Warum Investor mit univariat auskommt}:
+    \begin{itemize}
+        \item Der Investor interessiert sich nur für das \emph{Endergebnis}: „Wie viel habe ich verdient oder verloren?"
+        \item Dafür reicht die Gesamtrendite $R_{\text{Portfolio}}$ – eine univariate Größe
+        \item Einfachheit: Komplexität wird reduziert auf eine einzige Metrik
+        \item Entscheidungsregel: „Wenn $R_{\text{Portfolio}} > 0$, bin ich zufrieden"
+    \end{itemize}
+
+    \textbf{Warum Portfoliomanager multivariat benötigt}:
+    \begin{itemize}
+        \item Der Manager will das Portfolio \emph{optimieren} und \emph{Risiko managen}
+        \item Kernfrage: „Wie diversifiziere ich am besten?"
+        \item Dafür muss er wissen: \emph{Wie bewegen sich die Aktien relativ zueinander?}
+        \item Wenn $R_A$ und $R_B$ stark positiv korreliert sind (z.B. beide Tech-Aktien), bieten sie wenig Diversifikation
+        \item Wenn $R_A$ und $R_B$ negativ korreliert sind (z.B. Tech vs. Gold), reduziert das Risiko (wenn A fällt, steigt oft B)
+        \item Diese Information über die \emph{Struktur} der Abhängigkeiten ist nur durch multivariate Analyse zugänglich
+    \end{itemize}
+
+    \textbf{Risiken der univariaten Betrachtung}:
+    \begin{itemize}
+        \item \textbf{Versteckte Risiken}: Zwei Portfolios können dieselbe erwartete Gesamtrendite haben, aber sehr unterschiedliche Risikoprofile.
+
+        \item \textbf{Konkretes Beispiel}:
+        \begin{itemize}
+            \item Portfolio 1: Drei stark korrelierte Tech-Aktien – $E[R_{\text{Port}}] = 10\%$
+            \item Portfolio 2: Tech, Pharma, Energie (niedrig korreliert) – $E[R_{\text{Port}}] = 10\%$
+        \end{itemize}
+        Beide haben univariat dieselbe erwartete Rendite, aber:
+        \begin{itemize}
+            \item Portfolio 1: Wenn der Tech-Sektor einbricht, verliert man massiv (alle drei Aktien fallen gleichzeitig)
+            \item Portfolio 2: Viel stabiler – ein Sektor fällt, die anderen können stabil bleiben oder steigen
+        \end{itemize}
+        Mathematisch: Portfolio 2 hat geringere Varianz bei gleicher erwarteter Rendite.
+
+        \item \textbf{Extremszenarien}: Bei stark korrelierten Aktien können alle gleichzeitig crashen – der Investor bemerkt das Klumpenrisiko nicht, wenn er nur die Gesamtrendite betrachtet.
+
+        \item \textbf{Optimierungspotential verpasst}: Ohne Korrelationsanalyse kann der Investor nicht erkennen, dass eine Umgewichtung bei gleichem Erwartungswert das Risiko signifikant reduzieren könnte.
+
+        \item \textbf{Fehlende Risikokennzahlen}: Wichtige Konzepte wie Value-at-Risk, Sharpe Ratio, oder optimale Portfolio-Allokation (Markowitz) erfordern alle multivariate Analysen.
+    \end{itemize}
+
+    \textbf{Fazit}: Die univariate Analyse ist einfacher und für manche Zwecke (z.B. „Habe ich heute Gewinn gemacht?") ausreichend, aber die multivariate Analyse enthüllt die Struktur hinter den Daten und ermöglicht:
+    \begin{itemize}
+        \item Besseres Risikomanagement
+        \item Portfolio-Optimierung
+        \item Verständnis von Abhängigkeiten
+        \item Stabilere langfristige Strategien
+    \end{itemize}
+
+    Dies ist ein Hauptgrund, warum professionelle Portfoliomanager komplexe multivariate Modelle verwenden, während Privatanleger oft nur die Gesamtrendite betrachten.
+\end{enumerate}
+
+\end{document}

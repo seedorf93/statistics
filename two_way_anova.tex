@@ -1,0 +1,408 @@
+% =============================================================================
+% Zweifaktorielle Varianzanalyse (Two-Way ANOVA)
+% Main Effects und Interaction Effects verstehen und anwenden
+% =============================================================================
+%
+% Dieses Dokument erklärt die Grundlagen der zweifaktoriellen Varianzanalyse
+% mit praktischen Beispielen und vollständiger mathematischer Herleitung.
+%
+% Erstellt: 2025
+% Basiert auf: Statistics Course Script (English Version)
+% =============================================================================
+
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage[H]{float}
+
+\geometry{margin=2.5cm}
+\pgfplotsset{compat=1.17}
+
+% Custom theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Beispiel}
+
+\title{\textbf{Zweifaktorielle Varianzanalyse (Two-Way ANOVA)}\\
+\large Main Effects und Interaction Effects verstehen}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Einführung: Das Kaffee-Produktivität-Rätsel}
+
+Stellen Sie sich vor, Sie arbeiten in einem Unternehmen und möchten die Produktivität der Mitarbeiter steigern. Zwei Faktoren scheinen wichtig zu sein:
+
+\begin{itemize}
+    \item \textbf{Faktor A}: Kaffeekonsum (mit Kaffee vs. ohne Kaffee)
+    \item \textbf{Faktor B}: Schlafqualität (wenig Schlaf vs. viel Schlaf)
+\end{itemize}
+
+Sie führen ein Experiment mit 80 Mitarbeitern durch und messen deren Produktivität auf einer Skala von 1-10. Die Ergebnisse überraschen Sie:
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Bedingung} & \textbf{Wenig Schlaf} & \textbf{Viel Schlaf} & \textbf{Zeilenmittel} \\
+\hline
+Ohne Kaffee & 3.0 & 7.0 & 5.0 \\
+Mit Kaffee & 8.0 & 6.0 & 7.0 \\
+\hline
+\textbf{Spaltenmittel} & 5.5 & 6.5 & 6.0 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Verblüffende Beobachtungen:}
+\begin{itemize}
+    \item Bei wenig Schlaf: Kaffee hilft dramatisch (8.0 vs. 3.0)
+    \item Bei viel Schlaf: Kaffee schadet leicht (6.0 vs. 7.0)
+    \item Die Wirkung von Kaffee hängt vom Schlaf ab!
+\end{itemize}
+
+\textbf{Die zentrale Frage:} Wie können wir solche komplexen Zusammenhänge statistisch analysieren und verstehen?
+
+\textbf{Die Antwort:} Mit der \textbf{zweifaktoriellen Varianzanalyse (Two-Way ANOVA)}!
+
+\section{Grundlagen und Konzepte}
+
+Die zweifaktorielle ANOVA erweitert die einfaktorielle ANOVA, um die Effekte von zwei Faktoren gleichzeitig zu untersuchen. Dies ermöglicht es uns, zu testen:
+
+\begin{itemize}
+    \item \textbf{Haupteffekte (Main Effects)}: Der unabhängige Effekt jedes Faktors
+    \item \textbf{Wechselwirkungseffekt (Interaction Effect)}: Ob der Effekt eines Faktors vom Level des anderen Faktors abhängt
+\end{itemize}
+
+\subsection{Das mathematische Modell}
+
+Das Two-Way ANOVA Modell mit Faktoren A und B ist:
+
+\[
+Y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \epsilon_{ijk}
+\]
+
+wobei:
+\begin{itemize}
+    \item $Y_{ijk}$: $k$-te Beobachtung bei Level $i$ von Faktor A und Level $j$ von Faktor B
+    \item $\mu$: Gesamtmittelwert
+    \item $\alpha_i$: Haupteffekt von Faktor A bei Level $i$
+    \item $\beta_j$: Haupteffekt von Faktor B bei Level $j$
+    \item $(\alpha\beta)_{ij}$: Wechselwirkungseffekt zwischen Faktoren A und B
+    \item $\epsilon_{ijk} \sim N(0, \sigma^2)$ unabhängig
+\end{itemize}
+
+\section{Haupteffekte und Wechselwirkungseffekte}
+
+\subsection{Haupteffekte (Main Effects)}
+
+Ein \textbf{Haupteffekt} ist der Effekt einer unabhängigen Variable auf die abhängige Variable, gemittelt über alle Level der anderen unabhängigen Variable(n).
+
+\begin{itemize}
+    \item \textbf{Haupteffekt von Faktor A}: Der durchschnittliche Effekt von Faktor A über alle Level von Faktor B
+    \item \textbf{Haupteffekt von Faktor B}: Der durchschnittliche Effekt von Faktor B über alle Level von Faktor A
+\end{itemize}
+
+\textbf{Für unser Kaffee-Beispiel:}
+\begin{itemize}
+    \item \textbf{Haupteffekt Kaffee}: Mit Kaffee (7.0) vs. ohne Kaffee (5.0) = +2.0 Punkte
+    \item \textbf{Haupteffekt Schlaf}: Viel Schlaf (6.5) vs. wenig Schlaf (5.5) = +1.0 Punkt
+\end{itemize}
+
+\subsection{Wechselwirkungseffekt (Interaction Effect)}
+
+Ein \textbf{Wechselwirkungseffekt} tritt auf, wenn der Effekt eines Faktors vom Level des anderen Faktors abhängt. Mit anderen Worten:
+
+\begin{itemize}
+    \item Die Faktoren wirken nicht unabhängig
+    \item Der kombinierte Effekt unterscheidet sich von der Summe der individuellen Haupteffekte
+    \item Der Effekt eines Faktors ändert sich über die Level des anderen Faktors
+\end{itemize}
+
+\textbf{Für unser Kaffee-Beispiel:}
+\begin{itemize}
+    \item Bei wenig Schlaf: Kaffee-Effekt = +5.0 Punkte (8.0 - 3.0)
+    \item Bei viel Schlaf: Kaffee-Effekt = -1.0 Punkt (6.0 - 7.0)
+    \item \textbf{Wechselwirkung}: Der Kaffee-Effekt hängt stark vom Schlaf ab!
+\end{itemize}
+
+\section{ANOVA-Tabelle für Two-Way ANOVA}
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Quelle} & \textbf{SS} & \textbf{df} & \textbf{MS} & \textbf{F} \\
+\hline
+Faktor A & $SS_A$ & $a-1$ & $MS_A = \frac{SS_A}{a-1}$ & $\frac{MS_A}{MS_E}$ \\
+Faktor B & $SS_B$ & $b-1$ & $MS_B = \frac{SS_B}{b-1}$ & $\frac{MS_B}{MS_E}$ \\
+Wechselwirkung (A×B) & $SS_{AB}$ & $(a-1)(b-1)$ & $MS_{AB} = \frac{SS_{AB}}{(a-1)(b-1)}$ & $\frac{MS_{AB}}{MS_E}$ \\
+Fehler & $SS_E$ & $ab(n-1)$ & $MS_E = \frac{SS_E}{ab(n-1)}$ & \\
+\hline
+Gesamt & $SS_T$ & $abn-1$ & & \\
+\hline
+\end{tabular}
+\end{center}
+
+wobei:
+\begin{itemize}
+    \item $a$ = Anzahl der Level von Faktor A
+    \item $b$ = Anzahl der Level von Faktor B
+    \item $n$ = Anzahl der Beobachtungen pro Zelle
+\end{itemize}
+
+\section{F-Tests in Two-Way ANOVA}
+
+Drei separate F-Tests werden durchgeführt:
+
+\begin{enumerate}
+    \item \textbf{Test für Haupteffekt Faktor A}:
+    \begin{itemize}
+        \item $H_0$: Alle $\alpha_i = 0$ (kein Haupteffekt von Faktor A)
+        \item Teststatistik: $F_A = \frac{MS_A}{MS_E} \sim F_{a-1, ab(n-1)}$ unter $H_0$
+    \end{itemize}
+
+    \item \textbf{Test für Haupteffekt Faktor B}:
+    \begin{itemize}
+        \item $H_0$: Alle $\beta_j = 0$ (kein Haupteffekt von Faktor B)
+        \item Teststatistik: $F_B = \frac{MS_B}{MS_E} \sim F_{b-1, ab(n-1)}$ unter $H_0$
+    \end{itemize}
+
+    \item \textbf{Test für Wechselwirkungseffekt}:
+    \begin{itemize}
+        \item $H_0$: Alle $(\alpha\beta)_{ij} = 0$ (keine Wechselwirkung)
+        \item Teststatistik: $F_{AB} = \frac{MS_{AB}}{MS_E} \sim F_{(a-1)(b-1), ab(n-1)}$ unter $H_0$
+    \end{itemize}
+\end{enumerate}
+
+\section{Interpretation der Ergebnisse}
+
+\subsection{Wenn die Wechselwirkung signifikant ist}
+
+\begin{itemize}
+    \item Die Haupteffekte können irreführend sein
+    \item Fokus auf einfache Effekte (Effekt eines Faktors bei jedem Level des anderen)
+    \item Verwenden Sie Wechselwirkungsdiagramme zur Visualisierung
+    \item Führen Sie Post-Hoc-Tests innerhalb jedes Levels eines Faktors durch
+\end{itemize}
+
+\subsection{Wenn die Wechselwirkung nicht signifikant ist}
+
+\begin{itemize}
+    \item Haupteffekte können direkt interpretiert werden
+    \item Der Effekt jedes Faktors ist konsistent über die Level des anderen Faktors
+    \item Post-Hoc-Tests auf Randmittelwerte können durchgeführt werden, wenn Haupteffekte signifikant sind
+\end{itemize}
+
+\section{Wechselwirkungsdiagramme}
+
+Wechselwirkungsdiagramme helfen zu visualisieren, ob eine Wechselwirkung existiert:
+
+\begin{itemize}
+    \item \textbf{Parallele Linien}: Keine Wechselwirkung (Effekte sind additiv)
+    \item \textbf{Nicht-parallele Linien}: Wechselwirkung vorhanden
+    \item \textbf{Sich kreuzende Linien}: Starke Wechselwirkung (oft "Crossover-Wechselwirkung" genannt)
+\end{itemize}
+
+\subsection{Beispiel 1: Nur Haupteffekte (Keine Wechselwirkung)}
+
+Betrachten Sie eine Studie zur Trainingsleistung mit:
+\begin{itemize}
+    \item Faktor A: Trainingsart (Ausdauer vs. Kraft)
+    \item Faktor B: Tageszeit (Morgen vs. Abend)
+\end{itemize}
+
+\textbf{Vierfelder-Tafel:}
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+& \textbf{Morgen} & \textbf{Abend} & \textbf{Zeilenmittel} \\
+\hline
+Ausdauer & 60 & 70 & 65 \\
+Kraft & 80 & 90 & 85 \\
+\hline
+\textbf{Spaltenmittel} & 70 & 80 & 75 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Effekte:}
+\begin{itemize}
+    \item Haupteffekt Training: Kraft (85) > Ausdauer (65) um 20 Punkte
+    \item Haupteffekt Zeit: Abend (80) > Morgen (70) um 10 Punkte
+    \item Keine Wechselwirkung: Der 10-Punkte-Abendvorteil ist bei beiden Trainingsarten gleich
+\end{itemize}
+
+\textbf{Liniendiagramm:}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={Tageszeit},
+    ylabel={Leistungsscore},
+    xmin=-0.5, xmax=1.5,
+    ymin=50, ymax=100,
+    xtick={0,1},
+    xticklabels={Morgen, Abend},
+    legend pos=north west,
+    grid=major,
+    width=10cm,
+    height=7cm
+]
+\addplot[color=blue, mark=*, line width=1.5pt] coordinates {(0,60) (1,70)};
+\addlegendentry{Ausdauer}
+\addplot[color=red, mark=square*, line width=1.5pt] coordinates {(0,80) (1,90)};
+\addlegendentry{Kraft}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Beachten Sie: Die Linien sind parallel, was keine Wechselwirkung anzeigt.
+
+\subsection{Beispiel 2: Wechselwirkungseffekt vorhanden (Unser Kaffee-Beispiel)}
+
+\textbf{Vierfelder-Tafel:}
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+& \textbf{Wenig Schlaf} & \textbf{Viel Schlaf} & \textbf{Zeilenmittel} \\
+\hline
+Ohne Kaffee & 3.0 & 7.0 & 5.0 \\
+Mit Kaffee & 8.0 & 6.0 & 7.0 \\
+\hline
+\textbf{Spaltenmittel} & 5.5 & 6.5 & 6.0 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Effekte:}
+\begin{itemize}
+    \item Haupteffekt Kaffee: Mit Kaffee (7.0) > ohne Kaffee (5.0) um 2.0 Punkte
+    \item Haupteffekt Schlaf: Viel Schlaf (6.5) > wenig Schlaf (5.5) um 1.0 Punkt
+    \item Wechselwirkung vorhanden: Der Effekt des Kaffees hängt von der Schlafqualität ab
+\end{itemize}
+
+\textbf{Die Wechselwirkung verstehen:}
+
+Um zu sehen, warum eine Wechselwirkung vorliegt, vergleichen Sie, wie Kaffee bei verschiedenen Schlafqualitäten wirkt:
+\begin{itemize}
+    \item \textbf{Bei wenig Schlaf}: Kaffee (8.0) schlägt ohne Kaffee (3.0) um 5.0 Punkte
+    \item \textbf{Bei viel Schlaf}: Ohne Kaffee (7.0) schlägt Kaffee (6.0) um 1.0 Punkt
+\end{itemize}
+
+Das ist eine Wechselwirkung, weil:
+\begin{itemize}
+    \item Die "beste" Behandlung ändert sich je nach Schlafqualität
+    \item Kaffee ist bei wenig Schlaf sehr effektiv
+    \item Kaffee ist bei viel Schlaf leicht schädlich
+    \item Wenn keine Wechselwirkung vorläge, wäre Kaffee unabhängig vom Schlaf konsistent besser oder schlechter
+\end{itemize}
+
+\textbf{Liniendiagramm:}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={Schlafqualität},
+    ylabel={Produktivitätsscore},
+    xmin=-0.5, xmax=1.5,
+    ymin=2, ymax=9,
+    xtick={0,1},
+    xticklabels={Wenig Schlaf, Viel Schlaf},
+    legend pos=north west,
+    grid=major,
+    width=10cm,
+    height=7cm
+]
+\addplot[color=blue, mark=*, line width=1.5pt] coordinates {(0,3) (1,7)};
+\addlegendentry{Ohne Kaffee}
+\addplot[color=red, mark=square*, line width=1.5pt] coordinates {(0,8) (1,6)};
+\addlegendentry{Mit Kaffee}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Beachten Sie: Die Linien kreuzen sich, was eine starke (Crossover-)Wechselwirkung anzeigt.
+
+\section{Praktische Anwendungen und Software}
+
+\subsection{R Code Beispiel}
+
+```r
+# Daten vorbereiten
+kaffee <- rep(c("ohne", "mit"), each=40)
+schlaf <- rep(c("wenig", "viel"), 40)
+produktivitaet <- c(
+  rnorm(20, 3, 1),  # ohne Kaffee, wenig Schlaf
+  rnorm(20, 7, 1),  # ohne Kaffee, viel Schlaf
+  rnorm(20, 8, 1),  # mit Kaffee, wenig Schlaf
+  rnorm(20, 6, 1)   # mit Kaffee, viel Schlaf
+)
+
+df <- data.frame(kaffee, schlaf, produktivitaet)
+
+# Two-Way ANOVA durchführen
+model <- aov(produktivitaet ~ kaffee * schlaf, data=df)
+summary(model)
+
+# Wechselwirkungsplot
+interaction.plot(schlaf, kaffee, produktivitaet)
+```
+
+\subsection{SPSS Syntax}
+
+```
+UNIANOVA produktivitaet BY kaffee schlaf
+  /METHOD=SSTYPE(3)
+  /INTERCEPT=INCLUDE
+  /PLOT=PROFILE(schlaf*kaffee)
+  /EMMEANS=TABLES(kaffee*schlaf)
+  /PRINT=ETASQ DESCRIPTIVE
+  /CRITERIA=ALPHA(.05)
+  /DESIGN=kaffee schlaf kaffee*schlaf.
+```
+
+\section{Voraussetzungen und Diagnostik}
+
+\subsection{Voraussetzungen}
+
+\begin{enumerate}
+    \item \textbf{Normalverteilung}: Die Residuen sollten normalverteilt sein
+    \item \textbf{Homoskedastizität}: Gleiche Varianzen in allen Gruppen
+    \item \textbf{Unabhängigkeit}: Die Beobachtungen sollten unabhängig sein
+\end{enumerate}
+
+\subsection{Diagnostik in R}
+
+```r
+# Residuenplots
+plot(model)
+
+# Normalitätstest
+shapiro.test(residuals(model))
+
+# Homogenität der Varianzen
+library(car)
+leveneTest(produktivitaet ~ kaffee * schlaf, data=df)
+```
+
+\section{Zusammenfassung}
+
+Die zweifaktorielle ANOVA ist ein mächtiges Werkzeug zur Analyse komplexer experimenteller Designs mit zwei Faktoren. Die wichtigsten Punkte:
+
+\begin{itemize}
+    \item \textbf{Haupteffekte} zeigen den durchschnittlichen Effekt jedes Faktors
+    \item \textbf{Wechselwirkungseffekte} zeigen, ob Faktoren voneinander abhängen
+    \item \textbf{Wechselwirkungsdiagramme} sind essentiell für die Interpretation
+    \item \textbf{Bei signifikanten Wechselwirkungen} sind Haupteffekte oft irreführend
+    \item \textbf{Praktische Bedeutung} oft wichtiger als statistische Signifikanz
+\end{itemize}
+
+Das Kaffee-Beispiel zeigt eindrucksvoll, wie wichtig es ist, Wechselwirkungen zu berücksichtigen: Die pauschale Empfehlung "Kaffee ist gut für die Produktivität" wäre falsch – es kommt auf die Schlafqualität an!
+
+\end{document}

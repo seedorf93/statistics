@@ -1,0 +1,123 @@
+\documentclass[landscape,a3paper]{article}
+\usepackage[margin=0.5cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,shapes.misc}
+\usepackage{xcolor}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{tikzpicture}[
+    center/.style={circle, draw=gray!60, fill=gray!20, text=black, font=\Large\bfseries, minimum size=3cm, text width=2.2cm, align=center},
+    branch/.style={ellipse, draw=blue!60, fill=blue!15, text=black, font=\normalsize\bfseries, minimum height=1.2cm, minimum width=2.8cm, text width=2.4cm, align=center},
+    leaf/.style={rectangle, rounded corners=4pt, draw=green!60, fill=green!10, text=black, font=\small, minimum height=0.8cm, minimum width=2.2cm, text width=2cm, align=center},
+    subleaf/.style={rectangle, rounded corners=2pt, draw=orange!60, fill=orange!10, text=black, font=\footnotesize, minimum height=0.6cm, minimum width=1.8cm, text width=1.6cm, align=center}
+]
+
+% Central node
+\node[center] (center) {Fundamentals\\of\\Statistics};
+
+% Main branches - positioned in a circle around center
+\node[branch, above left=5cm and 3cm of center] (stats) {Types of Statistics};
+\node[branch, above=6cm of center] (variable) {Statistical Variable};
+\node[branch, above right=5cm and 3cm of center] (unit) {Statistical Unit};
+\node[branch, right=7cm of center] (mass) {Statistical Mass};
+\node[branch, below right=5cm and 3cm of center] (classes) {Statistical Classes};
+\node[branch, below=6cm of center] (collection) {Data Collection};
+\node[branch, below left=5cm and 3cm of center] (errors) {Types of Errors};
+\node[branch, left=7cm of center] (scaling) {Scaling};
+\node[branch, above left=3cm and 6cm of center] (frequencies) {Statistical Series and Frequencies};
+
+% Connect center to main branches
+\foreach \node in {stats,variable,unit,mass,classes,collection,errors,scaling,frequencies} {
+    \draw[->, thick, gray!60] (center) -- (\node);
+}
+
+% Sub-branches for Types of Statistics
+\node[leaf, above=1.5cm of stats, xshift=-1.5cm] (primary) {Primary Statistics};
+\node[leaf, above=1.5cm of stats, xshift=1.5cm] (secondary) {Secondary Statistics};
+\draw[->, blue!60] (stats) -- (primary);
+\draw[->, blue!60] (stats) -- (secondary);
+
+% Sub-branches for Statistical Variable
+\node[leaf, above=1.5cm of variable, xshift=-2cm] (discrete) {Discrete Variable};
+\node[leaf, above=1.5cm of variable] (continuous) {Continuous Variable};
+\node[leaf, above=1.5cm of variable, xshift=2cm] (quasi) {Quasi-continuous Variable};
+\draw[->, blue!60] (variable) -- (discrete);
+\draw[->, blue!60] (variable) -- (continuous);
+\draw[->, blue!60] (variable) -- (quasi);
+
+% Sub-branches for Statistical Mass
+\node[leaf, right=1.5cm of mass, yshift=1cm] (stock) {Stock Mass};
+\node[leaf, right=1.5cm of mass, yshift=-1cm] (flow) {Flow Mass};
+\draw[->, blue!60] (mass) -- (stock);
+\draw[->, blue!60] (mass) -- (flow);
+
+% Sub-branches for Statistical Classes
+\node[leaf, below=1.5cm of classes, xshift=-2cm] (boundary) {Class Boundary};
+\node[leaf, below=1.5cm of classes] (width) {Class Width};
+\node[leaf, below=1.5cm of classes, xshift=2cm] (midpoint) {Class Midpoint};
+\draw[->, blue!60] (classes) -- (boundary);
+\draw[->, blue!60] (classes) -- (width);
+\draw[->, blue!60] (classes) -- (midpoint);
+
+% Sub-branches for Data Collection
+\node[leaf, below=1.5cm of collection, xshift=-2.5cm] (census) {Census};
+\node[leaf, below=1.5cm of collection, xshift=0.5cm] (sample) {Sample Survey Methods};
+\draw[->, blue!60] (collection) -- (census);
+\draw[->, blue!60] (collection) -- (sample);
+
+% Sub-sub-branches for Sample Survey Methods
+\node[subleaf, below=1.2cm of sample, xshift=-2.5cm] (simple) {Simple};
+\node[subleaf, below=1.2cm of sample, xshift=-0.8cm] (stratified) {Stratified};
+\node[subleaf, below=1.2cm of sample, xshift=0.8cm] (multistage) {Multistage};
+\node[subleaf, below=1.2cm of sample, xshift=2.5cm] (cluster) {Cluster Sample};
+\draw[->, green!60] (sample) -- (simple);
+\draw[->, green!60] (sample) -- (stratified);
+\draw[->, green!60] (sample) -- (multistage);
+\draw[->, green!60] (sample) -- (cluster);
+
+% Sub-branches for Types of Errors
+\node[leaf, below=1.5cm of errors, xshift=-2cm] (absolute) {Absolute Error};
+\node[leaf, below=1.5cm of errors, xshift=-0.5cm] (relative) {Relative Error};
+\node[leaf, below=1.5cm of errors, xshift=0.5cm] (random) {Random Error};
+\node[leaf, below=1.5cm of errors, xshift=2cm] (systematic) {Systematic Error};
+\draw[->, blue!60] (errors) -- (absolute);
+\draw[->, blue!60] (errors) -- (relative);
+\draw[->, blue!60] (errors) -- (random);
+\draw[->, blue!60] (errors) -- (systematic);
+
+% Sub-branches for Scaling
+\node[leaf, left=1.5cm of scaling, yshift=2cm] (nominal) {Nominal Scale};
+\node[leaf, left=1.5cm of scaling, yshift=0.5cm] (ordinal) {Ordinal Scale};
+\node[leaf, left=1.5cm of scaling, yshift=-1cm] (metric) {Metric Scale};
+\node[leaf, left=1.5cm of scaling, yshift=-2.5cm] (transform) {Scale Transformation};
+\draw[->, blue!60] (scaling) -- (nominal);
+\draw[->, blue!60] (scaling) -- (ordinal);
+\draw[->, blue!60] (scaling) -- (metric);
+\draw[->, blue!60] (scaling) -- (transform);
+
+% Sub-sub-branches for Metric Scale
+\node[subleaf, left=1.2cm of metric, yshift=1cm] (interval) {Interval Scale};
+\node[subleaf, left=1.2cm of metric] (ratio) {Ratio Scale};
+\node[subleaf, left=1.2cm of metric, yshift=-1cm] (absolutescale) {Absolute Scale};
+\draw[->, green!60] (metric) -- (interval);
+\draw[->, green!60] (metric) -- (ratio);
+\draw[->, green!60] (metric) -- (absolutescale);
+
+% Sub-branches for Statistical Series & Frequencies
+\node[leaf, above=1.5cm of frequencies, xshift=-1.5cm] (absfreq) {Absolute Frequency};
+\node[leaf, above=1.5cm of frequencies] (relfreq) {Relative Frequency};
+\node[leaf, above=1.5cm of frequencies, xshift=1.5cm] (density) {Frequency Density};
+\draw[->, blue!60] (frequencies) -- (absfreq);
+\draw[->, blue!60] (frequencies) -- (relfreq);
+\draw[->, blue!60] (frequencies) -- (density);
+
+\end{tikzpicture}
+
+\vspace{0.5cm}
+\begin{center}
+    \textbf{\large Fundamentals of Statistics - Clean Structure}
+\end{center}
+
+\end{document}

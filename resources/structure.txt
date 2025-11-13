@@ -1,0 +1,48 @@
+Course Content
+
+1. Introduction
+1.1 Statistics in Practice and Basic Concepts
+1.2 Levels of Measurement
+1.3 Data Sources and Data Analysis Using Computers
+
+2. Methods for Analyzing Univariate Data
+2.1 Frequency Distribution
+2.2 Measures of Central Tendency
+2.3 Measures of Dispersion
+
+3. Methods for Analyzing Bivariate Data
+3.1 Scatter Plot and Contingency Table
+3.2 Measures of Correlation
+
+4. Probability Theory
+4.1 Random Experiments and Events
+4.2 Probability of Events
+4.3 Random Variables and Their Distributions
+
+5. Special Probability Distributions
+5.1 Normal Distribution
+5.2 t-Distribution
+
+6. Sampling
+6.1 Sampling Relationships
+6.2 Sampling Functions
+6.3 Sampling Distributions
+
+7. Statistical Estimation Methods
+7.1 Point Estimation
+7.2 Interval Estimation
+
+8. Hypothesis Testing
+8.1 Methodology
+8.2 Tests for the Mean with Known Standard Deviation (z-Test)
+8.3 Tests for the Mean with Unknown Standard Deviation (t-Test)
+
+9. Linear Regression
+9.1 Regression Line
+9.2 Quality Assessment
+9.3 Applications
+
+10. Group or Mean Comparisons
+10.1 t-Test for Dependent Samples
+10.2 t-Test for Independent Samples
+10.3 (One-Way) Analysis of Variance (ANOVA)

@@ -1,0 +1,290 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage{enumitem}
+
+\title{Übungsaufgaben: Skalenniveaus}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Aufgabe 1: Skalenniveau identifizieren}
+
+Bestimmen Sie für jedes der folgenden Merkmale das Skalenniveau (nominal, ordinal, Intervall, Verhältnis) und begründen Sie Ihre Antwort kurz:
+
+\begin{enumerate}[label=\alph*)]
+    \item Körpertemperatur in Grad Celsius
+    \item Schulnoten (1 = sehr gut, 2 = gut, ..., 6 = ungenügend)
+    \item Anzahl der Geschwister
+    \item Postleitzahlen
+    \item Kundenzu­friedenheit (sehr unzufrieden, unzufrieden, neutral, zufrieden, sehr zufrieden)
+    \item Einkommen in Euro
+    \item Augenfarbe
+    \item Platzierung beim Marathon (1. Platz, 2. Platz, 3. Platz, ...)
+    \item Temperatur in Kelvin
+    \item Matrikelnummern
+\end{enumerate}
+
+\section*{Aufgabe 2: Zulässige statistische Operationen}
+
+Geben Sie für jedes Skalenniveau an, welche der folgenden statistischen Maße sinnvoll berechnet werden können:
+
+\begin{enumerate}[label=\alph*)]
+    \item Modus (häufigster Wert)
+    \item Median
+    \item Arithmetisches Mittel
+    \item Standardabweichung
+    \item Verhältnisse (z.B. „doppelt so viel")
+\end{enumerate}
+
+Erstellen Sie dazu eine Tabelle mit den Skalenniveaus in den Zeilen und den statistischen Maßen in den Spalten. Markieren Sie mit „X", wo die Anwendung sinnvoll ist.
+
+\section*{Aufgabe 3: Fehlerhafte Analysen erkennen}
+
+Erklären Sie, warum die folgenden statistischen Aussagen problematisch oder unsinnig sind:
+
+\begin{enumerate}[label=\alph*)]
+    \item „Die durchschnittliche Telefonnummer unserer Kunden ist 0176-5432198."
+    \item „Die mittlere Schulnote der Klasse ist 2,3. Das bedeutet, die Leistung ist 2,3-mal besser als bei Note 1."
+    \item „Die durchschnittliche Postleitzahl in Deutschland ist 50.000."
+    \item „Der Median der Blutgruppen ist AB."
+    \item „Die Temperatur heute (20°C) ist doppelt so warm wie gestern (10°C)."
+\end{enumerate}
+
+
+\section*{Aufgabe 4: Transformation von Skalenniveaus}
+
+\begin{enumerate}[label=\alph*)]
+    \item Das Alter von Personen liegt als Verhältnisskala vor. In welches Skalenniveau wird es transformiert, wenn man Altersgruppen bildet: „0-17 Jahre", „18-30 Jahre", „31-50 Jahre", „51+ Jahre"?
+
+    \item Ein Unternehmen misst die Kundenzufriedenheit auf einer Skala von 1 bis 10. Welches Skalenniveau liegt vor? Was passiert, wenn man diese Werte in drei Kategorien zusammenfasst: „unzufrieden (1-3)", „neutral (4-7)", „zufrieden (8-10)"?
+
+    \item Können Sie von einem niedrigeren Skalenniveau zu einem höheren transformieren? Begründen Sie Ihre Antwort.
+\end{enumerate}
+
+\section*{Aufgabe 5: Praktisches Szenario}
+
+Sie führen eine Umfrage in einem Fitnessstudio durch und erheben folgende Daten:
+
+\begin{itemize}
+    \item Mitgliedsnummer
+    \item Geschlecht
+    \item Alter in Jahren
+    \item Mitgliedschaftstyp (Basic, Premium, VIP)
+    \item Zufriedenheit (sehr unzufrieden bis sehr zufrieden, 5-stufig)
+    \item Anzahl der Besuche im letzten Monat
+    \item Körpergewicht in kg
+    \item Bevorzugte Trainingszeit (Morgen, Mittag, Abend)
+\end{itemize}
+
+\begin{enumerate}[label=\alph*)]
+    \item Ordnen Sie jedem Merkmal das passende Skalenniveau zu.
+    \item Welche beschreibenden Statistiken (Mittelwert, Median, Modus, Standardabweichung) können Sie für jedes Merkmal sinnvoll berechnen?
+    \item Welche grafischen Darstellungen würden Sie für jedes Merkmal wählen?
+\end{enumerate}
+
+\section*{Aufgabe 6: Vertiefungsfrage}
+
+Eine Forscherin kodiert Bildungsabschlüsse numerisch:
+\begin{itemize}
+    \item 1 = Kein Abschluss
+    \item 2 = Hauptschulabschluss
+    \item 3 = Realschulabschluss
+    \item 4 = Abitur
+    \item 5 = Bachelor
+    \item 6 = Master
+    \item 7 = Promotion
+\end{itemize}
+
+\begin{enumerate}[label=\alph*)]
+    \item Welches Skalenniveau liegt vor?
+    \item Die Forscherin berechnet den Mittelwert und erhält 4,2. Sie interpretiert: \glqq Der durchschnittliche Bildungsabschluss liegt zwischen Abitur und Bachelor.\grqq\
+Ist diese Interpretation zulässig? Diskutieren Sie kritisch.
+    \item Welche Alternative zur Zentralwertbildung wäre hier angemessener?
+\end{enumerate}
+
+\newpage
+
+\section*{Musterlösungen}
+
+\subsection*{Lösung Aufgabe 1: Skalenniveau identifizieren}
+
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Körpertemperatur in Grad Celsius}: \textit{Intervallskala}\\
+    Begründung: Die Abstände zwischen den Werten sind gleich und bedeutungsvoll (z.B. der Unterschied zwischen 20°C und 30°C ist gleich groß wie zwischen 30°C und 40°C), aber es gibt keinen absoluten Nullpunkt (0°C bedeutet nicht „keine Temperatur"). Verhältnisse sind nicht sinnvoll (20°C ist nicht \glqq doppelt so warm\grqq wie 10°C).
+
+    \item \textbf{Schulnoten (1-6)}: \textit{Ordinalskala}\\
+    Begründung: Die Noten haben eine natürliche Rangordnung (1 ist besser als 2, 2 ist besser als 3, usw.), aber die Abstände zwischen den Noten sind nicht notwendigerweise gleich. Der Leistungsunterschied zwischen Note 1 und 2 kann anders sein als zwischen Note 5 und 6.
+
+    \item \textbf{Anzahl der Geschwister}: \textit{Verhältnisskala}\\
+    Begründung: Es gibt einen absoluten Nullpunkt (0 Geschwister = keine Geschwister), gleiche Abstände sind bedeutungsvoll, und Verhältnisse sind sinnvoll (4 Geschwister sind doppelt so viele wie 2 Geschwister).
+
+    \item \textbf{Postleitzahlen}: \textit{Nominalskala}\\
+    Begründung: Postleitzahlen sind lediglich Kennzeichnungen für geografische Gebiete. Die Zahlen haben keine numerische Bedeutung – eine höhere Postleitzahl bedeutet nicht „mehr" von irgendetwas. Es handelt sich um reine Kategorien.
+
+    \item \textbf{Kundenzufriedenheit (5 Stufen)}: \textit{Ordinalskala}\\
+    Begründung: Die Kategorien haben eine natürliche Rangordnung (sehr zufrieden $>$ zufrieden $>$ neutral $>$ unzufrieden $>$ sehr unzufrieden), aber die Abstände zwischen den Kategorien sind nicht notwendigerweise gleich groß.
+
+    \item \textbf{Einkommen in Euro}: \textit{Verhältnisskala}\\
+    Begründung: Es gibt einen absoluten Nullpunkt (0 Euro = kein Einkommen), gleiche Abstände sind bedeutungsvoll, und Verhältnisse sind sinnvoll (4000 Euro sind doppelt so viel wie 2000 Euro).
+
+    \item \textbf{Augenfarbe}: \textit{Nominalskala}\\
+    Begründung: Augenfarben sind reine Kategorien ohne natürliche Ordnung. Braun ist nicht  \glqq mehr\grqq\ oder \glqq besser\grqq\ als Blau, sie sind einfach verschieden.
+
+    \item \textbf{Platzierung beim Marathon}: \textit{Ordinalskala}\\
+    Begründung: Die Platzierungen haben eine klare Rangordnung (1. ist besser als 2., usw.), aber die Zeitunterschiede zwischen den Plätzen sind nicht gleich. Der Abstand zwischen Platz 1 und 2 kann Sekunden sein, während der Abstand zwischen Platz 50 und 51 Minuten sein kann.
+
+    \item \textbf{Temperatur in Kelvin}: \textit{Verhältnisskala}\\
+    Begründung: Die Kelvin-Skala hat einen absoluten Nullpunkt (0 K = absoluter Nullpunkt, keine thermische Energie), gleiche Abstände sind bedeutungsvoll, und Verhältnisse sind sinnvoll (400 K ist doppelt so warm wie 200 K).
+
+    \item \textbf{Matrikelnummern}: \textit{Nominalskala}\\
+    Begründung: Matrikelnummern sind eindeutige Kennzeichnungen für Studierende. Die Zahlen haben keine numerische Bedeutung – eine höhere Matrikelnummer bedeutet nicht „mehr" von irgendetwas.
+\end{enumerate}
+
+\subsection*{Lösung Aufgabe 2: Zulässige statistische Operationen}
+
+\begin{center}
+\begin{tabular}{l|c|c|c|c|c}
+\textbf{Skalenniveau} & \textbf{Modus} & \textbf{Median} & \textbf{Mittelwert} & \textbf{Std.abw.} & \textbf{Verhältnisse} \\
+\hline
+Nominalskala & X & -- & -- & -- & -- \\
+Ordinalskala & X & X & -- & -- & -- \\
+Intervallskala & X & X & X & X & -- \\
+Verhältnisskala & X & X & X & X & X \\
+\end{tabular}
+\end{center}
+
+\textbf{Erläuterungen:}
+\begin{itemize}
+    \item \textbf{Modus}: Kann für alle Skalenniveaus berechnet werden, da er nur die häufigste Kategorie/den häufigsten Wert identifiziert.
+    \item \textbf{Median}: Erfordert mindestens Ordinalskala, da die Daten sortiert werden müssen.
+    \item \textbf{Arithmetisches Mittel}: Erfordert mindestens Intervallskala, da Abstände bedeutungsvoll und Addition/Division sinnvoll sein müssen.
+    \item \textbf{Standardabweichung}: Erfordert mindestens Intervallskala, da sie auf Abständen vom Mittelwert basiert.
+    \item \textbf{Verhältnisse}: Nur bei Verhältnisskala sinnvoll, da ein absoluter Nullpunkt erforderlich ist.
+\end{itemize}
+
+\subsection*{Lösung Aufgabe 3: Fehlerhafte Analysen erkennen}
+
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{\glqq Die durchschnittliche Telefonnummer unserer Kunden ist 0176-5432198.\grqq}\\
+    \textit{Problem}: Telefonnummern sind nominalskaliert – sie sind reine Kennzeichnungen ohne numerische Bedeutung. Die Berechnung eines Mittelwerts ist unsinnig, da die Zahlen keine Quantität repräsentieren. Das Ergebnis hätte keine Interpretation.
+
+    \item \textbf{\glqq Die mittlere Schulnote der Klasse ist 2,3. Das bedeutet, die Leistung ist 2,3-mal besser als bei Note 1.\grqq}\\
+    \textit{Problem}: Schulnoten sind ordinalskaliert, nicht verhältnisskaliert. Verhältnisaussagen (\glqq  2,3-mal besser\grqq ) sind nicht zulässig, da (1) die Abstände zwischen den Noten nicht gleich sind und (2) kein absoluter Nullpunkt existiert. Die Berechnung des Mittelwerts ist bereits fragwürdig; Verhältnisaussagen sind definitiv unzulässig.
+
+    \item \textbf{\glqq Die durchschnittliche Postleitzahl in Deutschland ist 50.000.\grqq}\\
+    \textit{Problem}: Postleitzahlen sind nominalskaliert -- sie sind geografische Kennzeichnungen ohne numerische Bedeutung. Die Berechnung eines Mittelwerts macht keinen Sinn, da die Zahlen keine Quantität oder Ordnung repräsentieren.
+
+    \item \textbf{„Der Median der Blutgruppen ist AB."}\\
+    \textit{Problem}: Blutgruppen sind nominalskaliert -- sie haben keine natürliche Ordnung. Der Median erfordert mindestens Ordinaldaten, da die Werte sortiert werden müssen. Bei Nominalskala ist nur der Modus sinnvoll.
+
+    \item \textbf{\glqq Die Temperatur heute (20°C) ist doppelt so warm wie gestern (10°C).\grqq}\\
+    \textit{Problem}: Celsius ist eine Intervallskala, keine Verhältnisskala, da sie keinen absoluten Nullpunkt hat (0°C bedeutet nicht  \glqq\ keine Temperatur\grqq\ ). Verhältnisaussagen sind nicht zulässig. Korrekt wäre: \glqq Die Temperatur ist um 10°C gestiegen\grqq\  oder in Kelvin umrechnen: 293 K zu 283 K ist ein Verhältnis von etwa 1,035, nicht 2.
+\end{enumerate}
+
+
+\subsection*{Lösung Aufgabe 4: Transformation von Skalenniveaus}
+
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Altersgruppen aus Alter in Jahren}\\
+    \textit{Antwort}: Das Skalenniveau wird von \textbf{Verhältnisskala zu Ordinalskala} transformiert.\\
+    \textit{Begründung}: Das ursprüngliche Alter in Jahren ist verhältnisskaliert (absoluter Nullpunkt, Verhältnisse sind sinnvoll). Durch die Bildung von Altersgruppen gehen die präzisen Abstände verloren – wir wissen nur noch, dass die Gruppe „31-50 Jahre" älter ist als „18-30 Jahre", aber nicht mehr die genauen Unterschiede innerhalb und zwischen den Gruppen. Die Ordnung bleibt erhalten, aber die metrischen Eigenschaften gehen verloren.
+
+    \item \textbf{Kundenzufriedenheit 1-10}\\
+    \textit{Skalenniveau}: Umstritten, typischerweise als \textbf{Ordinalskala} behandelt, manchmal auch als Intervallskala approximiert.\\
+    \textit{Transformation}: Bei Zusammenfassung in drei Kategorien bleibt das Skalenniveau \textbf{ordinal}.\\
+    \textit{Begründung}: Die 10-Punkte-Skala hat eine klare Ordnung, aber die Abstände sind möglicherweise nicht gleich (der Unterschied zwischen Zufriedenheit 1 und 2 ist möglicherweise nicht gleich dem zwischen 9 und 10). Durch die Kategorisierung wird die Ordnung beibehalten, aber noch mehr Information über die Abstände geht verloren.
+
+    \item \textbf{Transformation von niedrigerem zu höherem Skalenniveau}\\
+    \textit{Antwort}: \textbf{Nein}, eine solche Transformation ist nicht möglich.\\
+    \textit{Begründung}: Man kann keine Information hinzufügen, die nicht ursprünglich vorhanden war. Die Skalenniveaus bauen hierarchisch aufeinander auf – höhere Niveaus enthalten mehr Information. Wenn Daten auf einem niedrigeren Niveau erhoben wurden, fehlen die notwendigen Eigenschaften für ein höheres Niveau:
+    \begin{itemize}
+        \item Von nominal zu ordinal: Wenn keine natürliche Ordnung existiert, kann man keine sinnvolle erstellen.
+        \item Von ordinal zu Intervall: Wenn die Abstände nicht gleich sind, kann man sie nicht nachträglich gleichmachen.
+        \item Von Intervall zu Verhältnis: Wenn kein absoluter Nullpunkt existiert, kann man keinen künstlich schaffen.
+    \end{itemize}
+    Eine Transformation ist nur in die umgekehrte Richtung möglich (von höherem zu niedrigerem Niveau), wobei Information verloren geht.
+\end{enumerate}
+
+\subsection*{Lösung Aufgabe 5: Praktisches Szenario}
+
+\textbf{a) Skalenniveau für jedes Merkmal:}
+
+\begin{itemize}
+    \item \textbf{Mitgliedsnummer}: Nominalskala (reine Kennzeichnung)
+    \item \textbf{Geschlecht}: Nominalskala (Kategorien ohne Ordnung)
+    \item \textbf{Alter in Jahren}: Verhältnisskala (absoluter Nullpunkt, Verhältnisse sinnvoll)
+    \item \textbf{Mitgliedschaftstyp}: Ordinalskala (Basic $<$ Premium $<$ VIP)
+    \item \textbf{Zufriedenheit (5-stufig)}: Ordinalskala (natürliche Rangordnung)
+    \item \textbf{Anzahl der Besuche}: Verhältnisskala (absoluter Nullpunkt, Verhältnisse sinnvoll)
+    \item \textbf{Körpergewicht in kg}: Verhältnisskala (absoluter Nullpunkt, Verhältnisse sinnvoll)
+    \item \textbf{Bevorzugte Trainingszeit}: Nominalskala (Kategorien ohne natürliche Ordnung)
+\end{itemize}
+
+\textbf{b) Sinnvolle beschreibende Statistiken:}
+
+\begin{center}
+\begin{tabular}{l|l|c|c|c|c}
+\textbf{Merkmal} & \textbf{Skala} & \textbf{Modus} & \textbf{Median} & \textbf{Mittelw.} & \textbf{Std.abw.} \\
+\hline
+Mitgliedsnummer & Nominal & X & -- & -- & -- \\
+Geschlecht & Nominal & X & -- & -- & -- \\
+Alter & Verhältnis & X & X & X & X \\
+Mitgliedschaftstyp & Ordinal & X & X & -- & -- \\
+Zufriedenheit & Ordinal & X & X & -- & -- \\
+Anzahl Besuche & Verhältnis & X & X & X & X \\
+Körpergewicht & Verhältnis & X & X & X & X \\
+Trainingszeit & Nominal & X & -- & -- & -- \\
+\end{tabular}
+\end{center}
+
+\textbf{c) Geeignete grafische Darstellungen:}
+
+\begin{itemize}
+    \item \textbf{Mitgliedsnummer}: Keine sinnvolle grafische Darstellung (oder Häufigkeitstabelle für Duplikate)
+    \item \textbf{Geschlecht}: Balkendiagramm oder Kreisdiagramm
+    \item \textbf{Alter}: Histogramm oder Boxplot
+    \item \textbf{Mitgliedschaftstyp}: Balkendiagramm (geordnet: Basic, Premium, VIP)
+    \item \textbf{Zufriedenheit}: Balkendiagramm (geordnet) oder gestapeltes Balkendiagramm
+    \item \textbf{Anzahl Besuche}: Histogramm oder Boxplot (abhängig von der Streuung)
+    \item \textbf{Körpergewicht}: Histogramm oder Boxplot
+    \item \textbf{Trainingszeit}: Balkendiagramm oder Kreisdiagramm
+\end{itemize}
+
+\subsection*{Lösung Aufgabe 6: Vertiefungsfrage}
+
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Welches Skalenniveau liegt vor?}\\
+    \textit{Antwort}: \textbf{Ordinalskala}\\
+    \textit{Begründung}: Die Bildungsabschlüsse haben eine natürliche Rangordnung (Promotion $>$ Master $>$ Bachelor $>$ Abitur $>$ ...), aber die Abstände zwischen den Abschlüssen sind nicht gleich. Der Unterschied zwischen „kein Abschluss" und „Hauptschulabschluss" ist nicht vergleichbar mit dem Unterschied zwischen „Master" und „Promotion" – weder in Bezug auf Zeitaufwand, Schwierigkeitsgrad noch gesellschaftliche Bedeutung.
+
+    \item \textbf{Ist die Mittelwert-Interpretation zulässig?}\\
+    \textit{Antwort}: \textbf{Nein, diese Interpretation ist problematisch.}\\
+    \textit{Kritische Diskussion}:
+    \begin{itemize}
+        \item Die Berechnung des Mittelwerts setzt voraus, dass die Abstände zwischen den Werten gleichmäßig und bedeutungsvoll sind (mindestens Intervallskala).
+        \item Bei ordinalen Daten sind die Abstände nicht notwendigerweise gleich. Der „Abstand" zwischen Hauptschul- und Realschulabschluss ist nicht zwingend gleich dem zwischen Bachelor und Master.
+        \item Die numerische Kodierung (1, 2, 3, ..., 7) ist willkürlich. Man hätte genauso gut andere Zahlen wählen können (z.B. 10, 20, 30, ..., 70), was zu einem völlig anderen Mittelwert führen würde – obwohl die Daten dieselben sind.
+        \item Die Aussage \glqq zwischen Abitur und Bachelor\grqq\ suggeriert einen sinnvollen \glqq Zwischenwert\grqq, den es in der Realität nicht gibt.
+    \end{itemize}
+    \textit{Hinweis}: In der Praxis wird der Mittelwert bei ordinalen Daten mit vielen Kategorien manchmal trotzdem berechnet, sollte aber vorsichtig interpretiert werden.
+
+    \item \textbf{Alternative zur Zentralwertbildung}\\
+    \textit{Antwort}: Der \textbf{Median} ist hier angemessener.\\
+    \textit{Begründung}:
+    \begin{itemize}
+        \item Der Median erfordert nur Ordinaldaten und ist robust gegenüber der willkürlichen numerischen Kodierung.
+        \item Er gibt den \glqq mittleren\grqq\ Bildungsabschluss an, wenn die Daten sortiert werden.
+        \item Zusätzlich sinnvoll: 
+\begin{itemize} \item Der \textbf{Modus} (häufigster Bildungsabschluss) und \item die \textbf{Häufigkeitsverteilung} aller Abschlüsse.\end{itemize}
+        \item Eine grafische Darstellung als Balkendiagramm (geordnet) ist ebenfalls sehr informativ.
+    \end{itemize}
+\end{enumerate}
+
+\end{document}

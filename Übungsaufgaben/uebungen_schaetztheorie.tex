@@ -1,0 +1,1482 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtheorem{aufgabe}{Aufgabe}
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\title{Übungen zur Schätztheorie\\[0.5em]
+\large Von der Wahrscheinlichkeitstheorie zur statistischen Inferenz}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Vorbemerkung}
+
+Die Schätztheorie bildet die Brücke zwischen der Wahrscheinlichkeitstheorie (theoretische Verteilungen und Parameter) und der praktischen Statistik (Schätzung unbekannter Parameter aus Stichproben). Diese Übungen zeigen, wie wir mithilfe der WT fundierte Schätzungen vornehmen und deren Güte bewerten können.
+
+\bigskip
+
+\begin{aufgabe}[Parameter vs. Schätzer vs. Schätzwert]
+Eine Fabrik produziert Glühbirnen. Die mittlere Lebensdauer aller produzierten Glühbirnen (Grundgesamtheit) ist $\mu$. Eine Stichprobe von $n = 20$ Glühbirnen wird getestet.
+
+\textbf{a)} Was ist $\mu$? Ist es eine Zufallsvariable oder eine Konstante?
+
+\textbf{b)} Das Stichprobenmittel wird berechnet als $\bar{X} = \frac{1}{20}\sum_{i=1}^{20} X_i$. Ist $\bar{X}$ eine Zufallsvariable oder eine Konstante?
+
+\textbf{c)} In der konkreten Stichprobe ergibt sich $\bar{x} = 1085$ Stunden. Ist $\bar{x}$ eine Zufallsvariable oder eine Konstante?
+
+\textbf{d)} Ordnen Sie zu: Was ist der Parameter? Was ist der Schätzer? Was ist der Schätzwert?
+
+\textbf{e)} Wenn eine zweite Stichprobe gezogen würde, würde sich $\mu$ ändern? Würde sich $\bar{x}$ ändern?
+
+\textbf{f)} Warum ist diese Unterscheidung zwischen Zufallsvariablen und realisierten Werten so wichtig für die statistische Theorie?
+\end{aufgabe}
+
+\begin{aufgabe}[Erwartungstreue des Stichprobenmittels]
+Sei $X_1, \ldots, X_n$ eine Stichprobe aus einer Verteilung mit $\E[X_i] = \mu$ und $\Var(X_i) = \sigma^2$.
+
+\textbf{a)} Zeigen Sie formal, dass das Stichprobenmittel $\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$ erwartungstreu für $\mu$ ist, d.h. $\E[\bar{X}] = \mu$.
+
+\textbf{b)} Berechnen Sie die Varianz von $\bar{X}$: $\Var(\bar{X})$.
+
+\textbf{c)} Was passiert mit $\Var(\bar{X})$ für $n \to \infty$? Was bedeutet das für die Genauigkeit der Schätzung?
+
+\textbf{d)} Angenommen, $\mu = 100$ und $\sigma = 15$. Wie groß muss $n$ sein, damit $\Var(\bar{X}) \leq 1$?
+
+\textbf{e)} Das Gesetz der großen Zahlen besagt, dass $\bar{X} \xrightarrow{P} \mu$ für $n \to \infty$. Erklären Sie den Zusammenhang zwischen diesem Satz und den Ergebnissen aus a)-c).
+
+\textbf{f)} Ist $\bar{X}$ auch konsistent für $\mu$? Begründen Sie.
+\end{aufgabe}
+
+\begin{aufgabe}[Warum $n-1$ bei der Stichprobenvarianz?]
+Gegeben ist eine Stichprobe $X_1, \ldots, X_n$ mit $\E[X_i] = \mu$ und $\Var(X_i) = \sigma^2$.
+
+\textbf{a)} Betrachten Sie den Schätzer $\tilde{S}^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \bar{X})^2$ (mit $n$ im Nenner).
+
+Zeigen Sie: $\E[\tilde{S}^2] = \frac{n-1}{n}\sigma^2 \neq \sigma^2$
+
+\textit{Hinweis}: Dieser Schätzer ist verzerrt (biased).
+
+\textbf{b)} Nun betrachten Sie $S^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2$ (mit $n-1$ im Nenner).
+
+Was ist $\E[S^2]$?
+
+\textbf{c)} Warum ist $\tilde{S}^2$ verzerrt? Intuitive Erklärung: Warum ist $\bar{X}$ näher an den Datenpunkten als $\mu$?
+
+\textbf{d)} Für ein konkretes Beispiel: $n = 5$, beobachtete Werte $\{2, 4, 4, 5, 5\}$ mit $\bar{x} = 4$.
+
+Berechnen Sie $\tilde{s}^2$ (mit $n$) und $s^2$ (mit $n-1$). Welcher Wert ist größer?
+
+\textbf{e)} Ist $\tilde{S}^2$ trotz Verzerrung konsistent für $\sigma^2$? D.h., gilt $\tilde{S}^2 \xrightarrow{P} \sigma^2$ für $n \to \infty$?
+
+\textbf{f)} Warum verwenden Maximum-Likelihood-Schätzer oft $\tilde{S}^2$ statt $S^2$, obwohl $S^2$ erwartungstreu ist?
+\end{aufgabe}
+
+\begin{aufgabe}[Standardfehler und Stichprobengröße]
+Die Körpergröße erwachsener Männer in einer Population ist normalverteilt mit $\mu = 178$ cm und $\sigma = 7$ cm.
+
+\textbf{a)} Eine Stichprobe von $n = 25$ Männern wird gezogen. Wie ist $\bar{X}$ verteilt? Geben Sie die Parameter an.
+
+\textbf{b)} Berechnen Sie den Standardfehler $SE(\bar{X}) = \frac{\sigma}{\sqrt{n}}$.
+
+\textbf{c)} Mit welcher Wahrscheinlichkeit liegt $\bar{X}$ im Intervall $[177, 179]$?
+
+\textbf{d)} Wie groß müsste die Stichprobe sein, damit der Standardfehler nur noch 1 cm beträgt?
+
+\textbf{e)} Vergleichen Sie: Einzelwert $X$ vs. Stichprobenmittel $\bar{X}_{25}$. Welcher streut mehr? Warum?
+
+\textbf{f)} Der Zentrale Grenzwertsatz besagt, dass $\bar{X}$ auch dann approximativ normalverteilt ist, wenn $X$ nicht normalverteilt ist (für große $n$). Warum ist das so wichtig für die Schätztheorie?
+\end{aufgabe}
+
+\begin{aufgabe}[Konfidenzintervall bei bekannter Varianz]
+IQ-Werte sind normalverteilt mit bekannter Standardabweichung $\sigma = 15$. Eine Stichprobe von $n = 36$ Personen ergibt $\bar{x} = 107$.
+
+\textbf{a)} Konstruieren Sie ein 95\%-Konfidenzintervall für $\mu$.
+
+\textbf{b)} Interpretieren Sie das Konfidenzintervall. Was bedeutet „95\% Konfidenz"?
+
+\textbf{c)} Das Konfidenzintervall basiert auf der Aussage:
+\[
+P\left( -z_{0{,}025} \leq \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \leq z_{0{,}025} \right) = 0{,}95
+\]
+mit $z_{0{,}025} = 1{,}96$. Formen Sie diese Ungleichung nach $\mu$ um.
+
+\textbf{d)} Warum ist $\frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0,1)$ (standardnormalverteilt)?
+
+\textbf{e)} Wenn die Stichprobengröße verdoppelt wird ($n = 72$), wie ändert sich die Breite des Konfidenzintervalls?
+
+\textbf{f)} Warum sagen wir NICHT: „$\mu$ liegt mit 95\% Wahrscheinlichkeit im Intervall"? Was ist die korrekte Interpretation?
+
+\textbf{g)} Wie hängt das Konfidenzintervall mit der Verteilung des Schätzers $\bar{X}$ zusammen? Erklären Sie die Rolle der Wahrscheinlichkeitstheorie.
+\end{aufgabe}
+
+\begin{aufgabe}[Konfidenzintervall bei unbekannter Varianz]
+Eine Stichprobe von $n = 16$ Messungen ergibt $\bar{x} = 48{,}2$ und $s = 6{,}4$. Es wird angenommen, dass die Daten normalverteilt sind.
+
+\textbf{a)} Warum können wir nicht die Normalverteilung verwenden, sondern müssen die t-Verteilung nehmen?
+
+\textbf{b)} Welche Verteilung hat die Teststatistik $T = \frac{\bar{X} - \mu}{S/\sqrt{n}}$?
+
+\textbf{c)} Bestimmen Sie das kritische Quantil $t_{15, 0{,}025} = 2{,}131$ und konstruieren Sie ein 95\%-Konfidenzintervall für $\mu$.
+
+\textbf{d)} Vergleichen Sie mit dem entsprechenden z-Quantil $z_{0{,}025} = 1{,}96$. Was fällt auf?
+
+\textbf{e)} Warum ist das t-Intervall breiter als ein entsprechendes z-Intervall? Was reflektiert diese zusätzliche Breite?
+
+\textbf{f)} Für große $n$ (z.B. $n \geq 30$) konvergiert $t_{n-1} \to N(0,1)$. Warum?
+
+\textbf{g)} In der Praxis ist $\sigma$ fast immer unbekannt. Warum ist die t-Verteilung daher so wichtig?
+\end{aufgabe}
+
+\begin{aufgabe}[Konfidenzintervall für einen Anteil]
+Bei einer Umfrage unter $n = 500$ Personen sprechen sich 320 für eine Maßnahme aus.
+
+\textbf{a)} Schätzen Sie den Anteil $\hat{p} = \frac{320}{500}$.
+
+\textbf{b)} Der Schätzer $\hat{p}$ ist approximativ normalverteilt für große $n$. Wie ist $\hat{p}$ verteilt? Geben Sie Erwartungswert und Varianz an.
+
+\textit{Hinweis}: $\E[\hat{p}] = p$ und $\Var(\hat{p}) = \frac{p(1-p)}{n}$.
+
+\textbf{c)} Prüfen Sie die Bedingungen für die Normalapproximation: $np \geq 10$ und $n(1-p) \geq 10$.
+
+\textbf{d)} Konstruieren Sie ein 95\%-Konfidenzintervall für $p$:
+\[
+\hat{p} \pm z_{0{,}025} \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}
+\]
+
+\textbf{e)} Warum verwenden wir $\hat{p}$ in der Standardfehlerformel, obwohl wir $p$ (den wahren Wert) gar nicht kennen?
+
+\textbf{f)} Welche Wahrscheinlichkeitsverteilung liegt diesem Schätzproblem zugrunde (Stichwort: Bernoulli, Binomial)?
+
+\textbf{g)} Ein Politiker behauptet: „Die Mehrheit (> 50\%) unterstützt die Maßnahme." Überprüfen Sie diese Aussage anhand des Konfidenzintervalls.
+\end{aufgabe}
+
+\begin{aufgabe}[Maximum-Likelihood-Schätzung: Binomial]
+Eine Münze wird $n = 100$ mal geworfen. Es zeigt sich $k = 58$ mal „Kopf".
+
+\textbf{a)} Das Modell ist $X \sim B(n, p)$ mit unbekanntem $p$. Wie lautet die Wahrscheinlichkeitsfunktion $P(X = k)$?
+
+\textbf{b)} Die Likelihood-Funktion ist $L(p) = P(X = 58 | p)$. Schreiben Sie $L(p)$ auf.
+
+\textbf{c)} Bilden Sie die Log-Likelihood $\ell(p) = \ln L(p)$.
+
+\textbf{d)} Berechnen Sie die Ableitung $\frac{d\ell(p)}{dp}$ und setzen Sie sie gleich Null.
+
+\textbf{e)} Lösen Sie nach $p$ auf. Was ist der ML-Schätzer $\hat{p}_{ML}$?
+
+\textbf{f)} Ist dieses Ergebnis überraschend? Was ist die intuitive Begründung?
+
+\textbf{g)} Überprüfen Sie, dass $\hat{p}_{ML}$ tatsächlich ein Maximum ist (zweite Ableitung).
+
+\textbf{h)} Warum ist die MLS-Methode so mächtig? Welche theoretischen Eigenschaften hat $\hat{p}_{ML}$?
+\end{aufgabe}
+
+\begin{aufgabe}[Maximum-Likelihood-Schätzung: Normalverteilung]
+Eine Stichprobe $X_1, \ldots, X_n$ stammt aus $N(\mu, \sigma^2)$ mit beiden Parametern unbekannt.
+
+\textbf{a)} Die Dichtefunktion der Normalverteilung ist:
+\[
+f(x; \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
+\]
+Schreiben Sie die Likelihood-Funktion $L(\mu, \sigma^2)$ auf.
+
+\textbf{b)} Bilden Sie die Log-Likelihood $\ell(\mu, \sigma^2) = \ln L(\mu, \sigma^2)$.
+
+\textbf{c)} Berechnen Sie die partielle Ableitung $\frac{\partial \ell}{\partial \mu}$ und setzen Sie sie gleich Null.
+
+\textbf{d)} Lösen Sie nach $\mu$ auf. Was ist $\hat{\mu}_{ML}$?
+
+\textbf{e)} Berechnen Sie die partielle Ableitung $\frac{\partial \ell}{\partial \sigma^2}$ und setzen Sie sie gleich Null.
+
+\textbf{f)} Lösen Sie nach $\sigma^2$ auf. Was ist $\hat{\sigma}^2_{ML}$?
+
+\textbf{g)} Ist $\hat{\sigma}^2_{ML}$ erwartungstreu? Vergleichen Sie mit $S^2 = \frac{1}{n-1}\sum (X_i - \bar{X})^2$.
+
+\textbf{h)} Trotz der Verzerrung: Ist $\hat{\sigma}^2_{ML}$ konsistent? Was bedeutet das?
+\end{aufgabe}
+
+\begin{aufgabe}[Maximum-Likelihood-Schätzung: Exponentialverteilung]
+Die Lebensdauer von Bauteilen folgt einer Exponentialverteilung $X \sim \text{Exp}(\lambda)$ mit Dichte:
+\[
+f(x; \lambda) = \lambda e^{-\lambda x}, \quad x \geq 0
+\]
+
+Eine Stichprobe ergibt: $x_1 = 120$, $x_2 = 85$, $x_3 = 140$, $x_4 = 95$, $x_5 = 110$ (Stunden).
+
+\textbf{a)} Schreiben Sie die Likelihood-Funktion $L(\lambda)$ auf.
+
+\textbf{b)} Bilden Sie die Log-Likelihood $\ell(\lambda)$.
+
+\textbf{c)} Berechnen Sie $\frac{d\ell(\lambda)}{d\lambda}$ und setzen Sie gleich Null.
+
+\textbf{d)} Lösen Sie nach $\lambda$ auf. Was ist $\hat{\lambda}_{ML}$?
+
+\textbf{e)} Berechnen Sie $\bar{x}$ aus der Stichprobe und dann $\hat{\lambda}_{ML} = \frac{1}{\bar{x}}$.
+
+\textbf{f)} Bei der Exponentialverteilung ist $\E[X] = \frac{1}{\lambda}$. Wie passt das zum ML-Schätzer?
+
+\textbf{g)} Warum verwendet man hier NICHT die Stichprobenstandardabweichung $s$ zur Schätzung von $\lambda$?
+
+\textbf{h)} Dies zeigt: Der optimale Schätzer hängt von der Verteilungsannahme ab. Erklären Sie.
+\end{aufgabe}
+
+\begin{aufgabe}[Effizienz von Schätzern]
+Betrachten Sie zwei Schätzer für den Erwartungswert $\mu$:
+\begin{itemize}
+\item $\hat{\mu}_1 = \bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$ (Stichprobenmittel)
+\item $\hat{\mu}_2 = \text{Median}(X_1, \ldots, X_n)$ (Stichprobenmedian)
+\end{itemize}
+
+Für normalverteilte Daten gilt (asymptotisch):
+\begin{itemize}
+\item $\E[\hat{\mu}_1] = \mu$, $\Var(\hat{\mu}_1) = \frac{\sigma^2}{n}$
+\item $\E[\hat{\mu}_2] = \mu$, $\Var(\hat{\mu}_2) \approx \frac{\pi \sigma^2}{2n} \approx 1{,}57 \frac{\sigma^2}{n}$
+\end{itemize}
+
+\textbf{a)} Sind beide Schätzer erwartungstreu für $\mu$?
+
+\textbf{b)} Vergleichen Sie die Varianzen. Welcher Schätzer ist effizienter?
+
+\textbf{c)} Berechnen Sie die relative Effizienz: $\frac{\Var(\hat{\mu}_1)}{\Var(\hat{\mu}_2)}$.
+
+\textbf{d)} Angenommen $n = 100$ und $\sigma = 10$. Berechnen Sie $\Var(\hat{\mu}_1)$ und $\Var(\hat{\mu}_2)$.
+
+\textbf{e)} Bei normalverteilten Daten ist $\bar{X}$ der effizienteste Schätzer für $\mu$. Warum könnte man trotzdem manchmal den Median bevorzugen?
+
+\textbf{f)} Was bedeutet Effizienz? Warum ist sie wichtig?
+
+\textbf{g)} Das Konzept der Effizienz basiert auf der Varianz der Stichprobenverteilung. Erklären Sie den Zusammenhang zur Wahrscheinlichkeitstheorie.
+\end{aufgabe}
+
+\begin{aufgabe}[Konsistenz von Schätzern]
+Ein Schätzer $\hat{\theta}_n$ heißt konsistent für $\theta$, wenn:
+\[
+\hat{\theta}_n \xrightarrow{P} \theta \quad \text{für } n \to \infty
+\]
+
+\textbf{a)} Zeigen Sie, dass $\bar{X}$ konsistent für $\mu$ ist.
+
+\textit{Hinweis}: Verwenden Sie $\E[\bar{X}] = \mu$ und $\Var(\bar{X}) = \frac{\sigma^2}{n} \to 0$ für $n \to \infty$.
+
+\textbf{b)} Ist der verzerrte Schätzer $\tilde{S}^2 = \frac{1}{n}\sum (X_i - \bar{X})^2$ konsistent für $\sigma^2$?
+
+\textbf{c)} Betrachten Sie den „dummen" Schätzer $\hat{\mu}_3 = X_1$ (nur das erste Element der Stichprobe).
+
+Ist $\hat{\mu}_3$ erwartungstreu? Ist er konsistent?
+
+\textbf{d)} Warum ist Konsistenz eine wünschenswerte Eigenschaft?
+
+\textbf{e)} Kann ein Schätzer konsistent sein, ohne erwartungstreu zu sein? Geben Sie ein Beispiel.
+
+\textbf{f)} Das Gesetz der großen Zahlen ist die theoretische Grundlage für Konsistenz. Erklären Sie den Zusammenhang.
+\end{aufgabe}
+
+\begin{aufgabe}[Endlichkeitskorrektur (Finite Population Correction)]
+Eine Firma mit $N = 150$ Mitarbeitern führt eine Zufriedenheitsumfrage durch. Die Standardabweichung in der Grundgesamtheit sei $\sigma = 12$.
+
+\textbf{a)} Szenario 1: Eine Stichprobe von $n = 10$ Mitarbeitern wird ohne Zurücklegen gezogen.
+
+Berechnen Sie den Anteil $\frac{n}{N}$. Ist die Endlichkeitskorrektur notwendig (Faustregel: $\frac{n}{N} > 0{,}05$)?
+
+\textbf{b)} Berechnen Sie den unkorrgierten Standardfehler: $SE(\bar{X}) = \frac{\sigma}{\sqrt{n}}$.
+
+\textbf{c)} Berechnen Sie den Finite Population Correction Factor: $FPC = \sqrt{\frac{N-n}{N-1}}$.
+
+\textbf{d)} Berechnen Sie den korrigierten Standardfehler: $SE_{\text{korr}}(\bar{X}) = \frac{\sigma}{\sqrt{n}} \cdot FPC$.
+
+\textbf{e)} Vergleichen Sie beide Standardfehler. Um wie viel Prozent ist der korrigierte kleiner?
+
+\textbf{f)} Szenario 2: Nun wird $n = 75$ Mitarbeiter befragt (die Hälfte der Firma).
+
+Berechnen Sie erneut $FPC$ und den korrigierten Standardfehler. Wie stark ist jetzt die Reduktion?
+
+\textbf{g)} Warum ist der Standardfehler kleiner, wenn ein großer Anteil der Population befragt wird?
+
+\textbf{h)} Bei einer Population von $N = 80$ Millionen (Deutschland) und $n = 1000$: Ist die Korrektur relevant?
+\end{aufgabe}
+
+\begin{aufgabe}[Stichprobenverteilung und Simulation]
+Gegeben ist eine Population mit $\mu = 50$ und $\sigma = 10$.
+
+\textbf{a)} Wie ist das Stichprobenmittel $\bar{X}$ für $n = 25$ verteilt?
+
+\textbf{b)} Simulationsexperiment: Es werden 10.000 Stichproben à 25 Beobachtungen gezogen. Für jede Stichprobe wird $\bar{x}$ berechnet.
+
+Was erwarten Sie für:
+\begin{itemize}
+\item Den Mittelwert aller 10.000 $\bar{x}$-Werte?
+\item Die Standardabweichung aller 10.000 $\bar{x}$-Werte?
+\end{itemize}
+
+\textbf{c)} In der Simulation ergaben sich: Mittelwert = 49,98, Standardabweichung = 2,01.
+
+Vergleichen Sie mit den theoretischen Werten $\E[\bar{X}]$ und $SE(\bar{X})$.
+
+\textbf{d)} Wie viel Prozent der 10.000 Stichprobenmittel liegen im Intervall $[48, 52]$?
+
+\textit{Hinweis}: Berechnen Sie $P(48 \leq \bar{X} \leq 52)$ theoretisch.
+
+\textbf{e)} Warum ist diese Simulation eine Illustration der Stichprobenverteilung?
+
+\textbf{f)} In der Realität ziehen wir nur EINE Stichprobe. Wie hilft uns das Konzept der Stichprobenverteilung trotzdem?
+
+\textbf{g)} Dies zeigt die Verbindung zwischen Wahrscheinlichkeitstheorie (Stichprobenverteilung) und Praxis (Konfidenzintervalle). Erklären Sie.
+\end{aufgabe}
+
+\begin{aufgabe}[Chi-Quadrat-Verteilung und Varianzschätzung]
+Für normalverteilte Daten gilt:
+\[
+\frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}
+\]
+
+Eine Stichprobe von $n = 20$ ergibt $s^2 = 64$. Es soll getestet werden, ob $\sigma^2 = 50$.
+
+\textbf{a)} Berechnen Sie die Teststatistik $\chi^2 = \frac{(n-1)s^2}{\sigma^2}$.
+
+\textbf{b)} Die kritischen Werte der $\chi^2_{19}$-Verteilung sind (für 95\%-Niveau):
+\[
+\chi^2_{19, 0{,}025} = 8{,}907, \quad \chi^2_{19, 0{,}975} = 32{,}852
+\]
+
+Liegt die Teststatistik im Annahmebereich $[8{,}907, 32{,}852]$?
+
+\textbf{c)} Konstruieren Sie ein 95\%-Konfidenzintervall für $\sigma^2$:
+\[
+\left[ \frac{(n-1)s^2}{\chi^2_{n-1, 0{,}975}}, \frac{(n-1)s^2}{\chi^2_{n-1, 0{,}025}} \right]
+\]
+
+\textbf{d)} Warum ist das Konfidenzintervall für $\sigma^2$ NICHT symmetrisch um $s^2$?
+
+\textbf{e)} Die $\chi^2$-Verteilung ist rechtsschief. Was bedeutet das für das Konfidenzintervall?
+
+\textbf{f)} Warum benötigen wir die $\chi^2$-Verteilung für Aussagen über die Varianz, aber die t-Verteilung für Aussagen über den Mittelwert?
+\end{aufgabe}
+
+\begin{aufgabe}[Vergleich: z vs. t Konfidenzintervalle]
+Eine Stichprobe von $n = 12$ Messungen ergibt $\bar{x} = 25$ und $s = 4$.
+
+\textbf{a)} Angenommen, $\sigma$ wäre bekannt und $\sigma = 4$. Konstruieren Sie ein 95\%-KI mit der Normalverteilung ($z_{0{,}025} = 1{,}96$).
+
+\textbf{b)} In Wirklichkeit ist $\sigma$ unbekannt. Konstruieren Sie ein 95\%-KI mit der t-Verteilung ($t_{11, 0{,}025} = 2{,}201$).
+
+\textbf{c)} Vergleichen Sie die Breite beider Intervalle. Welches ist breiter? Warum?
+
+\textbf{d)} Für $n = 100$ ist $t_{99, 0{,}025} = 1{,}984 \approx 1{,}96 = z_{0{,}025}$. Was passiert mit dem Unterschied für große $n$?
+
+\textbf{e)} In der Praxis ist $\sigma$ fast nie bekannt. Warum ist die t-Verteilung daher der Standard?
+
+\textbf{f)} Beide Intervalle basieren auf der Verteilung des standardisierten Schätzers. Erklären Sie den Unterschied zwischen $Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}}$ und $T = \frac{\bar{X} - \mu}{S/\sqrt{n}}$.
+\end{aufgabe}
+
+\newpage
+\section*{Musterlösungen}
+
+\subsection*{Lösung zu Aufgabe 1: Parameter vs. Schätzer vs. Schätzwert}
+
+\textbf{a)} $\mu$ ist der wahre Mittelwert der Grundgesamtheit (alle produzierten Glühbirnen). Es ist eine \textbf{Konstante} - ein fester, aber unbekannter Wert.
+
+\textbf{b)} $\bar{X}$ ist eine \textbf{Zufallsvariable}, da es von den zufällig gezogenen Stichprobenwerten $X_1, \ldots, X_{20}$ abhängt. Verschiedene Stichproben führen zu verschiedenen Werten von $\bar{X}$.
+
+\textbf{c)} $\bar{x} = 1085$ ist ein konkreter realisierter Wert, also eine \textbf{Konstante}. Es ist die Ausprägung von $\bar{X}$ in dieser speziellen Stichprobe.
+
+\textbf{d)} Zuordnung:
+\begin{itemize}
+\item \textbf{Parameter}: $\mu$ (unbekannte Konstante der Grundgesamtheit)
+\item \textbf{Schätzer}: $\bar{X}$ (Zufallsvariable, Funktion der Stichprobe)
+\item \textbf{Schätzwert}: $\bar{x} = 1085$ (realisierter Wert)
+\end{itemize}
+
+\textbf{e)} Bei einer zweiten Stichprobe:
+\begin{itemize}
+\item $\mu$ würde sich \textbf{NICHT} ändern (es ist eine feste Populationskonstante)
+\item $\bar{x}$ würde sich (fast sicher) ändern (verschiedene Stichproben, verschiedene Realisierungen)
+\end{itemize}
+
+\textbf{f)} Bedeutung der Unterscheidung:
+
+Diese Unterscheidung ist fundamental, weil:
+\begin{itemize}
+\item \textbf{Wahrscheinlichkeitsaussagen} nur über Zufallsvariablen möglich sind
+\item Wir können sagen: $P(|\bar{X} - \mu| < \varepsilon) = 0{,}95$ (Zufallsvariable $\bar{X}$)
+\item Aber NICHT: $P(\mu = 1085) = ?$ (Parameter ist keine Zufallsvariable)
+\item Die gesamte Inferenzstatistik basiert auf der Stichprobenverteilung von $\bar{X}$
+\item Konfidenzintervalle, Hypothesentests etc. wären ohne diese Unterscheidung nicht möglich
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 2: Erwartungstreue des Stichprobenmittels}
+
+\textbf{a)} Erwartungstreue zeigen:
+\begin{align*}
+\E[\bar{X}] &= \E\left[\frac{1}{n}\sum_{i=1}^n X_i\right]\\
+&= \frac{1}{n} \E\left[\sum_{i=1}^n X_i\right]\\
+&= \frac{1}{n} \sum_{i=1}^n \E[X_i]\\
+&= \frac{1}{n} \sum_{i=1}^n \mu\\
+&= \frac{1}{n} \cdot n\mu = \mu
+\end{align*}
+
+Also: $\E[\bar{X}] = \mu$ \checkmark
+
+\textbf{b)} Varianz von $\bar{X}$ (unter Unabhängigkeit):
+\begin{align*}
+\Var(\bar{X}) &= \Var\left(\frac{1}{n}\sum_{i=1}^n X_i\right)\\
+&= \frac{1}{n^2} \Var\left(\sum_{i=1}^n X_i\right)\\
+&= \frac{1}{n^2} \sum_{i=1}^n \Var(X_i) \quad \text{(Unabhängigkeit!)}\\
+&= \frac{1}{n^2} \cdot n\sigma^2 = \frac{\sigma^2}{n}
+\end{align*}
+
+\textbf{c)} Für $n \to \infty$:
+\[
+\Var(\bar{X}) = \frac{\sigma^2}{n} \to 0
+\]
+
+\textbf{Bedeutung}: Mit wachsender Stichprobengröße wird die Schätzung immer präziser. Der Schätzer konzentriert sich um den wahren Wert $\mu$.
+
+\textbf{d)} Bedingung für $\Var(\bar{X}) \leq 1$:
+\[
+\frac{\sigma^2}{n} \leq 1 \quad \Rightarrow \quad n \geq \sigma^2 = 15^2 = 225
+\]
+
+Man benötigt mindestens $n = 225$ Beobachtungen.
+
+\textbf{e)} Zusammenhang zum Gesetz der großen Zahlen:
+
+Das GGZ besagt: $\bar{X} \xrightarrow{P} \mu$, d.h. $P(|\bar{X} - \mu| > \varepsilon) \to 0$ für $n \to \infty$.
+
+Die Ergebnisse zeigen:
+\begin{itemize}
+\item $\E[\bar{X}] = \mu$ (Schätzer ist im Mittel richtig)
+\item $\Var(\bar{X}) \to 0$ (Streuung um $\mu$ verschwindet)
+\end{itemize}
+
+Diese beiden Eigenschaften zusammen implizieren Konvergenz in Wahrscheinlichkeit!
+
+\textbf{f)} Konsistenz:
+
+Ja, $\bar{X}$ ist konsistent für $\mu$. Ein Schätzer ist konsistent, wenn er für $n \to \infty$ in Wahrscheinlichkeit gegen den wahren Parameter konvergiert. Da $\E[\bar{X}] = \mu$ und $\Var(\bar{X}) \to 0$, folgt die Konsistenz.
+
+\subsection*{Lösung zu Aufgabe 3: Warum $n-1$ bei der Stichprobenvarianz?}
+
+\textbf{a)} Verzerrung von $\tilde{S}^2$ zeigen:
+
+Es gilt die Identität:
+\[
+\sum_{i=1}^n (X_i - \bar{X})^2 = \sum_{i=1}^n (X_i - \mu)^2 - n(\bar{X} - \mu)^2
+\]
+
+Erwartungswert:
+\begin{align*}
+\E\left[\sum_{i=1}^n (X_i - \bar{X})^2\right] &= \E\left[\sum_{i=1}^n (X_i - \mu)^2\right] - n\E[(\bar{X} - \mu)^2]\\
+&= n\sigma^2 - n \cdot \Var(\bar{X})\\
+&= n\sigma^2 - n \cdot \frac{\sigma^2}{n}\\
+&= n\sigma^2 - \sigma^2 = (n-1)\sigma^2
+\end{align*}
+
+Daher:
+\[
+\E[\tilde{S}^2] = \E\left[\frac{1}{n}\sum_{i=1}^n (X_i - \bar{X})^2\right] = \frac{(n-1)\sigma^2}{n} = \frac{n-1}{n}\sigma^2 \neq \sigma^2
+\]
+
+Der Schätzer ist verzerrt mit $\text{Bias}(\tilde{S}^2) = -\frac{\sigma^2}{n}$.
+
+\textbf{b)} Erwartungswert von $S^2$:
+\[
+\E[S^2] = \E\left[\frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2\right] = \frac{(n-1)\sigma^2}{n-1} = \sigma^2
+\]
+
+$S^2$ ist erwartungstreu! \checkmark
+
+\textbf{c)} Intuitive Erklärung:
+
+$\bar{X}$ wird aus denselben Daten berechnet wie $\tilde{S}^2$. Daher ist $\bar{X}$ „näher" an den Datenpunkten als der wahre (unbekannte) Mittelwert $\mu$. Die Abweichungen $(X_i - \bar{X})$ sind systematisch kleiner als $(X_i - \mu)$, was zu einer Unterschätzung führt.
+
+Der Faktor $\frac{1}{n-1}$ statt $\frac{1}{n}$ kompensiert diese systematische Unterschätzung.
+
+\textbf{d)} Konkrete Berechnung:
+
+Daten: $\{2, 4, 4, 5, 5\}$, $\bar{x} = 4$
+
+Abweichungen: $(2-4)^2 + (4-4)^2 + (4-4)^2 + (5-4)^2 + (5-4)^2 = 4 + 0 + 0 + 1 + 1 = 6$
+
+\[
+\tilde{s}^2 = \frac{6}{5} = 1{,}2
+\]
+\[
+s^2 = \frac{6}{4} = 1{,}5
+\]
+
+$s^2$ ist größer als $\tilde{s}^2$ (korrigiert die Unterschätzung).
+
+\textbf{e)} Konsistenz von $\tilde{S}^2$:
+
+Ja! Obwohl $\tilde{S}^2$ verzerrt ist, gilt:
+\[
+\E[\tilde{S}^2] = \frac{n-1}{n}\sigma^2 = \left(1 - \frac{1}{n}\right)\sigma^2 \xrightarrow{n \to \infty} \sigma^2
+\]
+
+Die Verzerrung $\frac{\sigma^2}{n} \to 0$ für $n \to \infty$. Also ist $\tilde{S}^2$ asymptotisch erwartungstreu und konsistent.
+
+\textbf{f)} Warum ML oft $\tilde{S}^2$ verwendet:
+
+Maximum-Likelihood-Schätzer maximieren die Likelihood-Funktion. Für die Normalverteilung ergibt sich mathematisch $\hat{\sigma}^2_{ML} = \tilde{S}^2 = \frac{1}{n}\sum(X_i - \bar{X})^2$.
+
+ML-Schätzer sind:
+\begin{itemize}
+\item Konsistent (wichtiger als Erwartungstreue für große $n$!)
+\item Asymptotisch effizient
+\item Asymptotisch normalverteilt
+\end{itemize}
+
+Für große $n$ ist der Unterschied zwischen $\tilde{S}^2$ und $S^2$ vernachlässigbar. Die Verzerrung von $\tilde{S}^2$ ist $O(1/n)$.
+
+\subsection*{Lösung zu Aufgabe 4: Standardfehler und Stichprobengröße}
+
+\textbf{a)} Verteilung von $\bar{X}$:
+
+Wenn $X \sim N(\mu, \sigma^2)$, dann:
+\[
+\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right) = N\left(178, \frac{49}{25}\right) = N(178, 1{,}96)
+\]
+
+\textbf{b)} Standardfehler:
+\[
+SE(\bar{X}) = \frac{\sigma}{\sqrt{n}} = \frac{7}{\sqrt{25}} = \frac{7}{5} = 1{,}4 \text{ cm}
+\]
+
+\textbf{c)} Wahrscheinlichkeit für $\bar{X} \in [177, 179]$:
+
+Standardisierung:
+\[
+Z_1 = \frac{177 - 178}{1{,}4} = -0{,}714, \quad Z_2 = \frac{179 - 178}{1{,}4} = 0{,}714
+\]
+\[
+P(177 \leq \bar{X} \leq 179) = \Phi(0{,}714) - \Phi(-0{,}714) = 0{,}762 - 0{,}238 = 0{,}524
+\]
+
+Etwa 52,4\% Wahrscheinlichkeit.
+
+\textbf{d)} Stichprobengröße für $SE = 1$:
+\[
+\frac{\sigma}{\sqrt{n}} = 1 \quad \Rightarrow \quad \sqrt{n} = \sigma = 7 \quad \Rightarrow \quad n = 49
+\]
+
+\textbf{e)} Vergleich Einzelwert vs. Mittelwert:
+\begin{itemize}
+\item Einzelwert: $X \sim N(178, 49)$, $\sigma_X = 7$ cm
+\item Stichprobenmittel: $\bar{X}_{25} \sim N(178, 1{,}96)$, $\sigma_{\bar{X}} = 1{,}4$ cm
+\end{itemize}
+
+Der Einzelwert $X$ streut \textbf{viel mehr} ($7$ cm vs. $1{,}4$ cm)!
+
+\textbf{Warum?} Beim Mittelwert gleichen sich zufällige Abweichungen aus. Extreme Werte werden durch „normale" Werte kompensiert. Je größer $n$, desto stabiler der Mittelwert.
+
+\textbf{f)} Bedeutung des Zentralen Grenzwertsatzes:
+
+Der ZGS besagt: Für große $n$ ist $\bar{X} \approx N(\mu, \sigma^2/n)$ \textbf{auch dann}, wenn $X$ selbst nicht normalverteilt ist!
+
+Dies ist entscheidend für die Schätztheorie, weil:
+\begin{itemize}
+\item Wir Konfidenzintervalle konstruieren können, ohne die Originalverteilung zu kennen
+\item Wir die Normalverteilung für Inferenz nutzen können (Quantile bekannt)
+\item Die Theorie robust gegenüber Verteilungsannahmen ist
+\item Fast alle asymptotischen Resultate darauf basieren
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 5: Konfidenzintervall bei bekannter Varianz}
+
+\textbf{a)} 95\%-Konfidenzintervall:
+
+Standardfehler: $SE = \frac{\sigma}{\sqrt{n}} = \frac{15}{\sqrt{36}} = \frac{15}{6} = 2{,}5$
+
+Kritischer Wert: $z_{0{,}025} = 1{,}96$
+
+Konfidenzintervall:
+\[
+\bar{x} \pm z_{0{,}025} \cdot SE = 107 \pm 1{,}96 \cdot 2{,}5 = 107 \pm 4{,}9 = [102{,}1; 111{,}9]
+\]
+
+\textbf{b)} Interpretation:
+
+„Wenn wir das Verfahren zur Konstruktion des Intervalls sehr oft wiederholen würden (mit verschiedenen Stichproben der Größe 36), würden etwa 95\% der so konstruierten Intervalle den wahren Parameter $\mu$ überdecken."
+
+\textbf{Wichtig}: NICHT „$\mu$ liegt mit 95\% Wahrscheinlichkeit in $[102{,}1; 111{,}9]$"!
+
+\textbf{c)} Umformung der Wahrscheinlichkeitsaussage:
+\begin{align*}
+P\left( -1{,}96 \leq \frac{\bar{X} - \mu}{2{,}5} \leq 1{,}96 \right) &= 0{,}95\\
+P\left( -1{,}96 \cdot 2{,}5 \leq \bar{X} - \mu \leq 1{,}96 \cdot 2{,}5 \right) &= 0{,}95\\
+P\left( -4{,}9 \leq \bar{X} - \mu \leq 4{,}9 \right) &= 0{,}95\\
+P\left( -\bar{X} - 4{,}9 \leq -\mu \leq -\bar{X} + 4{,}9 \right) &= 0{,}95\\
+P\left( \bar{X} - 4{,}9 \leq \mu \leq \bar{X} + 4{,}9 \right) &= 0{,}95
+\end{align*}
+
+\textbf{d)} Warum standardnormalverteilt?
+
+Wenn $\bar{X} \sim N(\mu, \sigma^2/n)$, dann ist die Standardisierung:
+\[
+Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} = \frac{\bar{X} - \mu}{SE(\bar{X})} \sim N(0, 1)
+\]
+
+Dies ist eine Eigenschaft der Normalverteilung: Die lineare Transformation einer normalverteilten Zufallsvariablen ist wieder normalverteilt.
+
+\textbf{e)} Verdoppelung von $n$ ($n = 72$):
+
+Neuer Standardfehler: $SE = \frac{15}{\sqrt{72}} = \frac{15}{8{,}485} \approx 1{,}768$
+
+Neue Intervallbreite: $2 \cdot 1{,}96 \cdot 1{,}768 \approx 6{,}93$
+
+Alte Intervallbreite: $2 \cdot 4{,}9 = 9{,}8$
+
+Die Breite reduziert sich um Faktor $\sqrt{2} \approx 1{,}414$, weil $SE \propto \frac{1}{\sqrt{n}}$.
+
+\textbf{f)} Warum NICHT „95\% Wahrscheinlichkeit"?
+
+Der Parameter $\mu$ ist eine feste (aber unbekannte) Konstante, keine Zufallsvariable. Entweder liegt $\mu$ im Intervall (Wahrscheinlichkeit 1) oder nicht (Wahrscheinlichkeit 0).
+
+Das \textbf{Intervall} ist zufällig (abhängig von $\bar{X}$), nicht $\mu$!
+
+Korrekt: „Das Verfahren hat eine 95\%ige Überdeckungswahrscheinlichkeit."
+
+\textbf{g)} Rolle der Wahrscheinlichkeitstheorie:
+
+Die WT liefert:
+\begin{itemize}
+\item Die Verteilung von $\bar{X}$: $\bar{X} \sim N(\mu, \sigma^2/n)$
+\item Die Standardisierung: $Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0,1)$
+\item Quantile der Standardnormalverteilung: $z_{0{,}025} = 1{,}96$
+\item Die Wahrscheinlichkeitsaussage: $P(-1{,}96 \leq Z \leq 1{,}96) = 0{,}95$
+\end{itemize}
+
+Ohne diese theoretischen Grundlagen könnten wir kein Konfidenzintervall konstruieren!
+
+\subsection*{Lösung zu Aufgabe 6: Konfidenzintervall bei unbekannter Varianz}
+
+\textbf{a)} Warum t-Verteilung statt Normalverteilung?
+
+Die Populationsstandardabweichung $\sigma$ ist unbekannt. Wir kennen nur $s = 6{,}4$ aus der Stichprobe. Würden wir $s$ einfach für $\sigma$ einsetzen, würden wir die zusätzliche Unsicherheit durch die Schätzung von $\sigma$ ignorieren.
+
+Die t-Verteilung berücksichtigt diese zusätzliche Unsicherheit.
+
+\textbf{b)} Verteilung der Teststatistik:
+\[
+T = \frac{\bar{X} - \mu}{S/\sqrt{n}} \sim t_{n-1} = t_{15}
+\]
+
+t-Verteilung mit $df = n - 1 = 15$ Freiheitsgraden.
+
+\textbf{c)} 95\%-Konfidenzintervall:
+
+Standardfehler (geschätzt): $\widehat{SE} = \frac{s}{\sqrt{n}} = \frac{6{,}4}{\sqrt{16}} = \frac{6{,}4}{4} = 1{,}6$
+
+Konfidenzintervall:
+\[
+\bar{x} \pm t_{15, 0{,}025} \cdot \widehat{SE} = 48{,}2 \pm 2{,}131 \cdot 1{,}6 = 48{,}2 \pm 3{,}41 = [44{,}79; 51{,}61]
+\]
+
+\textbf{d)} Vergleich z vs. t:
+\begin{itemize}
+\item z-Quantil: $z_{0{,}025} = 1{,}96$
+\item t-Quantil: $t_{15, 0{,}025} = 2{,}131$
+\end{itemize}
+
+Das t-Quantil ist größer! Für kleine Stichproben ist der Unterschied deutlich.
+
+\textbf{e)} Warum ist das t-Intervall breiter?
+
+Die zusätzliche Breite reflektiert die \textbf{Unsicherheit durch die Schätzung von $\sigma$}. Bei unbekanntem $\sigma$ gibt es zwei Quellen der Unsicherheit:
+\begin{itemize}
+\item Stichprobenvariabilität von $\bar{X}$
+\item Schätzunsicherheit von $\sigma$ (bzw. $s$)
+\end{itemize}
+
+Die t-Verteilung hat schwerere Ränder als die Normalverteilung, was zu größeren Quantilen führt.
+
+\textbf{f)} Konvergenz für große $n$:
+
+Für $n \to \infty$ wird $s$ ein sehr guter Schätzer für $\sigma$ (geringe Variabilität). Die Schätzunsicherheit verschwindet, und die t-Verteilung konvergiert gegen die Standardnormalverteilung:
+\[
+t_{n-1} \xrightarrow{n \to \infty} N(0,1)
+\]
+
+\textbf{g)} Warum ist die t-Verteilung so wichtig?
+
+In der Praxis ist $\sigma$ fast nie bekannt! Ausnahmen:
+\begin{itemize}
+\item Standardisierte Tests (IQ: $\sigma = 15$ per Definition)
+\item Historische Daten aus langen Zeitreihen
+\item Simulationen
+\end{itemize}
+
+Daher ist die t-Verteilung der \textbf{Standard} für Konfidenzintervalle und Tests bei metrischen Daten.
+
+\subsection*{Lösung zu Aufgabe 7: Konfidenzintervall für einen Anteil}
+
+\textbf{a)} Anteilsschätzung:
+\[
+\hat{p} = \frac{320}{500} = 0{,}64 = 64\%
+\]
+
+\textbf{b)} Verteilung von $\hat{p}$:
+
+Für große $n$ ist $\hat{p}$ approximativ normalverteilt:
+\[
+\hat{p} \sim N\left(p, \frac{p(1-p)}{n}\right)
+\]
+
+\textbf{Erwartungswert}: $\E[\hat{p}] = p$
+
+\textbf{Varianz}: $\Var(\hat{p}) = \frac{p(1-p)}{n}$
+
+\textbf{c)} Bedingungen prüfen:
+
+Mit $\hat{p} = 0{,}64$:
+\[
+n\hat{p} = 500 \cdot 0{,}64 = 320 \geq 10 \quad \checkmark
+\]
+\[
+n(1-\hat{p}) = 500 \cdot 0{,}36 = 180 \geq 10 \quad \checkmark
+\]
+
+Beide Bedingungen erfüllt, Normalapproximation ist gültig.
+
+\textbf{d)} 95\%-Konfidenzintervall:
+
+Geschätzter Standardfehler:
+\[
+\widehat{SE}(\hat{p}) = \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} = \sqrt{\frac{0{,}64 \cdot 0{,}36}{500}} = \sqrt{\frac{0{,}2304}{500}} = \sqrt{0{,}0004608} \approx 0{,}0215
+\]
+
+Konfidenzintervall:
+\[
+0{,}64 \pm 1{,}96 \cdot 0{,}0215 = 0{,}64 \pm 0{,}042 = [0{,}598; 0{,}682]
+\]
+
+Oder: $[59{,}8\%; 68{,}2\%]$
+
+\textbf{e)} Warum $\hat{p}$ in der Formel?
+
+Wir kennen den wahren Wert $p$ nicht! Die Varianz $\Var(\hat{p}) = \frac{p(1-p)}{n}$ enthält das unbekannte $p$. Wir ersetzen es durch den Schätzer $\hat{p}$, um den Standardfehler zu schätzen.
+
+Dies ist ein Plug-in-Prinzip: Ersetze unbekannte Parameter durch ihre Schätzer.
+
+\textbf{f)} Zugrunde liegende Verteilung:
+
+Jede Person kann als Bernoulli-Experiment modelliert werden:
+\[
+X_i \sim \text{Ber}(p), \quad X_i = \begin{cases} 1 & \text{falls zustimmend}\\ 0 & \text{sonst} \end{cases}
+\]
+
+Die Gesamtzahl der Zustimmenden ist:
+\[
+X = \sum_{i=1}^{500} X_i \sim B(500, p)
+\]
+
+Der Anteil ist: $\hat{p} = \frac{X}{n}$
+
+\textbf{g)} Überprüfung der Behauptung „Mehrheit > 50\%":
+
+Das Konfidenzintervall $[0{,}598; 0{,}682]$ liegt vollständig über $0{,}5$.
+
+Mit 95\% Konfidenz können wir sagen: Der wahre Anteil liegt über 50\%, die Behauptung wird unterstützt.
+
+\subsection*{Lösung zu Aufgabe 8: Maximum-Likelihood-Schätzung: Binomial}
+
+\textbf{a)} Wahrscheinlichkeitsfunktion:
+\[
+P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}
+\]
+
+\textbf{b)} Likelihood-Funktion (für beobachtetes $k = 58$):
+\[
+L(p) = P(X = 58 | p) = \binom{100}{58} p^{58} (1-p)^{42}
+\]
+
+\textbf{c)} Log-Likelihood:
+\begin{align*}
+\ell(p) &= \ln L(p)\\
+&= \ln\binom{100}{58} + 58\ln(p) + 42\ln(1-p)
+\end{align*}
+
+\textbf{d)} Ableitung:
+\[
+\frac{d\ell(p)}{dp} = \frac{58}{p} - \frac{42}{1-p}
+\]
+
+Nullsetzen:
+\[
+\frac{58}{p} - \frac{42}{1-p} = 0
+\]
+
+\textbf{e)} Lösung:
+\begin{align*}
+\frac{58}{p} &= \frac{42}{1-p}\\
+58(1-p) &= 42p\\
+58 - 58p &= 42p\\
+58 &= 100p\\
+p &= \frac{58}{100} = 0{,}58
+\end{align*}
+
+Also: $\hat{p}_{ML} = 0{,}58$
+
+\textbf{f)} Intuitive Begründung:
+
+Das Ergebnis ist nicht überraschend! Der ML-Schätzer ist die relative Häufigkeit: $\hat{p} = \frac{k}{n} = \frac{\text{Anzahl Erfolge}}{\text{Anzahl Versuche}}$.
+
+Dies ist genau das, was wir intuitiv tun würden.
+
+\textbf{g)} Zweite Ableitung (Maximum-Prüfung):
+\[
+\frac{d^2\ell(p)}{dp^2} = -\frac{58}{p^2} - \frac{42}{(1-p)^2}
+\]
+
+Einsetzen von $\hat{p} = 0{,}58$:
+\[
+\frac{d^2\ell(0{,}58)}{dp^2} = -\frac{58}{(0{,}58)^2} - \frac{42}{(0{,}42)^2} \approx -172{,}4 - 238{,}1 < 0
+\]
+
+Die zweite Ableitung ist negativ $\Rightarrow$ Maximum! \checkmark
+
+\textbf{h)} Warum ist MLS mächtig?
+
+Theoretische Eigenschaften von ML-Schätzern:
+\begin{itemize}
+\item \textbf{Konsistenz}: $\hat{\theta}_{ML} \xrightarrow{P} \theta$ für $n \to \infty$
+\item \textbf{Asymptotische Normalität}: Für große $n$ ist $\hat{\theta}_{ML} \approx N(\theta, I^{-1}(\theta))$, wobei $I$ die Fisher-Information ist
+\item \textbf{Asymptotische Effizienz}: Kleinste Varianz unter allen konsistenten Schätzern
+\item \textbf{Invarianz}: Für $g(\theta)$ ist $\widehat{g(\theta)}_{ML} = g(\hat{\theta}_{ML})$
+\item \textbf{Universalität}: Funktioniert für jede parametrische Verteilung
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 9: Maximum-Likelihood-Schätzung: Normalverteilung}
+
+\textbf{a)} Likelihood-Funktion:
+\[
+L(\mu, \sigma^2) = \prod_{i=1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x_i-\mu)^2}{2\sigma^2}\right)
+\]
+
+\textbf{b)} Log-Likelihood:
+\begin{align*}
+\ell(\mu, \sigma^2) &= \ln L(\mu, \sigma^2)\\
+&= \sum_{i=1}^n \left[ \ln\left(\frac{1}{\sqrt{2\pi\sigma^2}}\right) - \frac{(x_i-\mu)^2}{2\sigma^2} \right]\\
+&= -\frac{n}{2}\ln(2\pi) - \frac{n}{2}\ln(\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^n (x_i-\mu)^2
+\end{align*}
+
+\textbf{c)} Partielle Ableitung nach $\mu$:
+\[
+\frac{\partial \ell}{\partial \mu} = \frac{1}{\sigma^2}\sum_{i=1}^n (x_i - \mu)
+\]
+
+Nullsetzen:
+\[
+\sum_{i=1}^n (x_i - \mu) = 0
+\]
+
+\textbf{d)} Lösung für $\mu$:
+\[
+\sum_{i=1}^n x_i - n\mu = 0 \quad \Rightarrow \quad \mu = \frac{1}{n}\sum_{i=1}^n x_i
+\]
+
+Also: $\hat{\mu}_{ML} = \bar{x}$
+
+\textbf{e)} Partielle Ableitung nach $\sigma^2$:
+\[
+\frac{\partial \ell}{\partial \sigma^2} = -\frac{n}{2\sigma^2} + \frac{1}{2(\sigma^2)^2}\sum_{i=1}^n (x_i - \mu)^2
+\]
+
+Nullsetzen (mit $\mu = \bar{x}$):
+\[
+-\frac{n}{2\sigma^2} + \frac{1}{2(\sigma^2)^2}\sum_{i=1}^n (x_i - \bar{x})^2 = 0
+\]
+
+\textbf{f)} Lösung für $\sigma^2$:
+\begin{align*}
+\frac{n}{2\sigma^2} &= \frac{1}{2(\sigma^2)^2}\sum_{i=1}^n (x_i - \bar{x})^2\\
+n(\sigma^2) &= \sum_{i=1}^n (x_i - \bar{x})^2\\
+\sigma^2 &= \frac{1}{n}\sum_{i=1}^n (x_i - \bar{x})^2
+\end{align*}
+
+Also: $\hat{\sigma}^2_{ML} = \frac{1}{n}\sum_{i=1}^n (x_i - \bar{x})^2 = \tilde{s}^2$
+
+\textbf{g)} Erwartungstreue?
+
+Nein! Wie in Aufgabe 3 gezeigt:
+\[
+\E[\hat{\sigma}^2_{ML}] = \frac{n-1}{n}\sigma^2 \neq \sigma^2
+\]
+
+Der ML-Schätzer ist verzerrt (systematische Unterschätzung).
+
+Der erwartungstreue Schätzer ist:
+\[
+S^2 = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2 = \frac{n}{n-1}\hat{\sigma}^2_{ML}
+\]
+
+\textbf{h)} Konsistenz trotz Verzerrung:
+
+Ja! Die Verzerrung ist:
+\[
+\text{Bias}(\hat{\sigma}^2_{ML}) = \E[\hat{\sigma}^2_{ML}] - \sigma^2 = \frac{n-1}{n}\sigma^2 - \sigma^2 = -\frac{\sigma^2}{n}
+\]
+
+Für $n \to \infty$: $\text{Bias} \to 0$
+
+Also: $\hat{\sigma}^2_{ML}$ ist asymptotisch erwartungstreu und konsistent.
+
+Für große Stichproben spielt die Verzerrung praktisch keine Rolle!
+
+\subsection*{Lösung zu Aufgabe 10: Maximum-Likelihood-Schätzung: Exponentialverteilung}
+
+\textbf{a)} Likelihood-Funktion:
+\[
+L(\lambda) = \prod_{i=1}^5 \lambda e^{-\lambda x_i} = \lambda^5 e^{-\lambda \sum_{i=1}^5 x_i}
+\]
+
+\textbf{b)} Log-Likelihood:
+\begin{align*}
+\ell(\lambda) &= \ln L(\lambda)\\
+&= 5\ln(\lambda) - \lambda \sum_{i=1}^5 x_i\\
+&= 5\ln(\lambda) - \lambda (120 + 85 + 140 + 95 + 110)\\
+&= 5\ln(\lambda) - 550\lambda
+\end{align*}
+
+\textbf{c)} Ableitung:
+\[
+\frac{d\ell(\lambda)}{d\lambda} = \frac{5}{\lambda} - 550
+\]
+
+Nullsetzen:
+\[
+\frac{5}{\lambda} - 550 = 0
+\]
+
+\textbf{d)} Lösung:
+\[
+\frac{5}{\lambda} = 550 \quad \Rightarrow \quad \lambda = \frac{5}{550} = \frac{1}{110}
+\]
+
+Also: $\hat{\lambda}_{ML} = \frac{1}{110}$
+
+\textbf{e)} Berechnung mit $\bar{x}$:
+\[
+\bar{x} = \frac{120 + 85 + 140 + 95 + 110}{5} = \frac{550}{5} = 110
+\]
+\[
+\hat{\lambda}_{ML} = \frac{1}{\bar{x}} = \frac{1}{110} \quad \checkmark
+\]
+
+Allgemein: $\hat{\lambda}_{ML} = \frac{n}{\sum x_i} = \frac{1}{\bar{x}}$
+
+\textbf{f)} Zusammenhang zum Erwartungswert:
+
+Bei der Exponentialverteilung gilt:
+\[
+\E[X] = \frac{1}{\lambda}
+\]
+
+Also ist $\lambda = \frac{1}{\E[X]}$.
+
+Der ML-Schätzer ersetzt $\E[X]$ durch $\bar{x}$:
+\[
+\hat{\lambda}_{ML} = \frac{1}{\bar{x}}
+\]
+
+Dies ist das Plug-in-Prinzip: Ersetze unbekannte Parameter durch ihre Schätzer.
+
+\textbf{g)} Warum nicht $s$?
+
+Die Exponentialverteilung hat eine spezielle Struktur: $\E[X] = \Var(X) = \frac{1}{\lambda}$.
+
+Der Parameter $\lambda$ bestimmt sowohl Lage als auch Streuung. Der ML-Schätzer nutzt die Beziehung $\lambda = \frac{1}{\E[X]}$ und schätzt daher über das Stichprobenmittel.
+
+Die Stichprobenstandardabweichung $s$ spielt hier keine direkte Rolle in der Parametrisierung.
+
+\textbf{h)} Verteilungsabhängigkeit:
+
+Dies zeigt klar: Der optimale Schätzer hängt von der \textbf{Verteilungsannahme} ab!
+\begin{itemize}
+\item Normalverteilung: $\hat{\mu} = \bar{x}$, $\hat{\sigma}^2 = \frac{1}{n}\sum(x_i - \bar{x})^2$
+\item Exponentialverteilung: $\hat{\lambda} = \frac{1}{\bar{x}}$
+\item Gleichverteilung: $\hat{a} = \min(x_i)$, $\hat{b} = \max(x_i)$
+\end{itemize}
+
+Ohne Verteilungsannahme gibt es keine ML-Schätzung!
+
+\subsection*{Lösung zu Aufgabe 11: Effizienz von Schätzern}
+
+\textbf{a)} Erwartungstreue:
+
+Beide Schätzer sind erwartungstreu:
+\[
+\E[\hat{\mu}_1] = \E[\bar{X}] = \mu
+\]
+\[
+\E[\hat{\mu}_2] = \mu \quad \text{(Median bei symmetrischen Verteilungen)}
+\]
+
+\textbf{b)} Varianzvergleich:
+\[
+\Var(\hat{\mu}_1) = \frac{\sigma^2}{n}
+\]
+\[
+\Var(\hat{\mu}_2) \approx \frac{\pi \sigma^2}{2n} \approx 1{,}57 \frac{\sigma^2}{n}
+\]
+
+Das Stichprobenmittel $\hat{\mu}_1 = \bar{X}$ ist effizienter (kleinere Varianz)!
+
+\textbf{c)} Relative Effizienz:
+\[
+\text{Eff} = \frac{\Var(\hat{\mu}_1)}{\Var(\hat{\mu}_2)} = \frac{\sigma^2/n}{1{,}57\sigma^2/n} = \frac{1}{1{,}57} \approx 0{,}637 = 63{,}7\%
+\]
+
+Der Median hat etwa 64\% der Effizienz des Mittelwerts (bei Normalverteilung).
+
+\textbf{d)} Konkrete Berechnung ($n = 100$, $\sigma = 10$):
+\[
+\Var(\hat{\mu}_1) = \frac{100}{100} = 1
+\]
+\[
+\Var(\hat{\mu}_2) = \frac{1{,}57 \cdot 100}{100} = 1{,}57
+\]
+
+\textbf{e)} Wann trotzdem Median?
+
+Der Median kann vorzuziehen sein, wenn:
+\begin{itemize}
+\item \textbf{Ausreißer vorhanden}: Der Median ist robust gegen Extremwerte
+\item \textbf{Schiefe Verteilungen}: Bei stark schiefen Daten ist der Median oft informativer
+\item \textbf{Ordinale Daten}: Bei geordneten Kategorien ist nur der Median definiert
+\end{itemize}
+
+Trade-off: Robustheit vs. Effizienz
+
+\textbf{f)} Bedeutung von Effizienz:
+
+Ein Schätzer ist \textbf{effizienter} als ein anderer, wenn er eine kleinere Varianz hat (bei gleicher Erwartungstreue).
+
+\textbf{Wichtigkeit}: Geringere Varianz bedeutet:
+\begin{itemize}
+\item Präzisere Schätzungen
+\item Schmalere Konfidenzintervalle
+\item Höhere statistische Power
+\item Benötigt kleinere Stichproben für gleiche Genauigkeit
+\end{itemize}
+
+\textbf{g)} Zusammenhang zur Wahrscheinlichkeitstheorie:
+
+Die Effizienz basiert auf der \textbf{Stichprobenverteilung} der Schätzer:
+\begin{itemize}
+\item $\bar{X}$ hat eine bekannte Verteilung: $\bar{X} \sim N(\mu, \sigma^2/n)$
+\item Die Varianz $\Var(\bar{X}) = \sigma^2/n$ folgt aus der WT
+\item Vergleich verschiedener Schätzer nur möglich durch ihre Verteilungen
+\item Effizienzaussagen sind rein wahrscheinlichkeitstheoretisch
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 12: Konsistenz von Schätzern}
+
+\textbf{a)} Konsistenz von $\bar{X}$:
+
+Ein Schätzer ist konsistent, wenn $\hat{\theta}_n \xrightarrow{P} \theta$ für $n \to \infty$.
+
+Für $\bar{X}$:
+\begin{itemize}
+\item $\E[\bar{X}] = \mu$ (konstant, unabhängig von $n$)
+\item $\Var(\bar{X}) = \frac{\sigma^2}{n} \xrightarrow{n \to \infty} 0$
+\end{itemize}
+
+Nach der Tschebyscheff-Ungleichung: Für jedes $\varepsilon > 0$:
+\[
+P(|\bar{X} - \mu| > \varepsilon) \leq \frac{\Var(\bar{X})}{\varepsilon^2} = \frac{\sigma^2}{n\varepsilon^2} \xrightarrow{n \to \infty} 0
+\]
+
+Also: $\bar{X} \xrightarrow{P} \mu$ \checkmark
+
+\textbf{b)} Konsistenz von $\tilde{S}^2$:
+
+Ja, $\tilde{S}^2$ ist konsistent, obwohl verzerrt!
+\[
+\E[\tilde{S}^2] = \frac{n-1}{n}\sigma^2 = \left(1 - \frac{1}{n}\right)\sigma^2 \xrightarrow{n \to \infty} \sigma^2
+\]
+
+Die Verzerrung verschwindet für $n \to \infty$.
+
+Zusätzlich: $\Var(\tilde{S}^2) \to 0$ für $n \to \infty$ (kann gezeigt werden).
+
+Also: $\tilde{S}^2 \xrightarrow{P} \sigma^2$ \checkmark
+
+\textbf{c)} Der „dumme" Schätzer $\hat{\mu}_3 = X_1$:
+
+\textbf{Erwartungstreue}:
+\[
+\E[\hat{\mu}_3] = \E[X_1] = \mu \quad \checkmark
+\]
+
+Ja, erwartungstreu!
+
+\textbf{Konsistenz}:
+\[
+\Var(\hat{\mu}_3) = \Var(X_1) = \sigma^2 \quad \text{(konstant, unabhängig von } n!)
+\]
+
+Die Varianz geht nicht gegen Null für $n \to \infty$. Der Schätzer wird nicht besser mit mehr Daten!
+
+Nein, nicht konsistent! $\times$
+
+\textbf{d)} Warum ist Konsistenz wichtig?
+
+Konsistenz bedeutet: Mit wachsender Datenmenge werden unsere Schätzungen beliebig genau.
+
+Ohne Konsistenz:
+\begin{itemize}
+\item Mehr Daten bringen keinen Vorteil
+\item Systematische Fehler bleiben bestehen
+\item Asymptotische Theorie nicht anwendbar
+\item Kein „großes Stichproben"-Verhalten
+\end{itemize}
+
+Konsistenz ist eine \textbf{Minimalanforderung} an sinnvolle Schätzer!
+
+\textbf{e)} Konsistent ohne erwartungstreu?
+
+Ja! Beispiel: $\tilde{S}^2 = \frac{1}{n}\sum(X_i - \bar{X})^2$
+
+\begin{itemize}
+\item Nicht erwartungstreu: $\E[\tilde{S}^2] = \frac{n-1}{n}\sigma^2 \neq \sigma^2$
+\item Aber konsistent: $\tilde{S}^2 \xrightarrow{P} \sigma^2$ für $n \to \infty$
+\end{itemize}
+
+Allgemein: Ein Schätzer kann verzerrt sein, solange die Verzerrung für $n \to \infty$ verschwindet.
+
+\textbf{f)} Gesetz der großen Zahlen als Grundlage:
+
+Das GGZ besagt: $\bar{X} \xrightarrow{P} \mu$ für $n \to \infty$.
+
+Dies ist genau die Aussage, dass $\bar{X}$ konsistent für $\mu$ ist!
+
+Allgemein: Viele Schätzer sind Funktionen von Stichprobenmitteln (z.B. $\tilde{S}^2 = \frac{1}{n}\sum(X_i - \bar{X})^2$). Das GGZ garantiert, dass diese gegen ihre Erwartungswerte konvergieren.
+
+Ohne das GGZ gäbe es keine theoretische Grundlage für die Konsistenz von Schätzern!
+
+\subsection*{Lösung zu Aufgabe 13: Endlichkeitskorrektur}
+
+\textbf{a)} Anteil $\frac{n}{N}$ (Szenario 1):
+\[
+\frac{n}{N} = \frac{10}{150} = 0{,}067 = 6{,}7\% > 5\%
+\]
+
+Ja, die Endlichkeitskorrektur ist notwendig (über der 5\%-Schwelle).
+
+\textbf{b)} Unkorrigierter Standardfehler:
+\[
+SE(\bar{X}) = \frac{\sigma}{\sqrt{n}} = \frac{12}{\sqrt{10}} = \frac{12}{3{,}162} \approx 3{,}795
+\]
+
+\textbf{c)} Finite Population Correction Factor:
+\[
+FPC = \sqrt{\frac{N-n}{N-1}} = \sqrt{\frac{150-10}{150-1}} = \sqrt{\frac{140}{149}} = \sqrt{0{,}9396} \approx 0{,}969
+\]
+
+\textbf{d)} Korrigierter Standardfehler:
+\[
+SE_{\text{korr}}(\bar{X}) = 3{,}795 \cdot 0{,}969 \approx 3{,}677
+\]
+
+\textbf{e)} Prozentuale Reduktion:
+\[
+\frac{3{,}795 - 3{,}677}{3{,}795} = \frac{0{,}118}{3{,}795} \approx 0{,}031 = 3{,}1\%
+\]
+
+Der korrigierte Standardfehler ist etwa 3,1\% kleiner.
+
+\textbf{f)} Szenario 2 ($n = 75$, Hälfte der Firma):
+
+FPC:
+\[
+FPC = \sqrt{\frac{150-75}{150-1}} = \sqrt{\frac{75}{149}} = \sqrt{0{,}503} \approx 0{,}709
+\]
+
+Standardfehler (unkorrigiert):
+\[
+SE = \frac{12}{\sqrt{75}} = \frac{12}{8{,}660} \approx 1{,}386
+\]
+
+Standardfehler (korrigiert):
+\[
+SE_{\text{korr}} = 1{,}386 \cdot 0{,}709 \approx 0{,}982
+\]
+
+Reduktion:
+\[
+\frac{1{,}386 - 0{,}982}{1{,}386} = \frac{0{,}404}{1{,}386} \approx 0{,}291 = 29{,}1\%
+\]
+
+Jetzt ist die Reduktion deutlich stärker (29,1\%)!
+
+\textbf{g)} Warum ist SE kleiner bei großem Anteil?
+
+Intuition: Wenn wir einen großen Teil der Population befragt haben, bleibt weniger „Unbekanntes" übrig.
+\begin{itemize}
+\item Extreme: $n = N$ (Vollerhebung) $\Rightarrow$ FPC $= 0$, kein Standardfehler (alles bekannt!)
+\item Bei Stichproben ohne Zurücklegen reduziert jede gezogene Beobachtung die verbleibende Variabilität
+\item Der Faktor $\frac{N-n}{N-1}$ misst den „verbleibenden Anteil" der Population
+\end{itemize}
+
+\textbf{h)} Deutschland ($N = 80$ Mio., $n = 1000$):
+\[
+\frac{n}{N} = \frac{1000}{80{,}000{,}000} = 0{,}0000125 \ll 0{,}05
+\]
+
+FPC $\approx \sqrt{1 - 0{,}0000125} \approx 0{,}99999...$
+
+Die Korrektur ist \textbf{völlig vernachlässigbar}! Bei großen Populationen spielt sie praktisch keine Rolle.
+
+\subsection*{Lösung zu Aufgabe 14: Stichprobenverteilung und Simulation}
+
+\textbf{a)} Verteilung von $\bar{X}$:
+\[
+\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right) = N\left(50, \frac{100}{25}\right) = N(50, 4)
+\]
+
+\textbf{b)} Erwartungen für die Simulation:
+
+Bei 10.000 Stichproben à $n = 25$:
+\begin{itemize}
+\item \textbf{Mittelwert aller $\bar{x}$-Werte}: sollte nahe bei $\E[\bar{X}] = \mu = 50$ liegen
+\item \textbf{Standardabweichung aller $\bar{x}$-Werte}: sollte nahe bei $SE(\bar{X}) = \frac{\sigma}{\sqrt{n}} = \frac{10}{5} = 2$ liegen
+\end{itemize}
+
+\textbf{c)} Vergleich Simulation vs. Theorie:
+
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+& \textbf{Simulation} & \textbf{Theorie} \\
+\hline
+Mittelwert & 49,98 & 50 \\
+Standardabweichung & 2,01 & 2 \\
+\hline
+\end{tabular}
+\end{center}
+
+Exzellente Übereinstimmung! Die empirische Verteilung der 10.000 Stichprobenmittel approximiert die theoretische Stichprobenverteilung.
+
+\textbf{d)} Prozentsatz im Intervall $[48, 52]$:
+
+Theoretisch:
+\[
+P(48 \leq \bar{X} \leq 52) = P\left(\frac{48-50}{2} \leq Z \leq \frac{52-50}{2}\right) = P(-1 \leq Z \leq 1) = 0{,}68
+\]
+
+Etwa 68\% sollten im Intervall liegen (Sigma-Regel!).
+
+\textbf{e)} Was zeigt die Simulation?
+
+Die Simulation ist eine empirische Illustration der \textbf{Stichprobenverteilung}:
+\begin{itemize}
+\item Jede der 10.000 Stichproben liefert einen $\bar{x}$-Wert
+\item Die Verteilung dieser 10.000 Werte zeigt, wie $\bar{X}$ variiert
+\item Das Histogramm der $\bar{x}$-Werte approximiert die Verteilung $N(50, 4)$
+\end{itemize}
+
+\textbf{f)} Nutzen in der Praxis:
+
+In der Realität ziehen wir nur EINE Stichprobe und erhalten einen Wert $\bar{x}$.
+
+Das Konzept der Stichprobenverteilung hilft uns trotzdem:
+\begin{itemize}
+\item Wir wissen, dass $\bar{X} \sim N(50, 4)$ (unter Annahme, dass $\mu = 50$)
+\item Wir können Wahrscheinlichkeiten berechnen: $P(|\bar{X} - 50| > 2)$
+\item Wir können Konfidenzintervalle konstruieren
+\item Wir können beurteilen, wie „ungewöhnlich" unser beobachtetes $\bar{x}$ ist
+\end{itemize}
+
+\textbf{g)} Verbindung WT und Praxis:
+
+\textbf{Wahrscheinlichkeitstheorie}:
+\begin{itemize}
+\item Liefert die Stichprobenverteilung: $\bar{X} \sim N(\mu, \sigma^2/n)$
+\item Ermöglicht Wahrscheinlichkeitsaussagen über $\bar{X}$
+\end{itemize}
+
+\textbf{Praktische Anwendung}:
+\begin{itemize}
+\item Konstruktion von Konfidenzintervallen: $\bar{x} \pm 1{,}96 \cdot SE$
+\item Hypothesentests: Ist beobachtetes $\bar{x}$ mit $H_0: \mu = \mu_0$ verträglich?
+\end{itemize}
+
+Ohne die WT-basierte Stichprobenverteilung wären diese Inferenzmethoden unmöglich!
+
+\subsection*{Lösung zu Aufgabe 15: Chi-Quadrat-Verteilung und Varianzschätzung}
+
+\textbf{a)} Teststatistik berechnen:
+\[
+\chi^2 = \frac{(n-1)s^2}{\sigma^2} = \frac{19 \cdot 64}{50} = \frac{1216}{50} = 24{,}32
+\]
+
+\textbf{b)} Vergleich mit kritischen Werten:
+
+Annahmebereich für 95\%-Niveau: $[8{,}907, 32{,}852]$
+
+Beobachtete Teststatistik: $\chi^2 = 24{,}32$
+
+Da $8{,}907 < 24{,}32 < 32{,}852$, liegt die Teststatistik im Annahmebereich.
+
+$\Rightarrow$ Die Hypothese $\sigma^2 = 50$ wird nicht verworfen.
+
+\textbf{c)} 95\%-Konfidenzintervall für $\sigma^2$:
+\[
+\left[ \frac{(n-1)s^2}{\chi^2_{19, 0{,}975}}, \frac{(n-1)s^2}{\chi^2_{19, 0{,}025}} \right]
+\]
+\[
+= \left[ \frac{19 \cdot 64}{32{,}852}, \frac{19 \cdot 64}{8{,}907} \right]
+\]
+\[
+= \left[ \frac{1216}{32{,}852}, \frac{1216}{8{,}907} \right]
+\]
+\[
+= [37{,}01, 136{,}53]
+\]
+
+\textbf{d)} Warum nicht symmetrisch?
+
+Das Intervall ist NICHT symmetrisch um $s^2 = 64$!
+
+Grund: Die $\chi^2$-Verteilung ist \textbf{rechtsschief} (asymmetrisch), nicht symmetrisch wie die Normalverteilung.
+
+Die Quantile sind nicht symmetrisch um den Mittelwert:
+\[
+\chi^2_{19, 0{,}025} = 8{,}907 \quad \text{vs.} \quad \chi^2_{19, 0{,}975} = 32{,}852
+\]
+
+$32{,}852$ ist viel weiter von $\E[\chi^2_{19}] = 19$ entfernt als $8{,}907$.
+
+\textbf{e)} Rechtsschiefe Verteilung:
+
+Die $\chi^2$-Verteilung hat:
+\begin{itemize}
+\item Nur positive Werte ($\geq 0$)
+\item Längeren rechten Schwanz
+\item Unsymmetrische Quantile
+\end{itemize}
+
+Für das Konfidenzintervall bedeutet das:
+\begin{itemize}
+\item Die obere Grenze ist weiter von $s^2$ entfernt als die untere
+\item Das Intervall ist nach oben „aufgebläht"
+\end{itemize}
+
+\textbf{f)} Warum $\chi^2$ für Varianz, t für Mittelwert?
+
+\textbf{Für den Mittelwert}:
+\[
+T = \frac{\bar{X} - \mu}{S/\sqrt{n}} \sim t_{n-1}
+\]
+
+Dies ist eine standardisierte Differenz, symmetrisch um Null.
+
+\textbf{Für die Varianz}:
+\[
+\frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}
+\]
+
+Dies ist ein Verhältnis von Quadratsummen, nur positive Werte, daher $\chi^2$-verteilt.
+
+Die Verteilung folgt aus der mathematischen Struktur der Statistik!
+
+\subsection*{Lösung zu Aufgabe 16: Vergleich z vs. t Konfidenzintervalle}
+
+\textbf{a)} 95\%-KI mit Normalverteilung (angenommen $\sigma = 4$ bekannt):
+
+Standardfehler: $SE = \frac{\sigma}{\sqrt{n}} = \frac{4}{\sqrt{12}} = \frac{4}{3{,}464} \approx 1{,}155$
+
+Konfidenzintervall:
+\[
+25 \pm 1{,}96 \cdot 1{,}155 = 25 \pm 2{,}26 = [22{,}74, 27{,}26]
+\]
+
+Breite: $2 \cdot 2{,}26 = 4{,}52$
+
+\textbf{b)} 95\%-KI mit t-Verteilung ($\sigma$ unbekannt):
+
+Geschätzter Standardfehler: $\widehat{SE} = \frac{s}{\sqrt{n}} = \frac{4}{\sqrt{12}} \approx 1{,}155$
+
+Konfidenzintervall:
+\[
+25 \pm 2{,}201 \cdot 1{,}155 = 25 \pm 2{,}54 = [22{,}46, 27{,}54]
+\]
+
+Breite: $2 \cdot 2{,}54 = 5{,}08$
+
+\textbf{c)} Vergleich:
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+& \textbf{z-Intervall} & \textbf{t-Intervall} \\
+\hline
+Kritischer Wert & 1,96 & 2,201 \\
+Breite & 4,52 & 5,08 \\
+\hline
+\end{tabular}
+\end{center}
+
+Das t-Intervall ist breiter (5,08 vs. 4,52).
+
+\textbf{Warum?} Die zusätzliche Breite reflektiert die Unsicherheit durch die Schätzung von $\sigma$ mit $s$. Bei kleinen Stichproben ($n = 12$) ist diese Zusatzunsicherheit erheblich.
+
+\textbf{d)} Für große $n$ ($n = 100$):
+
+$t_{99, 0{,}025} = 1{,}984 \approx 1{,}96 = z_{0{,}025}$
+
+Für große $n$ verschwinden die Unterschiede! Die t-Verteilung konvergiert gegen die Normalverteilung.
+
+\textbf{e)} t-Verteilung als Standard:
+
+In der Praxis ist $\sigma$ fast immer unbekannt. Seltene Ausnahmen:
+\begin{itemize}
+\item Standardisierte Tests
+\item Historische Daten
+\item Simulationen
+\end{itemize}
+
+Daher ist die t-Verteilung der \textbf{praktische Standard} für metrische Daten.
+
+\textbf{f)} Unterschied zwischen Z und T:
+
+\textbf{Z-Statistik} (bekanntes $\sigma$):
+\[
+Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0,1)
+\]
+\begin{itemize}
+\item $\sigma$ ist eine bekannte Konstante
+\item $Z$ ist exakt standardnormalverteilt
+\item Nur eine Quelle der Unsicherheit: Stichprobenvariabilität von $\bar{X}$
+\end{itemize}
+
+\textbf{T-Statistik} (unbekanntes $\sigma$):
+\[
+T = \frac{\bar{X} - \mu}{S/\sqrt{n}} \sim t_{n-1}
+\]
+\begin{itemize}
+\item $S$ ist eine Zufallsvariable (geschätzter Wert)
+\item $T$ folgt einer t-Verteilung (schwerere Ränder)
+\item Zwei Quellen der Unsicherheit: $\bar{X}$ \textbf{und} $S$
+\end{itemize}
+
+Die zusätzliche Unsicherheit durch $S$ führt zu breiteren Konfidenzintervallen!
+
+\end{document}

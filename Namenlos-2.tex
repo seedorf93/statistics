@@ -1,0 +1,140 @@
+\documentclass[tikz, border=8pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+
+% =========================================================
+% 1) Efficient Frontier (kurvig, mit Beispielpunkten)
+% =========================================================
+\begin{tikzpicture}
+\begin{axis}[
+  height=10cm, width=12cm,
+  axis lines=center,
+  xlabel={Volatilität (Standardabweichung)}, ylabel={Erwartete Rendite},
+  xmin=0, xmax=40,
+  ymin=0, ymax=15,
+  enlargelimits=true,
+  grid=both,
+  node near coords style={font=\small, right=1pt},
+  legend style={draw=none, at={(0.02,0.98)}, anchor=north west}
+]
+
+% Beispiel-Assets (beliebig austauschbar)
+\addplot[
+  scatter, only marks, mark=*, mark size=2.5pt,
+  fill=green!70!black,
+  point meta=explicit symbolic, nodes near coords
+] coordinates {
+(14, 4) [McDonalds]
+(17, 3) [Walmart]
+(18, 6) [IBM]
+(23, 7.5) [Nike]
+(28, 5) [Molson-Coors]
+(37, 3) [Newmont]
+(29, 13) [GE]
+(32, 10) [Apple]
+(38, 8.5) [Amazon]
+(35, 14) [Tiffany]
+};
+\addlegendentry{Einzelwerte}
+
+% -------- Kurvige Frontier (untere ineffiziente Hälfte, z.B. cyan) --------
+% Du kannst die Stützpunkte frei verschieben:
+\draw[cyan!70!black, very thick]
+  (axis cs:13.5,0)
+    to[out=135, in=-90, looseness=0.7] (axis cs:9.5,3.5);
+
+% -------- Kurvige Frontier (obere effiziente Hälfte, rot) -------------------
+\draw[red, very thick]
+  (axis cs:9.5,3.5)
+    to[out=90, in=-136, looseness=0.7] (axis cs:15,8)
+    to[out=44, in=-140, looseness=0.7] (axis cs:37,17);
+
+% Tangentialpunkt (Beispiel) auf der effizienten Hälfte
+\addplot[mark=*, mark size=3pt, red] coordinates {(15,8)};
+\addlegendentry{Effiziente Frontier}
+
+\end{axis}
+\end{tikzpicture}
+
+% =========================================================
+% 2) Capital Market Line (CML) als Tangente an die Frontier
+%    Hier: r_f = 1, Tangentialpunkt M = (15, 8)  -> Steigung = (8-1)/15 = 7/15
+% =========================================================
+\begin{tikzpicture}
+\begin{axis}[
+  height=10cm, width=12cm,
+  axis lines=center,
+  xlabel={Volatilität (Standardabweichung)}, ylabel={Erwartete Rendite},
+  xmin=0, xmax=40,
+  ymin=0, ymax=15,
+  enlargelimits=true,
+  grid=both,
+  legend style={draw=none, at={(0.02,0.98)}, anchor=north west}
+]
+
+% Frontier wieder (als Referenz, blassgrau)
+\draw[gray!60, very thick]
+  (axis cs:13.5,0)
+    to[out=135, in=-90, looseness=0.7] (axis cs:9.5,3.5)
+    to[out=90, in=-136, looseness=0.7] (axis cs:15,8)
+    to[out=44, in=-140, looseness=0.7] (axis cs:37,17);
+
+% Risk-free rate r_f (hier: 1%)
+\addplot[mark=*, only marks] coordinates {(0,1)};
+\node[anchor=east] at (axis cs:0,1) {$r_f$};
+
+% Markt-/Tangentialportfolio M
+\addplot[mark=*, only marks] coordinates {(15,8)};
+\node[anchor=south west] at (axis cs:15,8) {$M$};
+
+% CML: Gerade durch (0, r_f) und (15, 8)
+\addplot[black, very thick, domain=-5:45, samples=2] {1 + (7/15)*x};
+\addlegendentry{CML}
+
+% (Optional) Leverage-Bereich (gestrichelt)
+\addplot[black, densely dashed, domain=15:45, samples=2] {1 + (7/15)*x};
+
+\end{axis}
+\end{tikzpicture}
+
+% =========================================================
+% 3) Security Market Line (SML): Rendite gegen Beta
+%    E[R_i] = r_f + beta (E[R_M]-r_f); hier r_f=1, E[R_M]=8
+% =========================================================
+\begin{tikzpicture}
+\begin{axis}[
+  height=10cm, width=12cm,
+  axis lines=center,
+  xlabel={$\beta$}, ylabel={Erwartete Rendite},
+  xmin=-0.2, xmax=1.8,
+  ymin=0, ymax=15,
+  grid=both,
+  legend style={draw=none, at={(0.02,0.98)}, anchor=north west}
+]
+
+\def\rf{1}   % gleiche r_f wie oben (in %)
+\def\ERM{8}  % Marktprämie r_M = 8%
+
+% SML
+\addplot[red, very thick, domain=-0.1:1.7] {\rf + (\ERM-\rf)*x};
+\addlegendentry{SML}
+
+% Markierungen
+\addplot[mark=*, only marks] coordinates {(0,\rf)};
+\node[anchor=east] at (axis cs:0,\rf) {$r_f$};
+
+\addplot[mark=*, only marks] coordinates {(1,\ERM)};
+\node[anchor=south west] at (axis cs:1,\ERM) {$M$};
+
+% Beispiel-Assets relativ zur SML
+\addplot[mark=*, only marks] coordinates {(0.6,4.6) (1.2,10.2) (0.8,6.0)};
+\node[anchor=south]      at (axis cs:0.6,4.6) {A};
+\node[anchor=south west] at (axis cs:1.2,10.2) {B};
+\node[anchor=south west] at (axis cs:0.8,6.0) {C};
+
+\end{axis}
+\end{tikzpicture}
+
+\end{document}

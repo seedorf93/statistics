@@ -1,0 +1,643 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+
+\title{Übungsaufgaben: Zufallsexperimente und Zufallsvariablen\\
+\large{Mit Praxisbezug zur Statistik}}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Aufgabe 1: Qualitätskontrolle in der Produktion}
+
+Ein Automobilzulieferer produziert elektronische Steuergeräte. In der Qualitätskontrolle werden zufällig \emph{drei} Geräte aus der Tagesproduktion ausgewählt und auf Funktionsfähigkeit getestet. Jedes Gerät kann entweder funktionsfähig (F) oder defekt (D) sein.
+
+\subsection*{Aufgabenstellung}
+
+\begin{enumerate}
+    \item[(a)] Beschreiben Sie das Zufallsexperiment und geben Sie den vollständigen Ergebnisraum $\Omega$ an.
+
+    \item[(b)] Definieren Sie folgende Ereignisse als Teilmengen von $\Omega$:
+    \begin{itemize}
+        \item $A$: „Genau ein Gerät ist defekt"
+        \item $B$: „Mindestens zwei Geräte sind funktionsfähig"
+        \item $C$: „Alle Geräte haben denselben Status"
+    \end{itemize}
+
+    \item[(c)] Definieren Sie eine Zufallsvariable $X: \Omega \to \mathbb{N}_0$, die die Anzahl der defekten Geräte zählt. Geben Sie für jedes Elementarereignis $\omega \in \Omega$ den Wert $X(\omega)$ an.
+
+    \item[(d)] Definieren Sie eine weitere Zufallsvariable $Y: \Omega \to \{0, 1\}$, die anzeigt, ob die Produktion als \glqq problematisch\grqq\ eingestuft wird (d.h., wenn mehr als ein Gerät defekt ist). Geben Sie die Funktionswerte für alle $\omega \in \Omega$ an.
+
+    \item[(e)] \textbf{Praxisbezug:} Erklären Sie, warum es sinnvoll ist, zu einem Zufallsexperiment mehrere Zufallsvariablen zu definieren. Welche praktischen Vorteile bietet dies für die Qualitätskontrolle?
+
+    \item[(f)] \textbf{Univariate vs. Multivariate Analyse:}
+    \begin{itemize}
+        \item Ist die Analyse der Zufallsvariable $X$ (Anzahl defekter Geräte) eine univariate oder multivariate Analyse? Begründen Sie.
+        \item Angenommen, der Qualitätskontrolleur definiert drei separate Zufallsvariablen $X_1, X_2, X_3$, wobei $X_i = 1$ falls das $i$-te Gerät defekt ist, und $X_i = 0$ sonst. Der Zufallsvektor $(X_1, X_2, X_3)$ beschreibt den Status aller drei Geräte. Ist die Analyse dieses Zufallsvektors univariat oder multivariat?
+        \item Welche der beiden Darstellungen ($X$ oder $(X_1, X_2, X_3)$) enthält mehr Information? Erklären Sie anhand eines konkreten Beispiels.
+    \end{itemize}
+\end{enumerate}
+
+\newpage
+
+\subsection*{Lösung}
+
+\begin{enumerate}
+    \item[(a)] \textbf{Zufallsexperiment}: Auswahl und Test von drei elektronischen Steuergeräten aus der Produktion.
+
+    \textbf{Ergebnisraum}:
+    \begin{align*}
+    \Omega = \{&FFF, FFD, FDF, FDD, \\
+                &DFF, DFD, DDF, DDD\}
+    \end{align*}
+    (8 mögliche Elementarereignisse)
+
+    \item[(b)] \textbf{Ereignisse}:
+    \begin{itemize}
+        \item $A = \{FFD, FDF, DFF\}$ (genau eine D-Position)
+        \item $B = \{FFF, FFD, FDF, DFF\}$ (mindestens zwei F)
+        \item $C = \{FFF, DDD\}$ (alle gleich)
+    \end{itemize}
+
+    \item[(c)] \textbf{Zufallsvariable $X$ (Anzahl defekter Geräte)}:
+
+    \begin{center}
+    \begin{tabular}{|c|c|}
+    \hline
+    $\omega$ & $X(\omega)$ \\
+    \hline
+    FFF & 0 \\
+    FFD & 1 \\
+    FDF & 1 \\
+    DFF & 1 \\
+    FDD & 2 \\
+    DFD & 2 \\
+    DDF & 2 \\
+    DDD & 3 \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    Die Zufallsvariable $X$ nimmt Werte in $\{0, 1, 2, 3\}$ an.
+
+    \item[(d)] \textbf{Zufallsvariable $Y$ (Produktionswarnung)}:
+
+    $Y(\omega) = \begin{cases}
+        1, & \text{falls } X(\omega) > 1 \text{ (mehr als 1 Defekt)} \\
+        0, & \text{falls } X(\omega) \leq 1 \text{ (höchstens 1 Defekt)}
+    \end{cases}$
+
+    \begin{center}
+    \begin{tabular}{|c|c|c|}
+    \hline
+    $\omega$ & $X(\omega)$ & $Y(\omega)$ \\
+    \hline
+    FFF & 0 & 0 \\
+    FFD & 1 & 0 \\
+    FDF & 1 & 0 \\
+    DFF & 1 & 0 \\
+    FDD & 2 & 1 \\
+    DFD & 2 & 1 \\
+    DDF & 2 & 1 \\
+    DDD & 3 & 1 \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \item[(e)] \textbf{Praxisbezug}:
+
+    Mehrere Zufallsvariablen für dasselbe Experiment sind sinnvoll, weil:
+    \begin{itemize}
+        \item \textbf{Unterschiedliche Perspektiven}: $X$ liefert detaillierte Information (genaue Defektanzahl), während $Y$ eine vereinfachte Entscheidungsregel darstellt.
+
+        \item \textbf{Verschiedene Anwendungen}: $X$ kann für statistische Analysen (Mittelwert der Defekte, Trends) verwendet werden, während $Y$ direkt für automatische Alarmsysteme genutzt wird.
+
+        \item \textbf{Datenreduktion}: $Y$ komprimiert die Information auf eine binäre Entscheidung (Alarm ja/nein), was für schnelle Reaktionen hilfreich ist.
+
+        \item \textbf{Kostenoptimierung}: Unterschiedliche Zufallsvariablen ermöglichen verschiedene Managementstrategien – z.B. könnte bei $Y=1$ eine sofortige Produktionsüberprüfung erfolgen.
+    \end{itemize}
+
+    \item[(f)] \textbf{Univariate vs. Multivariate Analyse}:
+
+    \textbf{Erste Frage}: Die Analyse von $X$ ist eine \textbf{univariate Analyse}, weil $X$ nur ein einziges Merkmal misst – die Gesamtzahl der Defekte. Obwohl die Information aus drei Geräten stammt, liefert $X$ pro Experiment nur einen Wert: $X: \Omega \to \{0,1,2,3\}$.
+
+    \textbf{Zweite Frage}: Die Analyse des Zufallsvektors $(X_1, X_2, X_3)$ ist eine \textbf{multivariate Analyse} (genauer: trivariat), weil drei Merkmale gleichzeitig betrachtet werden. Der Zufallsvektor bildet ab:
+    \[
+    (X_1, X_2, X_3): \Omega \to \{0,1\}^3
+    \]
+    Pro Experiment liefert er drei Werte – einen für jedes Gerät.
+
+    \textbf{Dritte Frage}: Der Zufallsvektor $(X_1, X_2, X_3)$ enthält \textbf{mehr Information} als die skalare Variable $X$.
+
+    \textbf{Konkretes Beispiel}:
+    \begin{itemize}
+        \item Ergebnis 1: $\omega_1 = FFD$ $\Rightarrow$ $(X_1, X_2, X_3) = (0, 0, 1)$, $X = 1$
+        \item Ergebnis 2: $\omega_2 = FDF$ $\Rightarrow$ $(X_1, X_2, X_3) = (0, 1, 0)$, $X = 1$
+        \item Ergebnis 3: $\omega_3 = DFF$ $\Rightarrow$ $(X_1, X_2, X_3) = (1, 0, 0)$, $X = 1$
+    \end{itemize}
+
+    Alle drei Ergebnisse haben $X = 1$ (genau ein Defekt), aber der Zufallsvektor unterscheidet, \emph{welches} Gerät defekt ist. Diese Information ist wichtig, wenn z.B. Gerät 3 systematisch häufiger defekt ist – dann liegt ein Problem in der Produktionslinie vor, das gezielt behoben werden kann. Die Aggregation zu $X$ verbirgt diese strukturelle Information.
+\end{enumerate}
+
+\newpage
+
+\section*{Aufgabe 2: Klinische Studie zur Medikamentenwirkung}
+
+In einer klinischen Studie werden zwei Patienten mit einem neuen Schmerzmittel behandelt. Nach 2 Stunden wird bei jedem Patienten die Schmerzlinderung auf einer Skala bewertet: starke Verbesserung (S), moderate Verbesserung (M), keine Verbesserung (N).
+
+\subsection*{Aufgabenstellung}
+
+\begin{enumerate}
+    \item[(a)] Geben Sie den vollständigen Ergebnisraum $\Omega$ für dieses Zufallsexperiment an. Wie viele Elementarereignisse gibt es?
+
+    \item[(b)] Definieren Sie folgende Ereignisse:
+    \begin{itemize}
+        \item $A$: „Mindestens ein Patient zeigt starke Verbesserung"
+        \item $B$: „Beide Patienten zeigen mindestens moderate Verbesserung"
+        \item $C$: „Die beiden Patienten reagieren unterschiedlich auf das Medikament"
+    \end{itemize}
+
+    \item[(c)] Definieren Sie eine Zufallsvariable $X: \Omega \to \mathbb{R}$, die einen numerischen „Wirksamkeitsscore" berechnet nach folgendem Schema:
+    \begin{itemize}
+        \item Starke Verbesserung (S): 2 Punkte
+        \item Moderate Verbesserung (M): 1 Punkt
+        \item Keine Verbesserung (N): 0 Punkte
+    \end{itemize}
+    $X$ soll die Summe der Punkte beider Patienten sein. Erstellen Sie eine vollständige Wertetabelle.
+
+    \item[(d)] Definieren Sie eine Indikatorvariable $Z: \Omega \to \{0, 1\}$, die anzeigt, ob die Studie als „Erfolg" gewertet wird (mindestens ein Patient mit starker Verbesserung UND kein Patient ohne Verbesserung).
+
+    \item[(e)] \textbf{Statistischer Kontext}: In der Realität würden solche Studien mit Hunderten von Patienten durchgeführt. Erklären Sie, warum trotzdem das Verständnis des Ergebnisraums für nur zwei Patienten wichtig ist. Wie würde sich der Ergebnisraum ändern, wenn drei Patienten untersucht würden?
+
+    \item[(f)] \textbf{Univariate vs. Multivariate Analyse}:
+    \begin{itemize}
+        \item Ist die Zufallsvariable $X$ (Gesamtscore) univariat oder multivariat? Begründen Sie.
+        \item Angenommen, Sie definieren zwei separate Zufallsvariablen $S_1$ und $S_2$, die jeweils den Score des ersten bzw. zweiten Patienten angeben. Ist der Zufallsvektor $(S_1, S_2)$ univariat oder multivariat?
+        \item Wenn ein Medizinforscher untersuchen möchte, ob Patienten, die stark auf das Medikament reagieren, tendenziell auch schneller reagieren (gemessen an einer zusätzlichen Zeitvariable), ist das eine univariate oder multivariate Analyse? Warum?
+    \end{itemize}
+\end{enumerate}
+
+\newpage
+
+\subsection*{Lösung}
+
+\begin{enumerate}
+    \item[(a)] \textbf{Ergebnisraum}:
+
+    Jeder der zwei Patienten kann drei verschiedene Reaktionen zeigen (S, M, N), daher gibt es $3 \times 3 = 9$ Elementarereignisse:
+
+    \begin{align*}
+    \Omega = \{&SS, SM, SN, \\
+                &MS, MM, MN, \\
+                &NS, NM, NN\}
+    \end{align*}
+
+    \item[(b)] \textbf{Ereignisse}:
+    \begin{itemize}
+        \item $A = \{SS, SM, SN, MS, NS\}$ (mindestens ein S)
+        \item $B = \{SS, SM, MS, MM\}$ (beide mindestens M)
+        \item $C = \{SM, SN, MS, MN, NS, NM\}$ (unterschiedliche Reaktionen, d.h. nicht SS, MM oder NN)
+    \end{itemize}
+
+    \item[(c)] \textbf{Zufallsvariable $X$ (Wirksamkeitsscore)}:
+
+    \begin{center}
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    $\omega$ & Patient 1 & Patient 2 & $X(\omega)$ \\
+    \hline
+    SS & 2 & 2 & 4 \\
+    SM & 2 & 1 & 3 \\
+    SN & 2 & 0 & 2 \\
+    MS & 1 & 2 & 3 \\
+    MM & 1 & 1 & 2 \\
+    MN & 1 & 0 & 1 \\
+    NS & 0 & 2 & 2 \\
+    NM & 0 & 1 & 1 \\
+    NN & 0 & 0 & 0 \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    Die Zufallsvariable $X$ nimmt Werte in $\{0, 1, 2, 3, 4\}$ an.
+
+    \item[(d)] \textbf{Indikatorvariable $Z$ (Studienerfolg)}:
+
+    Bedingung für Erfolg: mindestens ein S UND kein N
+
+    $Z(\omega) = \begin{cases}
+        1, & \text{falls } \omega \in \{SS, SM, MS\} \\
+        0, & \text{sonst}
+    \end{cases}$
+
+    \begin{center}
+    \begin{tabular}{|c|c|l|}
+    \hline
+    $\omega$ & $Z(\omega)$ & Begründung \\
+    \hline
+    SS & 1 & mind. ein S, kein N \\
+    SM & 1 & mind. ein S, kein N \\
+    SN & 0 & enthält N \\
+    MS & 1 & mind. ein S, kein N \\
+    MM & 0 & kein S \\
+    MN & 0 & kein S \\
+    NS & 0 & enthält N \\
+    NM & 0 & kein S \\
+    NN & 0 & kein S \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \item[(e)] \textbf{Statistischer Kontext}:
+
+    Das Verständnis des Ergebnisraums für zwei Patienten ist wichtig, weil:
+    \begin{itemize}
+        \item \textbf{Grundprinzipien}: Die fundamentalen Konzepte (Ergebnisraum, Ereignisse, Zufallsvariablen) bleiben gleich, unabhängig von der Stichprobengröße.
+
+        \item \textbf{Modellierung}: Das kleine Modell hilft, die Struktur zu verstehen, bevor man es auf große Datensätze anwendet.
+
+        \item \textbf{Pilotphase}: Tatsächlich beginnen klinische Studien oft mit kleinen Phase-I-Studien, bevor große Phase-III-Studien durchgeführt werden.
+
+        \item \textbf{Hypothesenbildung}: Die systematische Auflistung aller Möglichkeiten im Kleinen hilft, zu verstehen, welche Ergebnisse überhaupt möglich sind.
+    \end{itemize}
+
+    \textbf{Bei drei Patienten}: Der Ergebnisraum würde $3^3 = 27$ Elementarereignisse enthalten (z.B. SSS, SSM, SSN, SMS, ..., NNN). Die Struktur bleibt gleich, aber die Komplexität steigt exponentiell – ein Grund, warum man in der Praxis mit Zufallsvariablen und Wahrscheinlichkeitsverteilungen arbeitet statt mit vollständigen Ergebnisräumen.
+
+    \item[(f)] \textbf{Univariate vs. Multivariate Analyse}:
+
+    \textbf{Erste Frage}: Die Zufallsvariable $X$ (Gesamtscore) ist \textbf{univariat}. Obwohl sie auf den Reaktionen zweier Patienten basiert, liefert $X$ pro Durchführung des Experiments nur einen einzigen Wert – die Summe der Scores. $X: \Omega \to \{0,1,2,3,4\}$.
+
+    \textbf{Zweite Frage}: Der Zufallsvektor $(S_1, S_2)$ ist \textbf{bivariat (multivariat)}. Er liefert pro Experiment zwei separate Werte:
+    \[
+    (S_1, S_2): \Omega \to \{0,1,2\}^2
+    \]
+    Beispiel: Bei Ergebnis $SM$ gilt $(S_1, S_2) = (2, 1)$.
+
+    \textbf{Beziehung}: Man kann $X$ aus $(S_1, S_2)$ berechnen: $X = S_1 + S_2$, aber nicht umgekehrt. Der Vektor enthält mehr Information – er unterscheidet z.B. zwischen $SM$ (Patient 1 reagiert stark, Patient 2 moderat) und $MS$ (umgekehrt), obwohl beide $X = 3$ ergeben.
+
+    \textbf{Dritte Frage}: Dies ist eine \textbf{multivariate Analyse} (bivariat). Der Forscher untersucht die Beziehung zwischen zwei Merkmalen:
+    \begin{itemize}
+        \item Merkmal 1: Stärke der Reaktion (gemessen durch Score)
+        \item Merkmal 2: Reaktionsgeschwindigkeit (Zeit bis zur Wirkung)
+    \end{itemize}
+
+    \textbf{Warum multivariat?} Die Forschungsfrage betrifft die \emph{Korrelation} oder \emph{Abhängigkeit} zwischen zwei Variablen. Man untersucht, ob hohe Werte bei Variable 1 tendenziell mit niedrigen/hohen Werten bei Variable 2 einhergehen. Solche Beziehungen können nur durch gleichzeitige Betrachtung beider Variablen analysiert werden – die Definition von Korrelation selbst erfordert mindestens zwei Variablen.
+
+    \textbf{Praktische Bedeutung}: Falls eine positive Korrelation gefunden wird („starke Reaktion geht mit schneller Reaktion einher"), könnte man Patienten früh identifizieren, bei denen das Medikament besonders gut wirkt.
+\end{enumerate}
+
+\newpage
+
+\section*{Aufgabe 3: Umfrageforschung – Politische Meinungsumfrage}
+
+Ein Meinungsforschungsinstitut befragt drei zufällig ausgewählte Wähler zu ihrer Präferenz bei einer anstehenden Wahl. Die Antwortmöglichkeiten sind: Partei A, Partei B, oder Unentschieden (U).
+
+\subsection*{Aufgabenstellung}
+
+\begin{enumerate}
+    \item[(a)] Wie viele Elementarereignisse hat der Ergebnisraum $\Omega$? Geben Sie drei Beispiele für Elementarereignisse an (Sie müssen nicht alle aufzählen).
+
+    \item[(b)] Definieren Sie eine Zufallsvariable $X_A: \Omega \to \{0, 1, 2, 3\}$, die zählt, wie viele der drei Befragten Partei A bevorzugen.
+
+    \item[(c)] Definieren Sie analog eine Zufallsvariable $X_B$ für Partei B.
+
+    \item[(d)] Für welche Elementarereignisse $\omega \in \Omega$ gilt $X_A(\omega) = X_B(\omega)$? Geben Sie mindestens drei konkrete Beispiele an und interpretieren Sie diese Situation im Kontext der Umfrage.
+
+    \item[(e)] Definieren Sie eine Zufallsvariable $D: \Omega \to \mathbb{Z}$, die die „Differenz" misst:
+    \[
+    D(\omega) = X_A(\omega) - X_B(\omega)
+    \]
+    Welche Werte kann $D$ annehmen? Was bedeutet $D(\omega) = 0$, $D(\omega) > 0$ und $D(\omega) < 0$ im praktischen Kontext?
+
+    \item[(f)] \textbf{Zur Reflexion}: In realen Umfragen werden oft Tausende von Personen befragt. Die Zufallsvariable, die die Anzahl der Befürworter von Partei A zählt, würde dann Werte von 0 bis zu mehreren Tausend annehmen können. Erklären Sie, warum das mathematische Konzept der Zufallsvariable dennoch identisch bleibt – was ändert sich und was bleibt gleich?
+
+    \item[(g)] \textbf{Univariate vs. Multivariate Analyse}:
+    \begin{itemize}
+        \item Ist die Analyse der Zufallsvariable $X_A$ (Anzahl A-Wähler) eine univariate oder multivariate Analyse?
+        \item Ist die Analyse der Zufallsvariable $D$ (Differenz zwischen A und B) eine univariate oder multivariate Analyse?
+        \item Wenn ein Analyst untersuchen möchte, ob $X_A$ und $X_B$ negativ korreliert sind (d.h., wenn A viele Stimmen bekommt, bekommt B wenige), ist das eine univariate oder multivariate Analyse? Welche Zufallsvariablen werden dabei betrachtet?
+    \end{itemize}
+\end{enumerate}
+
+\newpage
+
+\subsection*{Lösung}
+
+\begin{enumerate}
+    \item[(a)] \textbf{Anzahl Elementarereignisse}:
+
+    Jeder der drei Wähler hat 3 Wahlmöglichkeiten (A, B, U), daher gibt es $3^3 = 27$ Elementarereignisse.
+
+    \textbf{Drei Beispiele}:
+    \begin{itemize}
+        \item $\omega_1 = AAA$ (alle drei wählen Partei A)
+        \item $\omega_2 = ABU$ (erster wählt A, zweiter B, dritter unentschieden)
+        \item $\omega_3 = BBB$ (alle drei wählen Partei B)
+    \end{itemize}
+
+    \item[(b)] \textbf{Zufallsvariable $X_A$} (Anzahl A-Wähler):
+
+    $X_A(\omega)$ zählt, wie oft der Buchstabe „A" in $\omega$ vorkommt.
+
+    Beispiele:
+    \begin{itemize}
+        \item $X_A(AAA) = 3$
+        \item $X_A(ABU) = 1$
+        \item $X_A(BBB) = 0$
+        \item $X_A(AAB) = 2$
+        \item $X_A(BUA) = 1$
+    \end{itemize}
+
+    \item[(c)] \textbf{Zufallsvariable $X_B$} (Anzahl B-Wähler):
+
+    $X_B(\omega)$ zählt, wie oft der Buchstabe „B" in $\omega$ vorkommt.
+
+    Beispiele:
+    \begin{itemize}
+        \item $X_B(AAA) = 0$
+        \item $X_B(ABU) = 1$
+        \item $X_B(BBB) = 3$
+        \item $X_B(AAB) = 1$
+        \item $X_B(BUA) = 1$
+    \end{itemize}
+
+    \item[(d)] \textbf{Ereignisse mit $X_A(\omega) = X_B(\omega)$}:
+
+    Beide Parteien haben gleich viele Stimmen. Beispiele:
+
+    \begin{center}
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    $\omega$ & $X_A(\omega)$ & $X_B(\omega)$ & Anzahl U \\
+    \hline
+    UUU & 0 & 0 & 3 \\
+    ABU & 1 & 1 & 1 \\
+    AUB & 1 & 1 & 1 \\
+    BUA & 1 & 1 & 1 \\
+    BAU & 1 & 1 & 1 \\
+    UBA & 1 & 1 & 1 \\
+    UAB & 1 & 1 & 1 \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \textbf{Interpretation}: Diese Situationen repräsentieren ein „Patt" in der Mini-Umfrage – beide Parteien haben gleich viele Befürworter. In der Realität würde man hier von einem „statistischen Gleichstand" oder „Kopf-an-Kopf-Rennen" sprechen.
+
+    \item[(e)] \textbf{Zufallsvariable $D$ (Differenz)}:
+
+    $D(\omega) = X_A(\omega) - X_B(\omega)$
+
+    \textbf{Wertebereich von $D$}: $\{-3, -2, -1, 0, 1, 2, 3\}$
+
+    Beispiele:
+    \begin{itemize}
+        \item $D(AAA) = 3 - 0 = 3$ (A führt deutlich)
+        \item $D(BBB) = 0 - 3 = -3$ (B führt deutlich)
+        \item $D(ABU) = 1 - 1 = 0$ (Gleichstand)
+        \item $D(AAB) = 2 - 1 = 1$ (A leicht vorne)
+    \end{itemize}
+
+    \textbf{Interpretation}:
+    \begin{itemize}
+        \item $D(\omega) = 0$: Beide Parteien haben gleich viele Stimmen (Gleichstand)
+        \item $D(\omega) > 0$: Partei A liegt vorne (je größer der Wert, desto deutlicher)
+        \item $D(\omega) < 0$: Partei B liegt vorne (je kleiner der Wert, desto deutlicher)
+    \end{itemize}
+
+    Diese Differenzvariable ist in der Praxis sehr nützlich für Schlagzeilen wie „Partei A liegt 5 Prozentpunkte vorne".
+
+    \item[(f)] \textbf{Zur Reflexion}:
+
+    \textbf{Was ändert sich bei großen Umfragen}:
+    \begin{itemize}
+        \item \textbf{Größe des Ergebnisraums}: Bei $n$ Befragten hat $\Omega$ genau $3^n$ Elementarereignisse. Bei 1000 Befragten wäre das $3^{1000}$ – eine astronomisch große Zahl, die man praktisch nicht mehr aufschreiben kann.
+        \item \textbf{Wertebereich der Zufallsvariablen}: $X_A$ kann dann Werte von 0 bis $n$ annehmen (bei $n=1000$ also 0 bis 1000).
+    \end{itemize}
+
+    \textbf{Was bleibt gleich}:
+    \begin{itemize}
+        \item \textbf{Definition}: $X_A$ bleibt eine Funktion $X_A: \Omega \to \mathbb{N}_0$, die jedem Ergebnis die Anzahl der A-Wähler zuordnet.
+        \item \textbf{Konzept}: Das mathematische Prinzip – eine Funktion, die Ergebnisse auf Zahlen abbildet – ist identisch.
+        \item \textbf{Analysewerkzeuge}: Man verwendet weiterhin Erwartungswerte, Varianzen, Verteilungen etc., um mit der Zufallsvariable zu arbeiten.
+    \end{itemize}
+
+    \textbf{Praktische Konsequenz}: Genau deshalb ist das Konzept der Zufallsvariable so mächtig – es erlaubt uns, mit den gleichen mathematischen Werkzeugen sowohl kleine Pilotumfragen (3 Personen) als auch repräsentative Umfragen (1000+ Personen) zu analysieren. Die Mathematik skaliert perfekt!
+
+    \item[(g)] \textbf{Univariate vs. Multivariate Analyse}:
+
+    \textbf{Erste Frage}: Die Analyse von $X_A$ ist \textbf{univariat}. $X_A$ ist eine einzelne Zufallsvariable, die nur ein Merkmal misst – die Anzahl der A-Befürworter. Pro Umfragedurchführung liefert sie einen Wert: $X_A: \Omega \to \{0,1,2,3\}$.
+
+    \textbf{Zweite Frage}: Die Analyse von $D$ ist ebenfalls \textbf{univariat}. Obwohl $D$ aus zwei anderen Zufallsvariablen berechnet wird ($D = X_A - X_B$), ist $D$ selbst eine einzelne Zufallsvariable, die ein einzelnes Merkmal misst – die Differenz. Pro Durchführung liefert $D$ einen Wert: $D: \Omega \to \{-3,-2,-1,0,1,2,3\}$.
+
+    \textbf{Wichtige Einsicht}: Univariat/multivariat bezieht sich darauf, wie viele Merkmale man \emph{gleichzeitig und separat} betrachtet, nicht darauf, wie viele Variablen in die Berechnung eingehen. $D$ aggregiert zwei Informationen zu einem einzigen Wert.
+
+    \textbf{Dritte Frage}: Dies ist eine \textbf{multivariate Analyse} (bivariat). Man betrachtet zwei Zufallsvariablen gleichzeitig: $X_A$ und $X_B$, bzw. den Zufallsvektor $(X_A, X_B): \Omega \to \{0,1,2,3\}^2$.
+
+    \textbf{Warum multivariat?}
+    \begin{itemize}
+        \item Korrelation ist ein intrinsisch multivariates Konzept – man braucht mindestens zwei Variablen
+        \item Man untersucht die \emph{gemeinsame Verteilung} von $X_A$ und $X_B$
+        \item Die Frage „Sind sie negativ korreliert?" bedeutet: „Wenn $X_A$ hoch ist, ist dann $X_B$ tendenziell niedrig?"
+        \item Dies erfordert die gleichzeitige Betrachtung beider Variablen über viele Beobachtungen
+    \end{itemize}
+
+    \textbf{Praktischer Kontext}: In einer Drei-Personen-Umfrage gibt es die Einschränkung $X_A + X_B + X_U = 3$ (jede Person wählt genau eine Option). Daher sind $X_A$ und $X_B$ tatsächlich strukturell abhängig – wenn beide niedrig sind, muss $X_U$ hoch sein. Die multivariate Analyse würde diese Abhängigkeitsstruktur aufdecken.
+\end{enumerate}
+
+\newpage
+
+\section*{Aufgabe 4: Versicherungswesen – Schadensanalyse}
+
+Eine Versicherungsgesellschaft analysiert die Schadensfälle von \emph{zwei} Versicherungsnehmern in einem Jahr. Für jeden Versicherungsnehmer wird dokumentiert, ob er keinen Schaden (0), einen kleinen Schaden (K) oder einen großen Schaden (G) hatte.
+
+\subsection*{Aufgabenstellung}
+
+\begin{enumerate}
+    \item[(a)] Geben Sie den vollständigen Ergebnisraum $\Omega$ an.
+
+    \item[(b)] Ein Versicherungsmathematiker definiert folgende Zufallsvariable zur Risikoeinschätzung:
+    \[
+    R: \Omega \to \mathbb{R}, \quad R(\omega) = \begin{cases}
+        0, & \text{beide Versicherungsnehmer ohne Schaden} \\
+        1, & \text{genau ein kleiner Schaden, sonst nichts} \\
+        2, & \text{mindestens ein großer Schaden ODER zwei kleine Schäden}
+    \end{cases}
+    \]
+    Erstellen Sie eine Tabelle, die für jedes $\omega \in \Omega$ den Wert $R(\omega)$ angibt.
+
+    \item[(c)] Welche Elementarereignisse gehören zum Ereignis $\{R = 2\}$? Interpretieren Sie dieses Ereignis im Versicherungskontext.
+
+    \item[(d)] Definieren Sie eine zweite Zufallsvariable $K: \Omega \to \mathbb{N}_0$, die die Gesamtzahl der Schadensfälle (klein + groß) zählt.
+
+    \item[(e)] Vergleichen Sie die beiden Zufallsvariablen $R$ und $K$:
+    \begin{itemize}
+        \item Gibt es Elementarereignisse $\omega, \omega' \in \Omega$ mit $K(\omega) = K(\omega')$ aber $R(\omega) \neq R(\omega')$?
+        \item Was bedeutet das? Welche Zufallsvariable enthält mehr Information über die Art der Schäden?
+    \end{itemize}
+
+    \item[(f)] \textbf{Anwendungsbezug}: Versicherungen berechnen Prämien basierend auf Risikoprofilen. Erklären Sie, warum die Zufallsvariable $R$ für die Prämienkalkulation nützlicher sein könnte als die einfache Schadensanzahl $K$.
+
+    \item[(g)] \textbf{Univariate vs. Multivariate Analyse}:
+    \begin{itemize}
+        \item Sind $R$ und $K$ univariate oder multivariate Zufallsvariablen?
+        \item Angenommen, Sie definieren zwei Zufallsvariablen $S_1$ und $S_2$, wobei $S_i \in \{0, 1, 2\}$ den Schadenstyp des $i$-ten Versicherungsnehmers kodiert (0=kein Schaden, 1=kleiner Schaden, 2=großer Schaden). Ist der Zufallsvektor $(S_1, S_2)$ univariat oder multivariat?
+        \item Wenn ein Versicherungsmathematiker untersuchen möchte, ob Versicherungsnehmer mit großen Schäden tendenziell auch im nächsten Jahr wieder Schäden haben (gemessen durch eine zusätzliche Zeitvariable), benötigt er eine univariate oder multivariate Analyse?
+    \end{itemize}
+\end{enumerate}
+
+\newpage
+
+\subsection*{Lösung}
+
+\begin{enumerate}
+    \item[(a)] \textbf{Ergebnisraum}:
+
+    Jeder der zwei Versicherungsnehmer kann drei Zustände haben (0, K, G), daher:
+
+    \begin{align*}
+    \Omega = \{&00, 0K, 0G, \\
+                &K0, KK, KG, \\
+                &G0, GK, GG\}
+    \end{align*}
+
+    (9 Elementarereignisse)
+
+    \item[(b)] \textbf{Wertetabelle für $R(\omega)$}:
+
+    \begin{center}
+    \begin{tabular}{|c|l|c|}
+    \hline
+    $\omega$ & Beschreibung & $R(\omega)$ \\
+    \hline
+    00 & beide ohne Schaden & 0 \\
+    0K & ein kleiner, einer ohne & 1 \\
+    K0 & ein kleiner, einer ohne & 1 \\
+    0G & ein großer Schaden & 2 \\
+    G0 & ein großer Schaden & 2 \\
+    KK & zwei kleine Schäden & 2 \\
+    KG & kleiner + großer Schaden & 2 \\
+    GK & großer + kleiner Schaden & 2 \\
+    GG & zwei große Schäden & 2 \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \item[(c)] \textbf{Ereignis $\{R = 2\}$}:
+
+    $\{R = 2\} = \{0G, G0, KK, KG, GK, GG\}$
+
+    \textbf{Interpretation}: Dies ist das Ereignis „erhöhtes Risiko" – entweder gab es mindestens einen großen Schaden (was teuer ist) oder es gab zwei kleine Schäden (was auf eine problematische Risikogruppe hindeuten könnte). Versicherungen würden hier möglicherweise die Prämien für das nächste Jahr erhöhen.
+
+    \item[(d)] \textbf{Zufallsvariable $K$ (Gesamtzahl Schadensfälle)}:
+
+    \begin{center}
+    \begin{tabular}{|c|c|c|}
+    \hline
+    $\omega$ & $K(\omega)$ & $R(\omega)$ \\
+    \hline
+    00 & 0 & 0 \\
+    0K & 1 & 1 \\
+    K0 & 1 & 1 \\
+    0G & 1 & 2 \\
+    G0 & 1 & 2 \\
+    KK & 2 & 2 \\
+    KG & 2 & 2 \\
+    GK & 2 & 2 \\
+    GG & 2 & 2 \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \item[(e)] \textbf{Vergleich von $R$ und $K$}:
+
+    \textbf{Ja, es gibt solche Elementarereignisse}:
+    \begin{itemize}
+        \item Betrachte $\omega = 0K$ und $\omega' = 0G$:
+        \begin{itemize}
+            \item $K(0K) = 1 = K(0G)$ (beide haben genau einen Schadensfall)
+            \item $R(0K) = 1 \neq 2 = R(0G)$ (unterschiedliche Risikoeinschätzung)
+        \end{itemize}
+
+        \item Weitere Beispiele: $K(KK) = K(0G) = 1$, aber $R(KK) = 2 \neq 2 = R(0G)$... Moment, hier ist $R$ gleich! Besseres Beispiel:
+
+        \item $K(0K) = K(G0) = 1$, aber $R(0K) = 1 \neq 2 = R(G0)$
+    \end{itemize}
+
+    \textbf{Bedeutung}:
+    \begin{itemize}
+        \item $K$ zählt nur die \emph{Anzahl} der Schädensfälle.
+        \item $R$ unterscheidet auch nach der \emph{Schwere} der Schäden.
+        \item $R$ enthält mehr Information über die Art der Schäden, weil es zwischen kleinen und großen Schäden differenziert.
+    \end{itemize}
+
+    \textbf{Technisch ausgedrückt}: $K$ ist eine \glqq gröbere\grqq\ Zufallsvariable – sie aggregiert Information. $R$ bewahrt zusätzliche Information über die Schadensschwere.
+
+    \item[(f)] \textbf{Anwendungsbezug – Prämienkalkulation}:
+
+    Die Zufallsvariable $R$ ist nützlicher für die Prämienkalkulation, weil:
+
+    \begin{itemize}
+        \item \textbf{Kostenunterschiede}: Ein großer Schaden (z.B. Totalschaden am Auto: 30.000€) ist finanziell viel bedeutsamer als ein kleiner Schaden (z.B. Kratzer: 500€). $R$ berücksichtigt dies, $K$ nicht.
+
+        \item \textbf{Risikodifferenzierung}: Zwei Versicherungsnehmer mit $K = 1$ könnten sehr unterschiedliche Risikoprofile haben:
+        \begin{itemize}
+            \item Person A: Ein kleiner Parkschaden (0K) → $R = 1$ → niedriges Risiko
+            \item Person B: Ein großer Unfallschaden (0G) → $R = 2$ → höheres Risiko
+        \end{itemize}
+        Die Prämien sollten dies reflektieren.
+
+        \item \textbf{Mustererkennung}: Mehrere kleine Schäden (KK) können auf risikoreiches Verhalten hindeuten (z.B. unvorsichtiger Fahrstil), was $R = 2$ richtig erkennt, während man bei $K = 2$ nicht zwischen „zwei kleine" (KK) und „ein großer + kein weiterer" unterscheiden könnte.
+
+        \item \textbf{Regulatorische Anforderungen}: Versicherungsaufsichten verlangen oft, dass Prämien das tatsächliche Risiko widerspiegeln – $R$ ermöglicht eine fairere, risikobasierte Preisgestaltung.
+    \end{itemize}
+
+    \textbf{Fazit}: Verschiedene Zufallsvariablen für dasselbe Experiment erlauben es, unterschiedliche Aspekte zu quantifizieren – hier die Schadensschwere zusätzlich zur reinen Anzahl.
+
+    \item[(g)] \textbf{Univariate vs. Multivariate Analyse}:
+
+    \textbf{Erste Frage}: Sowohl $R$ als auch $K$ sind \textbf{univariate Zufallsvariablen}. Jede liefert pro Experiment einen einzigen Wert:
+    \begin{itemize}
+        \item $R: \Omega \to \{0, 1, 2\}$ (Risikostufe)
+        \item $K: \Omega \to \{0, 1, 2\}$ (Gesamtanzahl Schäden)
+    \end{itemize}
+    Obwohl beide auf Informationen über zwei Versicherungsnehmer basieren, aggregieren sie diese zu jeweils einem einzigen Merkmal.
+
+    \textbf{Zweite Frage}: Der Zufallsvektor $(S_1, S_2)$ ist \textbf{bivariat (multivariat)}. Er liefert pro Experiment zwei separate Werte:
+    \[
+    (S_1, S_2): \Omega \to \{0, 1, 2\}^2
+    \]
+    Beispiel: Bei Ergebnis $0K$ (erster ohne Schaden, zweiter kleiner Schaden) gilt $(S_1, S_2) = (0, 1)$.
+
+    \textbf{Vergleich}: Der Zufallsvektor $(S_1, S_2)$ enthält mehr Information als sowohl $R$ als auch $K$. Man kann $R$ und $K$ aus $(S_1, S_2)$ berechnen, aber nicht umgekehrt.
+
+    \textbf{Dritte Frage}: Dies ist eine \textbf{multivariate Analyse}. Der Mathematiker untersucht die Beziehung zwischen zwei Merkmalen:
+    \begin{itemize}
+        \item Merkmal 1: Schadensart im aktuellen Jahr (gemessen durch $R$ oder $(S_1, S_2)$)
+        \item Merkmal 2: Schadensverhalten im Folgejahr (zeitliche Dimension)
+    \end{itemize}
+
+    \textbf{Warum multivariat?}
+    \begin{itemize}
+        \item Die Forschungsfrage betrifft eine \emph{zeitliche Korrelation}: „Sagt das Verhalten in Jahr 1 das Verhalten in Jahr 2 voraus?"
+        \item Man benötigt Daten über beide Jahre gleichzeitig
+        \item Man untersucht die gemeinsame Verteilung von Schäden über die Zeit
+        \item Dies ist ein Beispiel für \emph{Längsschnittanalyse} (longitudinal analysis)
+    \end{itemize}
+
+    \textbf{Praktische Bedeutung für Versicherungen}: Wenn große Schäden im aktuellen Jahr stark mit zukünftigen Schäden korrelieren, könnte die Versicherung:
+    \begin{itemize}
+        \item Höhere Prämien für das Folgejahr berechnen
+        \item Risikomanagementprogramme für Hochrisikokunden anbieten
+        \item Präventivmaßnahmen empfehlen
+    \end{itemize}
+
+    Diese Art von multivariater Zeitreihenanalyse ist zentral für die Versicherungsmathematik und erfordert komplexere statistische Modelle als univariate Analysen.
+\end{enumerate}
+
+\end{document}

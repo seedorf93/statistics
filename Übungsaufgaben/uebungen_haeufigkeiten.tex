@@ -1,0 +1,168 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Übungsaufgaben: Häufigkeiten und Häufigkeitstabellen}
+\author{}
+\date{}
+
+\newtheorem{aufgabe}{Aufgabe}
+
+\begin{document}
+
+\maketitle
+
+\section*{Übungsaufgaben zu Häufigkeiten}
+
+\begin{aufgabe}[Absolute und relative Häufigkeiten]
+In einer Befragung von 150 Personen wurden die Verkehrsmittel erfasst, mit denen sie zur Arbeit kommen:
+\begin{itemize}
+    \item Auto: 65 Personen
+    \item Öffentliche Verkehrsmittel: 48 Personen
+    \item Fahrrad: 25 Personen
+    \item Zu Fuß: 12 Personen
+\end{itemize}
+
+\textbf{a)} Erstellen Sie eine vollständige Häufigkeitstabelle mit absoluten Häufigkeiten, relativen Häufigkeiten und Prozentwerten.
+
+\textbf{b)} Wie groß ist der Anteil der Personen, die \textit{nicht} mit dem Auto zur Arbeit kommen?
+
+\textbf{c)} Welches Verkehrsmittel wird am häufigsten genutzt? Geben Sie die relative Häufigkeit an.
+\end{aufgabe}
+
+\begin{aufgabe}[Häufigkeitstabelle für nominale Daten]
+Eine Umfrage unter 200 Studierenden nach ihrer bevorzugten Programmiersprache ergab:
+Python (75), Java (52), JavaScript (38), C++ (22), R (13).
+
+\textbf{a)} Erstellen Sie eine Häufigkeitstabelle mit allen relevanten Spalten.
+
+\textbf{b)} Welcher Anteil der Studierenden bevorzugt entweder Python oder Java?
+
+\textbf{c)} Wäre es sinnvoll, kumulative Häufigkeiten für diese Daten zu berechnen? Begründen Sie Ihre Antwort.
+\end{aufgabe}
+
+\begin{aufgabe}[Ordinale Daten und Häufigkeitstabelle]
+60 Kunden bewerten die Qualität eines Produkts auf einer Skala von 1 (sehr unzufrieden) bis 5 (sehr zufrieden):
+\begin{center}
+\begin{tabular}{c|c}
+Bewertung & Anzahl \\ \hline
+1 & 3 \\
+2 & 7 \\
+3 & 15 \\
+4 & 25 \\
+5 & 10 \\
+\end{tabular}
+\end{center}
+
+\textbf{a)} Berechnen Sie die relativen Häufigkeiten für jede Bewertungsstufe.
+
+\textbf{b)} Welcher Prozentsatz der Kunden ist zufrieden oder sehr zufrieden (Bewertung 4 oder 5)?
+
+\textbf{c)} Berechnen Sie die kumulativen absoluten Häufigkeiten $N_i$ für alle Bewertungsstufen.
+\end{aufgabe}
+
+\begin{aufgabe}[Klassierte Häufigkeitsverteilung]
+Die Monatsgehälter (in Euro) von 100 Angestellten wurden in folgende Klassen eingeteilt:
+
+\begin{center}
+\begin{tabular}{l|c}
+Gehaltsklasse & Absolute Häufigkeit \\ \hline
+{[}2000, 2500) & 15 \\
+{[}2500, 3000) & 28 \\
+{[}3000, 3500) & 32 \\
+{[}3500, 4000) & 18 \\
+{[}4000, 4500) & 7 \\
+\end{tabular}
+\end{center}
+
+\textbf{a)} Berechnen Sie die relativen Häufigkeiten für jede Klasse.
+
+\textbf{b)} Wie viele Personen verdienen weniger als 3000 Euro?
+
+\textbf{c)} Welcher Anteil der Angestellten verdient mindestens 3500 Euro?
+
+\textbf{d)} Erstellen Sie eine Spalte mit kumulativen relativen Häufigkeiten $F_i$.
+\end{aufgabe}
+
+\begin{aufgabe}[Kumulative Häufigkeiten bei ordinalen Daten]
+Bei einer Prüfung wurden folgende Noten vergeben (Note 1 = sehr gut, Note 5 = mangelhaft):
+
+\begin{center}
+\begin{tabular}{c|c|c}
+Note & Absolute Häufigkeit $n_i$ & Relative Häufigkeit $f_i$ \\ \hline
+1 & 8 & 0,16 \\
+2 & 17 & 0,34 \\
+3 & 15 & 0,30 \\
+4 & 7 & 0,14 \\
+5 & 3 & 0,06 \\
+\end{tabular}
+\end{center}
+
+\textbf{a)} Berechnen Sie die kumulativen absoluten Häufigkeiten $N_i$.
+
+\textbf{b)} Berechnen Sie die kumulativen relativen Häufigkeiten $F_i$.
+
+\textbf{c)} Wie viel Prozent der Studierenden haben die Note 3 oder besser erreicht?
+
+\textbf{d)} Wie interpretieren Sie den Wert $F_4 = 0{,}94$?
+\end{aufgabe}
+
+\begin{aufgabe}[Vergleich verschiedener Skalenniveaus]
+Entscheiden Sie für jede der folgenden Situationen, welches Skalenniveau vorliegt und ob kumulative Häufigkeiten sinnvoll berechnet werden können:
+
+\textbf{a)} Haarfarbe (blond, braun, schwarz, rot) von Schülern einer Klasse
+
+\textbf{b)} Schulnoten (1 bis 6) in einer Mathematikprüfung
+
+\textbf{c)} Körpergewicht in Kilogramm von Sportlern
+
+\textbf{d)} Religionszugehörigkeit (katholisch, evangelisch, muslimisch, andere, keine)
+
+\textbf{e)} Zufriedenheit mit einem Service (sehr unzufrieden, unzufrieden, neutral, zufrieden, sehr zufrieden)
+\end{aufgabe}
+
+\begin{aufgabe}[Anwendung: Interpretation kumulativer Häufigkeiten]
+Die Bearbeitungszeit (in Minuten) für eine Aufgabe wurde bei 80 Personen erfasst:
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+Zeitintervall & $n_i$ & $f_i$ & $N_i$ & $F_i$ \\ \hline
+{[}5, 10) & 12 & 0,15 & 12 & 0,15 \\
+{[}10, 15) & 25 & 0,3125 & 37 & 0,4625 \\
+{[}15, 20) & 28 & 0,35 & 65 & 0,8125 \\
+{[}20, 25) & 10 & 0,125 & 75 & 0,9375 \\
+{[}25, 30) & 5 & 0,0625 & 80 & 1,00 \\
+\end{tabular}
+\end{center}
+
+\textbf{a)} Wie viele Personen benötigten weniger als 15 Minuten?
+
+\textbf{b)} Welcher Prozentsatz der Personen benötigte höchstens 20 Minuten?
+
+\textbf{c)} Wie viele Personen benötigten mehr als 20 Minuten?
+
+\textbf{d)} Interpretieren Sie den Wert $F_3 = 0{,}8125$ in einem vollständigen Satz.
+\end{aufgabe}
+
+\begin{aufgabe}[Eigene Häufigkeitstabelle erstellen]
+Erheben Sie selbst Daten zu einem Thema Ihrer Wahl (mindestens 30 Beobachtungen). Beispiele:
+\begin{itemize}
+    \item Anzahl der täglichen E-Mails über eine Woche
+    \item Anzahl der Seiten verschiedener Bücher in Ihrem Regal
+    \item Wartezeit an der Supermarktkasse (in Minuten)
+\end{itemize}
+
+\textbf{a)} Bestimmen Sie das Skalenniveau Ihrer Daten.
+
+\textbf{b)} Erstellen Sie eine geeignete Häufigkeitstabelle (ggf. mit Klassierung).
+
+\textbf{c)} Berechnen Sie kumulative Häufigkeiten, falls diese sinnvoll sind.
+
+\textbf{d)} Formulieren Sie drei interessante Aussagen über Ihre Daten basierend auf der Häufigkeitstabelle.
+\end{aufgabe}
+
+\end{document}

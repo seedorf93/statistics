@@ -1,0 +1,276 @@
+\documentclass[12pt,a4paper,twoside]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{math}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.49998pt}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Define theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Beispiel}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{lemma}{Lemma}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Bemerkung}[section]
+\newtheorem{note}{Note}[section]
+
+\theoremstyle{definition}
+\newtheorem{exercise}{Exercise}[section]
+
+\definecolor{ProbBack}{RGB}{232,246,245} % heller Hintergrund im Kasten
+\definecolor{ProbBackLight}{RGB}{248,252,251} % sehr heller Hintergrund für Beispiele
+\definecolor{ProbLine}{RGB}{0,110,120}   % dunkles Grün (Rahmen + Titelbalken)
+
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+
+% ==== STATISTICS (BLUE) STYLES ====
+\definecolor{StatBack}{RGB}{232,242,254} % heller blauer Hintergrund im Kasten
+\definecolor{StatBackLight}{RGB}{248,251,254} % sehr heller blauer Hintergrund für Beispiele
+\definecolor{StatLine}{RGB}{0,84,164}     % dunkles Blau (Rahmen + Titelbalken)
+
+\tcbset{
+  statstyle/.style={
+    colback=Blue!6, colframe=Blue!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{statnote}[1][]{statstyle, title={#1}}
+
+% Text-inline für Statistik (für normale Wörter/Sätze)
+\newcommand{\stattext}[1]{\textcolor{Blue!70!black}{#1}}
+
+% Mathe-inline für Statistik (funktioniert im Textmodus UND im Mathemodus)
+\newcommand{\stat}[1]{\ensuremath{\color{Blue!70!black}{#1}}}
+
+% Abschnittstitel-Variante für Statistik
+\newcommand{\statsection}[1]{%
+  \section{\textcolor{Blue!80!black}{#1}\,\textcolor{Blue!70}{\small\,(Statistik)}}}
+
+% Statistics Definition
+\newtcbtheorem[number within=section]{statdef}{Definition}{%
+  enhanced, breakable,
+  colback=StatBack,       % Hintergrund im Textteil
+  colframe=StatLine,      % Rahmenfarbe
+  colbacktitle=StatLine,  % Hintergrund der Titelleiste = dunkelblau
+  coltitle=white,         % Schrift im Titel = weiß
+  fonttitle=\bfseries,    % fett
+  title filled            % Titelleiste als Balken
+}{statdef}
+
+% Statistics Theorem
+\newtcbtheorem[number within=section]{stattheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statthm}
+
+% Statistics Lemma
+\newtcbtheorem[number within=section]{statlemma}{Lemma}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statlem}
+
+% Statistics Example
+\newtcbtheorem[number within=section]{statbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbsp}
+
+% Statistics Remark
+\newtcbtheorem[number within=section]{statbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbem}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Title page information
+\title{Exkurs zu Skalenniveaus:\\[0.5em] 
+Die Likert-Skala als Spezialfall}
+\author{Jan Daumann}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Einführung}
+
+Dieser Exkurs behandelt einen besonderen Aspekt der Skalenniveaus: die Likert-Skala und ihre Einordnung in die klassische Hierarchie der Messniveaus. Die Likert-Skala verdient besondere Aufmerksamkeit aufgrund ihrer weitverbreiteten Verwendung in der empirischen Forschung und der andauernden wissenschaftlichen Debatte über ihr tatsächliches Messniveau.
+
+\section{Präferenzdaten-Skalierung}
+
+Bevor Likert-Skalen spezifisch diskutiert werden, ist es wichtig zu verstehen, wie Präferenzfragedaten auf einer 0-1-Skala klassifiziert werden können:
+
+\begin{itemize}
+    \item \textbf{Ordinalskala}: Wenn Präferenzen Rangkategorien ohne gleiche Intervalle repräsentieren (z.B. „stimme stark nicht zu" = 0, „neutral" = 0,5, „stimme stark zu" = 1). Die Abstände zwischen den Werten sind nicht notwendigerweise gleich oder sinnvoll.
+    
+    \item \textbf{Intervallskala}: Wenn die 0-1-Werte gleiche Intervalle der Präferenzintensität repräsentieren, oft durch visuelle Analogskalen erreicht oder wenn Befragte auf einem kontinuierlichen Schieberegler bewerten, wobei die Skala darauf ausgelegt ist, gleiche psychologische Abstände zu erfassen.
+    
+    \begin{statbeispiel}{Visuelle Analogskala (VAS)}{}
+    Eine Visuelle Analogskala für Schmerzbewertung: Patienten markieren ihr Schmerzniveau auf einer 100mm-Linie von „Kein Schmerz" (0) bis „Schlimmster vorstellbarer Schmerz" (1). Die markierte physische Distanz wird zu einem 0-1-Wert konvertiert, und Forschung hat gezeigt, dass diese Skalen annähernd gleiche Intervalle wahrgenommener Intensität produzieren.
+    \end{statbeispiel}
+\end{itemize}
+
+Der Schlüsselunterschied liegt darin, ob die Abstände zwischen den Werten sinnvoll und gleich sind. Die meisten Präferenzdaten werden als ordinal behandelt, es sei denn, sie sind spezifisch darauf ausgelegt, Intervalleigenschaften durch sorgfältige Skalenkonstruktion und -validierung zu erfassen.
+
+\section{Die Likert-Skala: Ein Spezialfall in der Messung}
+
+Die Likert-Skala, entwickelt vom Psychologen Rensis Likert im Jahr 1932, verdient besondere Aufmerksamkeit aufgrund ihrer weitverbreiteten Verwendung und der andauernden Debatte über ihr Messniveau.
+
+\begin{statdef}{Likert-Skala}{}
+Eine \emph{Likert-Skala} ist eine psychometrische Skala, die häufig in Umfragen und Fragebögen zur Messung von Einstellungen, Meinungen oder Wahrnehmungen verwendet wird. Befragte spezifizieren ihr Niveau der Zustimmung oder Ablehnung auf einer symmetrischen Zustimmungs-Ablehnungs-Skala für eine Reihe von Aussagen.
+\end{statdef}
+
+\subsection{Häufige Formate}
+
+Likert-Skalen verwenden typischerweise 5, 7 oder 9 Punkte:
+
+\begin{statbeispiel}{5-Punkte-Likert-Skala}{}
+\begin{enumerate}
+    \item Stimme stark nicht zu
+    \item Stimme nicht zu
+    \item Weder Zustimmung noch Ablehnung
+    \item Stimme zu
+    \item Stimme stark zu
+\end{enumerate}
+\end{statbeispiel}
+
+\begin{statbeispiel}{7-Punkte-Likert-Skala}{}
+\begin{enumerate}
+    \item Stimme stark nicht zu
+    \item Stimme nicht zu
+    \item Stimme eher nicht zu
+    \item Weder Zustimmung noch Ablehnung
+    \item Stimme eher zu
+    \item Stimme zu
+    \item Stimme stark zu
+\end{enumerate}
+\end{statbeispiel}
+
+\subsection{Die Messniveau-Debatte}
+
+\textbf{Streng genommen}: Likert-Skalen sind ordinal, weil:
+\begin{itemize}
+    \item Wir können Antworten von negativ zu positiv ordnen
+    \item Der psychologische Abstand zwischen Skalenpunkten ist nicht garantiert gleich
+    \item „Stimme stark zu" zu „Stimme zu" entspricht möglicherweise nicht „Neutral" zu „Stimme nicht zu" in der wahrgenommenen Differenz
+\end{itemize}
+
+\textbf{In der Praxis}: Viele Forscher behandeln Likert-Daten als Intervall, besonders wenn:
+\begin{itemize}
+    \item Die Skala hat mindestens 5 Punkte (vorzugsweise 7 oder mehr)
+    \item Die Skalenpunkte sind beschriftet, um gleiche Intervalle zu suggerieren
+    \item Mehrere Likert-Elemente werden zu einem Skalenwert kombiniert
+    \item Die Datenverteilung erscheint annähernd normal
+\end{itemize}
+
+\subsection{Likert-Elemente vs. Likert-Skalen}
+
+\begin{statbemerkung}{Wichtige Unterscheidung}{}
+\begin{itemize}
+    \item \textbf{Likert-Element}: Eine einzelne Frage mit Likert-Antwortoptionen (streng ordinal)
+    \item \textbf{Likert-Skala}: Summe oder Durchschnitt mehrerer verwandter Likert-Elemente (oft als Intervall behandelt)
+\end{itemize}
+\end{statbemerkung}
+
+\begin{statbeispiel}{Likert-Element vs. Likert-Skala}{}
+Ein einzelnes Element „Ich bin mit meinem Job zufrieden" (1-5) ist ein \textbf{Likert-Element}. Eine „Arbeitszufriedenheitsskala", die aus 10 verwandten Elementen besteht, ist eine \textbf{Likert-Skala}.
+\end{statbeispiel}
+
+\section{Praktische Implikationen}
+
+\subsection{Statistische Methoden für Likert-Daten}
+
+Abhängig davon, ob Sie Likert-Daten als ordinal oder als Intervall behandeln, sind unterschiedliche statistische Methoden angemessen:
+
+\textbf{Für ordinale Behandlung}:
+\begin{itemize}
+    \item Median statt Mittelwert für zentrale Tendenz
+    \item Quartile und Perzentile für Streuung
+    \item Nichtparametrische Tests (Mann-Whitney-U, Kruskal-Wallis)
+    \item Spearman-Rangkorrelation
+\end{itemize}
+
+\textbf{Für Intervall-Behandlung}:
+\begin{itemize}
+    \item Mittelwert und Standardabweichung
+    \item Parametrische Tests (t-Tests, ANOVA)
+    \item Pearson-Korrelation
+    \item Lineare Regression
+\end{itemize}
+
+\subsection{Empfehlungen für die Praxis}
+
+1. \textbf{Einzelne Likert-Elemente}: Behandeln Sie diese konservativ als ordinal, es sei denn, Sie haben starke theoretische oder empirische Gründe anzunehmen, dass die Intervalle gleich sind.
+
+2. \textbf{Likert-Skalen (Summen/Mittelwerte)}: Diese können oft als Intervall behandelt werden, insbesondere wenn sie aus mehreren Items bestehen und eine annähernd normale Verteilung zeigen.
+
+3. \textbf{Berichterstattung}: Berichten Sie sowohl ordinale als auch Intervall-basierte Statistiken, wenn möglich, um die Robustheit Ihrer Ergebnisse zu demonstrieren.
+
+4. \textbf{Transparenz}: Seien Sie transparent über Ihre Entscheidung und begründen Sie diese methodisch.
+
+\section{Zusammenfassung}
+
+Die Likert-Skala illustriert die Komplexität der Skalenniveaus in der realen Forschungspraxis. Während sie theoretisch ordinal ist, wird sie oft als Intervall behandelt, wenn bestimmte Bedingungen erfüllt sind. Diese Flexibilität erfordert von Forschern ein tiefes Verständnis der zugrunde liegenden Annahmen und eine sorgfältige Begründung ihrer methodischen Entscheidungen.
+
+Die Wahl des Messniveaus hat direkte Auswirkungen auf die verfügbaren statistischen Methoden und die Interpretierbarkeit der Ergebnisse. Eine bewusste und begründete Entscheidung trägt zur Qualität und Glaubwürdigkeit der Forschung bei.
+
+\end{document}

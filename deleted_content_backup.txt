@@ -1,0 +1,253 @@
+DELETED CONTENT FROM STATISTICS_COURSE_SCRIPT.TEX
+=====================================================
+
+This file contains all the content that was removed during the streamlining process.
+
+=== DELETED CHAPTER: "Bridging Probability and Statistics: From Theory to Practice" ===
+(Originally added at line 8284, then removed to avoid duplication)
+
+\chapter{Bridging Probability and Statistics: From Theory to Practice}
+
+\section{The Fundamental Connection}
+
+The relationship between probability theory and statistics represents one of the most profound connections in mathematical sciences. Understanding this relationship is crucial for interpreting statistical results and making valid inferences from data.
+
+\subsection{Relative Frequencies as Theoretical Probabilities}
+
+When we observe data from repeated trials of what we conceptualize as a \textbf{random experiment}, we make a fundamental assumption that bridges the gap between empirical observation and theoretical probability.
+
+\begin{definition}[Random Experiment Assumption]
+We interpret observed data as realizations of a random experiment when:
+\begin{itemize}
+    \item The process generating the data can produce different outcomes
+    \item The exact outcome of any single trial is unpredictable
+    \item The underlying mechanism generating outcomes remains constant across trials
+\end{itemize}
+\end{definition}
+
+Under this assumption, \textbf{relative frequencies} from our sample become meaningful estimators of theoretical probabilities:
+
+\begin{theorem}[Frequency-Probability Connection]
+If we observe data $x_1, x_2, \ldots, x_n$ as outcomes of $n$ independent trials of the same random experiment, then for any event $A$:
+\[
+\hat{P}(A) = \frac{\text{Number of trials where } A \text{ occurred}}{n}
+\]
+provides an estimate of the theoretical probability $P(A)$.
+\end{theorem}
+
+\begin{example}[Quality Control]
+A factory produces items where each has probability $p$ of being defective (theoretical). If we inspect $n = 1000$ items and find 23 defective, then:
+\[
+\hat{p} = \frac{23}{1000} = 0.023
+\]
+This relative frequency (0.023) estimates the theoretical probability $p$.
+\end{example}
+
+\subsection{The Statistical Inference Bridge}
+
+The power of statistics lies in its ability to make conclusions about populations based on samples. This bridge rests on several key theoretical foundations:
+
+\begin{theorem}[Law of Large Numbers Bridge]
+If $\hat{P}_n(A)$ is the relative frequency of event $A$ in $n$ trials, then:
+\[
+\hat{P}_n(A) \xrightarrow{P} P(A) \quad \text{as } n \to \infty
+\]
+This justifies using sample relative frequencies to estimate population probabilities.
+\end{theorem}
+
+\begin{remark}[Sample to Population Logic]
+The inference from sample to population follows this logical chain:
+\begin{enumerate}
+    \item \textbf{Assumption}: Data represents a random sample from the population
+    \item \textbf{Theory}: Law of Large Numbers guarantees convergence of sample statistics to population parameters
+    \item \textbf{Practice}: We use sample statistics as estimates of population parameters
+    \item \textbf{Uncertainty}: We quantify our uncertainty about these estimates using probability theory
+\end{enumerate}
+\end{remark}
+
+\section{Histograms as Consistent Estimators}
+
+One of the most elegant connections between descriptive statistics and probability theory lies in understanding histograms as estimators of probability density functions.
+
+\subsection{Theoretical Foundation}
+
+\begin{definition}[Density Histogram as Estimator]
+For continuous data $x_1, x_2, \ldots, x_n$ from a distribution with probability density function $f(x)$, the density histogram with bin width $h$ provides an estimator:
+\[
+\hat{f}_n(x) = \frac{1}{nh} \cdot \text{(number of observations in bin containing } x\text{)}
+\]
+\end{definition}
+
+\begin{theorem}[Consistency of Histogram Estimator]
+Under appropriate regularity conditions, if $h = h_n \to 0$ and $nh_n \to \infty$ as $n \to \infty$, then:
+\[
+\hat{f}_n(x) \xrightarrow{P} f(x)
+\]
+for all points $x$ where $f(x)$ is continuous. This makes the histogram a \textbf{consistent estimator} of the probability density function.
+\end{theorem}
+
+\begin{remark}[Practical Implications]
+This theoretical result has profound practical implications:
+\begin{itemize}
+    \item Every density histogram we create is actually \textbf{estimating} an underlying theoretical probability density
+    \item The shape of our histogram approximates the shape of the population distribution
+    \item As sample size increases (with appropriate bin width adjustment), our histogram gets closer to the true density
+    \item This justifies using histograms to make inferences about population distributions
+\end{itemize}
+\end{remark}
+
+\subsection{From Histogram to Distribution Identification}
+
+The consistency property allows us to use histograms for \textbf{model selection}:
+
+\begin{example}[Distribution Identification]
+Suppose we collect data on customer waiting times and create a density histogram. If the histogram shows:
+\begin{itemize}
+    \item Right-skewed shape with mode near zero: Suggests exponential distribution
+    \item Bell-shaped, symmetric: Suggests normal distribution  
+    \item Two distinct peaks: Suggests mixture distribution
+\end{itemize}
+We can then estimate parameters and test goodness-of-fit for these candidate distributions.
+\end{example}
+
+\section{Estimators: The Heart of Statistical Inference}
+
+Estimators represent the mathematical formalization of how we extract information about populations from samples.
+
+\subsection{The Estimator Concept}
+
+\begin{definition}[Statistical Estimator]
+An estimator $\hat{\theta}_n$ is a function of sample data $X_1, X_2, \ldots, X_n$ that provides an estimate of an unknown population parameter $\theta$.
+\end{definition}
+
+\begin{remark}[Key Insight]
+Every descriptive statistic we compute (sample mean, sample variance, relative frequencies, histograms) is actually an \textbf{estimator} of some population parameter:
+\begin{itemize}
+    \item Sample mean $\bar{X}$ estimates population mean $\mu$
+    \item Sample variance $S^2$ estimates population variance $\sigma^2$  
+    \item Sample proportion $\hat{p}$ estimates population proportion $p$
+    \item Density histogram $\hat{f}(x)$ estimates population density $f(x)$
+\end{itemize}
+\end{remark}
+
+\subsection{Properties That Make Good Estimators}
+
+\begin{definition}[Desirable Estimator Properties]
+For an estimator $\hat{\theta}_n$ of parameter $\theta$:
+\begin{itemize}
+    \item \textbf{Consistency}: $\hat{\theta}_n \xrightarrow{P} \theta$ as $n \to \infty$
+    \item \textbf{Unbiasedness}: $\E[\hat{\theta}_n] = \theta$
+    \item \textbf{Efficiency}: Among unbiased estimators, has minimum variance
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Why These Properties Matter]
+These properties ensure that:
+\begin{itemize}
+    \item \textbf{Consistency}: Our estimates improve with more data
+    \item \textbf{Unbiasedness}: Our estimates are "correct on average"
+    \item \textbf{Efficiency}: Our estimates have minimal uncertainty
+\end{itemize}
+\end{theorem}
+
+\section{Putting It All Together: The Statistical Workflow}
+
+\begin{enumerate}
+    \item \textbf{Data as Random Sample}: We assume our data represents random observations from some population
+    
+    \item \textbf{Descriptive Analysis}: We compute statistics (means, proportions, histograms) that serve as estimators
+    
+    \item \textbf{Model Identification}: We use estimators (especially histograms) to identify likely population distributions
+    
+    \item \textbf{Parameter Estimation}: We use consistent estimators to estimate population parameters
+    
+    \item \textbf{Inference}: We use probability theory to quantify uncertainty in our estimates and make conclusions about the population
+\end{enumerate}
+
+\begin{example}[Complete Workflow]
+Studying heights of university students:
+\begin{enumerate}
+    \item \textbf{Sample}: Measure heights of 500 randomly selected students
+    \item \textbf{Histogram}: Create density histogram - appears bell-shaped and symmetric
+    \item \textbf{Model}: Hypothesize normal distribution $\normal(\mu, \sigma^2)$
+    \item \textbf{Estimation}: Use $\hat{\mu} = \bar{x}$ and $\hat{\sigma}^2 = s^2$ as consistent estimators
+    \item \textbf{Inference}: Construct confidence intervals for $\mu$, test hypotheses about population mean height
+\end{enumerate}
+\end{example}
+
+This framework shows how probability theory and statistics work together: probability theory provides the mathematical foundation, while statistics provides the methods to apply this theory to real data for making inferences about populations.
+
+=== END OF DELETED CHAPTER ===
+
+
+=== DELETED SECTION: Duplicate "The Relationship Between Probability Theory and Statistics" ===
+(Originally at line 495-525)
+
+\subsection{The Relationship Between Probability Theory and Statistics}
+
+\subsubsection{Probability Theory}
+\begin{itemize}
+\item defines probability and its laws, e.g. probability of the complementary event, conditional probability, dependency of events
+    \item Describes models of randomness: e.g., binomial distribution, normal distribution, exponential distribution, etc.
+    \item Studies their mathematical properties: e.g., expectation, variance, limiting behavior
+    \item It is model-oriented: ``If this model holds, then event $A$ has probability $x$.''
+\end{itemize}
+
+\subsubsection{Statistics}
+\begin{itemize}
+    \item Proceeds the other way around: ``I have data -- what probability theory model could be behind it -- including its parameters?''
+    \item Goal: find the most likely model for the data -- e.g., decide: binomial or Poisson model? Normal distribution or not?
+    \item Statistics estimates model parameters
+\end{itemize}
+
+\begin{example}
+You are looking at sample data, plotting a histogram and guess that the distribution of the sample is normal $\normal(\mu, \sigma^2)$. As a consequence statistics estimates then $\mu$ and $\sigma^2$ based on the data.
+
+\textbf{Key Insight}:
+\begin{itemize}
+    \item \emph{Probability theory}: We know the model and analyze it.
+    \item \emph{Statistics}: We have data and look for the right model -- including its parameters.
+\end{itemize}
+
+Expectation, variance, and limiting behavior are defined in probability theory as theoretical properties of random variables -- independent of specific data.
+
+\emph{``Probability theory knows the distribution -- statistics tries to guess it.''}
+
+\end{example}
+
+=== END OF DELETED DUPLICATE SECTION ===
+
+
+=== DELETED REMARK: "Statistics vs. Probability Theory" ===
+(Originally at line 3111-3117)
+
+\begin{remark}[Statistics vs. Probability Theory]
+This transition illustrates the fundamental relationship:
+\begin{itemize}
+    \item \textbf{Statistics (empirical)}: Works with finite samples, creates histograms from data
+    \item \textbf{Probability Theory (theoretical)}: Describes infinite populations using probability density functions
+    \item The density histogram is the empirical estimate of the theoretical PDF
+\end{itemize}
+\end{remark}
+
+=== END OF DELETED REMARK ===
+
+
+=== SUMMARY OF CHANGES ===
+
+WHAT WAS KEPT AND ENHANCED:
+- The main "Relationship Between Probability Theory and Statistics" section at line 107-171
+- Added key concepts about estimators, consistency, and histograms as consistent estimators
+- Added the "Random Experiment Assumption" explanation
+- Preserved the vaccine effectiveness example as the connecting thread
+
+WHAT WAS REMOVED:
+1. Entire redundant chapter "Bridging Probability and Statistics" (170+ lines)
+2. Duplicate subsection on probability theory vs statistics relationship (30 lines)  
+3. Short redundant remark about statistics vs probability theory (8 lines)
+
+RESULT:
+- Script is much more concise and focused
+- All key concepts are preserved in the early, authoritative section
+- No redundancy or duplication
+- Concepts are introduced early and then referenced throughout the course

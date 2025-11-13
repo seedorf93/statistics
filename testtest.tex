@@ -1,0 +1,48 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\begin{document}
+\begin{tikzpicture}
+% --- Einstellungen ---
+% Skalierung: x=1 -> 4 Punkte auf der Beschriftung (wie in deinem Design)
+% d.h. x-Koordinate = Wert/4
+\begin{scope}[yshift=0cm]
+  % Titel (optional)
+  \node[above] at (5,1.5) {Diskrete H\"aufigkeiten der Einzelwerte};
+
+  % Achsen
+  \draw[->] (0,0) -- (10,0) node[right] {Wert};
+  \draw[->] (0,0) -- (0,1.25) node[above] {H\"aufigkeit}; % horizontal über dem y-Pfeil
+
+  % x-Skala wie in deinem Beispiel (0..40 in 4er-Schritten)
+  \foreach \x in {0,2,4,6,8,10} {
+    \node[below] at (\x,-0.08) {\pgfmathparse{4*\x}\pgfmathprintnumber{\pgfmathresult}};
+    \draw (\x,0.02) -- (\x,-0.02);
+  }
+
+  % y-Skala: nur 0 und 1
+  \node[left]  at (-0.1,0) {0};
+  \node[left]  at (-0.1,1) {1};
+  \draw ( -0.03,1) -- (0.03,1);
+
+  % --- Daten-Balken ---
+  % Balkenbreite in x-Einheiten (schmaler Balken)
+  \def\barw{0.10}
+
+  % Liste deiner Werte:
+  \foreach \v in {12,15,16,17,18,19,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39} {
+    \pgfmathsetmacro{\x}{\v/4}
+    % Balken (Höhe = 1)
+    \draw[fill=gray!30, draw=black] (\x-\barw,0) rectangle (\x+\barw,1);
+    % Häufigkeit horizontal über dem Balken
+    \node[font=\scriptsize] at (\x,1.07) {1};
+    % Optional: Wert unter dem Balken (falls gewünscht, auskommentieren)
+    % \node[font=\tiny, below] at (\x,0) {\v};
+  }
+
+  % Optional: Rahmen/Labeling-Hilfe
+  % \node[below right] at (0,0) {\scriptsize (Skalierung: 1 auf x = 4 Punkte)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

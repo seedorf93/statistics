@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(cmd /c:*)",
+      "Bash(pdflatex:*)",
+      "Bash(dir)",
+      "Read(/C:\\Users\\JanDaumann\\source\\repos\\statistics/**)",
+      "Read(/C:\\Users\\JanDaumann\\source\\repos\\statistics/**)",
+      "Read(/C:\\Users\\JanDaumann\\source\\repos\\statistics/**)",
+      "Read(/C:\\Users\\JanDaumann\\source\\repos\\statistics/**)",
+      "Read(/C:\\Users\\JanDaumann\\source\\repos\\statistics/**)",
+      "Read(/C:\\Users\\JanDaumann\\source\\repos\\statistics/**)",
+      "Read(/C:\\Users\\JanDaumann\\source\\repos\\statistics/**)",
+      "Bash(del \"C:\\Users\\JanDaumann\\source\\repos\\statistics\\statistics_course_script_german.aux\")",
+      "mcp__ide__executeCode",
+      "Bash(dir C:UsersJanDaumannsourcereposstatistics)",
+      "Bash(dir:*)",
+      "Bash(awk:*)",
+      "Bash(del statistics_course_script_german.aux)",
+      "Bash(del \"c:\\Users\\JanDaumann\\source\\repos\\statistics\\statistics_course_script_german.aux\")",
+      "Bash(findstr:*)",
+      "Bash(git init:*)",
+      "Bash(git remote add:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git branch:*)"
+    ],
+    "deny": [],
+    "defaultMode": "acceptEdits"
+  }
+}

@@ -1,0 +1,122 @@
+\documentclass[landscape,a3paper]{article}
+\usepackage[margin=1cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{tikzpicture}[
+    center/.style={circle, draw=black, fill=gray!20, text=black, font=\large\bfseries, minimum size=2.5cm},
+    main/.style={ellipse, draw=blue, fill=blue!15, text=black, font=\normalsize, minimum height=1cm, minimum width=2.5cm},
+    sub/.style={rectangle, rounded corners=3pt, draw=green!70, fill=green!10, text=black, font=\small, minimum height=0.7cm, minimum width=2cm},
+    detail/.style={rectangle, rounded corners=2pt, draw=orange!70, fill=orange!10, text=black, font=\footnotesize, minimum height=0.5cm, minimum width=1.5cm}
+]
+
+% Central node
+\node[center] (center) {Fundamentals\\of Statistics};
+
+% Main branches positioned in a star pattern - much further out
+\node[main, above=0.5cm of center, xshift=8cm] (frequencies) {Statistical Series\\and Frequencies};
+\node[main, above=5cm of center, xshift=7cm] (variable) {Statistical\\Variable};
+\node[main, right=10cm of center] (unit) {Statistical\\Unit};
+\node[main, below=3cm of center, xshift=8cm] (mass) {Statistical\\Mass};
+\node[main, below=6cm of center] (collection) {Data\\Collection};
+\node[main, below=3cm of center, xshift=-6cm] (classes) {Statistical\\Classes};
+\node[main, left=8cm of center] (scaling) {Scaling};
+\node[main, above=3cm of center, xshift=-6cm] (errors) {Types of\\Errors};
+\node[main, above=5cm of center, xshift=-3cm] (stats) {Types of\\Statistics};
+
+% Connect center to main branches
+\foreach \branch in {stats,variable,unit,mass,classes,collection,errors,scaling,frequencies} {
+    \draw[->, thick, gray] (center) -- (\branch);
+}
+
+% Sub-branches for Types of Statistics
+\node[sub, above=2cm of stats, xshift=-2cm] (primary) {Primary};
+\node[sub, above=2cm of stats, xshift=2cm] (secondary) {Secondary};
+\draw[->, blue] (stats) -- (primary);
+\draw[->, blue] (stats) -- (secondary);
+
+% Sub-branches for Statistical Variable
+\node[sub, above=2cm of variable, xshift=-2.5cm] (discrete) {Discrete};
+\node[sub, above=2cm of variable] (continuous) {Continuous};
+\node[sub, above=2cm of variable, xshift=2.5cm] (quasi) {Quasi-continuous};
+\draw[->, blue] (variable) -- (discrete);
+\draw[->, blue] (variable) -- (continuous);
+\draw[->, blue] (variable) -- (quasi);
+
+% Sub-branches for Statistical Mass
+\node[sub, right=2.5cm of mass, yshift=1.5cm] (stock) {Stock Mass};
+\node[sub, right=2.5cm of mass, yshift=-1.5cm] (flow) {Flow Mass};
+\draw[->, blue] (mass) -- (stock);
+\draw[->, blue] (mass) -- (flow);
+
+% Sub-branches for Statistical Classes
+\node[sub, below=2cm of classes, xshift=-2.5cm] (boundary) {Boundary};
+\node[sub, below=2cm of classes] (width) {Width};
+\node[sub, below=2cm of classes, xshift=2.5cm] (midpoint) {Midpoint};
+\draw[->, blue] (classes) -- (boundary);
+\draw[->, blue] (classes) -- (width);
+\draw[->, blue] (classes) -- (midpoint);
+
+% Sub-branches for Data Collection
+\node[sub, below=2cm of collection, xshift=-3cm] (census) {Census};
+\node[sub, below=2cm of collection, xshift=2cm] (sample) {Sample Methods};
+\draw[->, blue] (collection) -- (census);
+\draw[->, blue] (collection) -- (sample);
+
+% Detail branches for Sample Methods - spread them out more
+\node[detail, below=1.5cm of sample, xshift=-3.5cm] (simple) {Simple};
+\node[detail, below=1.5cm of sample, xshift=-1.2cm] (stratified) {Stratified};
+\node[detail, below=1.5cm of sample, xshift=1.2cm] (multistage) {Multistage};
+\node[detail, below=1.5cm of sample, xshift=3.5cm] (cluster) {Cluster};
+\draw[->, green!70] (sample) -- (simple);
+\draw[->, green!70] (sample) -- (stratified);
+\draw[->, green!70] (sample) -- (multistage);
+\draw[->, green!70] (sample) -- (cluster);
+
+% Sub-branches for Types of Errors - more spacing
+\node[sub, left=1.5cm of errors, yshift=2cm] (absolute) {Absolute};
+\node[sub, left=1.5cm of errors, yshift=0.7cm] (relative) {Relative};
+\node[sub, left=1.5cm of errors, yshift=-0.7cm] (random) {Random};
+\node[sub, left=1.5cm of errors, yshift=-2cm] (systematic) {Systematic};
+\draw[->, blue] (errors) -- (absolute);
+\draw[->, blue] (errors) -- (relative);
+\draw[->, blue] (errors) -- (random);
+\draw[->, blue] (errors) -- (systematic);
+
+% Sub-branches for Scaling - more spacing
+\node[sub, left=1.5cm of scaling, yshift=2.2cm] (nominal) {Nominal};
+\node[sub, left=1.5cm of scaling, yshift=0.8cm] (ordinal) {Ordinal};
+\node[sub, left=1.5cm of scaling, yshift=-0.8cm] (metric) {Metric};
+\node[sub, left=1.5cm of scaling, yshift=-2.2cm] (transform) {Transform};
+\draw[->, blue] (scaling) -- (nominal);
+\draw[->, blue] (scaling) -- (ordinal);
+\draw[->, blue] (scaling) -- (metric);
+\draw[->, blue] (scaling) -- (transform);
+
+% Detail branches for Metric Scale - spread them out more
+\node[detail, left=1.8cm of metric, yshift=1.5cm] (interval) {Interval};
+\node[detail, left=1.8cm of metric] (ratio) {Ratio};
+\node[detail, left=1.8cm of metric, yshift=-1.5cm] (absolutesc) {Absolute};
+\draw[->, green!70] (metric) -- (interval);
+\draw[->, green!70] (metric) -- (ratio);
+\draw[->, green!70] (metric) -- (absolutesc);
+
+% Sub-branches for Statistical Series and Frequencies - following 95-degree angle
+\node[sub, above=0.5cm of frequencies, xshift=-2.5cm] (absfreq) {Absolute};
+\node[sub, right=2cm of frequencies] (relfreq) {Relative};
+\node[sub, below=0.8cm of frequencies, xshift=2.5cm] (density) {Density};
+\draw[->, blue] (frequencies) -- (absfreq);
+\draw[->, blue] (frequencies) -- (relfreq);
+\draw[->, blue] (frequencies) -- (density);
+
+\end{tikzpicture}
+
+\vspace{0.5cm}
+\begin{center}
+    \textbf{\large Fundamentals of Statistics - Simple Layout}
+\end{center}
+
+\end{document}

@@ -1,0 +1,255 @@
+\section{Principles of Good Sampling: Laws and Criteria}
+
+\subsection{The Foundation: What Makes a Sample "Good"?}
+
+A good sample is one that accurately represents the population from which it's drawn. This seemingly simple goal is surprisingly difficult to achieve in practice.
+
+\begin{definition}[Representative Sample]
+A \textbf{representative sample} is one whose characteristics closely match those of the population. It provides an accurate miniature version of the population with respect to the variables of interest.
+\end{definition}
+
+\subsection{The Four Pillars of Good Sampling}
+
+\subsubsection{1. Randomness: The Gold Standard}
+
+\begin{definition}[Principle of Random Selection]
+Every member of the population must have a known, non-zero probability of being selected. This is the fundamental requirement for statistical inference.
+\end{definition}
+
+\textbf{Why randomness matters:}
+\begin{itemize}
+    \item Eliminates systematic bias
+    \item Allows probability theory to quantify uncertainty
+    \item Ensures sample statistics are unbiased estimators
+    \item Makes statistical inference valid
+\end{itemize}
+
+\subsubsection{2. Adequate Sample Size}
+
+\begin{definition}[Principle of Sample Size Adequacy]
+The sample must be large enough to:
+\begin{itemize}
+    \item Capture population variability
+    \item Achieve desired precision
+    \item Enable valid statistical tests
+\end{itemize}
+\end{definition}
+
+\textbf{Sample size depends on:}
+\begin{itemize}
+    \item Population variability ($\sigma$)
+    \item Desired precision (margin of error)
+    \item Confidence level (typically 95\%)
+    \item Population size (for finite populations)
+\end{itemize}
+
+The basic formula for sample size (infinite population):
+\[n = \left(\frac{z \cdot \sigma}{E}\right)^2\]
+where:
+\begin{itemize}
+    \item $n$ = required sample size
+    \item $z$ = z-score for desired confidence level
+    \item $\sigma$ = population standard deviation
+    \item $E$ = desired margin of error
+\end{itemize}
+
+\subsubsection{3. Proper Sampling Frame}
+
+\begin{definition}[Sampling Frame]
+The \textbf{sampling frame} is the list or mechanism from which sample units are selected. It should include all members of the target population.
+\end{definition}
+
+\begin{definition}[Principle of Frame Completeness]
+The sampling frame must:
+\begin{itemize}
+    \item Include all population members (no undercoverage)
+    \item Exclude non-population members (no overcoverage)
+    \item Be up-to-date and accurate
+    \item Avoid duplicates
+\end{itemize}
+\end{definition}
+
+\subsubsection{4. Minimizing Non-Response}
+
+\begin{definition}[Principle of Response Rate]
+High response rates are crucial for sample validity. Non-response can introduce serious bias if non-respondents differ systematically from respondents.
+\end{definition}
+
+\subsection{Types of Sampling Bias to Avoid}
+
+\begin{enumerate}
+\item \textbf{Selection Bias}: Systematic exclusion of certain groups
+    \begin{example}
+    Phone surveys exclude people without phones, potentially missing lower-income households.
+    \end{example}
+
+\item \textbf{Voluntary Response Bias}: Self-selected samples
+    \begin{example}
+    Online polls where people choose to participate often attract those with strong opinions.
+    \end{example}
+
+\item \textbf{Undercoverage Bias}: Sampling frame misses population segments
+    \begin{example}
+    Voter registration lists miss eligible but unregistered voters.
+    \end{example}
+
+\item \textbf{Survivorship Bias}: Only observing "survivors"
+    \begin{example}
+    Studying successful companies while ignoring failed ones leads to flawed conclusions about success factors.
+    \end{example}
+
+\item \textbf{Response Bias}: Systematic differences in responses
+    \begin{itemize}
+        \item Social desirability bias
+        \item Recall bias
+        \item Leading questions
+        \item Interviewer effects
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Probability Sampling Methods}
+
+\subsubsection{Simple Random Sampling (SRS)}
+
+\begin{definition}[Simple Random Sample]
+A sample where every possible sample of size $n$ has equal probability of selection.
+\end{definition}
+
+\textbf{Implementation:}
+\begin{enumerate}
+    \item Assign unique numbers to all population members
+    \item Use random number generator to select $n$ numbers
+    \item Include corresponding members in sample
+\end{enumerate}
+
+\textbf{Advantages:}
+\begin{itemize}
+    \item Unbiased
+    \item Simple statistical analysis
+    \item No prior population knowledge needed
+\end{itemize}
+
+\textbf{Disadvantages:}
+\begin{itemize}
+    \item Requires complete sampling frame
+    \item May miss important subgroups
+    \item Can be expensive for geographically dispersed populations
+\end{itemize}
+
+\subsubsection{Stratified Random Sampling}
+
+\begin{definition}[Stratified Sample]
+Population divided into homogeneous subgroups (strata), then random samples drawn from each stratum.
+\end{definition}
+
+\textbf{When to use:}
+\begin{itemize}
+    \item Population has distinct subgroups
+    \item Want to ensure representation of all groups
+    \item Subgroups have different variabilities
+\end{itemize}
+
+\textbf{Allocation methods:}
+\begin{itemize}
+    \item \textbf{Proportional}: Sample size in each stratum proportional to stratum size
+    \item \textbf{Optimal}: Larger samples from more variable strata
+    \item \textbf{Equal}: Same sample size from each stratum
+\end{itemize}
+
+\subsubsection{Cluster Sampling}
+
+\begin{definition}[Cluster Sample]
+Population divided into clusters (natural groups), random selection of clusters, then census or sample within selected clusters.
+\end{definition}
+
+\textbf{When to use:}
+\begin{itemize}
+    \item Population naturally grouped (schools, neighborhoods)
+    \item Complete population list unavailable
+    \item Cost reduction needed
+\end{itemize}
+
+\textbf{Trade-off:} Lower cost but higher sampling error than SRS
+
+\subsubsection{Systematic Sampling}
+
+\begin{definition}[Systematic Sample]
+Select every $k$th member after random start, where $k = N/n$.
+\end{definition}
+
+\textbf{Advantages:}
+\begin{itemize}
+    \item Easy to implement
+    \item Spreads sample across population
+    \item Only one random number needed
+\end{itemize}
+
+\textbf{Danger:} Hidden periodicities can cause bias
+
+\subsection{The Central Limit Theorem: Why Good Sampling Works}
+
+The CLT guarantees that with proper random sampling:
+\begin{itemize}
+    \item Sample means follow normal distribution (for large $n$)
+    \item Sample mean is unbiased estimator of population mean
+    \item Standard error quantifies precision
+\end{itemize}
+
+This is why random sampling is so powerful: it provides the mathematical foundation for inference.
+
+\subsection{Practical Guidelines for Good Sampling}
+
+\begin{enumerate}
+\item \textbf{Define the population clearly}
+    \begin{itemize}
+        \item Who/what is included?
+        \item What are the boundaries?
+        \item What time period?
+    \end{itemize}
+
+\item \textbf{Choose appropriate sampling method}
+    \begin{itemize}
+        \item Consider population structure
+        \item Balance cost vs. precision
+        \item Account for practical constraints
+    \end{itemize}
+
+\item \textbf{Calculate required sample size}
+    \begin{itemize}
+        \item Specify acceptable margin of error
+        \item Choose confidence level
+        \item Estimate population variability
+    \end{itemize}
+
+\item \textbf{Document everything}
+    \begin{itemize}
+        \item Sampling procedure
+        \item Response rates
+        \item Any deviations from plan
+        \item Potential sources of bias
+    \end{itemize}
+
+\item \textbf{Plan for non-response}
+    \begin{itemize}
+        \item Follow-up strategies
+        \item Incentives
+        \item Analysis of non-respondents
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Red Flags: Signs of Poor Sampling}
+
+Watch out for these warning signs:
+\begin{itemize}
+    \item Convenience samples ("whoever was available")
+    \item Self-selected samples (voluntary response)
+    \item Very low response rates (<30\%)
+    \item No documentation of sampling method
+    \item Claims beyond the sampled population
+    \item Ignoring non-response bias
+    \item Sample size too small for subgroup analysis
+\end{itemize}
+
+\begin{remark}[The Bottom Line]
+Good sampling is not just about following rules—it's about ensuring that conclusions drawn from the sample validly apply to the population. Every deviation from proper sampling principles weakens this connection and limits the generalizability of results.
+\end{remark}

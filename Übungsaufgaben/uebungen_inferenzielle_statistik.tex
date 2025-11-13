@@ -1,0 +1,589 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtheorem{aufgabe}{Aufgabe}
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\title{Übungen zur Inferenziellen Statistik\\[0.5em]
+\large Vom Schätzen zum Testen: Wahrscheinlichkeitstheorie in der Praxis}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Vorbemerkung}
+
+Die inferenzielle Statistik bildet zusammen mit der Schätztheorie das Herzstück der angewandten Statistik. Während wir bei der Schätztheorie gefragt haben \emph{„Wie groß ist $\mu$?"}, fragen wir jetzt \emph{„Ist $\mu = 100$?"}.
+
+Diese Übungen zeigen, wie die Wahrscheinlichkeitstheorie als Fundament dient, um aus Stichproben fundierte Aussagen über Grundgesamtheiten zu treffen und Hypothesen systematisch zu testen. Der p-Wert, die Teststatistik und die Fehlerarten haben alle ihre Wurzeln in der Wahrscheinlichkeitstheorie.
+
+\begin{aufgabe}[Vom Konfidenzintervall zum Hypothesentest]
+Eine Forscherin hat für den Mittelwert $\mu$ einer Grundgesamtheit ein 95\%-Konfidenzintervall berechnet: $[45{,}2; 54{,}8]$.
+
+\textbf{a)} Kann sie die Nullhypothese $H_0: \mu = 60$ bei einem Signifikanzniveau von $\alpha = 0{,}05$ verwerfen?
+
+\textbf{b)} Kann sie die Nullhypothese $H_0: \mu = 50$ bei einem Signifikanzniveau von $\alpha = 0{,}05$ verwerfen?
+
+\textbf{c)} Erklären Sie die Verbindung zwischen Konfidenzintervallen und zweiseitigen Hypothesentests.
+
+\textbf{d)} Warum ist diese Äquivalenz eine weitere Bestätigung dafür, dass Schätzen und Testen „zwei Seiten derselben Medaille" sind?
+\end{aufgabe}
+
+\begin{aufgabe}[Was ist ein p-Wert wirklich?]
+Bei einem Hypothesentest ergibt sich ein p-Wert von $p = 0{,}03$.
+
+Welche der folgenden Aussagen sind korrekt? Begründen Sie jeweils.
+
+\textbf{a)} „Die Wahrscheinlichkeit, dass $H_0$ wahr ist, beträgt 3\%."
+
+\textbf{b)} „Unter der Annahme, dass $H_0$ wahr ist, beträgt die Wahrscheinlichkeit für ein mindestens so extremes Ergebnis 3\%."
+
+\textbf{c)} „Die Wahrscheinlichkeit, dass $H_1$ wahr ist, beträgt 97\%."
+
+\textbf{d)} „Wenn wir den Test bei $\alpha = 0{,}05$ durchführen, verwerfen wir $H_0$."
+
+\textbf{e)} Erklären Sie die Rolle der Wahrscheinlichkeitstheorie bei der Berechnung des p-Werts.
+\end{aufgabe}
+
+\begin{aufgabe}[Fehler 1. Art vs. Fehler 2. Art: Die Wahrscheinlichkeitstheorie hinter den Fehlern]
+Ein Qualitätskontrolleur testet, ob die durchschnittliche Füllmenge von Saftpackungen mindestens 1000ml beträgt.
+
+\textbf{a)} Formulieren Sie $H_0$ und $H_1$.
+
+\textbf{b)} Was bedeutet ein Fehler 1. Art in diesem Kontext? Geben Sie die Wahrscheinlichkeit an.
+
+\textbf{c)} Was bedeutet ein Fehler 2. Art in diesem Kontext? Warum ist $\beta$ schwieriger zu kontrollieren als $\alpha$?
+
+\textbf{d)} Der Kontrolleur wählt $\alpha = 0{,}01$ statt $\alpha = 0{,}05$. Welche Auswirkung hat das auf $\beta$?
+
+\textbf{e)} Erklären Sie, warum $\alpha$ und $\beta$ auf Wahrscheinlichkeiten aus der Verteilung der Teststatistik basieren.
+\end{aufgabe}
+
+\begin{aufgabe}[z-Test: Standardnormalverteilung als Grundlage]
+Ein IQ-Test ist so konstruiert, dass die Werte normalverteilt sind mit $\mu = 100$ und $\sigma = 15$. Eine Lehrerin behauptet, ihre Klasse ($n = 25$ Schüler) hat einen überdurchschnittlichen IQ. Der Stichprobenmittelwert beträgt $\bar{x} = 107$.
+
+\textbf{a)} Formulieren Sie $H_0$ und $H_1$ für einen einseitigen Test.
+
+\textbf{b)} Berechnen Sie die z-Teststatistik.
+
+\textbf{c)} Bestimmen Sie den kritischen Wert für $\alpha = 0{,}05$ (einseitig).
+
+\textbf{d)} Treffen Sie eine Entscheidung und interpretieren Sie das Ergebnis.
+
+\textbf{e)} Erklären Sie, warum die Teststatistik unter $H_0$ einer $\normal(0{,}1)$-Verteilung folgt. Welche Rolle spielt hier der Zentrale Grenzwertsatz?
+\end{aufgabe}
+
+\begin{aufgabe}[t-Test: Wenn die Varianz unbekannt ist]
+Ein Ernährungswissenschaftler testet, ob ein neues Diätprogramm zu einem Gewichtsverlust von mindestens 5kg führt. Bei $n = 16$ Teilnehmern beträgt der mittlere Gewichtsverlust $\bar{x} = 6{,}2$kg mit einer Standardabweichung von $s = 2{,}5$kg.
+
+\textbf{a)} Warum verwenden wir hier einen t-Test statt eines z-Tests?
+
+\textbf{b)} Formulieren Sie $H_0$ und $H_1$ für einen einseitigen Test.
+
+\textbf{c)} Berechnen Sie die t-Teststatistik.
+
+\textbf{d)} Bestimmen Sie den kritischen Wert für $\alpha = 0{,}05$ mit $df = 15$.
+
+\textbf{e)} Erklären Sie, warum die Teststatistik einer t-Verteilung folgt und nicht einer Standardnormalverteilung. Welche Rolle spielt die Schätzung von $\sigma$ durch $s$?
+\end{aufgabe}
+
+\begin{aufgabe}[Nullhypothese: Warum widerlegen, nicht beweisen?]
+Ein Wissenschaftler möchte zeigen, dass eine neue Therapie wirksam ist.
+
+\textbf{a)} Sollte er $H_0$: „Die Therapie ist wirksam" oder $H_0$: „Die Therapie ist nicht wirksam" wählen? Begründen Sie.
+
+\textbf{b)} Nach dem Test kann er $H_0$ nicht verwerfen. Bedeutet das, dass $H_0$ wahr ist?
+
+\textbf{c)} Erklären Sie die Analogie zum Gerichtsverfahren: „unschuldig" vs. „nicht schuldig".
+
+\textbf{d)} Warum können wir in der Statistik (basierend auf Wahrscheinlichkeitstheorie) nie etwas „beweisen", sondern nur „widerlegen"?
+\end{aufgabe}
+
+\begin{aufgabe}[Signifikanzniveau $\alpha$: Interpretation und Wahl]
+\textbf{a)} Was bedeutet ein Signifikanzniveau von $\alpha = 0{,}05$ in Worten?
+
+\textbf{b)} Warum ist $\alpha = 0{,}05$ der Standard in vielen Wissenschaften?
+
+\textbf{c)} In welchen Situationen würde man ein strengeres Niveau ($\alpha = 0{,}01$) wählen?
+
+\textbf{d)} In welchen Situationen könnte $\alpha = 0{,}10$ akzeptabel sein?
+
+\textbf{e)} Erklären Sie $\alpha$ als bedingte Wahrscheinlichkeit: $\alpha = \Prob(\text{\glqq}H_0\text{ verwerfen\grqq} \mid H_0 \text{ wahr})$.
+\end{aufgabe}
+
+\begin{aufgabe}[Zweistichproben-t-Test: Gruppenvergleich]
+Zwei Lernmethoden werden verglichen. Gruppe A ($n_1 = 15$): $\bar{x}_1 = 82$, $s_1 = 8$. Gruppe B ($n_2 = 12$): $\bar{x}_2 = 75$, $s_2 = 9$.
+
+\textbf{a)} Formulieren Sie $H_0$ und $H_1$ für einen zweiseitigen Test.
+
+\textbf{b)} Berechnen Sie die gepoolte Varianz $S_p^2$.
+
+\textbf{c)} Berechnen Sie die t-Teststatistik.
+
+\textbf{d)} Bei $\alpha = 0{,}05$ (zweiseitig) ist der kritische Wert $t_{25; 0{,}025} = 2{,}060$. Treffen Sie eine Entscheidung.
+
+\textbf{e)} Erklären Sie, warum die gepoolte Varianz eine bessere Schätzung ist als die einzelnen Varianzen. Welches Konzept aus der Schätztheorie steckt dahinter?
+\end{aufgabe}
+
+\begin{aufgabe}[Einseitig vs. Zweiseitig: Die Wahl der Alternative]
+Ein Hersteller behauptet, seine Glühbirnen halten durchschnittlich 1000 Stunden.
+
+\textbf{a)} Formulieren Sie $H_0$ und $H_1$ für einen zweiseitigen Test.
+
+\textbf{b)} Formulieren Sie $H_0$ und $H_1$ für einen einseitigen Test (linksseitig), wenn Verbraucher vermuten, die Lebensdauer sei kürzer.
+
+\textbf{c)} Für $\alpha = 0{,}05$: Was ist der kritische z-Wert zweiseitig? Was ist der kritische z-Wert einseitig (linksseitig)?
+
+\textbf{d)} Bei einem Stichprobenmittelwert von $\bar{x} = 985$ ergibt sich $z = -1{,}5$. Welche Entscheidung treffen Sie zweiseitig? Welche einseitig?
+
+\textbf{e)} Erklären Sie die Verteilung der kritischen Werte unter $H_0$ anhand der Standardnormalverteilung. Wo liegen die Verwerfungsbereiche?
+\end{aufgabe}
+
+\begin{aufgabe}[Teststärke (Power): Die Wahrscheinlichkeit, einen Effekt zu entdecken]
+Ein Forscher plant eine Studie mit $n = 50$ Teilnehmern. Die Teststärke beträgt $1 - \beta = 0{,}80$.
+
+\textbf{a)} Was bedeutet eine Teststärke von 80\%?
+
+\textbf{b)} Was ist $\beta$ in diesem Fall?
+
+\textbf{c)} Wie kann der Forscher die Teststärke erhöhen, ohne $\alpha$ zu verändern?
+
+\textbf{d)} Erklären Sie den Zusammenhang zwischen Stichprobengröße, Effektgröße und Teststärke.
+
+\textbf{e)} Warum ist die Teststärke eine bedingte Wahrscheinlichkeit unter $H_1$, während $\alpha$ eine bedingte Wahrscheinlichkeit unter $H_0$ ist?
+\end{aufgabe}
+
+\begin{aufgabe}[Medizinischer Test: Sensitivity, Specificity, Accuracy]
+Ein COVID-19 Test wird bei 1000 Personen durchgeführt. Davon sind 100 tatsächlich infiziert. Der Test liefert 90 richtig positive (TP), 10 falsch negative (FN), 855 richtig negative (TN) und 45 falsch positive (FP).
+
+\textbf{a)} Berechnen Sie Sensitivity (Recall), Specificity und Accuracy.
+
+\textbf{b)} Berechnen Sie Precision.
+
+\textbf{c)} Interpretieren Sie die Ergebnisse: Ist der Test gut?
+
+\textbf{d)} Welcher Fehlertyp (1. Art oder 2. Art) entspricht den falsch positiven? Welcher den falsch negativen?
+
+\textbf{e)} Erklären Sie, warum alle diese Kennzahlen auf bedingten Wahrscheinlichkeiten basieren.
+\end{aufgabe}
+
+\begin{aufgabe}[Das Problem unbalancierter Daten]
+Bei einer seltenen Krankheit (1\% Prävalenz) testet ein Arzt 1000 Personen. Ein „naiver" Test klassifiziert alle als gesund.
+
+\textbf{a)} Erstellen Sie die Kontingenztafel (TP, FP, TN, FN).
+
+\textbf{b)} Berechnen Sie die Accuracy. Ist der Test gut?
+
+\textbf{c)} Berechnen Sie Sensitivity und Specificity. Was fällt auf?
+
+\textbf{d)} Warum ist hohe Accuracy bei unbalancierten Daten irreführend?
+
+\textbf{e)} Welche Kennzahl ist bei seltenen Ereignissen wichtiger: Accuracy oder Sensitivity? Begründen Sie aus Sicht der Wahrscheinlichkeitstheorie.
+\end{aufgabe}
+
+\begin{aufgabe}[ANOVA: Das Multiple-Testing-Problem]
+Ein Forscher möchte 5 verschiedene Diäten vergleichen und führt alle möglichen paarweisen t-Tests durch ($\alpha = 0{,}05$).
+
+\textbf{a)} Wie viele paarweise Vergleiche gibt es?
+
+\textbf{b)} Berechnen Sie die Wahrscheinlichkeit, mindestens einen Fehler 1. Art zu begehen, wenn alle Diäten gleich wirksam sind.
+
+\textbf{c)} Warum ist ANOVA die bessere Wahl?
+
+\textbf{d)} Erklären Sie das Multiple-Testing-Problem anhand der „Würfel-Analogie": Warum steigt mit mehr Tests die Chance auf einen Fehlalarm?
+
+\textbf{e)} Wie kontrolliert die ANOVA die Fehlerrate bei multiplen Vergleichen?
+\end{aufgabe}
+
+\begin{aufgabe}[ANOVA: Varianzzerlegung]
+Drei Kaffeesorten werden von je 5 Personen bewertet (Skala 1-10):
+\begin{itemize}
+    \item Arabica: $\bar{x}_1 = 7{,}5$
+    \item Robusta: $\bar{x}_2 = 5{,}5$
+    \item Mischung: $\bar{x}_3 = 7{,}0$
+\end{itemize}
+
+Gesamtmittelwert: $\bar{x} = 6{,}67$. Es gilt: TSS $= 60$, BSS $= 22{,}5$, WSS $= 37{,}5$.
+
+\textbf{a)} Überprüfen Sie: TSS $=$ BSS $+$ WSS.
+
+\textbf{b)} Berechnen Sie das Bestimmtheitsmaß $R^2 = \frac{\text{BSS}}{\text{TSS}}$. Interpretieren Sie.
+
+\textbf{c)} Berechnen Sie MSB und MSW.
+
+\textbf{d)} Berechnen Sie die F-Statistik.
+
+\textbf{e)} Erklären Sie die Verbindung zwischen ANOVA-Varianzzerlegung und dem Bestimmtheitsmaß aus der linearen Regression.
+\end{aufgabe}
+
+\begin{aufgabe}[Von der Stichprobenverteilung zur Teststatistik]
+Gegeben sei eine normalverteilte Grundgesamtheit mit $\mu = 50$ und $\sigma = 10$. Wir ziehen eine Stichprobe der Größe $n = 25$.
+
+\textbf{a)} Wie ist $\bar{X}$ verteilt unter $H_0: \mu = 50$?
+
+\textbf{b)} Wie ist die standardisierte Teststatistik $Z = \frac{\bar{X} - 50}{10/\sqrt{25}}$ verteilt?
+
+\textbf{c)} Was ist der kritische Bereich für $\alpha = 0{,}05$ (zweiseitig)?
+
+\textbf{d)} Wenn $\bar{x} = 56$ beobachtet wird, berechnen Sie $z$ und treffen Sie eine Entscheidung.
+
+\textbf{e)} Erklären Sie Schritt für Schritt, wie die Stichprobenverteilung von $\bar{X}$ (aus der Wahrscheinlichkeitstheorie) zur Verteilung der Teststatistik führt.
+\end{aufgabe}
+
+\begin{aufgabe}[Praktische Bedeutsamkeit vs. Statistische Signifikanz]
+Eine Studie mit $n = 10{.}000$ Teilnehmern findet einen signifikanten Unterschied ($p < 0{,}001$) zwischen zwei Gruppen: Gruppe A hat einen mittleren IQ von 100,5, Gruppe B von 100,2.
+
+\textbf{a)} Ist der Unterschied statistisch signifikant?
+
+\textbf{b)} Ist der Unterschied praktisch bedeutsam?
+
+\textbf{c)} Erklären Sie, warum große Stichproben selbst kleinste Effekte signifikant machen können.
+
+\textbf{d)} Welche Rolle spielt die Standardfehler-Formel $SE = \frac{\sigma}{\sqrt{n}}$?
+
+\textbf{e)} Warum ist es wichtig, neben dem p-Wert auch die Effektgröße zu berichten?
+\end{aufgabe}
+
+\newpage
+
+\section*{Musterlösungen}
+
+\subsection*{Lösung zu Aufgabe 1: Vom Konfidenzintervall zum Hypothesentest}
+
+\textbf{a)} Ja, $H_0: \mu = 60$ kann verworfen werden, da $60 \notin [45{,}2; 54{,}8]$.
+
+\textbf{b)} Nein, $H_0: \mu = 50$ kann nicht verworfen werden, da $50 \in [45{,}2; 54{,}8]$.
+
+\textbf{c)} Ein zweiseitiger Hypothesentest mit Signifikanzniveau $\alpha$ verwirft $H_0: \mu = \mu_0$ genau dann, wenn $\mu_0$ nicht im $(1-\alpha)$-Konfidenzintervall liegt. Hier: $1 - \alpha = 0{,}95$ entspricht dem 95\%-KI.
+
+\textbf{d)} Diese Äquivalenz zeigt, dass beide Verfahren auf derselben Grundlage basieren: der Verteilung der Schätzstatistik unter der Nullhypothese. Das Konfidenzintervall gibt alle Werte an, die bei einem Test nicht verworfen würden. Beide nutzen die Wahrscheinlichkeitstheorie, um Unsicherheit zu quantifizieren – das eine als Intervall, das andere als Entscheidungsregel.
+
+\textbf{Verbindung zur WT}: Sowohl KI als auch Test basieren auf der Stichprobenverteilung von $\bar{X}$, die durch den ZGS aus der Wahrscheinlichkeitstheorie hergeleitet wird.
+
+\subsection*{Lösung zu Aufgabe 2: Was ist ein p-Wert wirklich?}
+
+\textbf{a)} Falsch. Der p-Wert ist keine Wahrscheinlichkeit für die Wahrheit von $H_0$. $H_0$ ist entweder wahr oder falsch – wir kennen den Zustand nur nicht.
+
+\textbf{b)} Richtig. Dies ist die korrekte Definition: $p = \Prob(\text{Daten oder extremer} \mid H_0 \text{ wahr})$.
+
+\textbf{c)} Falsch. Der p-Wert macht keine Aussage über die Wahrscheinlichkeit von $H_1$.
+
+\textbf{d)} Richtig. Da $p = 0{,}03 < 0{,}05 = \alpha$, verwerfen wir $H_0$.
+
+\textbf{e)} Der p-Wert wird berechnet, indem man die Wahrscheinlichkeit der beobachteten (oder extremeren) Teststatistik unter der Annahme von $H_0$ bestimmt. Dies erfordert die Kenntnis der Verteilung der Teststatistik unter $H_0$ (z.B. $\normal(0{,}1)$ oder $t_{n-1}$), die aus der Wahrscheinlichkeitstheorie stammt. Der p-Wert ist also $p = \Prob(|T| \geq |t_{\text{obs}}| \mid H_0)$.
+
+\subsection*{Lösung zu Aufgabe 3: Fehler 1. Art vs. Fehler 2. Art}
+
+\textbf{a)} $H_0: \mu \geq 1000$ml (Füllmenge ist OK), $H_1: \mu < 1000$ml (Füllmenge zu gering).
+
+\textbf{b)} Fehler 1. Art: Wir verwerfen $H_0$ (behaupten, Füllmenge zu gering), obwohl $H_0$ wahr ist (Füllmenge ist OK). Das bedeutet: Unbegründete Reklamation. Wahrscheinlichkeit: $\alpha$ (meist 0,05).
+
+\textbf{c)} Fehler 2. Art: Wir verwerfen $H_0$ nicht (behaupten, Füllmenge OK), obwohl $H_1$ wahr ist (Füllmenge zu gering). Das bedeutet: Wir übersehen das Problem. $\beta$ ist schwieriger zu kontrollieren, weil es von der wahren Verteilung unter $H_1$ abhängt, die wir nicht kennen.
+
+\textbf{d)} Kleineres $\alpha$ (strengerer Test) führt zu größerem $\beta$. Der kritische Bereich wird kleiner, somit sinkt die Wahrscheinlichkeit, $H_0$ zu verwerfen – auch wenn sie falsch ist.
+
+\textbf{e)} Beide Fehlerarten sind bedingte Wahrscheinlichkeiten basierend auf der Verteilung der Teststatistik:
+\begin{itemize}
+    \item $\alpha = \Prob(\text{\glqq}H_0\text{ verwerfen\grqq} \mid H_0 \text{ wahr})$ – Fläche im Verwerfungsbereich unter $H_0$-Verteilung
+    \item $\beta = \Prob(\text{\glqq}H_0\text{ nicht verwerfen\grqq} \mid H_1 \text{ wahr})$ – Fläche außerhalb des Verwerfungsbereichs unter $H_1$-Verteilung
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 4: z-Test}
+
+\textbf{a)} $H_0: \mu = 100$ (kein überdurchschnittlicher IQ), $H_1: \mu > 100$ (überdurchschnittlicher IQ, einseitig rechtsseitig).
+
+\textbf{b)} $Z = \frac{107 - 100}{15/\sqrt{25}} = \frac{7}{3} = 2{,}33$
+
+\textbf{c)} Für $\alpha = 0{,}05$ einseitig (rechtsseitig): $z_{\text{krit}} = 1{,}645$
+
+\textbf{d)} Da $Z = 2{,}33 > 1{,}645$, verwerfen wir $H_0$. Es gibt signifikante Belege, dass die Klasse einen überdurchschnittlichen IQ hat.
+
+\textbf{e)} Unter $H_0$ gilt:
+\[
+\bar{X} \sim \normal\left(\mu_0, \frac{\sigma^2}{n}\right) = \normal\left(100, \frac{15^2}{25}\right)
+\]
+Durch Standardisierung:
+\[
+Z = \frac{\bar{X} - \mu_0}{\sigma/\sqrt{n}} \sim \normal(0, 1)
+\]
+Der ZGS garantiert, dass $\bar{X}$ (auch bei nicht normalverteilter Grundgesamtheit) approximativ normalverteilt ist für große $n$. Hier ist die Grundgesamtheit bereits normalverteilt, also gilt die Normalverteilung exakt.
+
+\subsection*{Lösung zu Aufgabe 5: t-Test}
+
+\textbf{a)} Die Varianz $\sigma^2$ der Grundgesamtheit ist unbekannt und wird durch die Stichprobenvarianz $s^2$ geschätzt. Deshalb verwenden wir die t-Verteilung statt der Normalverteilung.
+
+\textbf{b)} $H_0: \mu \leq 5$ (Gewichtsverlust höchstens 5kg), $H_1: \mu > 5$ (Gewichtsverlust mehr als 5kg, einseitig rechtsseitig).
+
+\textbf{c)} $T = \frac{6{,}2 - 5}{2{,}5/\sqrt{16}} = \frac{1{,}2}{0{,}625} = 1{,}92$
+
+\textbf{d)} Für $\alpha = 0{,}05$ einseitig (rechtsseitig) mit $df = 15$: $t_{\text{krit}} \approx 1{,}753$
+
+Da $T = 1{,}92 > 1{,}753$, verwerfen wir $H_0$. Der Gewichtsverlust ist signifikant größer als 5kg.
+
+\textbf{e)} Wenn wir $\sigma$ durch $s$ ersetzen, führen wir zusätzliche Unsicherheit ein. Die Teststatistik
+\[
+T = \frac{\bar{X} - \mu_0}{S/\sqrt{n}}
+\]
+folgt dann nicht mehr einer Standardnormalverteilung, sondern einer t-Verteilung mit $n-1$ Freiheitsgraden. Die t-Verteilung hat schwerere Ränder als die Normalverteilung, um diese zusätzliche Unsicherheit zu berücksichtigen. Für große $n$ konvergiert $t_{n-1} \to \normal(0{,}1)$.
+
+\subsection*{Lösung zu Aufgabe 6: Nullhypothese}
+
+\textbf{a)} $H_0$: „Die Therapie ist nicht wirksam" (oder „kein Effekt"). Die Nullhypothese ist immer die Hypothese, die wir widerlegen wollen. Wir suchen Belege gegen $H_0$.
+
+\textbf{b)} Nein. „$H_0$ nicht verwerfen" bedeutet nur, dass die Daten keine ausreichenden Belege gegen $H_0$ liefern. Es bedeutet nicht, dass $H_0$ wahr ist. Analogie: „nicht schuldig" $\neq$ „unschuldig".
+
+\textbf{c)} Im Gerichtsverfahren gilt die Unschuldsvermutung ($H_0$: unschuldig). Das Gericht sucht Belege für Schuld ($H_1$). Wenn die Belege nicht ausreichen, wird der Angeklagte freigesprochen („nicht schuldig"), aber nicht für unschuldig erklärt. Genauso können wir in der Statistik $H_0$ nicht „beweisen", nur „nicht widerlegen".
+
+\textbf{d)} Die Statistik basiert auf Stichprobendaten, die zufällig sind. Wir können nie mit absoluter Sicherheit (Wahrscheinlichkeit 1) sagen, dass eine Hypothese wahr ist. Wir können nur zeigen, dass die Daten sehr unwahrscheinlich wären, wenn $H_0$ wahr wäre – dann verwerfen wir $H_0$. Die Wahrscheinlichkeitstheorie liefert nur Belege mit quantifizierter Unsicherheit, keine Gewissheit.
+
+\subsection*{Lösung zu Aufgabe 7: Signifikanzniveau $\alpha$}
+
+\textbf{a)} „Wenn $H_0$ wahr ist, beträgt die Wahrscheinlichkeit, $H_0$ fälschlicherweise zu verwerfen, 5\%."
+
+\textbf{b)} $\alpha = 0{,}05$ ist ein Kompromiss zwischen Fehler 1. Art (zu leichtfertig verwerfen) und Fehler 2. Art (zu selten verwerfen). Es ist eine historische Konvention, die sich etabliert hat.
+
+\textbf{c)} In Situationen mit hohen Kosten für Fehlalarme, z.B.:
+\begin{itemize}
+    \item Medizinische Zulassungsstudien
+    \item Qualitätskontrolle mit teuren Rückrufen
+    \item Gerichtsentscheidungen
+\end{itemize}
+
+\textbf{d)} In explorativen Studien oder wenn Fehler 2. Art (übersehene Effekte) besonders kritisch sind, z.B. Vorstudien zur Effektabschätzung.
+
+\textbf{e)} $\alpha$ ist die Wahrscheinlichkeit, im Verwerfungsbereich zu landen, wenn $H_0$ wahr ist:
+\[
+\alpha = \Prob(T \in \text{Verwerfungsbereich} \mid H_0 \text{ wahr})
+\]
+Diese Wahrscheinlichkeit wird aus der Verteilung der Teststatistik unter $H_0$ berechnet (z.B. $\Prob(|Z| > 1{,}96) = 0{,}05$ für $Z \sim \normal(0{,}1)$).
+
+\subsection*{Lösung zu Aufgabe 8: Zweistichproben-t-Test}
+
+\textbf{a)} $H_0: \mu_1 = \mu_2$ (kein Unterschied), $H_1: \mu_1 \neq \mu_2$ (es gibt einen Unterschied, zweiseitig).
+
+\textbf{b)} Gepoolte Varianz:
+\[
+S_p^2 = \frac{(n_1-1)S_1^2 + (n_2-1)S_2^2}{n_1 + n_2 - 2} = \frac{14 \cdot 64 + 11 \cdot 81}{25} = \frac{896 + 891}{25} = 71{,}5
+\]
+Also $S_p = \sqrt{71{,}5} \approx 8{,}46$.
+
+\textbf{c)} Teststatistik:
+\[
+T = \frac{\bar{X}_1 - \bar{X}_2}{S_p \sqrt{\frac{1}{n_1} + \frac{1}{n_2}}} = \frac{82 - 75}{8{,}46 \cdot \sqrt{\frac{1}{15} + \frac{1}{12}}} = \frac{7}{8{,}46 \cdot 0{,}387} \approx \frac{7}{3{,}27} \approx 2{,}14
+\]
+
+\textbf{d)} Da $|T| = 2{,}14 > 2{,}060$, verwerfen wir $H_0$. Methode A ist signifikant besser als Methode B.
+
+\textbf{e)} Die gepoolte Varianz kombiniert die Informationen aus beiden Stichproben und ist somit eine präzisere Schätzung der gemeinsamen Populationsvarianz (Voraussetzung: $\sigma_1^2 = \sigma_2^2$). Das Konzept dahinter ist die Erwartungstreue und Effizienz von Schätzern: Mehr Daten führen zu besseren Schätzungen. Die gepoolte Varianz nutzt $n_1 + n_2 - 2$ Beobachtungen statt nur $n_1 - 1$ oder $n_2 - 1$.
+
+\subsection*{Lösung zu Aufgabe 9: Einseitig vs. Zweiseitig}
+
+\textbf{a)} $H_0: \mu = 1000$, $H_1: \mu \neq 1000$ (zweiseitig).
+
+\textbf{b)} $H_0: \mu \geq 1000$, $H_1: \mu < 1000$ (einseitig, linksseitig).
+
+\textbf{c)} Zweiseitig: $z_{\text{krit}} = \pm 1{,}96$ (je 2,5\% in jedem Rand). Einseitig (linksseitig): $z_{\text{krit}} = -1{,}645$ (5\% im linken Rand).
+
+\textbf{d)} Bei $z = -1{,}5$:
+\begin{itemize}
+    \item Zweiseitig: $|z| = 1{,}5 < 1{,}96$ $\Rightarrow$ $H_0$ nicht verwerfen
+    \item Einseitig: $z = -1{,}5 > -1{,}645$ $\Rightarrow$ $H_0$ nicht verwerfen
+\end{itemize}
+In beiden Fällen nicht signifikant, aber einseitig „knapper".
+
+\textbf{e)} Unter $H_0$ ist $Z \sim \normal(0{,}1)$. Die Verwerfungsbereiche sind:
+\begin{itemize}
+    \item Zweiseitig: $Z < -1{,}96$ oder $Z > 1{,}96$ (total 5\% Fläche, je 2,5\% links und rechts)
+    \item Einseitig (linksseitig): $Z < -1{,}645$ (5\% Fläche links)
+    \item Einseitig (rechtsseitig): $Z > 1{,}645$ (5\% Fläche rechts)
+\end{itemize}
+Die kritischen Werte sind Quantile der Standardnormalverteilung: $z_{0{,}025} = 1{,}96$ und $z_{0{,}05} = 1{,}645$.
+
+\subsection*{Lösung zu Aufgabe 10: Teststärke (Power)}
+
+\textbf{a)} Die Teststärke von 80\% bedeutet: Wenn ein Effekt existiert (d.h. $H_1$ ist wahr), beträgt die Wahrscheinlichkeit, diesen Effekt zu entdecken (d.h. $H_0$ zu verwerfen), 80\%.
+
+\textbf{b)} $\beta = 1 - 0{,}80 = 0{,}20$ (20\% Wahrscheinlichkeit für Fehler 2. Art).
+
+\textbf{c)} Möglichkeiten zur Erhöhung der Teststärke:
+\begin{itemize}
+    \item Stichprobengröße $n$ erhöhen
+    \item Effektgröße vergrößern (falls experimentell beeinflussbar)
+    \item Varianz reduzieren (bessere Messmethoden, homogenere Stichprobe)
+\end{itemize}
+
+\textbf{d)} Die Teststärke steigt mit:
+\begin{itemize}
+    \item Größerer Stichprobe $n$ (kleinerer Standardfehler)
+    \item Größerer Effektgröße (größerer Abstand zwischen $\mu_0$ und $\mu_1$)
+    \item Kleinerer Varianz (präzisere Messungen)
+\end{itemize}
+Intuition: Je größer der Abstand zwischen den Verteilungen unter $H_0$ und $H_1$, desto leichter zu unterscheiden.
+
+\textbf{e)} Die Teststärke ist:
+\[
+1 - \beta = \Prob(\text{\glqq}H_0\text{ verwerfen\grqq} \mid H_1 \text{ wahr})
+\]
+Dies erfordert die Kenntnis der Verteilung der Teststatistik unter $H_1$, während $\alpha$ die Verteilung unter $H_0$ nutzt. Beide sind bedingte Wahrscheinlichkeiten, aber unter verschiedenen Annahmen über den wahren Zustand der Welt.
+
+\subsection*{Lösung zu Aufgabe 11: Medizinischer Test}
+
+\textbf{a)}
+\begin{itemize}
+    \item Sensitivity (Recall): $\frac{TP}{TP + FN} = \frac{90}{90 + 10} = \frac{90}{100} = 0{,}90 = 90\%$
+    \item Specificity: $\frac{TN}{TN + FP} = \frac{855}{855 + 45} = \frac{855}{900} = 0{,}95 = 95\%$
+    \item Accuracy: $\frac{TP + TN}{\text{Gesamt}} = \frac{90 + 855}{1000} = \frac{945}{1000} = 0{,}945 = 94{,}5\%$
+\end{itemize}
+
+\textbf{b)} Precision: $\frac{TP}{TP + FP} = \frac{90}{90 + 45} = \frac{90}{135} \approx 0{,}667 = 66{,}7\%$
+
+\textbf{c)} Der Test ist insgesamt gut:
+\begin{itemize}
+    \item Hohe Sensitivity (90\%): Von den Infizierten werden 90\% erkannt
+    \item Hohe Specificity (95\%): Von den Gesunden werden 95\% korrekt erkannt
+    \item Hohe Accuracy (94,5\%): Insgesamt 94,5\% korrekte Klassifikationen
+    \item Moderate Precision (66,7\%): Von den positiv Getesteten sind nur 2/3 wirklich infiziert
+\end{itemize}
+
+\textbf{d)}
+\begin{itemize}
+    \item Falsch positive (FP = 45): Fehler 1. Art – Gesunde werden als infiziert klassifiziert (Alarm ohne Grund)
+    \item Falsch negative (FN = 10): Fehler 2. Art – Infizierte werden als gesund klassifiziert (übersehener Effekt)
+\end{itemize}
+
+\textbf{e)} Alle Kennzahlen sind bedingte Wahrscheinlichkeiten:
+\begin{itemize}
+    \item Sensitivity: $\Prob(\text{Test positiv} \mid \text{infiziert})$
+    \item Specificity: $\Prob(\text{Test negativ} \mid \text{nicht infiziert})$
+    \item Precision: $\Prob(\text{infiziert} \mid \text{Test positiv})$ (Bayes!)
+    \item Accuracy: $\Prob(\text{korrekt klassifiziert})$
+\end{itemize}
+Diese bedingten Wahrscheinlichkeiten entstammen direkt der Wahrscheinlichkeitstheorie und werden aus der gemeinsamen Verteilung von Test-Ergebnis und wahrem Zustand berechnet.
+
+\subsection*{Lösung zu Aufgabe 12: Unbalancierte Daten}
+
+\textbf{a)} Bei 1\% Prävalenz: 10 krank, 990 gesund. „Alles gesund"-Klassifikator:
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Realität} & \textbf{Test negativ} & \textbf{Test positiv} & \textbf{Summe} \\
+\hline
+Gesund & 990 (TN) & 0 (FP) & 990 \\
+\hline
+Krank & 10 (FN) & 0 (TP) & 10 \\
+\hline
+\textbf{Summe} & 1000 & 0 & 1000 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{b)} Accuracy: $\frac{990 + 0}{1000} = 99{,}0\%$. Der Test erscheint hervorragend!
+
+\textbf{c)}
+\begin{itemize}
+    \item Sensitivity: $\frac{0}{10} = 0\%$ (katastrophal!)
+    \item Specificity: $\frac{990}{990} = 100\%$ (perfekt)
+\end{itemize}
+Der Test erkennt keinen einzigen Kranken!
+
+\textbf{d)} Bei unbalancierten Daten (eine Klasse dominiert stark) kann ein Klassifikator, der immer die häufigere Klasse vorhersagt, hohe Accuracy erreichen, ohne informativ zu sein. Die Accuracy ist hier vom „Baseline" (990/1000 = 99\%) dominiert.
+
+\textbf{e)} Bei seltenen Ereignissen ist Sensitivity wichtiger als Accuracy, weil wir die seltenen positiven Fälle finden wollen. Aus Sicht der WT: Die bedingte Wahrscheinlichkeit $\Prob(\text{erkannt} \mid \text{krank})$ ist relevanter als die marginale Wahrscheinlichkeit $\Prob(\text{korrekt})$, wenn die Krankheit selten ist. Sensitivity berücksichtigt die Klassenverteilung nicht, Accuracy schon.
+
+\subsection*{Lösung zu Aufgabe 13: ANOVA und Multiple Testing}
+
+\textbf{a)} Bei 5 Diäten gibt es $\binom{5}{2} = \frac{5 \cdot 4}{2} = 10$ paarweise Vergleiche.
+
+\textbf{b)} Wahrscheinlichkeit, mindestens einen Fehler 1. Art zu begehen (wenn alle Diäten gleich wirksam sind):
+\[
+1 - (1 - \alpha)^{10} = 1 - (0{,}95)^{10} \approx 1 - 0{,}599 = 0{,}401 = 40{,}1\%
+\]
+
+\textbf{c)} ANOVA testet alle Gruppen gleichzeitig und kontrolliert die \emph{familienweise Fehlerrate} (Family-Wise Error Rate, FWER) beim Niveau $\alpha = 0{,}05$. Statt 40\% Fehlerwahrscheinlichkeit haben wir nur 5\%.
+
+\textbf{d)} Würfel-Analogie: Wenn wir 10 Mal würfeln und jeweils nach einer „6" suchen (5\% Chance pro Wurf bei fairem Test), ist die Chance, mindestens eine „6" zu sehen, viel höher als 5\%. Genauso bei Tests: Mehr Vergleiche $\Rightarrow$ mehr Chancen für Zufallstreffer (Fehlalarme).
+
+\textbf{e)} Die ANOVA verwendet die F-Verteilung, die alle Gruppenvergleiche gleichzeitig berücksichtigt. Die Nullhypothese ist $H_0: \mu_1 = \mu_2 = \cdots = \mu_k$. Es gibt nur einen Test, also $\alpha$ bleibt kontrolliert bei 5\%. Falls die ANOVA signifikant ist, können Post-Hoc-Tests mit Korrektur (z.B. Tukey, Bonferroni) die paarweisen Unterschiede identifizieren, während die Fehlerrate kontrolliert bleibt.
+
+\subsection*{Lösung zu Aufgabe 14: ANOVA Varianzzerlegung}
+
+\textbf{a)} TSS $= 60$, BSS $= 22{,}5$, WSS $= 37{,}5$. Überprüfung: $22{,}5 + 37{,}5 = 60$. Stimmt!
+
+\textbf{b)} $R^2 = \frac{\text{BSS}}{\text{TSS}} = \frac{22{,}5}{60} = 0{,}375 = 37{,}5\%$
+
+Interpretation: 37,5\% der Gesamtvariation in den Bewertungen wird durch die Kaffeesorten-Zugehörigkeit erklärt. 62,5\% sind individuelle Unterschiede innerhalb der Gruppen.
+
+\textbf{c)}
+\begin{itemize}
+    \item MSB (Mean Square Between): $\frac{\text{BSS}}{k-1} = \frac{22{,}5}{3-1} = \frac{22{,}5}{2} = 11{,}25$
+    \item MSW (Mean Square Within): $\frac{\text{WSS}}{n-k} = \frac{37{,}5}{15-3} = \frac{37{,}5}{12} \approx 3{,}125$
+\end{itemize}
+
+\textbf{d)} $F = \frac{\text{MSB}}{\text{MSW}} = \frac{11{,}25}{3{,}125} = 3{,}6$
+
+\textbf{e)} Sowohl die ANOVA als auch die lineare Regression zerlegen die Gesamtvariation (TSS) in erklärte (BSS) und nicht erklärte (WSS/Residuen) Komponenten. Das Bestimmtheitsmaß $R^2 = \frac{\text{BSS}}{\text{TSS}}$ ist in beiden Fällen identisch definiert. ANOVA ist ein Spezialfall der linearen Regression, bei dem die Prädiktoren kategoriale Variablen (Gruppenzugehörigkeit) sind. Die F-Statistik testet, ob die erklärte Varianz signifikant größer ist als die Residualvarianz – genau wie in der Regression.
+
+\subsection*{Lösung zu Aufgabe 15: Stichprobenverteilung zur Teststatistik}
+
+\textbf{a)} Unter $H_0: \mu = 50$ gilt:
+\[
+\bar{X} \sim \normal\left(50, \frac{10^2}{25}\right) = \normal(50, 4) \quad \text{bzw.} \quad \bar{X} \sim \normal(50, 2^2)
+\]
+Also $\E[\bar{X}] = 50$ und $\text{SD}(\bar{X}) = 2$ (Standardfehler).
+
+\textbf{b)} Die standardisierte Teststatistik ist:
+\[
+Z = \frac{\bar{X} - 50}{10/\sqrt{25}} = \frac{\bar{X} - 50}{2} \sim \normal(0, 1)
+\]
+
+\textbf{c)} Für $\alpha = 0{,}05$ zweiseitig: Kritischer Bereich ist $Z < -1{,}96$ oder $Z > 1{,}96$.
+
+\textbf{d)} Bei $\bar{x} = 56$: $z = \frac{56 - 50}{2} = 3$. Da $z = 3 > 1{,}96$, verwerfen wir $H_0$.
+
+\textbf{e)} Schritt für Schritt:
+\begin{enumerate}
+    \item Aus der WT wissen wir: $\bar{X}$ ist der Mittelwert einer Stichprobe aus $\normal(\mu, \sigma^2)$.
+    \item Nach dem ZGS (oder exakt bei Normalverteilung): $\bar{X} \sim \normal\left(\mu, \frac{\sigma^2}{n}\right)$.
+    \item Unter $H_0: \mu = \mu_0$ gilt: $\bar{X} \sim \normal\left(\mu_0, \frac{\sigma^2}{n}\right)$.
+    \item Standardisierung ergibt: $Z = \frac{\bar{X} - \mu_0}{\sigma/\sqrt{n}} \sim \normal(0, 1)$ unter $H_0$.
+    \item Diese $\normal(0{,}1)$-Verteilung ermöglicht es uns, Wahrscheinlichkeiten (p-Werte) und kritische Werte zu berechnen.
+\end{enumerate}
+Die Wahrscheinlichkeitstheorie liefert die Verteilung der Teststatistik, aus der alle Testentscheidungen folgen.
+
+\subsection*{Lösung zu Aufgabe 16: Praktische vs. Statistische Signifikanz}
+
+\textbf{a)} Ja, der Unterschied ist statistisch signifikant ($p < 0{,}001 < 0{,}05$).
+
+\textbf{b)} Nein, der Unterschied ist praktisch nicht bedeutsam. Eine Differenz von 0,3 IQ-Punkten ist vernachlässigbar und hat keine reale Auswirkung.
+
+\textbf{c)} Der Standardfehler ist $SE = \frac{\sigma}{\sqrt{n}}$. Bei sehr großem $n$ wird $SE$ sehr klein, sodass selbst winzige Unterschiede zu großen z- oder t-Werten führen:
+\[
+Z = \frac{\bar{X}_1 - \bar{X}_2}{SE} \quad \text{wird groß, wenn } SE \text{ klein ist}
+\]
+Bei $n = 10{.}000$ kann $SE \approx 0{,}15$ sein (angenommen $\sigma = 15$), also:
+\[
+Z = \frac{100{,}5 - 100{,}2}{0{,}15} = \frac{0{,}3}{0{,}15} = 2 \quad \text{(signifikant!)}
+\]
+
+\textbf{d)} Die Formel $SE = \frac{\sigma}{\sqrt{n}}$ zeigt: Größeres $n$ führt zu kleinerem $SE$, was die Teststatistik vergrößert. Dies macht auch kleinste Effekte detektierbar. Die Wahrscheinlichkeitstheorie garantiert, dass bei unendlichem $n$ selbst infinitesimale Abweichungen signifikant werden.
+
+\textbf{e)} Der p-Wert sagt nur, ob ein Effekt statistisch von Null verschieden ist, nicht ob er praktisch relevant ist. Deshalb sollte man zusätzlich die Effektgröße (z.B. Cohen's $d$, $R^2$, etc.) berichten, die die Größe des Effekts unabhängig von der Stichprobengröße angibt. Ein p-Wert von 0,001 bei einer Differenz von 0,3 IQ-Punkten ist zwar beeindruckend signifikant, aber praktisch irrelevant.
+
+\end{document}

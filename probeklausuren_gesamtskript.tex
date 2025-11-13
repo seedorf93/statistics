@@ -1,0 +1,310 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\title{Probeklausuren Statistik\\[0.5em]
+\large 3 Umfassende Klausuren über das gesamte Skript}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Hinweise}
+
+\begin{itemize}
+    \item Jede Probeklausur enthält 4 Multiple-Choice Aufgaben
+    \item Bei jeder Aufgabe ist genau eine Antwort richtig
+    \item Bearbeitungszeit pro Klausur: ca. 60 Minuten
+    \item Hilfsmittel: Taschenrechner, Formelsammlung, Verteilungstabellen
+    \item Die Klausuren decken das gesamte Skript ab: Deskriptive Statistik, Wahrscheinlichkeitstheorie, Schätztheorie, Inferenzielle Statistik und ANOVA
+\end{itemize}
+
+\newpage
+
+\section*{Probeklausur 1: Deskriptive Statistik \& Wahrscheinlichkeitsgrundlagen}
+
+\subsection*{Aufgabe 1 (25 Punkte) --- Skalenniveaus und geeignete Statistiken}
+
+Ein Forscher erhebt folgende Daten von 100 Studierenden:
+\begin{itemize}
+    \item Studienfach (BWL, Informatik, Medizin, Jura)
+    \item Zufriedenheit mit dem Studium (Skala 1--5: sehr unzufrieden bis sehr zufrieden)
+    \item Durchschnittsnote (1{,}0 bis 5{,}0)
+    \item Monatliches Budget in Euro
+\end{itemize}
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Für das Studienfach (Nominalskalenniveau) ist der Median als Lagemaß geeignet.
+
+\textbf{B)} Die Zufriedenheitsskala ist ordinal, daher ist der Modus geeignet, aber der arithmetische Mittelwert ist statistisch fragwürdig (wird aber oft verwendet).
+
+\textbf{C)} Für die Durchschnittsnote (Intervallskalenniveau) sind arithmetisches Mittel und Standardabweichung geeignet.
+
+\textbf{D)} Sowohl Aussage B als auch C sind korrekt.
+
+\subsection*{Aufgabe 2 (25 Punkte) --- Boxplot und Ausreißererkennung}
+
+Für einen Datensatz wurden folgende Kennwerte berechnet:
+\begin{itemize}
+    \item Minimum: 12
+    \item $Q_1$ (1. Quartil): 25
+    \item Median: 40
+    \item $Q_3$ (3. Quartil): 55
+    \item Maximum: 95
+\end{itemize}
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Der Interquartilsabstand (IQR) beträgt $55 - 25 = 30$.
+
+\textbf{B)} Die untere Grenze für milde Ausreißer liegt bei $Q_1 - 1{,}5 \cdot \text{IQR} = 25 - 45 = -20$. Die obere Grenze liegt bei $Q_3 + 1{,}5 \cdot \text{IQR} = 55 + 45 = 100$.
+
+\textbf{C)} Der Wert 95 ist kein milder Ausreißer, da er innerhalb der Grenzen [-20, 100] liegt. Die Verteilung ist rechtssteil (rechtsschief), da Maximum - $Q_3$ = 40 größer ist als $Q_1$ - Minimum = 13.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 3 (25 Punkte) --- Korrelation und Regression}
+
+Für zwei Variablen X (Lernzeit in Stunden) und Y (Klausurpunkte) wurden folgende Werte ermittelt:
+\begin{itemize}
+    \item $\bar{x} = 8$, $\bar{y} = 70$
+    \item $s_x = 2$, $s_y = 10$
+    \item Pearson-Korrelationskoeffizient: $r = 0{,}6$
+\end{itemize}
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die Kovarianz beträgt $s_{xy} = r \cdot s_x \cdot s_y = 0{,}6 \cdot 2 \cdot 10 = 12$.
+
+\textbf{B)} Die Regressionsgerade lautet: $\hat{y} = \beta_0 + \beta_1 x$ mit $\beta_1 = \frac{s_{xy}}{s_x^2} = \frac{12}{4} = 3$ und $\beta_0 = \bar{y} - \beta_1 \bar{x} = 70 - 3 \cdot 8 = 46$.
+
+\textbf{C)} Das Bestimmtheitsmaß beträgt $R^2 = r^2 = 0{,}36 = 36\%$, d.h. 36\% der Varianz in Y wird durch X erklärt.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 4 (25 Punkte) --- Diskrete Wahrscheinlichkeitsverteilungen}
+
+In einer Produktionslinie beträgt die Ausschussrate 2\%. Es werden 100 Bauteile produziert. Die Anzahl X der defekten Bauteile folgt näherungsweise einer Binomialverteilung.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} $X \sim B(100; 0{,}02)$ mit Erwartungswert $\E[X] = 100 \cdot 0{,}02 = 2$ und Varianz $\Var(X) = 100 \cdot 0{,}02 \cdot 0{,}98 = 1{,}96$.
+
+\textbf{B)} Da $n = 100$ groß und $p = 0{,}02$ klein ist ($np = 2 < 10$), kann die Binomialverteilung durch eine Poisson-Verteilung mit $\lambda = 2$ approximiert werden.
+
+\textbf{C)} Die Wahrscheinlichkeit für genau 0 defekte Bauteile beträgt (Poisson-Approximation): $\Prob(X = 0) \approx \frac{e^{-2} \cdot 2^0}{0!} = e^{-2} \approx 0{,}135 = 13{,}5\%$.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\newpage
+
+\section*{Probeklausur 2: Wahrscheinlichkeitsverteilungen \& Schätztheorie}
+
+\subsection*{Aufgabe 1 (25 Punkte) --- Normalverteilung und Standardisierung}
+
+Die Körpergröße von erwachsenen Männern ist normalverteilt mit $\mu = 178$ cm und $\sigma = 7$ cm.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die Wahrscheinlichkeit, dass ein zufällig ausgewählter Mann größer als 185 cm ist, berechnet sich durch: $\Prob(X > 185) = \Prob\left(Z > \frac{185-178}{7}\right) = \Prob(Z > 1) \approx 0{,}159 = 15{,}9\%$.
+
+\textbf{B)} Die Wahrscheinlichkeit, dass ein Mann zwischen 171 cm und 185 cm groß ist, beträgt: $\Prob(171 < X < 185) = \Prob(-1 < Z < 1) \approx 0{,}68 = 68\%$ (nach der 68-95-99{,}7-Regel).
+
+\textbf{C)} Wenn wir eine Stichprobe von $n = 49$ Männern ziehen, ist der Stichprobenmittelwert $\bar{X}$ normalverteilt mit $\E[\bar{X}] = 178$ cm und $SE(\bar{X}) = \frac{7}{\sqrt{49}} = 1$ cm.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 2 (25 Punkte) --- Zentraler Grenzwertsatz}
+
+Eine diskrete Zufallsvariable X kann die Werte 1, 2, 3, 4, 5, 6 mit gleicher Wahrscheinlichkeit annehmen (Würfelwurf). Es gilt $\E[X] = 3{,}5$ und $\Var(X) = 2{,}92$ (also $\sigma \approx 1{,}71$).
+
+Es werden $n = 36$ unabhängige Würfe durchgeführt, und der Mittelwert $\bar{X}$ wird berechnet.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Nach dem Zentralen Grenzwertsatz ist $\bar{X}$ näherungsweise normalverteilt mit $\E[\bar{X}] = 3{,}5$ und $SE(\bar{X}) = \frac{1{,}71}{\sqrt{36}} \approx 0{,}285$.
+
+\textbf{B)} Die Wahrscheinlichkeit, dass $\bar{X}$ größer als 4 ist, beträgt näherungsweise: $\Prob(\bar{X} > 4) = \Prob\left(Z > \frac{4-3{,}5}{0{,}285}\right) = \Prob(Z > 1{,}75) \approx 0{,}04 = 4\%$.
+
+\textbf{C)} Der ZGS gilt, obwohl die ursprüngliche Verteilung (diskret uniform) nicht normalverteilt ist, weil $n = 36 \geq 30$ ausreichend groß ist.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 3 (25 Punkte) --- Konfidenzintervalle}
+
+Eine Stichprobe von $n = 16$ Messungen ergibt $\bar{x} = 52$ und $s = 8$. Die Populationsvarianz ist unbekannt. Es soll ein 95\%-Konfidenzintervall für den Mittelwert $\mu$ berechnet werden (kritischer Wert: $t_{15; 0{,}025} \approx 2{,}131$).
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Der Standardfehler beträgt $SE = \frac{8}{\sqrt{16}} = 2$.
+
+\textbf{B)} Das 95\%-Konfidenzintervall lautet: $52 \pm 2{,}131 \cdot 2 = 52 \pm 4{,}262 = [47{,}738; 56{,}262]$.
+
+\textbf{C)} Die korrekte Interpretation lautet: \glqq Wenn wir dieses Verfahren oft wiederholen würden, würden etwa 95\% der so konstruierten Intervalle den wahren Parameter $\mu$ enthalten.\grqq
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 4 (25 Punkte) --- Maximum-Likelihood-Schätzung}
+
+Gegeben seien $n$ unabhängige Beobachtungen $x_1, \ldots, x_n$ aus einer Exponentialverteilung mit Dichte $f(x; \lambda) = \lambda e^{-\lambda x}$ für $x \geq 0$.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die Likelihood-Funktion ist $L(\lambda) = \prod_{i=1}^{n} \lambda e^{-\lambda x_i} = \lambda^n e^{-\lambda \sum x_i}$.
+
+\textbf{B)} Die Log-Likelihood ist $\ell(\lambda) = n \ln(\lambda) - \lambda \sum x_i$. Die Ableitung nach $\lambda$ lautet: $\frac{d\ell}{d\lambda} = \frac{n}{\lambda} - \sum x_i$.
+
+\textbf{C)} Der Maximum-Likelihood-Schätzer ergibt sich durch Nullsetzen: $\frac{n}{\hat{\lambda}} - \sum x_i = 0$, also $\hat{\lambda} = \frac{n}{\sum x_i} = \frac{1}{\bar{x}}$.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\newpage
+
+\section*{Probeklausur 3: Inferenzielle Statistik \& ANOVA}
+
+\subsection*{Aufgabe 1 (25 Punkte) --- Hypothesentest und Fehlerarten}
+
+Ein neues Medikament wird getestet. Die Nullhypothese lautet $H_0$: \glqq Das Medikament ist nicht wirksam\grqq, die Alternative $H_1$: \glqq Das Medikament ist wirksam\grqq. Das Signifikanzniveau ist $\alpha = 0{,}05$.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Ein Fehler 1. Art liegt vor, wenn wir das Medikament als wirksam einstufen, obwohl es in Wahrheit nicht wirksam ist (Fehlalarm). Die Wahrscheinlichkeit dafür ist $\alpha = 5\%$.
+
+\textbf{B)} Ein Fehler 2. Art liegt vor, wenn wir das Medikament als nicht wirksam einstufen, obwohl es in Wahrheit wirksam ist (übersehener Effekt). Die Wahrscheinlichkeit dafür ist $\beta$.
+
+\textbf{C)} Die Teststärke (Power) ist $1 - \beta$ und gibt die Wahrscheinlichkeit an, einen tatsächlich vorhandenen Effekt zu entdecken. Sie kann durch Vergrößerung der Stichprobe $n$ erhöht werden.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 2 (25 Punkte) --- Zweistichproben-t-Test}
+
+Zwei Lehrmethoden werden verglichen. Methode A: $n_1 = 20$, $\bar{x}_1 = 75$, $s_1 = 12$. Methode B: $n_2 = 20$, $\bar{x}_2 = 68$, $s_2 = 10$. Es wird ein zweiseitiger Test mit $\alpha = 0{,}05$ durchgeführt (kritischer Wert: $t_{38; 0{,}025} \approx 2{,}024$).
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die gepoolte Varianz beträgt $s_p^2 = \frac{19 \cdot 144 + 19 \cdot 100}{38} = \frac{2736 + 1900}{38} = \frac{4636}{38} = 122$, also $s_p \approx 11{,}05$.
+
+\textbf{B)} Die Teststatistik beträgt $t = \frac{75 - 68}{11{,}05 \cdot \sqrt{\frac{1}{20} + \frac{1}{20}}} = \frac{7}{11{,}05 \cdot \sqrt{0{,}1}} = \frac{7}{3{,}495} \approx 2{,}00$.
+
+\textbf{C)} Da $|t| = 2{,}00 < 2{,}024$, wird $H_0$ knapp nicht verworfen (auf dem 5\%-Niveau). Es gibt keine signifikanten Belege für einen Unterschied zwischen den Methoden.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 3 (25 Punkte) --- ANOVA}
+
+Ein Forscher vergleicht vier verschiedene Düngemittel (A, B, C, D) anhand des Pflanzenwachstums. Jeweils 5 Pflanzen pro Gruppe ($n = 20$ gesamt). Die ANOVA-Tabelle zeigt:
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Quelle} & \textbf{SS} & \textbf{df} & \textbf{MS} & \textbf{F} & \textbf{p-Wert} \\
+\midrule
+Zwischen Gruppen & 240 & 3 & 80 & 5{,}33 & 0{,}010 \\
+Innerhalb Gruppen & 240 & 16 & 15 & & \\
+\midrule
+Total & 480 & 19 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Das Bestimmtheitsmaß beträgt $R^2 = \frac{240}{480} = 0{,}5 = 50\%$, d.h. 50\% der Gesamtvarianz wird durch die Gruppenzugehörigkeit (Düngemittel) erklärt.
+
+\textbf{B)} Bei $\alpha = 0{,}05$ ist das Ergebnis signifikant ($p = 0{,}010 < 0{,}05$). Die Nullhypothese $H_0: \mu_A = \mu_B = \mu_C = \mu_D$ wird verworfen: Mindestens zwei Düngemittel unterscheiden sich signifikant.
+
+\textbf{C)} Um herauszufinden, welche Gruppen sich unterscheiden, sind Post-Hoc-Tests (z.B. Tukey-HSD) erforderlich, die die familienweise Fehlerrate kontrollieren.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 4 (25 Punkte) --- Multiple Testing und p-Wert-Interpretation}
+
+Ein Forscher führt 20 unabhängige Hypothesentests durch (jeweils $\alpha = 0{,}05$). Alle Nullhypothesen sind tatsächlich wahr.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die erwartete Anzahl von Fehlalarmen (Fehler 1. Art) beträgt $20 \cdot 0{,}05 = 1$, d.h. im Durchschnitt wird eine Nullhypothese fälschlicherweise verworfen.
+
+\textbf{B)} Die Wahrscheinlichkeit, mindestens einen Fehler 1. Art zu begehen, beträgt $1 - (0{,}95)^{20} \approx 0{,}642 = 64{,}2\%$ (Multiple-Testing-Problem).
+
+\textbf{C)} Mit der Bonferroni-Korrektur würde man das Signifikanzniveau auf $\alpha_{\text{korr}} = \frac{0{,}05}{20} = 0{,}0025$ pro Test setzen, um die familienweise Fehlerrate auf 5\% zu kontrollieren.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\newpage
+
+\section*{Lösungen}
+
+\subsection*{Lösungen Probeklausur 1: Deskriptive Statistik \& Wahrscheinlichkeitsgrundlagen}
+
+\textbf{Aufgabe 1: D} --- Aussage B ist korrekt: Zufriedenheit ist ordinal, Modus ist geeignet, der arithmetische Mittelwert ist statistisch fragwürdig (wird aber oft verwendet, besonders bei Likert-Skalen). Aussage C ist korrekt: Durchschnittsnote hat Intervallskalenniveau, arithmetisches Mittel und Standardabweichung sind geeignet. Aussage A ist falsch: Für Nominalskalenniveau ist nur der Modus geeignet, nicht der Median.
+
+\textbf{Aufgabe 2: D} --- Alle Aussagen sind korrekt. IQR = 30 (A), Grenzen korrekt berechnet (B), 95 ist kein Ausreißer, und die Verteilung ist rechtsschief (C).
+
+\textbf{Aufgabe 3: D} --- Alle Aussagen sind korrekt. Kovarianz = 12 (A), Regressionskoeffizienten korrekt berechnet (B), Bestimmtheitsmaß = 36\% (C).
+
+\textbf{Aufgabe 4: D} --- Alle Aussagen sind korrekt. Parameter der Binomialverteilung (A), Poisson-Approximation ist geeignet (B), Wahrscheinlichkeitsberechnung korrekt (C).
+
+\subsection*{Lösungen Probeklausur 2: Wahrscheinlichkeitsverteilungen \& Schätztheorie}
+
+\textbf{Aufgabe 1: D} --- Alle Aussagen sind korrekt. Standardisierung und Wahrscheinlichkeit für $X > 185$ cm (A), 68-95-99{,}7-Regel (B), Stichprobenverteilung des Mittelwerts (C).
+
+\textbf{Aufgabe 2: D} --- Alle Aussagen sind korrekt. ZGS-Anwendung mit korrekten Parametern (A), Wahrscheinlichkeitsberechnung (B), Begründung für ZGS-Gültigkeit (C).
+
+\textbf{Aufgabe 3: D} --- Alle Aussagen sind korrekt. Standardfehler (A), t-Konfidenzintervall (B), korrekte frequentistische Interpretation (C).
+
+\textbf{Aufgabe 4: D} --- Alle Aussagen sind korrekt. Likelihood-Funktion (A), Log-Likelihood und Ableitung (B), ML-Schätzer (C).
+
+\subsection*{Lösungen Probeklausur 3: Inferenzielle Statistik \& ANOVA}
+
+\textbf{Aufgabe 1: D} --- Alle Aussagen sind korrekt. Fehler 1. Art und $\alpha$ (A), Fehler 2. Art und $\beta$ (B), Teststärke und Stichprobengrößeneffekt (C).
+
+\textbf{Aufgabe 2: D} --- Alle Aussagen sind korrekt. Gepoolte Varianz (A), Teststatistik (B), Entscheidung bei knappem Ergebnis (C).
+
+\textbf{Aufgabe 3: D} --- Alle Aussagen sind korrekt. Bestimmtheitsmaß 50\% (A), signifikantes Ergebnis und Interpretation (B), Notwendigkeit von Post-Hoc-Tests (C).
+
+\textbf{Aufgabe 4: D} --- Alle Aussagen sind korrekt. Erwartete Anzahl von Fehlalarmen (A), Wahrscheinlichkeit für mindestens einen Fehler (B), Bonferroni-Korrektur (C).
+
+\section*{Thematische Abdeckung der drei Klausuren}
+
+\subsection*{Probeklausur 1: Grundlagen}
+\begin{itemize}
+    \item Skalenniveaus und geeignete Statistiken
+    \item Boxplots, Quartile, Ausreißererkennung (IQR-Methode)
+    \item Korrelation, Regression, Bestimmtheitsmaß
+    \item Diskrete Verteilungen (Binomial, Poisson-Approximation)
+\end{itemize}
+
+\subsection*{Probeklausur 2: Verteilungen \& Schätzung}
+\begin{itemize}
+    \item Normalverteilung, Standardisierung, z-Transformation
+    \item Zentraler Grenzwertsatz (Anwendung auf nicht-normale Verteilungen)
+    \item Konfidenzintervalle mit t-Verteilung
+    \item Maximum-Likelihood-Schätzung (Exponentialverteilung)
+\end{itemize}
+
+\subsection*{Probeklausur 3: Inferenz \& Varianzanalyse}
+\begin{itemize}
+    \item Fehler 1. und 2. Art, Teststärke (Power)
+    \item Zweistichproben-t-Test mit gepoolter Varianz
+    \item ANOVA: Varianzzerlegung, F-Test, Bestimmtheitsmaß, Post-Hoc-Tests
+    \item Multiple-Testing-Problem und Bonferroni-Korrektur
+\end{itemize}
+
+\end{document}

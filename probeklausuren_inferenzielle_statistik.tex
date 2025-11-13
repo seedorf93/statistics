@@ -1,0 +1,261 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\title{Probeklausuren zur Inferenziellen Statistik\\[0.5em]
+\large 3 Klausuren mit je 4 Multiple-Choice Aufgaben}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Hinweise}
+
+\begin{itemize}
+    \item Jede Probeklausur enthält 4 Multiple-Choice Aufgaben
+    \item Bei jeder Aufgabe ist genau eine Antwort richtig
+    \item Bearbeitungszeit pro Klausur: ca. 60 Minuten
+    \item Hilfsmittel: Taschenrechner, Formelsammlung, Tabellen für Verteilungen
+\end{itemize}
+
+\newpage
+
+\section*{Probeklausur 1}
+
+\subsection*{Aufgabe 1 (25 Punkte)}
+
+Ein Pharmaunternehmen testet ein neues Medikament. In einer klinischen Studie wird untersucht, ob das Medikament den Blutdruck signifikant senkt. Bei $n = 36$ Patienten wird eine mittlere Blutdrucksenkung von $\bar{x} = 8{,}5$ mmHg gemessen (Standardabweichung $s = 6$ mmHg). Das Unternehmen möchte zeigen, dass das Medikament den Blutdruck um mehr als 5 mmHg senkt.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die Nullhypothese lautet $H_0: \mu \leq 5$ und die Alternativhypothese $H_1: \mu > 5$.
+
+\textbf{B)} Die Teststatistik beträgt $t = \frac{8{,}5 - 5}{6/\sqrt{36}} = 3{,}5$ und folgt einer t-Verteilung mit 35 Freiheitsgraden.
+
+\textbf{C)} Bei $\alpha = 0{,}05$ (einseitig, kritischer Wert $t_{35; 0{,}05} \approx 1{,}690$) kann die Nullhypothese verworfen werden, das Medikament ist signifikant wirksamer als 5 mmHg.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 2 (25 Punkte)}
+
+Bei einem medizinischen Screening-Test für eine Krankheit gilt:
+\begin{itemize}
+    \item Sensitivity (Sensitivität): 85\%
+    \item Specificity (Spezifität): 90\%
+    \item Prävalenz der Krankheit in der Bevölkerung: 2\%
+\end{itemize}
+
+Eine Person wird positiv getestet.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die Wahrscheinlichkeit, dass die Person tatsächlich krank ist, beträgt 85\%.
+
+\textbf{B)} Die Wahrscheinlichkeit, dass die Person tatsächlich krank ist, kann mit dem Satz von Bayes berechnet werden: $\Prob(\text{krank} \mid \text{Test+}) = \frac{0{,}85 \cdot 0{,}02}{0{,}85 \cdot 0{,}02 + 0{,}10 \cdot 0{,}98} \approx 0{,}148 = 14{,}8\%$.
+
+\textbf{C)} Die Accuracy des Tests beträgt mindestens 95\%, da sowohl Sensitivity als auch Specificity über 80\% liegen.
+
+\textbf{D)} Der positive Vorhersagewert (Precision) ist bei niedriger Prävalenz höher als bei hoher Prävalenz.
+
+\subsection*{Aufgabe 3 (25 Punkte)}
+
+Ein Forscher vergleicht drei verschiedene Lehrmethoden (A, B, C) anhand der Prüfungsergebnisse von jeweils 10 Studenten. Die ANOVA-Tabelle zeigt folgende Werte:
+\begin{itemize}
+    \item SSB (Sum of Squares Between) = 450
+    \item SSW (Sum of Squares Within) = 675
+    \item SST (Total Sum of Squares) = 1125
+\end{itemize}
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die F-Statistik beträgt $F = \frac{450/2}{675/27} = \frac{225}{25} = 9{,}0$.
+
+\textbf{B)} Das Bestimmtheitsmaß beträgt $R^2 = \frac{450}{1125} = 0{,}4 = 40\%$, d.h. 40\% der Variation wird durch die Lehrmethode erklärt.
+
+\textbf{C)} Bei $\alpha = 0{,}05$ und kritischem Wert $F_{2,27; 0{,}05} \approx 3{,}35$ ist das Ergebnis signifikant: Die Lehrmethoden unterscheiden sich.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 4 (25 Punkte)}
+
+Ein Forscher führt einen zweiseitigen t-Test durch ($\alpha = 0{,}05$, $n = 25$) und erhält einen p-Wert von $p = 0{,}08$.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die Nullhypothese wird verworfen, da $p < 0{,}10$.
+
+\textbf{B)} Die Nullhypothese wird nicht verworfen, da $p > 0{,}05$. Es gibt keine ausreichenden Belege gegen $H_0$.
+
+\textbf{C)} Die Wahrscheinlichkeit, dass $H_0$ wahr ist, beträgt 8\%.
+
+\textbf{D)} Wenn der Forscher ein Signifikanzniveau von $\alpha = 0{,}01$ gewählt hätte, wäre das Ergebnis signifikant gewesen.
+
+\newpage
+
+\section*{Probeklausur 2}
+
+\subsection*{Aufgabe 1 (25 Punkte)}
+
+Ein Qualitätskontrolleur möchte testen, ob die mittlere Füllmenge von Müslipackungen dem angegebenen Sollwert von 500g entspricht. Eine Stichprobe von $n = 20$ Packungen ergibt $\bar{x} = 495$g mit $s = 8$g. Es wird ein zweiseitiger Test mit $\alpha = 0{,}05$ durchgeführt (kritischer Wert $t_{19; 0{,}025} \approx 2{,}093$).
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die Teststatistik beträgt $t = \frac{495 - 500}{8/\sqrt{20}} = \frac{-5}{1{,}789} \approx -2{,}795$.
+
+\textbf{B)} Da $|t| = 2{,}795 > 2{,}093$, wird $H_0: \mu = 500$ verworfen. Die Füllmenge weicht signifikant vom Sollwert ab.
+
+\textbf{C)} Dies ist ein Fehler 1. Art mit Wahrscheinlichkeit $\alpha = 0{,}05$, falls $H_0$ tatsächlich wahr ist.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 2 (25 Punkte)}
+
+Zwei Trainingsmethoden werden verglichen. Gruppe 1 ($n_1 = 15$): $\bar{x}_1 = 85$, $s_1 = 10$. Gruppe 2 ($n_2 = 15$): $\bar{x}_2 = 78$, $s_2 = 10$. Es wird ein Zweistichproben-t-Test durchgeführt.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die gepoolte Standardabweichung beträgt $s_p = \sqrt{\frac{14 \cdot 100 + 14 \cdot 100}{28}} = \sqrt{100} = 10$.
+
+\textbf{B)} Die Teststatistik beträgt $t = \frac{85 - 78}{10 \cdot \sqrt{\frac{1}{15} + \frac{1}{15}}} = \frac{7}{10 \cdot \sqrt{0{,}1333}} = \frac{7}{3{,}651} \approx 1{,}917$.
+
+\textbf{C)} Bei $\alpha = 0{,}05$ (zweiseitig) und kritischem Wert $t_{28; 0{,}025} \approx 2{,}048$ wird $H_0$ nicht verworfen: Kein signifikanter Unterschied.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 3 (25 Punkte)}
+
+Ein Forscher testet 10 verschiedene Hypothesen unabhängig voneinander, jeweils mit $\alpha = 0{,}05$. Alle Nullhypothesen sind tatsächlich wahr.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die Wahrscheinlichkeit, mindestens einen Fehler 1. Art zu begehen, beträgt $1 - (0{,}95)^{10} \approx 0{,}401 = 40{,}1\%$.
+
+\textbf{B)} Dies ist das Multiple-Testing-Problem: Mit mehr Tests steigt die Wahrscheinlichkeit für Fehlalarme.
+
+\textbf{C)} Um die familienweise Fehlerrate auf 5\% zu kontrollieren, könnte man die Bonferroni-Korrektur anwenden: $\alpha_{\text{korrigiert}} = \frac{0{,}05}{10} = 0{,}005$ pro Test.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 4 (25 Punkte)}
+
+Eine Studie mit $n = 400$ Teilnehmern findet einen statistisch signifikanten Unterschied ($p = 0{,}001$) zwischen zwei Diäten: Diät A führt zu einem mittleren Gewichtsverlust von 2{,}1 kg, Diät B zu 1{,}9 kg.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Der Unterschied ist statistisch hochsignifikant ($p < 0{,}01$), daher ist er auch praktisch bedeutsam.
+
+\textbf{B)} Die Effektgröße (0{,}2 kg Unterschied) ist sehr klein. Trotz statistischer Signifikanz ist der praktische Nutzen fragwürdig.
+
+\textbf{C)} Bei großen Stichproben ($n = 400$) wird der Standardfehler sehr klein, sodass selbst kleinste Unterschiede signifikant werden können.
+
+\textbf{D)} Sowohl Aussage B als auch C sind korrekt.
+
+\newpage
+
+\section*{Probeklausur 3}
+
+\subsection*{Aufgabe 1 (25 Punkte)}
+
+Ein z-Test wird durchgeführt mit bekannter Populationsstandardabweichung $\sigma = 12$, Stichprobengröße $n = 64$ und $\alpha = 0{,}05$ (zweiseitig). Die Nullhypothese lautet $H_0: \mu = 100$.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Der Standardfehler beträgt $SE = \frac{12}{\sqrt{64}} = \frac{12}{8} = 1{,}5$.
+
+\textbf{B)} Der kritische Bereich liegt bei $z < -1{,}96$ oder $z > 1{,}96$ (zweiseitig).
+
+\textbf{C)} Wenn $\bar{x} = 103$ beobachtet wird, beträgt die Teststatistik $z = \frac{103 - 100}{1{,}5} = 2{,}0$. Da $z = 2{,}0 > 1{,}96$, wird $H_0$ verworfen.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 2 (25 Punkte)}
+
+Ein Konfidenzintervall für den Mittelwert wurde berechnet: 95\%-KI = [48; 62]. Es wird ein zweiseitiger Test mit $\alpha = 0{,}05$ durchgeführt.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die Nullhypothese $H_0: \mu = 50$ wird verworfen, da 50 im Konfidenzintervall liegt.
+
+\textbf{B)} Die Nullhypothese $H_0: \mu = 65$ wird nicht verworfen, da 65 nicht im Konfidenzintervall liegt.
+
+\textbf{C)} Die Nullhypothese $H_0: \mu = 55$ wird nicht verworfen, da 55 im Konfidenzintervall [48; 62] liegt.
+
+\textbf{D)} Ein Wert liegt genau dann im Ablehnungsbereich des Tests, wenn er im Konfidenzintervall liegt.
+
+\subsection*{Aufgabe 3 (25 Punkte)}
+
+Eine Studie plant einen t-Test mit erwarteter Effektgröße $d = 0{,}5$ (mittlerer Effekt), $\alpha = 0{,}05$ und gewünschter Teststärke (Power) von $1 - \beta = 0{,}80$.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die Teststärke von 80\% bedeutet: Wenn ein Effekt existiert, wird er mit 80\% Wahrscheinlichkeit entdeckt.
+
+\textbf{B)} Das Risiko für einen Fehler 2. Art beträgt $\beta = 0{,}20$.
+
+\textbf{C)} Um die Teststärke auf 90\% zu erhöhen (ohne $\alpha$ zu ändern), müsste die Stichprobengröße $n$ vergrößert werden.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\subsection*{Aufgabe 4 (25 Punkte)}
+
+Ein Klassifikationsalgorithmus wird auf einem Datensatz mit 1000 Beobachtungen getestet (100 positive Fälle, 900 negative Fälle). Ergebnisse: TP = 80, FN = 20, TN = 810, FP = 90.
+
+\textbf{Welche Aussage ist korrekt?}
+
+\textbf{A)} Die Accuracy beträgt $\frac{80 + 810}{1000} = \frac{890}{1000} = 89\%$.
+
+\textbf{B)} Die Sensitivity beträgt $\frac{80}{80 + 20} = \frac{80}{100} = 80\%$.
+
+\textbf{C)} Die Precision beträgt $\frac{80}{80 + 90} = \frac{80}{170} \approx 47{,}1\%$, d.h. weniger als die Hälfte der positiven Vorhersagen ist korrekt.
+
+\textbf{D)} Alle Aussagen A, B und C sind korrekt.
+
+\newpage
+
+\section*{Lösungen}
+
+\subsection*{Lösungen Probeklausur 1}
+
+\textbf{Aufgabe 1: D} --- Alle Aussagen sind korrekt. Die Nullhypothese wird korrekt formuliert (A), die t-Statistik wird korrekt berechnet (B), und bei $t = 3{,}5 > 1{,}690$ ist das Ergebnis signifikant (C).
+
+\textbf{Aufgabe 2: B} --- Die korrekte Anwendung des Satzes von Bayes ergibt etwa 14{,}8\%. Aussage A ist falsch (verwechselt Sensitivity mit Precision). Aussage C ist falsch (Accuracy muss berechnet werden, nicht geschätzt). Aussage D ist falsch (Precision sinkt bei niedriger Prävalenz).
+
+\textbf{Aufgabe 3: D} --- Alle Aussagen sind korrekt. MSB = 450/2 = 225, MSW = 675/27 = 25, F = 9{,}0 (A). $R^2 = 0{,}4$ (B). Da $F = 9{,}0 > 3{,}35$, ist das Ergebnis signifikant (C).
+
+\textbf{Aufgabe 4: B} --- Bei $\alpha = 0{,}05$ und $p = 0{,}08 > 0{,}05$ wird $H_0$ nicht verworfen. Aussage A ist falsch (andere Konvention). Aussage C ist falsch (p-Wert ist keine Wahrscheinlichkeit für $H_0$). Aussage D ist falsch (bei strengerem $\alpha$ wäre das Ergebnis noch weniger signifikant).
+
+\subsection*{Lösungen Probeklausur 2}
+
+\textbf{Aufgabe 1: D} --- Alle Aussagen sind korrekt. Die Teststatistik wird korrekt berechnet (A), die Entscheidung ist korrekt (B), und die Interpretation als möglicher Fehler 1. Art ist korrekt (C).
+
+\textbf{Aufgabe 2: D} --- Alle Aussagen sind korrekt. Die gepoolte Standardabweichung ist 10 (A), die Teststatistik ist etwa 1{,}917 (B), und bei $|t| = 1{,}917 < 2{,}048$ wird $H_0$ nicht verworfen (C).
+
+\textbf{Aufgabe 3: D} --- Alle Aussagen sind korrekt. Die Wahrscheinlichkeit für mindestens einen Fehler beträgt etwa 40\% (A), dies illustriert das Multiple-Testing-Problem (B), und die Bonferroni-Korrektur ist eine Lösungsstrategie (C).
+
+\textbf{Aufgabe 4: D} --- Aussagen B und C sind beide korrekt. Statistische Signifikanz bedeutet nicht automatisch praktische Bedeutsamkeit (B), und große Stichproben machen kleine Unterschiede signifikant (C). Aussage A ist falsch (verwechselt statistische und praktische Signifikanz).
+
+\subsection*{Lösungen Probeklausur 3}
+
+\textbf{Aufgabe 1: D} --- Alle Aussagen sind korrekt. Der Standardfehler ist 1{,}5 (A), der kritische Bereich ist korrekt angegeben (B), und die Teststatistik sowie Entscheidung sind korrekt (C).
+
+\textbf{Aufgabe 2: C} --- Ein Wert im Konfidenzintervall wird nicht verworfen. Aussage A ist falsch (50 liegt im KI, also wird $H_0$ nicht verworfen). Aussage B ist falsch (65 liegt außerhalb, also wird $H_0$ verworfen). Aussage D ist falsch (umgekehrte Logik).
+
+\textbf{Aufgabe 3: D} --- Alle Aussagen sind korrekt. Teststärke bedeutet Wahrscheinlichkeit, einen existierenden Effekt zu entdecken (A), $\beta = 0{,}20$ (B), und größeres $n$ erhöht die Power (C).
+
+\textbf{Aufgabe 4: D} --- Alle Aussagen sind korrekt. Accuracy = 89\% (A), Sensitivity = 80\% (B), und Precision $\approx 47{,}1\%$ (C), was zeigt, dass Precision bei unbalancierten Daten niedrig sein kann trotz hoher Accuracy.
+
+\end{document}

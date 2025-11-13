@@ -1,0 +1,831 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\geometry{margin=2.5cm}
+
+\title{Übungsaufgaben: Histogramme}
+\author{}
+\date{}
+
+\newtheorem{aufgabe}{Aufgabe}
+
+\begin{document}
+
+\maketitle
+
+\section*{Übungsaufgaben zu Histogrammen}
+
+\begin{aufgabe}[Grundlagen: Histogramm vs. Balkendiagramm]
+Erklären Sie die Unterschiede zwischen einem Histogramm und einem Balkendiagramm anhand folgender Aspekte:
+
+\textbf{a)} Für welche Art von Daten (Skalenniveau) wird jeweils welche Darstellung verwendet?
+
+\textbf{b)} Warum haben Histogramme keine Lücken zwischen den Balken, Balkendiagramme aber schon?
+
+\textbf{c)} Was bedeutet die \textit{Fläche} eines Rechtecks im Histogramm?
+
+\textbf{d)} Entscheiden Sie für folgende Datensätze, ob ein Histogramm oder ein Balkendiagramm geeignet ist:
+\begin{itemize}
+    \item Anzahl der Studierenden pro Studiengang
+    \item Körpergewicht von 100 Personen
+    \item Anzahl der Kinder in 50 Familien
+    \item Reaktionszeit in Millisekunden bei 80 Probanden
+    \item Bewertungen auf einer Skala von 1-5 Sternen
+\end{itemize}
+\end{aufgabe}
+
+\begin{aufgabe}[Klassenbildung und Häufigkeitstabelle]
+Bei einer Studie wurden die Reaktionszeiten (in Millisekunden) von 40 Probanden gemessen:
+
+\begin{center}
+245, 258, 267, 273, 281, 289, 295, 302, 308, 315, \\
+322, 328, 335, 341, 348, 354, 361, 367, 374, 382, \\
+388, 395, 401, 408, 415, 421, 428, 435, 442, 449, \\
+456, 463, 470, 477, 483, 490, 497, 504, 511, 518
+\end{center}
+
+\textbf{a)} Bestimmen Sie die Spannweite (Range) der Daten.
+
+\textbf{b)} Bilden Sie 6 Klassen gleicher Breite und erstellen Sie eine klassierte Häufigkeitstabelle mit:
+\begin{itemize}
+    \item Klassenintervall [untere Grenze, obere Grenze)
+    \item Absolute Häufigkeit $n_i$
+    \item Relative Häufigkeit $f_i$
+    \item Klassenmitte $x_i^*$
+\end{itemize}
+
+\textbf{c)} Welche Klasse hat die höchste Häufigkeit?
+
+\textbf{d)} Beschreiben Sie, wie das resultierende Histogramm aussehen würde.
+
+\textbf{e)} Wie würde sich die Darstellung ändern, wenn Sie stattdessen 4 oder 8 Klassen verwenden würden?
+\end{aufgabe}
+
+\begin{aufgabe}[Histogramm mit unterschiedlichen Klassenbreiten]
+Die Altersverteilung von 100 Teilnehmern einer Sportveranstaltung wurde wie folgt klassiert:
+
+\begin{center}
+\begin{tabular}{l|c|c}
+Altersklasse & Klassenbreite & Absolute Häufigkeit \\ \hline
+{[}10, 20) & 10 & 15 \\
+{[}20, 25) & 5 & 20 \\
+{[}25, 30) & 5 & 25 \\
+{[}30, 40) & 10 & 30 \\
+{[}40, 60) & 20 & 10 \\
+\end{tabular}
+\end{center}
+
+\textbf{a)} Warum wurden hier unterschiedliche Klassenbreiten verwendet?
+
+\textbf{b)} Berechnen Sie für jede Klasse die \textbf{Häufigkeitsdichte}:
+$$h_i = \frac{n_i}{b_i \cdot n}$$
+wobei $b_i$ die Klassenbreite, $n_i$ die absolute Häufigkeit und $n$ die Gesamtzahl ist.
+
+\textbf{c)} Was wird bei einem Histogramm mit unterschiedlichen Klassenbreiten auf der y-Achse abgetragen: absolute Häufigkeit oder Häufigkeitsdichte?
+
+\textbf{d)} Berechnen Sie die Fläche jedes Rechtecks im Histogramm. Was fällt Ihnen auf?
+
+\textbf{e)} Warum ist die Verwendung der Häufigkeitsdichte bei unterschiedlichen Klassenbreiten wichtig?
+\end{aufgabe}
+
+\begin{aufgabe}[Sturges-Regel und optimale Klassenanzahl]
+Sie haben einen Datensatz mit $n = 200$ Beobachtungen der Körpergröße von Erwachsenen. Die kleinste Messung ist 152 cm, die größte 198 cm.
+
+\textbf{a)} Berechnen Sie die empfohlene Anzahl von Klassen nach der \textbf{Sturges-Regel}:
+$$k = 1 + 3{,}322 \cdot \log_{10}(n)$$
+
+\textbf{b)} Berechnen Sie die theoretische Klassenbreite basierend auf der Sturges-Regel.
+
+\textbf{c)} Wählen Sie eine praktische Klassenbreite (gerundeter Wert) und erstellen Sie die Klassengrenzen.
+
+\textbf{d)} Nennen Sie zwei Vor- und zwei Nachteile der Sturges-Regel.
+
+\textbf{e)} In welchen Situationen sollte man von der Sturges-Regel abweichen?
+\end{aufgabe}
+
+\begin{aufgabe}[Interpretation von Histogrammen]
+Betrachten Sie die folgenden Beschreibungen von Histogrammen:
+
+\textbf{Histogramm A}: Die meisten Werte liegen zwischen 50-60, mit wenigen Werten bei 70-80 und einzelnen extremen Werten über 100.
+
+\textbf{Histogramm B}: Die Verteilung zeigt zwei deutliche Häufungen: eine bei 20-30 und eine bei 70-80.
+
+\textbf{Histogramm C}: Die Häufigkeiten nehmen gleichmäßig ab von links nach rechts, wobei die höchsten Balken ganz links sind.
+
+\textbf{a)} Welches Histogramm zeigt eine rechtsschiefe (positiv schiefe) Verteilung?
+
+\textbf{b)} Welches Histogramm zeigt eine bimodale Verteilung?
+
+\textbf{c)} Was könnte die bimodale Verteilung in Histogramm B bedeuten? Geben Sie ein praktisches Beispiel.
+
+\textbf{d)} Bei Histogramm C: Wo liegt der Modus? Wie verhalten sich Median und Mittelwert zueinander bei einer rechtsschiefen Verteilung?
+
+\textbf{e)} Welche Form hätte ein Histogramm für normalverteilte Daten?
+\end{aufgabe}
+
+\begin{aufgabe}[Relative vs. absolute Häufigkeiten im Histogramm]
+Die Prüfungsergebnisse von zwei verschiedenen Kursen sollen verglichen werden:
+\begin{itemize}
+    \item Kurs A: 80 Teilnehmer
+    \item Kurs B: 120 Teilnehmer
+\end{itemize}
+
+\textbf{a)} Welche Art von Häufigkeit (absolut oder relativ) sollte für den Vergleich verwendet werden? Begründen Sie.
+
+\textbf{b)} Kurs A hat in der Klasse [80, 90) 24 Teilnehmer, Kurs B hat 30 Teilnehmer. Berechnen Sie die relativen Häufigkeiten.
+
+\textbf{c)} Was wäre das Problem, wenn man absolute Häufigkeiten zum Vergleich verwendet?
+
+\textbf{d)} Nennen Sie eine weitere Situation, in der relative Häufigkeiten besser geeignet sind als absolute.
+
+\textbf{e)} Kann man aus einem Histogramm mit relativen Häufigkeiten die absolute Anzahl der Beobachtungen rekonstruieren?
+\end{aufgabe}
+
+\begin{aufgabe}[Konstruktion eines Histogramms]
+Gegeben sind die folgenden Testergebnisse (Punkte von 0-100) von 30 Studierenden:
+
+\begin{center}
+52, 58, 61, 63, 67, 68, 71, 72, 73, 75, \\
+76, 78, 79, 80, 82, 83, 84, 85, 86, 87, \\
+88, 89, 90, 91, 92, 93, 94, 95, 96, 98
+\end{center}
+
+\textbf{a)} Entscheiden Sie sich für eine geeignete Klassenanzahl und Klassenbreite.
+
+\textbf{b)} Erstellen Sie eine vollständige Häufigkeitstabelle mit:
+\begin{itemize}
+    \item Klassenintervallen
+    \item Absoluten Häufigkeiten
+    \item Relativen Häufigkeiten
+    \item Klassenmitten
+\end{itemize}
+
+\textbf{c)} Beschreiben Sie die Form der Verteilung (symmetrisch, linksschief, rechtsschief).
+
+\textbf{d)} Schätzen Sie den Median aus Ihrer Häufigkeitstabelle.
+
+\textbf{e)} In welchem Bereich (Klassenintervall) würden Sie die meisten Studierenden erwarten, wenn Sie ein Histogramm zeichnen würden?
+\end{aufgabe}
+
+\begin{aufgabe}[Häufigkeitspolygon aus Histogramm]
+Sie haben ein Histogramm mit folgenden Klassenmitten und Häufigkeiten erstellt:
+
+\begin{center}
+\begin{tabular}{c|c}
+Klassenmitte & Häufigkeit \\ \hline
+25 & 5 \\
+35 & 12 \\
+45 & 20 \\
+55 & 18 \\
+65 & 10 \\
+75 & 3 \\
+\end{tabular}
+\end{center}
+
+\textbf{a)} Erklären Sie, wie man aus diesem Histogramm ein Häufigkeitspolygon konstruiert.
+
+\textbf{b)} Welche zusätzlichen Punkte müssen hinzugefügt werden, damit das Polygon geschlossen ist?
+
+\textbf{c)} Welche Koordinaten haben alle Punkte des Häufigkeitspolygons (inklusive Start- und Endpunkt)?
+
+\textbf{d)} Was ist der Vorteil eines Häufigkeitspolygons gegenüber einem Histogramm beim Vergleich zweier Verteilungen?
+
+\textbf{e)} Beschreiben Sie die Form der Verteilung anhand der Häufigkeiten.
+\end{aufgabe}
+
+\begin{aufgabe}[Fehlerquellen und häufige Missverständnisse]
+Analysieren Sie die folgenden Aussagen und korrigieren Sie Fehler:
+
+\textbf{a)} „Die Höhe der Balken im Histogramm zeigt immer die absolute Häufigkeit."
+
+\textbf{b)} „Je mehr Klassen ich verwende, desto genauer wird mein Histogramm."
+
+\textbf{c)} „Ein Histogramm kann man für jede Art von Daten verwenden, auch für nominale Daten wie Farben."
+
+\textbf{d)} „Wenn zwei Histogramme die gleiche Form haben, bedeutet das, dass die Datensätze identisch sind."
+
+\textbf{e)} „Bei einem Histogramm mit gleichen Klassenbreiten entspricht die Fläche eines Rechtecks der relativen Häufigkeit dieser Klasse."
+
+\textbf{f)} „Man sollte die Klassengrenzen so wählen, dass jede Klasse gleich viele Beobachtungen enthält."
+\end{aufgabe}
+
+\begin{aufgabe}[Anwendung: Gehaltsdaten]
+Ein Unternehmen mit 200 Mitarbeitern möchte die Gehaltsverteilung analysieren. Die monatlichen Bruttogehälter (in Euro) liegen zwischen 2.200€ und 8.500€. Es gibt viele Mitarbeiter im unteren und mittleren Bereich (2.200-4.000€) und wenige Führungskräfte mit hohen Gehältern.
+
+\textbf{a)} Würden Sie gleiche oder unterschiedliche Klassenbreiten verwenden? Begründen Sie Ihre Entscheidung.
+
+\textbf{b)} Schlagen Sie eine konkrete Klasseneinteilung vor.
+
+\textbf{c)} Welche Form würden Sie für das Histogramm der Gehaltsdaten erwarten (symmetrisch, linksschief, rechtsschief)? Begründen Sie.
+
+\textbf{d)} Sollte man absolute oder relative Häufigkeiten verwenden, wenn man diese Gehaltsverteilung mit der eines anderen Unternehmens mit 500 Mitarbeitern vergleichen möchte?
+
+\textbf{e)} Das Management behauptet: „Die meisten Mitarbeiter verdienen überdurchschnittlich." Kann diese Aussage bei einer rechtsschiefen Verteilung wahr sein? Erklären Sie den scheinbaren Widerspruch.
+\end{aufgabe}
+
+\begin{aufgabe}[Praktische Übung: Eigene Datenerfassung]
+Führen Sie eine eigene kleine Datenerhebung durch (mindestens 30 Beobachtungen). Beispielthemen:
+\begin{itemize}
+    \item Pendelzeit zur Universität/Arbeit von 30 Personen
+    \item Preis von 30 Produkten (z.B. Kaffee) in verschiedenen Geschäften
+    \item Anzahl der Seiten von 30 zufällig ausgewählten Büchern
+    \item Dauer von 30 YouTube-Videos zu einem bestimmten Thema
+\end{itemize}
+
+\textbf{a)} Beschreiben Sie Ihren Datensatz: Was haben Sie gemessen? Wie viele Beobachtungen?
+
+\textbf{b)} Bestimmen Sie die Spannweite und entscheiden Sie sich für eine Klassenanzahl.
+
+\textbf{c)} Erstellen Sie eine vollständige Häufigkeitstabelle.
+
+\textbf{d)} Beschreiben Sie, wie das Histogramm aussehen würde (ohne es zu zeichnen).
+
+\textbf{e)} Welche Erkenntnisse gewinnen Sie aus der Verteilung? Ist sie symmetrisch oder schief? Gibt es Ausreißer?
+\end{aufgabe}
+
+\begin{aufgabe}[Vertiefung: Kumulative Häufigkeitsverteilung]
+Für die Altersverteilung von 80 Vereinsmitgliedern wurde folgende Häufigkeitstabelle erstellt:
+
+\begin{center}
+\begin{tabular}{l|c|c}
+Altersklasse & Absolute Häufigkeit & Relative Häufigkeit \\ \hline
+{[}20, 30) & 12 & 0,15 \\
+{[}30, 40) & 20 & 0,25 \\
+{[}40, 50) & 24 & 0,30 \\
+{[}50, 60) & 16 & 0,20 \\
+{[}60, 70) & 8 & 0,10 \\
+\end{tabular}
+\end{center}
+
+\textbf{a)} Ergänzen Sie die Tabelle um die kumulierten relativen Häufigkeiten.
+
+\textbf{b)} Wie viel Prozent der Mitglieder sind jünger als 40 Jahre?
+
+\textbf{c)} Wie viel Prozent der Mitglieder sind 50 Jahre oder älter?
+
+\textbf{d)} Schätzen Sie den Median (50. Perzentil) durch lineare Interpolation.
+
+\textbf{e)} In welcher Klasse liegt das 75. Perzentil (oberes Quartil)?
+\end{aufgabe}
+
+\newpage
+\section*{Musterlösungen}
+
+\subsection*{Lösung zu Aufgabe 1: Grundlagen}
+
+\textbf{a)} Skalenniveau und Darstellung:
+\begin{itemize}
+    \item \textbf{Balkendiagramm}: Für diskrete Daten (nominal, ordinal, diskret metrisch)
+    \item \textbf{Histogramm}: Für quasi-kontinuierliche metrische Daten (Intervall- oder Verhältnisskala)
+\end{itemize}
+
+\textbf{b)} Lücken zwischen Balken:
+\begin{itemize}
+    \item \textbf{Histogramm}: Keine Lücken, weil kontinuierliche Daten dargestellt werden. Jeder Punkt auf der x-Achse ist theoretisch möglich
+    \item \textbf{Balkendiagramm}: Lücken zwischen Balken betonen die diskrete Natur der Daten. Zwischenwerte existieren nicht (z.B. 2,5 Kinder)
+\end{itemize}
+
+\textbf{c)} Fläche eines Rechtecks:
+\begin{itemize}
+    \item Bei \textbf{gleichen Klassenbreiten}: Fläche $\propto$ relative Häufigkeit
+    \item Bei \textbf{unterschiedlichen Klassenbreiten}: Fläche = relative Häufigkeit dieser Klasse
+    \item Die Gesamtfläche aller Rechtecke = 1 (bei relativen Häufigkeiten)
+\end{itemize}
+
+\textbf{d)} Entscheidung für Histogramm oder Balkendiagramm:
+\begin{itemize}
+    \item Anzahl Studierender pro Studiengang: \textbf{Balkendiagramm} (nominal)
+    \item Körpergewicht von 100 Personen: \textbf{Histogramm} (quasi-kontinuierlich)
+    \item Anzahl Kinder in 50 Familien: \textbf{Balkendiagramm} (diskret, wenige Werte)
+    \item Reaktionszeit in ms: \textbf{Histogramm} (quasi-kontinuierlich, viele Werte)
+    \item Bewertungen 1-5 Sterne: \textbf{Balkendiagramm} (ordinal, diskret)
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 2: Klassenbildung}
+
+\textbf{a)} Spannweite: $R = 518 - 245 = 273$ ms
+
+\textbf{b)} Klassenbreite: $b = \frac{273}{6} \approx 45{,}5 \approx 50$ ms (gerundet)
+
+Häufigkeitstabelle:
+
+\begin{center}
+\begin{tabular}{l|c|c|c}
+Klassenintervall & $n_i$ & $f_i$ & $x_i^*$ \\ \hline
+{[}240, 290) & 5 & 0,125 & 265 \\
+{[}290, 340) & 8 & 0,200 & 315 \\
+{[}340, 390) & 9 & 0,225 & 365 \\
+{[}390, 440) & 8 & 0,200 & 415 \\
+{[}440, 490) & 7 & 0,175 & 465 \\
+{[}490, 540) & 3 & 0,075 & 515 \\
+\textbf{Gesamt} & \textbf{40} & \textbf{1,000} & \\
+\end{tabular}
+\end{center}
+
+\textbf{c)} Höchste Häufigkeit: Klasse [340, 390) mit 9 Beobachtungen (22,5\%)
+
+\textbf{d)} Das Histogramm würde zeigen:
+\begin{itemize}
+    \item Relativ gleichmäßige Verteilung mit leichter Konzentration in der Mitte
+    \item Der höchste Balken bei [340, 390)
+    \item Etwas niedrigere Ränder (erste und letzte Klasse)
+    \item Annähernd symmetrische Form
+\end{itemize}
+
+\textbf{e)} Änderung bei unterschiedlicher Klassenanzahl:
+\begin{itemize}
+    \item \textbf{4 Klassen}: Grobere Darstellung, weniger Details, glattere Verteilung
+    \item \textbf{8 Klassen}: Detailliertere Darstellung, mehr Variation zwischen Klassen, möglicherweise unruhigeres Bild
+    \item Zu wenige Klassen: Informationsverlust
+    \item Zu viele Klassen: Rauschen, schwer interpretierbar
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 3: Unterschiedliche Klassenbreiten}
+
+\textbf{a)} Gründe für unterschiedliche Klassenbreiten:
+\begin{itemize}
+    \item Mehr Details in dicht besetzten Bereichen (20-40 Jahre)
+    \item Zusammenfassung bei spärlich besetzten Bereichen (40-60 Jahre)
+    \item Vermeidung von Klassen mit sehr geringen Häufigkeiten
+\end{itemize}
+
+\textbf{b)} Häufigkeitsdichte: $h_i = \frac{n_i}{b_i \cdot n}$
+
+\begin{center}
+\begin{tabular}{l|c|c|c}
+Altersklasse & $b_i$ & $n_i$ & $h_i = \frac{n_i}{b_i \cdot 100}$ \\ \hline
+{[}10, 20) & 10 & 15 & $\frac{15}{10 \cdot 100} = 0{,}015$ \\
+{[}20, 25) & 5 & 20 & $\frac{20}{5 \cdot 100} = 0{,}040$ \\
+{[}25, 30) & 5 & 25 & $\frac{25}{5 \cdot 100} = 0{,}050$ \\
+{[}30, 40) & 10 & 30 & $\frac{30}{10 \cdot 100} = 0{,}030$ \\
+{[}40, 60) & 20 & 10 & $\frac{10}{20 \cdot 100} = 0{,}005$ \\
+\end{tabular}
+\end{center}
+
+\textbf{c)} Bei unterschiedlichen Klassenbreiten: \textbf{Häufigkeitsdichte} auf der y-Achse
+
+\textbf{d)} Fläche jedes Rechtecks:
+\begin{itemize}
+    \item $A_1 = b_1 \cdot h_1 = 10 \cdot 0{,}015 = 0{,}15$
+    \item $A_2 = 5 \cdot 0{,}040 = 0{,}20$
+    \item $A_3 = 5 \cdot 0{,}050 = 0{,}25$
+    \item $A_4 = 10 \cdot 0{,}030 = 0{,}30$
+    \item $A_5 = 20 \cdot 0{,}005 = 0{,}10$
+\end{itemize}
+
+Die Flächen entsprechen den relativen Häufigkeiten! Summe = 1,00
+
+\textbf{e)} Wichtigkeit der Häufigkeitsdichte:
+\begin{itemize}
+    \item Verhindert visuelle Verzerrung
+    \item Breite Klassen würden sonst überproportional groß erscheinen
+    \item Fläche (nicht Höhe!) repräsentiert korrekt die relative Häufigkeit
+    \item Ermöglicht fairen Vergleich zwischen Klassen unterschiedlicher Breite
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 4: Sturges-Regel}
+
+\textbf{a)} Anzahl der Klassen nach Sturges:
+$$k = 1 + 3{,}322 \cdot \log_{10}(200) = 1 + 3{,}322 \cdot 2{,}301 \approx 1 + 7{,}64 \approx 8{,}64$$
+
+Gerundet: $k = 9$ Klassen
+
+\textbf{b)} Theoretische Klassenbreite:
+$$b = \frac{\text{Spannweite}}{k} = \frac{198 - 152}{9} = \frac{46}{9} \approx 5{,}11 \text{ cm}$$
+
+\textbf{c)} Praktische Klassenbreite: $b = 5$ cm (gerundet für bessere Interpretierbarkeit)
+
+Klassengrenzen:
+\begin{center}
+\begin{tabular}{l}
+{[}150, 155) \\
+{[}155, 160) \\
+{[}160, 165) \\
+{[}165, 170) \\
+{[}170, 175) \\
+{[}175, 180) \\
+{[}180, 185) \\
+{[}185, 190) \\
+{[}190, 195) \\
+{[}195, 200) \\
+\end{tabular}
+\end{center}
+
+(10 Klassen statt 9 wegen Rundung)
+
+\textbf{d)} Vor- und Nachteile:
+
+\textit{Vorteile:}
+\begin{itemize}
+    \item Objektive, mathematisch begründete Methode
+    \item Einfach anzuwenden
+    \item Verhindert zu viele oder zu wenige Klassen
+    \item Berücksichtigt Stichprobengröße
+\end{itemize}
+
+\textit{Nachteile:}
+\begin{itemize}
+    \item Ignoriert die tatsächliche Verteilung der Daten
+    \item Kann bei schiefen Verteilungen oder Ausreißern ungeeignet sein
+    \item Liefert oft unpraktische (nicht gerundete) Werte
+    \item Bei sehr großen oder sehr kleinen Stichproben nicht optimal
+\end{itemize}
+
+\textbf{e)} Abweichungen von der Sturges-Regel:
+\begin{itemize}
+    \item Bei stark schiefen Verteilungen: unterschiedliche Klassenbreiten
+    \item Bei multimodalen Verteilungen: mehr Klassen für Details
+    \item Bei sehr großen Datensätzen ($n > 1000$): oft mehr Klassen nötig
+    \item Wenn inhaltliche Gründe für bestimmte Klassengrenzen sprechen
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 5: Interpretation}
+
+\textbf{a)} \textbf{Histogramm A} zeigt rechtsschiefe Verteilung (positiv schief):
+\begin{itemize}
+    \item Hauptmasse links (50-60)
+    \item Langer rechter Schwanz mit extremen Werten
+    \item Typisch für Einkommens-, Vermögens-, Größendaten
+\end{itemize}
+
+\textbf{b)} \textbf{Histogramm B} zeigt bimodale Verteilung:
+\begin{itemize}
+    \item Zwei deutliche Häufungspunkte (Modi)
+    \item Hinweis auf zwei unterschiedliche Populationen
+\end{itemize}
+
+\textbf{c)} Praktisches Beispiel für bimodale Verteilung:
+\begin{itemize}
+    \item \textbf{Körpergröße}: Männer (Ø 180 cm) und Frauen (Ø 165 cm)
+    \item \textbf{Alter bei Event}: Kinder (10-15 Jahre) und Eltern (35-45 Jahre)
+    \item \textbf{Einkommen}: Vollzeit- vs. Teilzeitbeschäftigte
+\end{itemize}
+
+\textbf{d)} Bei Histogramm C (rechtsschief):
+\begin{itemize}
+    \item \textbf{Modus}: Ganz links (höchste Balken)
+    \item \textbf{Reihenfolge}: Modus < Median < Mittelwert
+    \item Der Mittelwert wird durch die extremen Werte nach rechts gezogen
+    \item Der Median ist robuster gegen Ausreißer
+\end{itemize}
+
+\textbf{e)} Normalverteilte Daten:
+\begin{itemize}
+    \item Symmetrische, glockenförmige Verteilung
+    \item Höchster Balken in der Mitte
+    \item Gleichmäßiges Abfallen nach beiden Seiten
+    \item Modus = Median = Mittelwert
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 6: Relative vs. absolute Häufigkeiten}
+
+\textbf{a)} Für Vergleiche: \textbf{Relative Häufigkeiten}
+
+Begründung:
+\begin{itemize}
+    \item Unterschiedliche Gruppengrößen (80 vs. 120)
+    \item Absolute Werte nicht direkt vergleichbar
+    \item Relative Häufigkeiten normalisieren auf gemeinsame Basis (0-1 oder 0-100\%)
+\end{itemize}
+
+\textbf{b)} Relative Häufigkeiten:
+\begin{itemize}
+    \item Kurs A: $f_A = \frac{24}{80} = 0{,}30 = 30\%$
+    \item Kurs B: $f_B = \frac{30}{120} = 0{,}25 = 25\%$
+\end{itemize}
+
+Interpretation: Obwohl Kurs B mehr Teilnehmer in dieser Klasse hat (30 > 24), ist der Anteil in Kurs A höher (30\% > 25\%).
+
+\textbf{c)} Problem bei absoluten Häufigkeiten:
+\begin{itemize}
+    \item Kurs B würde in fast allen Klassen höhere Balken haben (weil mehr Teilnehmer)
+    \item Man könnte fälschlicherweise denken, Kurs B schneidet besser ab
+    \item Die tatsächliche Leistungsverteilung ist nicht vergleichbar
+\end{itemize}
+
+\textbf{d)} Weitere Situationen für relative Häufigkeiten:
+\begin{itemize}
+    \item Vergleich von Zeitreihen mit unterschiedlichen Populationsgrößen
+    \item Vergleich zwischen Ländern mit unterschiedlichen Einwohnerzahlen
+    \item Vergleich von Marktanteilen
+\end{itemize}
+
+\textbf{e)} Rekonstruktion absoluter Anzahl:
+\begin{itemize}
+    \item \textbf{Ja}, wenn die Gesamtanzahl $n$ bekannt ist
+    \item $n_i = f_i \cdot n$
+    \item \textbf{Nein}, wenn nur das Histogramm ohne $n$ gegeben ist
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 7: Konstruktion}
+
+\textbf{a)} Wahl der Klassenparameter:
+\begin{itemize}
+    \item Spannweite: $98 - 52 = 46$ Punkte
+    \item Sturges-Regel: $k = 1 + 3{,}322 \cdot \log_{10}(30) \approx 5{,}9 \approx 6$ Klassen
+    \item Klassenbreite: $\frac{46}{6} \approx 8$ Punkte (gerundet auf 10 für einfachere Interpretation)
+\end{itemize}
+
+\textbf{b)} Häufigkeitstabelle (mit Klassenbreite 10):
+
+\begin{center}
+\begin{tabular}{l|c|c|c}
+Klassenintervall & $n_i$ & $f_i$ & $x_i^*$ \\ \hline
+{[}50, 60) & 2 & 0,067 & 55 \\
+{[}60, 70) & 4 & 0,133 & 65 \\
+{[}70, 80) & 7 & 0,233 & 75 \\
+{[}80, 90) & 9 & 0,300 & 85 \\
+{[}90, 100) & 8 & 0,267 & 95 \\
+\textbf{Gesamt} & \textbf{30} & \textbf{1,000} & \\
+\end{tabular}
+\end{center}
+
+\textbf{c)} Form der Verteilung:
+\begin{itemize}
+    \item Leicht \textbf{linksschief} (negativ schief)
+    \item Hauptmasse rechts (hohe Punktzahlen)
+    \item Wenige niedrige Werte links
+    \item Asymmetrisch mit Schwanz nach links
+\end{itemize}
+
+\textbf{d)} Median-Schätzung:
+\begin{itemize}
+    \item Der Median liegt bei Position $\frac{30}{2} = 15$
+    \item Nach Klasse [70, 80): kumulative Häufigkeit = 2 + 4 + 7 = 13
+    \item Nach Klasse [80, 90): kumulative Häufigkeit = 13 + 9 = 22
+    \item Median liegt in Klasse [80, 90)
+    \item Schätzung: $\approx 82-83$ Punkte
+\end{itemize}
+
+\textbf{e)} Erwartung für Histogramm:
+\begin{itemize}
+    \item Höchster Balken: [80, 90) mit 9 Studierenden (30\%)
+    \item Zweithöchster: [90, 100) mit 8 Studierenden (26,7\%)
+    \item Diese beiden Klassen enthalten 56,7\% aller Studierenden
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 8: Häufigkeitspolygon}
+
+\textbf{a)} Konstruktion eines Häufigkeitspolygons:
+\begin{enumerate}
+    \item Punkte an den Klassenmitten (x-Koordinate) eintragen
+    \item Höhe entspricht der Häufigkeit (y-Koordinate)
+    \item Aufeinanderfolgende Punkte mit geraden Linien verbinden
+    \item Start- und Endpunkt mit Häufigkeit 0 hinzufügen
+\end{enumerate}
+
+\textbf{b)} Zusätzliche Punkte:
+\begin{itemize}
+    \item \textbf{Startpunkt}: Eine Klassenbreite vor der ersten Klasse
+    \item Klassenbreite: $35 - 25 = 10$
+    \item Startpunkt: $(15, 0)$
+    \item \textbf{Endpunkt}: Eine Klassenbreite nach der letzten Klasse
+    \item Endpunkt: $(85, 0)$
+\end{itemize}
+
+\textbf{c)} Alle Koordinaten:
+\begin{itemize}
+    \item (15, 0) - Startpunkt
+    \item (25, 5)
+    \item (35, 12)
+    \item (45, 20)
+    \item (55, 18)
+    \item (65, 10)
+    \item (75, 3)
+    \item (85, 0) - Endpunkt
+\end{itemize}
+
+\textbf{d)} Vorteil beim Vergleich:
+\begin{itemize}
+    \item Zwei oder mehr Häufigkeitspolygone können im selben Diagramm überlagert werden
+    \item Bei Histogrammen würden sich Balken überdecken (unübersichtlich)
+    \item Unterschiede in Form, Lage und Streuung direkt erkennbar
+    \item Weniger visuelles Rauschen
+\end{itemize}
+
+\textbf{e)} Form der Verteilung:
+\begin{itemize}
+    \item Annähernd symmetrisch mit leichter Rechtsschiefe
+    \item Maximum bei Klassenmitte 45 (Häufigkeit 20)
+    \item Relativ gleichmäßiger Anstieg von 5 auf 20
+    \item Stärkerer Abfall von 20 auf 3
+    \item Unimodal (ein Gipfel)
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 9: Fehlerquellen}
+
+\textbf{a)} „Die Höhe zeigt immer die absolute Häufigkeit."
+
+\textit{Korrektur:} \textbf{Falsch}. Die Höhe kann zeigen:
+\begin{itemize}
+    \item Absolute Häufigkeit (bei gleichen Klassenbreiten)
+    \item Relative Häufigkeit (bei gleichen Klassenbreiten)
+    \item \textbf{Häufigkeitsdichte} (bei unterschiedlichen Klassenbreiten - Pflicht!)
+\end{itemize}
+
+\textbf{b)} „Je mehr Klassen, desto genauer."
+
+\textit{Korrektur:} \textbf{Falsch}. Es gibt einen Kompromiss:
+\begin{itemize}
+    \item Zu wenige Klassen: Informationsverlust, zu grob
+    \item Zu viele Klassen: Rauschen, unruhiges Bild, schwer interpretierbar
+    \item Optimum liegt dazwischen (z.B. Sturges-Regel als Anhaltspunkt)
+\end{itemize}
+
+\textbf{c)} „Histogramm für nominale Daten."
+
+\textit{Korrektur:} \textbf{Falsch}. Histogramme sind nur für metrische (quasi-kontinuierliche) Daten geeignet.
+\begin{itemize}
+    \item Nominale Daten (Farben): Balkendiagramm oder Kreisdiagramm
+    \item Keine natürliche Ordnung, keine Kontinuität
+    \item Aneinandergrenzende Balken ohne Lücken wären irreführend
+\end{itemize}
+
+\textbf{d)} „Gleiche Form = identische Datensätze."
+
+\textit{Korrektur:} \textbf{Falsch}. Gleiche Form bedeutet nur:
+\begin{itemize}
+    \item Ähnliche Verteilungsform (Symmetrie, Schiefe)
+    \item Aber nicht notwendig gleiche Lage (Mittelwert, Median)
+    \item Nicht notwendig gleiche Streuung (Varianz, Standardabweichung)
+    \item Nicht notwendig gleiche Stichprobengröße
+\end{itemize}
+
+\textbf{e)} „Fläche = relative Häufigkeit (bei gleichen Klassenbreiten)."
+
+\textit{Korrektur:} \textbf{Richtig!}
+\begin{itemize}
+    \item Fläche = Breite $\times$ Höhe
+    \item Bei gleichen Breiten und relativer Häufigkeit auf y-Achse: Fläche $\propto f_i$
+    \item Bei relativer Häufigkeit: $A_i = b \cdot f_i$, und da $b$ konstant, gilt $A_i \propto f_i$
+    \item Gesamtfläche = 1 (bei normierten relativen Häufigkeiten)
+\end{itemize}
+
+\textbf{f)} „Klassengrenzen so wählen, dass jede Klasse gleich viele Beobachtungen enthält."
+
+\textit{Korrektur:} \textbf{Falsch} für normale Histogramme. Das wäre:
+\begin{itemize}
+    \item Ein \textbf{Quantil-basiertes Histogramm} (spezielle Variante)
+    \item \textbf{Standardhistogramme}: Gleiche oder systematisch unterschiedliche Klassenbreiten
+    \item Ziel des Histogramms: Verteilungsform zeigen, nicht gleichmäßige Besetzung
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 10: Gehaltsdaten}
+
+\textbf{a)} Empfehlung: \textbf{Unterschiedliche Klassenbreiten}
+
+Begründung:
+\begin{itemize}
+    \item Viele Werte im unteren/mittleren Bereich (2.200-4.000€): \textbf{schmale Klassen} für Details
+    \item Wenige Führungskräfte mit hohen Gehältern (>6.000€): \textbf{breite Klassen} für Zusammenfassung
+    \item Vermeidung von vielen fast leeren Klassen im oberen Bereich
+\end{itemize}
+
+\textbf{b)} Konkrete Klasseneinteilung:
+
+\begin{center}
+\begin{tabular}{l|c}
+Gehaltsklasse (€) & Klassenbreite \\ \hline
+{[}2.000, 2.500) & 500 \\
+{[}2.500, 3.000) & 500 \\
+{[}3.000, 3.500) & 500 \\
+{[}3.500, 4.000) & 500 \\
+{[}4.000, 5.000) & 1.000 \\
+{[}5.000, 7.000) & 2.000 \\
+{[}7.000, 9.000) & 2.000 \\
+\end{tabular}
+\end{center}
+
+Wichtig: Häufigkeitsdichte verwenden!
+
+\textbf{c)} Erwartete Form: \textbf{Rechtsschief} (positiv schief)
+
+Begründung:
+\begin{itemize}
+    \item Viele Mitarbeiter bei niedrigen/mittleren Gehältern (Hauptmasse links)
+    \item Wenige Führungskräfte mit sehr hohen Gehältern (langer rechter Schwanz)
+    \item Typisch für Einkommensverteilungen
+    \item Modus < Median < Mittelwert
+\end{itemize}
+
+\textbf{d)} Für Vergleich: \textbf{Relative Häufigkeiten}
+
+Begründung:
+\begin{itemize}
+    \item Unterschiedliche Unternehmensgrößen (200 vs. 500 Mitarbeiter)
+    \item Absolute Häufigkeiten nicht vergleichbar
+    \item Relative Häufigkeiten normalisieren auf gemeinsame Basis
+\end{itemize}
+
+\textbf{e)} „Die meisten verdienen überdurchschnittlich" - scheinbarer Widerspruch:
+
+\textit{Auflösung:}
+\begin{itemize}
+    \item Bei \textbf{rechtsschiefer Verteilung}: Mittelwert > Median
+    \item Wenige sehr hohe Gehälter ziehen den Mittelwert nach oben
+    \item \textbf{Median}: 50\% verdienen weniger, 50\% mehr
+    \item \textbf{Mittelwert}: Wird durch Ausreißer verzerrt
+    \item Aussage ist \textbf{falsch}, wenn „überdurchschnittlich" = über dem Mittelwert
+    \item Weniger als 50\% verdienen über dem Mittelwert bei Rechtsschiefe
+    \item Das Management verwechselt Mittelwert und Median
+\end{itemize}
+
+Beispiel:
+\begin{itemize}
+    \item 5 Personen: 2.500€, 3.000€, 3.200€, 3.400€, 10.000€
+    \item Mittelwert: $\frac{22.100}{5} = 4.420€$
+    \item Median: 3.200€
+    \item Nur 1 Person (20\%) verdient über dem Mittelwert!
+    \item Aber 3 Personen (60\%) verdienen unter dem Mittelwert
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 11: Praktische Übung}
+
+Diese Aufgabe ist individuell. Beispiellösung für „Pendelzeit zur Uni" (30 Personen):
+
+\textbf{a)} Datensatz: Pendelzeit von 30 Studierenden (in Minuten)
+
+\textbf{b)} Angenommen, Spannweite: 5-65 Minuten, $R = 60$ min
+\begin{itemize}
+    \item Sturges: $k = 1 + 3{,}322 \cdot \log_{10}(30) \approx 6$ Klassen
+    \item Klassenbreite: $\frac{60}{6} = 10$ Minuten
+\end{itemize}
+
+\textbf{c)} Beispiel-Häufigkeitstabelle:
+
+\begin{center}
+\begin{tabular}{l|c|c|c}
+Pendelzeit (min) & $n_i$ & $f_i$ & $x_i^*$ \\ \hline
+{[}0, 10) & 3 & 0,10 & 5 \\
+{[}10, 20) & 8 & 0,27 & 15 \\
+{[}20, 30) & 10 & 0,33 & 25 \\
+{[}30, 40) & 6 & 0,20 & 35 \\
+{[}40, 50) & 2 & 0,07 & 45 \\
+{[}50, 60) & 1 & 0,03 & 55 \\
+\textbf{Gesamt} & \textbf{30} & \textbf{1,00} & \\
+\end{tabular}
+\end{center}
+
+\textbf{d)} Beschreibung des Histogramms:
+\begin{itemize}
+    \item Höchster Balken bei [20, 30) - die meisten pendeln 20-30 Minuten
+    \item Rechtsschiefe Verteilung
+    \item Wenige Ausreißer mit sehr langen Pendelzeiten (>40 min)
+    \item Hauptmasse zwischen 10-40 Minuten
+\end{itemize}
+
+\textbf{e)} Erkenntnisse:
+\begin{itemize}
+    \item Median ca. 22-25 Minuten
+    \item Rechtsschiefe Verteilung (wenige mit sehr langen Wegen)
+    \item 70\% pendeln weniger als 30 Minuten
+    \item Ausreißer vorhanden (>50 min)
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 12: Kumulative Häufigkeitsverteilung}
+
+\textbf{a)} Ergänzte Tabelle:
+
+\begin{center}
+\begin{tabular}{l|c|c|c}
+Altersklasse & $n_i$ & $f_i$ & $F_i$ (kumulativ) \\ \hline
+{[}20, 30) & 12 & 0,15 & 0,15 \\
+{[}30, 40) & 20 & 0,25 & 0,40 \\
+{[}40, 50) & 24 & 0,30 & 0,70 \\
+{[}50, 60) & 16 & 0,20 & 0,90 \\
+{[}60, 70) & 8 & 0,10 & 1,00 \\
+\end{tabular}
+\end{center}
+
+\textbf{b)} Jünger als 40 Jahre: $F(<40) = 0{,}40 = 40\%$
+
+\textbf{c)} 50 Jahre oder älter: $1 - F(<50) = 1 - 0{,}70 = 0{,}30 = 30\%$
+
+\textbf{d)} Median (50. Perzentil):
+\begin{itemize}
+    \item Median liegt dort, wo $F = 0{,}5$
+    \item Nach Klasse [30, 40): $F = 0{,}40$
+    \item Nach Klasse [40, 50): $F = 0{,}70$
+    \item Median liegt in Klasse [40, 50)
+    \item Lineare Interpolation:
+    $$x_{0{,}5} = 40 + \frac{0{,}5 - 0{,}40}{0{,}70 - 0{,}40} \times 10 = 40 + \frac{0{,}10}{0{,}30} \times 10 = 40 + 3{,}33 = 43{,}33$$
+    \item Median $\approx 43$ Jahre
+\end{itemize}
+
+\textbf{e)} 75. Perzentil (oberes Quartil):
+\begin{itemize}
+    \item Liegt dort, wo $F = 0{,}75$
+    \item Nach Klasse [40, 50): $F = 0{,}70$
+    \item Nach Klasse [50, 60): $F = 0{,}90$
+    \item 75. Perzentil liegt in Klasse \textbf{[50, 60)}
+    \item Genauer Wert:
+    $$x_{0{,}75} = 50 + \frac{0{,}75 - 0{,}70}{0{,}90 - 0{,}70} \times 10 = 50 + \frac{0{,}05}{0{,}20} \times 10 = 50 + 2{,}5 = 52{,}5$$
+    \item 75. Perzentil $\approx 52{,}5$ Jahre
+\end{itemize}
+
+\end{document}

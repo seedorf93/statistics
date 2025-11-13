@@ -1,0 +1,152 @@
+
+Probability Theory: “Given a model – what is likely to happen?”
+Statistics: “Given what has happened – what model might be behind it?”
+
+Introduction: What is a random experiment?
+
+Before we can understand statistics, we need to build a basic understanding of probability theory. The starting point is the concept of a random experiment.
+
+🔄 Random Experiment
+
+A random experiment (or random trial) is a process that can have multiple possible outcomes (so-called realizations), but whose exact result is not predictable.
+
+Examples:
+
+Rolling a die: possible realizations are the numbers 1 through 6
+
+Lottery draw: possible realizations are all 6-element subsets of the numbers 1 through 45
+
+The set of all possible outcomes is called the outcome space or sample space. It is usually denoted by the Greek letter Ω (Omega):
+
+Rolling a die:            Ω = {1, 2, 3, 4, 5, 6}
+
+Lottery draw:  Ω = set of all 6-element subsets of {1, …, 45}
+
+🎯 Events
+
+An event is a subset of the outcome space Ω. It describes which outcomes lead to a particular result of interest.
+
+Example: “Even number when rolling a die” → Event A = {2, 4, 6}
+
+Example: “All drawn lottery numbers ≤ 7” → Event set includes all combinations of 6 numbers ≤ 7, e.g.:
+
+{1, 2, 3, 4, 5, 6}
+
+{1, 2, 3, 4, 5, 7}
+
+…
+
+A total of 7 possible outcomes
+
+Important: In each run of a random experiment, exactly one outcome from Ω occurs – the event has occurred if this outcome is in the event set.
+
+🔁 Why this is important for statistics
+
+These concepts – random experiment, outcome space, event – are the building blocks of probability theory.
+They enable us to define probabilities, which later allow us in statistics to draw conclusions about populations from samples.
+
+🎲 Probability – a measure of uncertainty
+
+After learning about random experiments and events, we ask:
+
+How likely is a particular event to occur?
+
+Probability is a measure of how often an event occurs on average during repeated executions of a random experiment. It always lies between 0 and 1:
+
+0 = impossible event
+
+1 = certain event
+
+⚖️ Equal Probability – the simplest case
+
+In many classical situations, all outcomes are equally likely – e.g.:
+
+a fair die:    Ω = {1, 2, 3, 4, 5, 6}
+
+a fair coin:   Ω = {Heads, Tails}
+
+the lottery draw (simplified): Ω = all 6-number combinations from 45
+
+If all outcomes are equally likely, we can determine the probability simply by counting.
+
+📐 Formula for equally likely outcomes
+
+Theorem (Laplace probability):
+
+Let Ω be a finite sample space with equally likely outcomes and
+let A ⊆ Ω be an event (i.e., a subset). Then:
+
+P(A) = |A| / |Ω|
+
+|A|: Number of outcomes in which event A occurs
+
+|Ω|: Total number of possible outcomes
+
+🧠 Example:
+
+What is the probability of rolling an even number?
+
+Ω = {1, 2, 3, 4, 5, 6}
+
+A = {2, 4, 6} → |A| = 3
+
+⇒ P(A) = 3/6 = 0.5
+
+Formal representation as function / arrow diagram
+
+For a given outcome space Ω (e.g. when rolling a die: {1,2,3,4,5,6}), a probability measure is:
+
+P : P(Ω) ⟶ [0, 1]
+
+P(Ω): the power set of Ω, i.e., the set of all events (subsets of Ω)
+
+[0,1]: the possible values for probabilities (as real numbers)
+
+Example:
+If Ω = {1,2,3,4,5,6}, then for example:
+
+A = {2, 4, 6} → “even number”
+
+Then: P(A) = 3/6 = 0.5
+
+Probability Theory
+
+Describes models of randomness: e.g., binomial distribution, normal distribution, exponential distribution, etc.
+
+Studies their mathematical properties: e.g., expectation, variance, limiting behavior.
+
+It is model-oriented:
+
+“If this model holds, then event A has probability x.”
+
+📊 Statistics
+
+Proceeds the other way around:
+
+“I have data – what probability theory model could be behind it?”
+
+Goal: find the most likely model for the data – e.g., decide: binomial or Poisson model? Normal distribution or not?
+
+🔧 And yes: statistics estimates model parameters
+
+Example: Normal distribution N(μ, σ²)
+→ Statistics estimates μ and σ² based on the data.
+
+Methods:
+
+Maximum likelihood estimation (MLE)
+
+Method of moments
+
+Bayesian estimation (if you cover Bayesian statistics)
+
+🧠 Key Sentence for Lecture:
+
+Probability theory: We know the model and analyze it.
+Statistics: We have data and look for the right model – including its parameters.
+
+Expectation, variance, and limiting behavior
+
+are defined in probability theory as theoretical properties of random variables – independent of specific data.
+
+“Probability theory knows the distribution – statistics tries to guess it.”

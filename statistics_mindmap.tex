@@ -1,0 +1,99 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{tikz}
+\usetikzlibrary{mindmap,trees}
+
+\begin{document}
+
+\begin{center}
+\begin{tikzpicture}
+  \path[mindmap,concept color=blue!50,
+        text=white,
+        every node/.style={concept, circular drop shadow, minimum size=2cm},
+        grow cyclic,
+        level 1/.append style={level distance=6cm,sibling angle=40},
+        level 2/.append style={level distance=3cm,sibling angle=30}]
+
+  node{Fundamentals of Statistics}
+    [clockwise from=0]
+
+    % 1. Types of Statistics
+    child[concept color=red!60] {
+      node {Types of Statistics}
+        child { node {Primary} }
+        child { node {Secondary} }
+    }
+
+    % 2. Statistical Variable
+    child[concept color=green!60!black] {
+      node {Statistical Variable}
+        child { node {Discrete} }
+        child { node {Continuous} }
+        child { node {Quasi-continuous} }
+    }
+
+    % 3. Statistical Unit
+    child[concept color=orange!80!black] {
+      node {Statistical Unit}
+    }
+
+    % 4. Statistical Mass
+    child[concept color=purple!70] {
+      node {Statistical Mass}
+        child { node {Stock mass} }
+        child { node {Flow mass} }
+    }
+
+    % 5. Statistical Classes
+    child[concept color=cyan!70!black] {
+      node {Statistical Classes}
+        child { node {Boundary} }
+        child { node {Width} }
+        child { node {Midpoint} }
+    }
+
+    % 6. Data Collection
+    child[concept color=teal!70] {
+      node {Data Collection}
+        child { node {Census} }
+        child { node {Sample Survey}
+          child { node {Simple} }
+          child { node {Stratified} }
+          child { node {Multistage} }
+          child { node {Cluster} }
+        }
+    }
+
+    % 7. Types of Errors
+    child[concept color=magenta!70] {
+      node {Types of Errors}
+        child { node {Absolute} }
+        child { node {Relative} }
+        child { node {Random} }
+        child { node {Systematic} }
+    }
+
+    % 8. Scaling
+    child[concept color=blue!80!black] {
+      node {Scaling}
+        child { node {Nominal} }
+        child { node {Ordinal} }
+        child { node {Metric}
+          child { node {Interval} }
+          child { node {Ratio} }
+          child { node {Absolute} }
+        }
+        child { node {Transformation} }
+    }
+
+    % 9. Statistical Series and Frequencies
+    child[concept color=brown!70] {
+      node {Series \& Frequencies}
+        child { node {Absolute} }
+        child { node {Relative} }
+        child { node {Density} }
+    };
+
+\end{tikzpicture}
+\end{center}
+
+\end{document}

@@ -1,0 +1,449 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Exkurs: Identifikation von Verteilungen für Maximum-Likelihood-Schätzung}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Problemstellung}
+
+Bevor die Maximum-Likelihood-Schätzung (MLE) angewendet werden kann, muss die Verteilungsform der Daten bekannt oder angenommen sein. Aber wie identifiziert man die richtige Verteilung aus den beobachteten Daten?
+
+\section{Werkzeuge zur Verteilungsidentifikation}
+
+\subsection{Deskriptive Statistiken}
+
+\textbf{Schiefe (Skewness)}:
+\begin{itemize}
+    \item $\text{Schiefe} \approx 0$: Hinweis auf Normalverteilung
+    \item $\text{Schiefe} > 0$: Rechtsschief $\rightarrow$ Exponential-, Log-Normal-, Gamma-Verteilung
+    \item $\text{Schiefe} < 0$: Linksschief $\rightarrow$ Beta-Verteilung (bestimmte Parameter)
+\end{itemize}
+
+\textbf{Kurtosis (Wölbung)}:
+\begin{itemize}
+    \item $\text{Kurtosis} \approx 3$: Normalverteilung
+    \item $\text{Kurtosis} > 3$: Schwere Ränder $\rightarrow$ t-Verteilung, Laplace-Verteilung
+    \item $\text{Kurtosis} < 3$: Leichte Ränder $\rightarrow$ Gleichverteilung
+\end{itemize}
+
+\subsection{Grafische Methoden}
+
+\textbf{Q-Q Plots (Quantil-Quantil-Diagramme)}:
+
+\textbf{Grundprinzip}: Ein Q-Q Plot vergleicht die Quantile der beobachteten Daten mit den Quantilen einer hypothetischen Referenzverteilung.
+
+\textbf{Konstruktion}:
+\begin{enumerate}
+    \item \textbf{Empirische Quantile berechnen}: Sortiere die Daten $x_{(1)} \leq x_{(2)} \leq \ldots \leq x_{(n)}$
+    \item \textbf{Theoretische Quantile bestimmen}: Für jede Position $i$ berechne das Quantil $q_i$ der Referenzverteilung, sodass $P(X \leq q_i) = \frac{i-0.5}{n}$ (oder andere Rankingformel)
+    \item \textbf{Punkte plotten}: Trage Punkte $(q_i, x_{(i)})$ in ein Koordinatensystem ein
+\end{enumerate}
+
+\textbf{Mathematische Darstellung}:
+\begin{itemize}
+    \item x-Achse: Theoretische Quantile $q_i = F^{-1}\left(\frac{i-0.5}{n}\right)$ der Referenzverteilung
+    \item y-Achse: Empirische Quantile $x_{(i)}$ (sortierte Beobachtungen)
+    \item $F^{-1}$: Inverse Verteilungsfunktion (Quantilfunktion) der Referenzverteilung
+\end{itemize}
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item \textbf{Perfekte Anpassung}: Alle Punkte liegen auf einer Geraden $y = a + bx$
+    \item \textbf{Gute Anpassung}: Punkte streuen zufällig um eine Gerade
+    \item \textbf{Systematische Abweichungen}:
+    \begin{itemize}
+        \item S-förmige Kurve: Unterschiedliche Schiefe
+        \item Konkave/konvexe Kurve: Unterschiedliche Kurtosis
+        \item Ausreißer: Extreme Werte außerhalb des erwarteten Bereichs
+    \end{itemize}
+\end{itemize}
+
+\textbf{Beispiel - Normal-Q-Q Plot}:
+Für eine Normalverteilung mit $\mu = 0, \sigma = 1$:
+\[q_i = \Phi^{-1}\left(\frac{i-0.5}{n}\right)\]
+wobei $\Phi^{-1}$ die inverse Standardnormalverteilung ist.
+
+\textbf{Konkretes Rechenbeispiel}:
+Gegeben seien 5 Datenpunkte: $x = \{2.1, 1.8, 2.3, 1.9, 2.0\}$
+
+\textbf{Schritt 1}: Daten sortieren: $x_{(1)} = 1.8, x_{(2)} = 1.9, x_{(3)} = 2.0, x_{(4)} = 2.1, x_{(5)} = 2.3$
+
+\textbf{Schritt 2}: Wahrscheinlichkeiten berechnen mit $p_i = \frac{i-0.5}{n} = \frac{i-0.5}{5}$:
+\begin{align}
+p_1 &= \frac{1-0.5}{5} = 0.1 \\
+p_2 &= \frac{2-0.5}{5} = 0.3 \\
+p_3 &= \frac{3-0.5}{5} = 0.5 \\
+p_4 &= \frac{4-0.5}{5} = 0.7 \\
+p_5 &= \frac{5-0.5}{5} = 0.9
+\end{align}
+
+\textbf{Schritt 3}: Theoretische Quantile der Standardnormalverteilung $\Phi^{-1}(p_i)$:
+\begin{align}
+q_1 &= \Phi^{-1}(0.1) = -1.282 \\
+q_2 &= \Phi^{-1}(0.3) = -0.524 \\
+q_3 &= \Phi^{-1}(0.5) = 0.000 \\
+q_4 &= \Phi^{-1}(0.7) = 0.524 \\
+q_5 &= \Phi^{-1}(0.9) = 1.282
+\end{align}
+
+\textbf{Schritt 4}: Q-Q Plot mit Punkten $(q_i, x_{(i)})$:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$i$ & Theoretisches Quantil $q_i$ & Empirisches Quantil $x_{(i)}$ \\
+\hline
+1 & $-1.282$ & $1.8$ \\
+2 & $-0.524$ & $1.9$ \\
+3 & $0.000$ & $2.0$ \\
+4 & $0.524$ & $2.1$ \\
+5 & $1.282$ & $2.3$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Schritt 5}: Grafische Darstellung des Q-Q Plots:
+
+\begin{center}
+\begin{tikzpicture}[scale=2.8]
+% Achsen
+\draw[->] (-2,1) -- (2,1) node[right] {Theoretische Quantile};
+\draw[->] (-1.5,0.5) -- (-1.5,3) node[above] {Empirische Quantile};
+
+% Achsenbeschriftung
+\foreach \x in {-1,0,1}
+    \draw (\x,0.95) -- (\x,1.05) node[below] {\x};
+\foreach \y in {1.8,2.0,2.2}
+    \draw (-1.55,\y-0.3) -- (-1.45,\y-0.3) node[left] {\y};
+
+% Datenpunkte
+\fill (-1.282, 1.8-0.3) circle (2pt) node[above right] {$(q_1, x_{(1)})$};
+\fill (-0.524, 1.9-0.3) circle (2pt);
+\fill (0.000, 2.0-0.3) circle (2pt) node[above] {$(q_3, x_{(3)})$};
+\fill (0.524, 2.1-0.3) circle (2pt);
+\fill (1.282, 2.3-0.3) circle (2pt) node[above left] {$(q_5, x_{(5)})$};
+
+% Angepasste Gerade
+\draw[dashed, red] (-1.5, 1.68-0.3) -- (1.5, 2.32-0.3) node[above] {$y = 2.0 + 0.2x$};
+
+% Titel
+\node at (0, 3.2) {Normal-Q-Q Plot};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Entstehung der roten gestrichelten Geraden}:
+Die rote Gerade wird durch eine \emph{lineare Regression} der empirischen Quantile auf die theoretischen Quantile ermittelt:
+
+\textbf{Methode der kleinsten Quadrate}:
+\begin{itemize}
+    \item \textbf{Abhängige Variable}: Empirische Quantile $y_i = x_{(i)}$
+    \item \textbf{Unabhängige Variable}: Theoretische Quantile $x_i = q_i$
+    \item \textbf{Regressionsgerade}: $y = a + bx$ minimiert $\sum_{i=1}^n (x_{(i)} - a - b \cdot q_i)^2$
+\end{itemize}
+
+\textbf{Berechnung der Parameter}:
+\begin{align}
+b &= \frac{\sum_{i=1}^n (q_i - \bar{q})(x_{(i)} - \bar{x})}{\sum_{i=1}^n (q_i - \bar{q})^2} \\
+a &= \bar{x} - b \cdot \bar{q}
+\end{align}
+
+\textbf{Für unser Beispiel}:
+Mit $\bar{q} = 0$, $\bar{x} = 2.02$ ergibt sich $a \approx 2.0$ und $b \approx 0.2$.
+
+\textbf{Interpretation der Geraden-Parameter}:
+\begin{itemize}
+    \item Achsenabschnitt $a \approx 2.0$ $\rightarrow$ Schätzung für $\hat{\mu} = 2.0$
+    \item Steigung $b \approx 0.2$ $\rightarrow$ Schätzung für $\hat{\sigma} = 0.2$
+\end{itemize}
+
+\textbf{Schlussfolgerung des Beispiels}:
+\begin{enumerate}
+    \item \textbf{Verteilungsform}: Die Punkte liegen sehr nahe an einer Geraden $\rightarrow$ die Daten sind plausibel normalverteilt
+    \item \textbf{Parameterschätzung}: $\hat{\mu} = 2.0$, $\hat{\sigma} = 0.2$
+    \item \textbf{Validierung}: Vergleiche mit direkten Schätzern:
+    \begin{itemize}
+        \item Stichprobenmittel: $\bar{x} = \frac{1.8+1.9+2.0+2.1+2.3}{5} = 2.02$ (stimmt überein)
+        \item Stichprobenstandardabweichung: $s = 0.19$ (stimmt überein)
+    \end{itemize}
+    \item \textbf{MLE-Anwendung}: Da Normalverteilung plausibel ist, können wir die Maximum-Likelihood-Schätzung mit $X \sim N(\mu, \sigma^2)$ durchführen
+\end{enumerate}
+
+\textbf{Entscheidung}: Die Q-Q Plot-Analyse bestätigt die Normalverteilungsannahme. Wir können daher die MLE für die Normalverteilung anwenden:
+\[\hat{\mu}_{ML} = \bar{x} = 2.02, \quad \hat{\sigma}^2_{ML} = \frac{1}{n}\sum_{i=1}^n (x_i - \bar{x})^2\]
+
+\textbf{P-P Plots (Wahrscheinlichkeits-Wahrscheinlichkeits-Diagramme)}:
+
+\textbf{Grundprinzip}: Ein P-P Plot vergleicht die empirische Verteilungsfunktion der beobachteten Daten mit der theoretischen Verteilungsfunktion einer hypothetischen Referenzverteilung.
+
+\textbf{Konstruktion}:
+\begin{enumerate}
+    \item \textbf{Empirische Verteilungsfunktion}: $\hat{F}_n(x) = \frac{1}{n}\sum_{i=1}^n \mathbf{1}_{X_i \leq x}$
+    \item \textbf{Theoretische Verteilungsfunktion}: $F_0(x)$ der Referenzverteilung
+    \item \textbf{Für jeden Datenpunkt} $x_{(i)}$ berechne:
+    \begin{itemize}
+        \item Empirische Wahrscheinlichkeit: $p_i^{emp} = \hat{F}_n(x_{(i)}) = \frac{i}{n}$
+        \item Theoretische Wahrscheinlichkeit: $p_i^{theo} = F_0(x_{(i)})$
+    \end{itemize}
+    \item \textbf{Punkte plotten}: Trage Punkte $(p_i^{theo}, p_i^{emp})$ ein
+\end{enumerate}
+
+\textbf{Mathematische Darstellung}:
+\begin{itemize}
+    \item x-Achse: Theoretische Wahrscheinlichkeiten $F_0(x_{(i)})$
+    \item y-Achse: Empirische Wahrscheinlichkeiten $\frac{i}{n}$
+    \item Beide Achsen haben Wertebereich $[0,1]$
+\end{itemize}
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item \textbf{Perfekte Anpassung}: Alle Punkte liegen auf der Hauptdiagonale $y = x$
+    \item \textbf{Gute Anpassung}: Punkte streuen zufällig um die Hauptdiagonale
+    \item \textbf{Systematische Abweichungen}:
+    \begin{itemize}
+        \item Punkte oberhalb der Diagonale: Empirische Verteilung ist "schneller" als theoretische
+        \item Punkte unterhalb der Diagonale: Empirische Verteilung ist "langsamer" als theoretische
+        \item S-förmige Kurve: Unterschiedliche Verteilungsformen
+    \end{itemize}
+\end{itemize}
+
+\textbf{Unterschied zu Q-Q Plots}:
+\begin{itemize}
+    \item \textbf{P-P Plots}: Vergleichen Wahrscheinlichkeiten (Funktionswerte), besonders sensitiv in der Mitte der Verteilung
+    \item \textbf{Q-Q Plots}: Vergleichen Quantile (inverse Funktionswerte), besonders sensitiv in den Verteilungsrändern
+    \item \textbf{Faustregel}: P-P für zentrale Anpassung, Q-Q für Anpassung der Extremwerte
+\end{itemize}
+
+\textbf{P-P Plots zur Erkennung von Schiefe (allgemein)}:
+\begin{itemize}
+    \item \textbf{Linksschiefe Verteilung}: P-P Plot-Kurve liegt systematisch \emph{oberhalb} der Hauptdiagonale
+    \begin{itemize}
+        \item Grund: Daten häufen sich im unteren Bereich, empirische Verteilungsfunktion steigt schneller an
+        \item Beispiele: Einkommen (wenige sehr hohe Einkommen), Wartezeiten mit Obergrenze
+    \end{itemize}
+    \item \textbf{Rechtsschiefe Verteilung}: P-P Plot-Kurve liegt systematisch \emph{unterhalb} der Hauptdiagonale
+    \begin{itemize}
+        \item Grund: Daten häufen sich im oberen Bereich, empirische Verteilungsfunktion steigt langsamer an
+        \item Beispiele: Exponentialverteilung, Log-Normalverteilung
+    \end{itemize}
+    \item \textbf{Symmetrische Verteilung}: P-P Plot-Kurve oszilliert zufällig um die Hauptdiagonale
+    \begin{itemize}
+        \item Grund: Ausgeglichene Verteilung der Daten
+        \item Beispiel: Normalverteilung, t-Verteilung
+    \end{itemize}
+\end{itemize}
+
+\textbf{Konkretes Rechenbeispiel - Normal-P-P Plot}:
+Verwenden wir dieselben Daten: $x = \{2.1, 1.8, 2.3, 1.9, 2.0\}$
+
+\textbf{Schritt 1}: Daten sortieren: $x_{(1)} = 1.8, x_{(2)} = 1.9, x_{(3)} = 2.0, x_{(4)} = 2.1, x_{(5)} = 2.3$
+
+\textbf{Schritt 2}: Empirische Wahrscheinlichkeiten berechnen mit $p_i^{emp} = \frac{i}{n}$:
+\begin{align}
+p_1^{emp} &= \frac{1}{5} = 0.2 \\
+p_2^{emp} &= \frac{2}{5} = 0.4 \\
+p_3^{emp} &= \frac{3}{5} = 0.6 \\
+p_4^{emp} &= \frac{4}{5} = 0.8 \\
+p_5^{emp} &= \frac{5}{5} = 1.0
+\end{align}
+
+\textbf{Schritt 3}: Theoretische Wahrscheinlichkeiten für $N(2.0, 0.2^2)$ berechnen:
+\[p_i^{theo} = \Phi\left(\frac{x_{(i)} - 2.0}{0.2}\right)\]
+
+\begin{align}
+p_1^{theo} &= \Phi\left(\frac{1.8 - 2.0}{0.2}\right) = \Phi(-1.0) = 0.159 \\
+p_2^{theo} &= \Phi\left(\frac{1.9 - 2.0}{0.2}\right) = \Phi(-0.5) = 0.309 \\
+p_3^{theo} &= \Phi\left(\frac{2.0 - 2.0}{0.2}\right) = \Phi(0.0) = 0.500 \\
+p_4^{theo} &= \Phi\left(\frac{2.1 - 2.0}{0.2}\right) = \Phi(0.5) = 0.691 \\
+p_5^{theo} &= \Phi\left(\frac{2.3 - 2.0}{0.2}\right) = \Phi(1.5) = 0.933
+\end{align}
+
+\textbf{Schritt 4}: P-P Plot mit Punkten $(p_i^{theo}, p_i^{emp})$:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$i$ & Theoretische Wahrsch. $p_i^{theo}$ & Empirische Wahrsch. $p_i^{emp}$ \\
+\hline
+1 & $0.159$ & $0.2$ \\
+2 & $0.309$ & $0.4$ \\
+3 & $0.500$ & $0.6$ \\
+4 & $0.691$ & $0.8$ \\
+5 & $0.933$ & $1.0$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Schritt 5}: Grafische Darstellung des P-P Plots:
+
+\begin{center}
+\begin{tikzpicture}[scale=6]
+% Achsen
+\draw[->] (0,0) -- (1.1,0) node[right] {Theoretische Wahrscheinlichkeiten};
+\draw[->] (0,0) -- (0,1.1) node[above] {Empirische Wahrscheinlichkeiten};
+
+% Achsenbeschriftung
+\foreach \x in {0.2,0.4,0.6,0.8,1.0}
+    \draw (\x,-0.02) -- (\x,0.02) node[below] {\x};
+\foreach \y in {0.2,0.4,0.6,0.8,1.0}
+    \draw (-0.02,\y) -- (0.02,\y) node[left] {\y};
+
+% Hauptdiagonale (perfekte Anpassung)
+\draw[dashed, gray] (0,0) -- (1,1) node[above right] {$y = x$};
+
+% Datenpunkte
+\fill (0.159, 0.2) circle (0.8pt) node[above right] {$(p_1^{theo}, p_1^{emp})$};
+\fill (0.309, 0.4) circle (0.8pt);
+\fill (0.500, 0.6) circle (0.8pt) node[above right] {$(p_3^{theo}, p_3^{emp})$};
+\fill (0.691, 0.8) circle (0.8pt);
+\fill (0.933, 1.0) circle (0.8pt) node[below left] {$(p_5^{theo}, p_5^{emp})$};
+
+% Angepasste Kurve (durch die Punkte)
+\draw[red, thick] (0.159, 0.2) -- (0.309, 0.4) -- (0.500, 0.6) -- (0.691, 0.8) -- (0.933, 1.0);
+
+% Titel
+\node at (0.5, 1.15) {Normal-P-P Plot};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Analyse der Abweichungen von der Hauptdiagonale}:
+\begin{itemize}
+    \item \textbf{Systematisches Muster}: Punkte liegen überwiegend \emph{oberhalb} der Diagonale
+    \item \textbf{Interpretation}: Die empirische Verteilungsfunktion erreicht höhere Werte schneller als die theoretische
+    \item \textbf{Konkret bedeutet das}:
+    \begin{itemize}
+        \item Bei $x_{(3)} = 2.0$: Empirisch sind bereits 60\% der Daten $\leq 2.0$, theoretisch nur 50\%
+        \item Bei $x_{(4)} = 2.1$: Empirisch sind bereits 80\% der Daten $\leq 2.1$, theoretisch nur 69\%
+        \item Die Daten häufen sich stärker im unteren Bereich als die Normalverteilung vorhersagt
+    \end{itemize}
+    \item \textbf{Mögliche Ursachen}:
+    \begin{itemize}
+        \item Falsche Parameterschätzung ($\mu$ oder $\sigma$)
+        \item Abweichung von der Normalverteilungsannahme
+        \item Kleine Stichprobengröße führt zu zufälligen Abweichungen
+    \end{itemize}
+    \item \textbf{Erkennung von Schiefe durch P-P Plots}:
+    \begin{itemize}
+        \item \textbf{Linksschiefe Daten}: P-P Plot-Kurve liegt \emph{oberhalb} der Diagonale (wie in unserem Beispiel)
+        \item \textbf{Rechtsschiefe Daten}: P-P Plot-Kurve liegt \emph{unterhalb} der Diagonale
+        \item \textbf{Symmetrische Daten}: P-P Plot-Kurve oszilliert zufällig um die Diagonale
+        \item \textbf{Interpretation unseres Beispiels}: Unser Beispiel deutet auf eine leichte \emph{Linksschiefe} hin
+        \begin{itemize}
+            \item Das systematische Muster "oberhalb der Diagonale" ist typisch für linksschiefe Daten
+            \item Bei einer perfekten Normalverteilung würden die Punkte zufällig um die Diagonale streuen
+            \item Die beobachtete Linksschiefe erklärt, warum mehr Datenpunkte im unteren Bereich liegen
+            \item Für die MLE könnte eine andere Verteilung (z.B. Beta-, Gamma-Verteilung) besser geeignet sein
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\textbf{Entstehung der roten Verbindungslinie}:
+Anders als bei Q-Q Plots wird hier typischerweise \emph{keine Regressionsgerade} angepasst, sondern:
+\begin{itemize}
+    \item Die Punkte werden direkt miteinander verbunden (rote Linie)
+    \item Man beurteilt die \emph{Nähe zur Hauptdiagonale} $y = x$
+    \item Systematische Abweichungen zeigen Verteilungsunterschiede
+\end{itemize}
+
+\textbf{Schlussfolgerung des P-P Plot Beispiels}:
+\begin{enumerate}
+    \item \textbf{Beurteilung}: Moderate Abweichungen von der Diagonale
+    \item \textbf{Validierung}: Kleine Stichprobe ($n=5$) macht definitive Schlüsse schwierig
+    \item \textbf{Vergleich mit Q-Q Plot}: Der Q-Q Plot zeigte bessere Linearität $\rightarrow$ Q-Q sensitiver für Extremwerte, P-P für zentrale Bereiche
+    \item \textbf{Entscheidung}: Normalverteilungsannahme ist plausibel, aber weitere Tests empfehlenswert
+\end{enumerate}
+
+\subsection{Statistische Tests}
+
+\textbf{Shapiro-Wilk Test}:
+\begin{itemize}
+    \item $H_0$: Daten sind normalverteilt
+    \item Besonders geeignet für kleine Stichproben ($n < 50$)
+    \item Hohe Teststärke für Normalverteilungstests
+\end{itemize}
+
+\textbf{Kolmogorov-Smirnov Test}:
+\begin{itemize}
+    \item $H_0$: Daten folgen einer spezifizierten Verteilung
+    \item Universell einsetzbar für beliebige Verteilungen
+    \item Vergleicht empirische und theoretische Verteilungsfunktion
+\end{itemize}
+
+\textbf{Anderson-Darling Test}:
+\begin{itemize}
+    \item Modifikation des Kolmogorov-Smirnov Tests
+    \item Höhere Gewichtung der Verteilungsränder
+    \item Verfügbar für spezielle Verteilungen (Normal, Exponential, etc.)
+\end{itemize}
+
+\section{Systematisches Vorgehen}
+
+\textbf{Schritt 1 - Explorative Datenanalyse}:
+\begin{enumerate}
+    \item Histogramm erstellen
+    \item Schiefe und Kurtosis berechnen
+    \item Extremwerte und Ausreißer identifizieren
+\end{enumerate}
+
+\textbf{Schritt 2 - Kandidaten-Verteilungen identifizieren}:
+\begin{itemize}
+    \item Basierend auf deskriptiven Statistiken
+    \item Berücksichtigung des Datentyps (diskret/stetig, positiv/unbeschränkt)
+    \item Domain-Wissen einbeziehen
+\end{itemize}
+
+\textbf{Schritt 3 - Grafische Überprüfung}:
+\begin{itemize}
+    \item Q-Q Plots für vielversprechende Verteilungen
+    \item P-P Plots als Ergänzung
+    \item Vergleich der Anpassungsqualität
+\end{itemize}
+
+\textbf{Schritt 4 - Statistische Absicherung}:
+\begin{itemize}
+    \item Goodness-of-Fit Tests durchführen
+    \item Multiple Testing berücksichtigen
+    \item p-Werte und Effektgrößen interpretieren
+\end{itemize}
+
+\textbf{Schritt 5 - Verteilungswahl}:
+\begin{itemize}
+    \item Beste Verteilung basierend auf allen Kriterien wählen
+    \item Bei Unsicherheit: Robuste Verfahren oder Modellvergleich
+    \item MLE mit gewählter Verteilung durchführen
+\end{itemize}
+
+\section{Praktische Hinweise}
+
+\begin{itemize}
+    \item \textbf{Stichprobengröße beachten}: Kleine Stichproben erschweren die Verteilungsidentifikation
+    \item \textbf{Keine perfekte Anpassung erwarten}: Reale Daten folgen selten exakt theoretischen Verteilungen
+    \item \textbf{Robustheit prüfen}: Sensitivitätsanalyse mit verschiedenen Verteilungsannahmen
+    \item \textbf{Fachliches Wissen nutzen}: Theoretische Überlegungen können bei der Verteilungswahl helfen
+\end{itemize}
+
+\section{Häufige Verteilungen und ihre Charakteristika}
+
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Verteilung} & \textbf{Schiefe} & \textbf{Kurtosis} & \textbf{Anwendung} \\
+\hline
+Normalverteilung & 0 & 3 & Messfehler, natürliche Variation \\
+Exponentialverteilung & 2 & 9 & Wartezeiten, Lebensdauern \\
+Gleichverteilung & 0 & 1.8 & Zufallszahlen, gleichmäßige Verteilung \\
+Log-Normalverteilung & $> 0$ & $> 3$ & Einkommen, Aktienkurse \\
+t-Verteilung & 0 & $> 3$ & Kleine Stichproben, schwere Ränder \\
+\hline
+\end{tabular}
+
+\end{document}

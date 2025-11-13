@@ -1,0 +1,311 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+
+\title{Konfidenzintervalle für Anteilswerte\\
+\large{Das Wald-Intervall in der Praxis}}
+\author{}
+\date{}
+
+% Theorem-Umgebungen
+\newtheorem{definition}{Definition}
+\newtheorem{beispiel}{Beispiel}
+\newtheorem{bemerkung}{Bemerkung}
+
+\begin{document}
+
+\maketitle
+
+\section{Einführung}
+
+In der Praxis möchte man häufig den Anteil einer Population schätzen, der eine bestimmte Eigenschaft besitzt. Typische Fragestellungen sind:
+\begin{itemize}
+    \item Wie viel Prozent der Wahlberechtigten unterstützen Partei A?
+    \item Welcher Anteil der Bevölkerung würde ein neues Produkt kaufen?
+    \item Wie groß ist der Anteil defekter Produkte in einer Produktionslinie?
+    \item Welcher Prozentsatz der Patienten spricht auf eine Behandlung an?
+\end{itemize}
+
+Da es in der Regel unmöglich oder zu teuer ist, die gesamte Population zu befragen, zieht man eine Stichprobe und schätzt den wahren Anteil $p$ mithilfe eines \emph{Konfidenzintervalls}.
+
+\section{Theoretische Grundlagen}
+
+\subsection{Das statistische Modell}
+
+\begin{definition}[Bernoulli-Experiment]
+Wir betrachten eine Population, in der jedes Individuum eine bestimmte Eigenschaft entweder besitzt (Erfolg) oder nicht besitzt (Misserfolg). Der wahre, aber unbekannte Anteil der Individuen mit dieser Eigenschaft sei $p \in [0,1]$.
+
+Aus dieser Population ziehen wir eine Zufallsstichprobe von $n$ Individuen. Für jedes Individuum $i$ definieren wir:
+\[
+X_i = \begin{cases}
+1, & \text{falls Individuum } i \text{ die Eigenschaft besitzt} \\
+0, & \text{sonst}
+\end{cases}
+\]
+Dann gilt: $X_i \sim \text{Bernoulli}(p)$ unabhängig und identisch verteilt (i.i.d.).
+\end{definition}
+
+Die Gesamtzahl der Erfolge ist:
+\[
+X = \sum_{i=1}^n X_i \sim \text{Binomial}(n, p)
+\]
+
+\subsection{Der Punktschätzer}
+
+\begin{definition}[Stichprobenanteil]
+Der natürliche Schätzer für den wahren Anteil $p$ ist der \emph{Stichprobenanteil}:
+\[
+\hat{p} = \frac{X}{n} = \frac{1}{n}\sum_{i=1}^n X_i
+\]
+\end{definition}
+
+\textbf{Eigenschaften von $\hat{p}$}:
+\begin{itemize}
+    \item \textbf{Erwartungswert}: $\mathbb{E}[\hat{p}] = p$ (erwartungstreu)
+    \item \textbf{Varianz}: $\text{Var}(\hat{p}) = \frac{p(1-p)}{n}$
+    \item \textbf{Standardfehler}: $SE(\hat{p}) = \sqrt{\frac{p(1-p)}{n}}$
+\end{itemize}
+
+\subsection{Normalapproximation}
+
+\begin{bemerkung}[Zentraler Grenzwertsatz für Anteilswerte]
+Für großes $n$ ist $\hat{p}$ approximativ normalverteilt:
+\[
+\hat{p} \sim \mathcal{N}\left(p, \frac{p(1-p)}{n}\right)
+\]
+Standardisiert ergibt sich:
+\[
+\frac{\hat{p} - p}{\sqrt{\frac{p(1-p)}{n}}} \xrightarrow{d} \mathcal{N}(0, 1)
+\]
+\end{bemerkung}
+
+\textbf{Faustregel}: Die Normalapproximation ist gut, wenn:
+\[
+np \geq 5 \quad \text{und} \quad n(1-p) \geq 5
+\]
+In der Praxis ersetzt man $p$ durch $\hat{p}$ zur Überprüfung: $n\hat{p} \geq 5$ und $n(1-\hat{p}) \geq 5$.
+
+\section{Das Wald-Konfidenzintervall}
+
+\subsection{Herleitung}
+
+Da $p$ unbekannt ist, ersetzen wir es im Standardfehler durch den Schätzer $\hat{p}$:
+\[
+\widehat{SE}(\hat{p}) = \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}
+\]
+
+Mit der Normalapproximation gilt approximativ:
+\[
+\frac{\hat{p} - p}{\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}} \sim \mathcal{N}(0, 1)
+\]
+
+Für ein $(1-\alpha)$-Konfidenzintervall suchen wir $z_{\alpha/2}$ mit:
+\[
+P\left(-z_{\alpha/2} \leq \frac{\hat{p} - p}{\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}} \leq z_{\alpha/2}\right) \approx 1-\alpha
+\]
+
+Umstellen nach $p$ ergibt:
+
+\begin{definition}[Wald-Konfidenzintervall]
+Das \emph{Wald-Konfidenzintervall} für $p$ zum Konfidenzniveau $(1-\alpha)$ ist:
+\[
+\text{KI}_{1-\alpha}(p) = \left[\hat{p} - z_{\alpha/2} \cdot \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}, \quad \hat{p} + z_{\alpha/2} \cdot \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}\right]
+\]
+\end{definition}
+
+\textbf{Häufig verwendete Quantile}:
+\begin{itemize}
+    \item 90\%-KI: $z_{0.05} = 1{,}645$
+    \item 95\%-KI: $z_{0.025} = 1{,}96$ (oft gerundet auf 2)
+    \item 99\%-KI: $z_{0.005} = 2{,}576$
+\end{itemize}
+
+\subsection{Fehlermarge}
+
+Die \emph{Fehlermarge} (margin of error) ist definiert als:
+\[
+\text{ME} = z_{\alpha/2} \cdot \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}
+\]
+
+Das Konfidenzintervall lässt sich dann kompakt schreiben als:
+\[
+\text{KI}_{1-\alpha}(p) = [\hat{p} - \text{ME}, \; \hat{p} + \text{ME}]
+\]
+
+\textbf{Maximale Fehlermarge}: Die Fehlermarge ist maximal bei $\hat{p} = 0{,}5$:
+\[
+\text{ME}_{\text{max}} = z_{\alpha/2} \cdot \sqrt{\frac{0{,}25}{n}} = \frac{z_{\alpha/2}}{2\sqrt{n}}
+\]
+
+Für 95\%-KI und $n=1000$:
+\[
+\text{ME}_{\text{max}} = \frac{1{,}96}{2\sqrt{1000}} \approx 0{,}031 = 3{,}1\%
+\]
+
+Dies erklärt die häufig zitierte Aussage: \textbf{„Bei 1000 Befragten beträgt die Fehlermarge etwa ±3\%"}
+
+\section{Ausführliches Beispiel: Wahlumfrage}
+
+\begin{beispiel}[Unterstützung für Partei A]
+Ein Meinungsforschungsinstitut führt eine Umfrage zur bevorstehenden Bundestagswahl durch. Von 1200 zufällig ausgewählten Wahlberechtigten geben 504 an, dass sie Partei A wählen würden.
+
+\textbf{Fragestellung}: Schätzen Sie den wahren Anteil $p$ der Wahlberechtigten, die Partei A unterstützen, mit einem 95\%-Konfidenzintervall.
+
+\subsection*{Lösung}
+
+\textbf{Schritt 1: Punktschätzung}
+\[
+\hat{p} = \frac{504}{1200} = 0{,}42 = 42\%
+\]
+
+\textbf{Schritt 2: Überprüfung der Voraussetzungen}
+
+Normalapproximation gültig?
+\begin{align*}
+n\hat{p} &= 1200 \cdot 0{,}42 = 504 \geq 5 \quad \checkmark \\
+n(1-\hat{p}) &= 1200 \cdot 0{,}58 = 696 \geq 5 \quad \checkmark
+\end{align*}
+Die Voraussetzungen sind erfüllt.
+
+\textbf{Schritt 3: Berechnung des Standardfehlers}
+\[
+\widehat{SE}(\hat{p}) = \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} = \sqrt{\frac{0{,}42 \cdot 0{,}58}{1200}} = \sqrt{\frac{0{,}2436}{1200}} = \sqrt{0{,}000203} = 0{,}01425
+\]
+
+\textbf{Schritt 4: Bestimmung des kritischen Werts}
+
+Für ein 95\%-Konfidenzintervall: $\alpha = 0{,}05$, also $z_{0.025} = 1{,}96$
+
+\textbf{Schritt 5: Berechnung der Fehlermarge}
+\[
+\text{ME} = 1{,}96 \cdot 0{,}01425 = 0{,}02793 \approx 0{,}028 = 2{,}8\%
+\]
+
+\textbf{Schritt 6: Konfidenzintervall}
+\begin{align*}
+\text{Untere Grenze:} & \quad 0{,}42 - 0{,}028 = 0{,}392 = 39{,}2\% \\
+\text{Obere Grenze:} & \quad 0{,}42 + 0{,}028 = 0{,}448 = 44{,}8\%
+\end{align*}
+
+\[
+\boxed{\text{KI}_{95\%}(p) = [39{,}2\%, \; 44{,}8\%]}
+\]
+
+\subsection*{Interpretation}
+
+\textbf{Korrekte Interpretation}: Mit 95\% Konfidenz liegt der wahre Anteil der Wahlberechtigten, die Partei A unterstützen, zwischen 39,2\% und 44,8\%.
+
+\textbf{Technisch präziser}: Wenn wir dieses Verfahren viele Male wiederholen würden (jedes Mal mit einer neuen Stichprobe von 1200 Personen), dann würden etwa 95\% der so konstruierten Intervalle den wahren Parameter $p$ überdecken.
+
+\textbf{Häufige Fehlinterpretation} (FALSCH!): „Die Wahrscheinlichkeit, dass $p$ zwischen 39,2\% und 44,8\% liegt, beträgt 95\%."
+→ Falsch, weil $p$ fest ist (aber unbekannt), nicht zufällig. Das Intervall ist zufällig!
+
+\subsection*{Praktische Konsequenzen}
+
+\begin{itemize}
+    \item \textbf{Berichterstattung}: „Partei A liegt bei 42\% (±2,8 Prozentpunkte)"
+
+    \item \textbf{Vergleich mit anderen Parteien}: Wenn Partei B bei 38\% liegt, überschneiden sich die Konfidenzintervalle möglicherweise → kein signifikanter Unterschied nachweisbar
+
+    \item \textbf{Stichprobenumfang}: Eine größere Stichprobe würde die Fehlermarge reduzieren. Bei $n=5000$:
+    \[
+    \text{ME} = 1{,}96 \cdot \sqrt{\frac{0{,}42 \cdot 0{,}58}{5000}} \approx 0{,}0137 = 1{,}4\%
+    \]
+    Das Intervall wäre dann enger: $[40{,}6\%, 43{,}4\%]$
+\end{itemize}
+\end{beispiel}
+
+\section{Stichprobenumfangsplanung}
+
+Häufig möchte man wissen: \textbf{Wie groß muss meine Stichprobe sein, um eine gewünschte Fehlermarge zu erreichen?}
+
+Aus der Formel für die Fehlermarge:
+\[
+\text{ME} = z_{\alpha/2} \cdot \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}
+\]
+
+Umstellen nach $n$:
+\[
+n = \left(\frac{z_{\alpha/2}}{\text{ME}}\right)^2 \cdot \hat{p}(1-\hat{p})
+\]
+
+\textbf{Problem}: Man kennt $\hat{p}$ vor der Studie noch nicht!
+
+\textbf{Lösung 1 (konservativ)}: Verwende $\hat{p} = 0{,}5$ (maximiert $\hat{p}(1-\hat{p}) = 0{,}25$):
+\[
+n = \left(\frac{z_{\alpha/2}}{\text{ME}}\right)^2 \cdot 0{,}25
+\]
+
+\textbf{Lösung 2}: Nutze Vorwissen aus früheren Studien für $\hat{p}$
+
+\begin{beispiel}[Stichprobenplanung]
+Sie möchten eine Wahlumfrage durchführen mit einer Fehlermarge von höchstens 2\% (bei 95\% Konfidenz). Wie viele Personen müssen Sie befragen?
+
+\textbf{Lösung}:
+\[
+n = \left(\frac{1{,}96}{0{,}02}\right)^2 \cdot 0{,}25 = (98)^2 \cdot 0{,}25 = 9604 \cdot 0{,}25 = 2401
+\]
+
+Man benötigt mindestens \textbf{2401 Befragte}, um eine Fehlermarge von ±2\% zu garantieren.
+\end{beispiel}
+
+\section{Grenzen und Alternativen}
+
+\subsection{Probleme des Wald-Intervalls}
+
+Das Wald-Intervall hat bei kleinen Stichproben oder extremen Werten von $\hat{p}$ (nahe 0 oder 1) bekannte Schwächen:
+\begin{itemize}
+    \item Kann außerhalb von $[0,1]$ liegen
+    \item Tatsächliche Überdeckungswahrscheinlichkeit kann deutlich unter dem nominalen Niveau liegen
+    \item Besonders problematisch bei $\hat{p} = 0$ oder $\hat{p} = 1$
+\end{itemize}
+
+\subsection{Wilson-Score-Intervall}
+
+Eine robustere Alternative ist das \emph{Wilson-Score-Intervall}:
+\[
+\frac{\hat{p} + \frac{z^2}{2n} \pm z\sqrt{\frac{\hat{p}(1-\hat{p})}{n} + \frac{z^2}{4n^2}}}{1 + \frac{z^2}{n}}
+\]
+
+Dies ist komplizierter zu berechnen, aber:
+\begin{itemize}
+    \item Immer innerhalb von $[0,1]$
+    \item Bessere Überdeckungswahrscheinlichkeit bei kleinem $n$
+    \item Empfohlen von vielen Statistikern
+\end{itemize}
+
+\subsection{Exakte Methoden}
+
+Für sehr kleine Stichproben kann das \emph{Clopper-Pearson-Intervall} (exaktes Binomialintervall) verwendet werden, das auf der Binomialverteilung basiert, ohne Normalapproximation.
+
+\section{Zusammenfassung}
+
+\textbf{Wald-Konfidenzintervall für Anteilswerte}:
+\[
+\boxed{\hat{p} \pm z_{\alpha/2} \cdot \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}}
+\]
+
+\textbf{Voraussetzungen}:
+\begin{itemize}
+    \item Zufällige, unabhängige Stichprobe
+    \item $n\hat{p} \geq 5$ und $n(1-\hat{p}) \geq 5$
+\end{itemize}
+
+\textbf{Interpretation}: Mit $(1-\alpha) \cdot 100$\% Konfidenz liegt der wahre Anteil $p$ im berechneten Intervall.
+
+\textbf{Typische Anwendungen}:
+\begin{itemize}
+    \item Wahlumfragen
+    \item Marktforschung
+    \item Qualitätskontrolle
+    \item Klinische Studien (Erfolgsraten)
+    \item A/B-Testing im Online-Marketing
+\end{itemize}
+
+\textbf{Praktischer Rat}: Für kritische Anwendungen mit kleinen Stichproben oder extremen Anteilswerten sollte das Wilson-Score-Intervall bevorzugt werden.
+
+\end{document}

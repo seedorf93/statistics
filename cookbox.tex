@@ -1,0 +1,97 @@
+% =============================================================================
+% COOKBOX: Confidence Intervals for the Mean – Mathematical Derivation
+% =============================================================================
+%
+% This document provides a detailed mathematical derivation of confidence
+% intervals for the population mean. It can be included as a separate
+% reference or integrated into larger documents.
+%
+% Author: Extracted from statistics course script
+% =============================================================================
+
+\section{Confidence Intervals for the Mean – Mathematical Derivation}
+
+\subsection{Objective}
+
+Construct a $(1 - \alpha)$-confidence interval for the population mean $\mu$ based on a sample $X_1, \dots, X_n$.
+
+\subsection{Assumptions}
+
+We assume:
+
+\begin{itemize}
+    \item The sample consists of i.i.d. random variables:
+    \[
+    X_1, X_2, \dots, X_n \overset{\text{iid}}{\sim} \mathcal{N}(\mu, \sigma^2)
+    \]
+    \item The population variance $\sigma^2$ is \textbf{known}.
+    \item The sample mean is defined as:
+    \[
+    \bar{X} := \frac{1}{n} \sum_{i=1}^n X_i
+    \]
+\end{itemize}
+
+\subsection{Step 1: Sampling Distribution of the Mean}
+
+From properties of the normal distribution:
+
+\[
+\bar{X} \sim \mathcal{N}\left( \mu, \frac{\sigma^2}{n} \right)
+\]
+
+Thus, the standardized form is:
+
+\[
+Z := \frac{\bar{X} - \mu}{\sigma / \sqrt{n}} \sim \mathcal{N}(0,1)
+\]
+
+\subsection{Step 2: Confidence Level and Critical Value}
+
+We want to find an interval such that:
+
+\[
+P\left( -z_{1-\alpha/2} \leq \frac{\bar{X} - \mu}{\sigma / \sqrt{n}} \leq z_{1-\alpha/2} \right) = 1 - \alpha
+\]
+
+Which is equivalent to:
+
+\[
+P\left( \bar{X} - z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt{n}} \leq \mu \leq \bar{X} + z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt{n}} \right) = 1 - \alpha
+\]
+
+\subsection{Step 3: Resulting Confidence Interval}
+
+The $(1 - \alpha)$-confidence interval for $\mu$ is:
+
+\[
+\left[ \bar{X} - z_{1 - \alpha/2} \cdot \frac{\sigma}{\sqrt{n}}, \quad \bar{X} + z_{1 - \alpha/2} \cdot \frac{\sigma}{\sqrt{n}} \right]
+\]
+
+Where:
+
+\begin{itemize}
+    \item $\bar{X}$: sample mean
+    \item $\sigma$: known population standard deviation
+    \item $z_{1 - \alpha/2}$: quantile from the standard normal distribution
+    (e.g. $z_{0.975} \approx 1.96$ for a 95\% confidence level)
+\end{itemize}
+
+\subsection{Interpretation}
+
+This is a statement about the \textbf{random interval}, not the fixed parameter $\mu$:
+
+\begin{quote}
+In repeated sampling, $100 \cdot (1 - \alpha)\%$ of the constructed intervals will contain the true population mean $\mu$.
+For a specific observed interval, we do not assign a probability to whether it contains $\mu$: it either does or does not.
+\end{quote}
+
+\subsection{Extension}
+
+\begin{itemize}
+    \item If $\sigma$ is \textbf{unknown}, replace the $z$-quantile with the \textbf{Student's t-distribution} quantile with $n-1$ degrees of freedom.
+    \item For \textbf{non-normal} data, the Central Limit Theorem justifies using this method \textbf{asymptotically}, for large $n$.
+\end{itemize}
+
+% =============================================================================
+% End of cookbox.tex
+% =============================================================================

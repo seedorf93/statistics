@@ -1,0 +1,51 @@
+\documentclass[a4paper,12pt]{book}
+
+\usepackage[ngerman]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{theorems}
+
+% Farben definieren
+\definecolor{ProbBack}{RGB}{232,246,245} % heller Hintergrund im Kasten
+\definecolor{ProbLine}{RGB}{0,110,120}   % dunkles Grün (Rahmen + Titelbalken)
+
+% Definition
+\newtcbtheorem[number within=chapter]{probdef}{Definition}{%
+  enhanced, breakable,
+  colback=ProbBack,       % Hintergrund im Textteil
+  colframe=ProbLine,      % Rahmenfarbe
+  colbacktitle=ProbLine,  % Hintergrund der Titelleiste = dunkelgrün
+  coltitle=white,         % Schrift im Titel = weiß
+  fonttitle=\bfseries,    % fett
+  title filled            % Titelleiste als Balken
+}{def}
+
+% Lemma
+\newtcbtheorem[number within=chapter]{problemma}{Lemma}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{lem}
+
+\begin{document}
+\chapter{Test}
+
+\begin{probdef}{Erwartungswert (diskret)}{}
+Ist $X$ diskret mit Werten $x_i$ und $p_i=P(X=x_i)$, dann
+\[
+  \mathbb{E}[X] = \sum_i x_i\,p_i .
+\]
+\end{probdef}
+
+\begin{problemma}{Monotonie}{}
+Gilt $A\subseteq B$, so ist $P(A)\le P(B)$.
+\end{problemma}
+
+\end{document}

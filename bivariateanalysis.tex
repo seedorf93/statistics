@@ -1,0 +1,1835 @@
+\documentclass[12pt,a4paper,twoside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{math}
+\usepackage{pgf-pie}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{statistics}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15.34767pt}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Define theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{example}{Example}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[chapter]
+\newtheorem{note}{Note}[chapter]
+
+\theoremstyle{definition}
+\newtheorem{exercise}{Exercise}[chapter]
+
+\definecolor{ProbBack}{RGB}{232,246,245} % heller Hintergrund im Kasten
+\definecolor{ProbBackLight}{RGB}{248,252,251} % sehr heller Hintergrund für Beispiele
+\definecolor{ProbLine}{RGB}{0,110,120}   % dunkles Grün (Rahmen + Titelbalken)
+
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+
+% ==== Styles ====
+\tcbset{
+  probstyle/.style={
+    colback=Teal!6, colframe=Teal!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{probnote}[1][]{probstyle, title={#1}}
+
+% Text-inline (für normale Wörter/Sätze)
+\newcommand{\probtext}[1]{\textcolor{Teal!70!black}{#1}}
+
+% Mathe-inline (funktioniert im Textmodus UND im Mathemodus)
+\newcommand{\prob}[1]{\ensuremath{\color{Teal!70!black}{#1}}}
+
+% Abschnittstitel-Variante
+\newcommand{\probsection}[1]{%
+  \section{\textcolor{Teal!80!black}{#1}\,\textcolor{Teal!70}{\small\,(W-Theorie)}}}
+
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\newtcbtheorem[number within=chapter]{probdef}{Definition}{%
+  enhanced, breakable,
+  colback=ProbBack,       % Hintergrund im Textteil
+  colframe=ProbLine,      % Rahmenfarbe
+  colbacktitle=ProbLine,  % Hintergrund der Titelleiste = dunkelgrün
+  coltitle=white,         % Schrift im Titel = weiß
+  fonttitle=\bfseries,    % fett
+  title filled            % Titelleiste als Balken
+}{def}
+
+
+% Lemma
+\newtcbtheorem[number within=chapter]{problemma}{Lemma}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{lem}
+
+% ==== STATISTICS (BLUE) STYLES ====
+\definecolor{StatBack}{RGB}{232,242,254} % heller blauer Hintergrund im Kasten
+\definecolor{StatBackLight}{RGB}{248,251,254} % sehr heller blauer Hintergrund für Beispiele
+\definecolor{StatLine}{RGB}{0,84,164}     % dunkles Blau (Rahmen + Titelbalken)
+
+\tcbset{
+  statstyle/.style={
+    colback=Blue!6, colframe=Blue!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{statnote}[1][]{statstyle, title={#1}}
+\newtcolorbox{statbox}[1][]{statstyle, title={#1}}
+
+% Text-inline für Statistik (für normale Wörter/Sätze)
+\newcommand{\stattext}[1]{\textcolor{Blue!70!black}{#1}}
+
+% Mathe-inline für Statistik (funktioniert im Textmodus UND im Mathemodus)
+\newcommand{\stat}[1]{\ensuremath{\color{Blue!70!black}{#1}}}
+
+% Abschnittstitel-Variante für Statistik
+\newcommand{\statsection}[1]{%
+  \section{\textcolor{Blue!80!black}{#1}\,\textcolor{Blue!70}{\small\,(Statistik)}}}
+
+% Statistics Definition
+\newtcbtheorem[number within=chapter]{statdef}{Definition}{%
+  enhanced, breakable,
+  colback=StatBack,       % Hintergrund im Textteil
+  colframe=StatLine,      % Rahmenfarbe
+  colbacktitle=StatLine,  % Hintergrund der Titelleiste = dunkelblau
+  coltitle=white,         % Schrift im Titel = weiß
+  fonttitle=\bfseries,    % fett
+  title filled            % Titelleiste als Balken
+}{statdef}
+
+% Statistics Theorem
+\newtcbtheorem[number within=chapter]{stattheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statthm}
+
+% Statistics Lemma
+\newtcbtheorem[number within=chapter]{statlemma}{Lemma}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statlem}
+
+% Statistics Example
+\newtcbtheorem[number within=chapter]{statbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbsp}
+
+% Statistics Remark
+\newtcbtheorem[number within=chapter]{statbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbem}
+
+% Probability Example
+\newtcbtheorem[number within=chapter]{probbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probbsp}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Title page information
+\title{Statistik\\[1em]
+\large Kursskript für Bachelor-Studierende}
+\author{Jan Daumann}
+\date{\today}
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\chapter{Methoden zur Analyse bivariater Daten}
+
+\section{Von der univariaten zur bivariaten Analyse}
+
+Bevor wir uns den mathematischen Details der bivariaten Analyse zuwenden, ist es wichtig zu verstehen, \emph{warum} wir diese neuen Werkzeuge und Konzepte benötigen.
+
+In den vorherigen Kapiteln konzentrierten wir uns auf die \emph{univariate Analyse} -- die Untersuchung einer Variable zu einer Zeit (Mittelwert, Varianz, Verteilungsform). Nun wenden wir uns der \emph{bivariaten Analyse} zu -- der Untersuchung der \emph{Beziehung zwischen zwei Variablen}.
+
+\begin{statbemerkung}{Der fundamentale Unterschied}{}
+\textbf{Univariate Daten}: Beobachtungen einer einzelnen Eigenschaft (z.B. Körpergrößen, Testergebnisse)
+
+\textbf{Bivariate Daten}: Gepaarte Beobachtungen von zwei Eigenschaften für jedes Subjekt (z.B. Körpergröße \emph{und} Gewicht, Lernzeit \emph{und} Testergebnis)
+
+Jede Beobachtung besteht nun aus einem \emph{Paar} von Werten $(x_i, y_i)$.
+\end{statbemerkung}
+
+Warum reicht univariate Analyse nicht aus? Beispiel: Studienleistung
+\begin{itemize}
+    \item \textbf{Nur univariat}: Durchschnittliche Lernzeit = 3h/Tag, durchschnittliches Testergebnis = 75\%
+    \item \textbf{Was wir übersehen}: Vielleicht erzielen Studenten mit 1h Lernzeit 60\%, solche mit 5h Lernzeit 90\%. Die \emph{Beziehung} zwischen Lernzeit und Leistung bleibt unsichtbar!
+\end{itemize}
+
+Die bivariate Analyse eröffnet völlig neue Fragen:
+\begin{itemize}
+    \item Neigen größere Menschen dazu, mehr zu wiegen?
+    \item Beeinflusst die Lernzeit die Testleistung?
+    \item Wie stark ist diese Beziehung?
+\end{itemize}
+
+\textit{Eine ausführliche Behandlung dieser konzeptionellen Grundlagen mit dem Simpson-Paradoxon und anderen wichtigen Phänomenen finden Sie in Abschnitt \ref{sec:univariat-zu-bivariat}.}
+
+\section{Mathematische Notation}
+
+\begin{statbemerkung}{Verwendete Notation}{}
+In diesem Kapitel verwenden wir folgende mathematische Notation:
+
+\textbf{Grundlegende Symbole}:
+\begin{itemize}
+    \item $X, Y$: Zufallsvariablen
+    \item $x_i, y_i$: Beobachtete Werte für Individuum $i$
+    \item $n$: Stichprobengröße
+    \item $\bar{x}, \bar{y}$: Stichprobenmittelwerte
+\end{itemize}
+
+\textbf{Populationsparameter}:
+\begin{itemize}
+    \item $\mu_X, \mu_Y$: Populationsmittelwerte (wahre Mittelwerte)
+    \item $\sigma_X, \sigma_Y$: Populationsstandardabweichungen
+    \item $\E[\cdot]$: Erwartungswert (mathematischer Mittelwert)
+    \item $\text{Cov}(X,Y)$: Populationskovarianz
+\end{itemize}
+
+\textbf{Stichprobenstatistiken}:
+\begin{itemize}
+    \item $s_x, s_y$: Stichprobenstandardabweichungen
+    \item $s_{xy}$: Stichprobenkovarianz
+    \item $r_{xy}$: Stichprobenkorrelationskoeffizient
+\end{itemize}
+\end{statbemerkung}
+
+\section{Zweidimensionale deskriptive Statistik}
+
+Nachdem wir die mathematische Notation geklärt haben, können wir uns den ersten konkreten Werkzeugen der bivariaten Analyse zuwenden. Während in der univariaten Statistik Mittelwert und Varianz die Lage und Streuung einer Variable beschreiben, benötigen wir für zwei Variablen neue Maße, die ihre \emph{gemeinsame Variation} erfassen.
+
+Die beiden fundamentalen Konzepte sind:
+\begin{itemize}
+    \item \textbf{Kovarianz}: Misst die Richtung des gemeinsamen Variierens
+    \item \textbf{Korrelation}: Standardisiert die Kovarianz für bessere Interpretierbarkeit
+\end{itemize}
+
+\subsection{Kovarianz}
+
+\begin{statdef}{Empirische Kovarianz}{}
+Die \emph{empirische Kovarianz} zwischen zwei Variablen $X$ und $Y$ ist:
+\[
+s_{xy} = \frac{1}{n-1} \sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})
+\]
+
+\textbf{Theoretische Kovarianz}: $\text{Cov}(X,Y) = \E[(X-\mu_X)(Y-\mu_Y)] = \E[XY] - \mu_X \mu_Y$
+\end{statdef}
+
+\begin{statbemerkung}{Interpretation der Kovarianz}{}
+\begin{itemize}
+    \item $s_{xy}>0$: Positive Beziehung (große $X$ gehen mit großen $Y$ einher)
+    \item $s_{xy}<0$: Negative Beziehung (große $X$ gehen mit kleinen $Y$ einher)  
+    \item $s_{xy} = 0$: Kein linearer Zusammenhang
+    \item Problem: Einheitenabhängig, schwer interpretierbar
+\end{itemize}
+\end{statbemerkung}
+
+\subsection{Korrelationskoeffizient}
+
+\begin{statdef}{Empirischer Korrelationskoeffizient (Pearson)}{}
+Der \emph{empirische Korrelationskoeffizient} ist die standardisierte Kovarianz:
+\[
+r_{xy} = \frac{s_{xy}}{s_x s_y} = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^n (x_i - \bar{x})^2 \sum_{i=1}^n (y_i - \bar{y})^2}}
+\]
+
+\textbf{Eigenschaften}:
+\begin{itemize}
+    \item $-1 \leq r_{xy} \leq 1$
+    \item Dimensionslos (einheitenfrei)
+    \item $|r_{xy}| = 1 \Leftrightarrow$ perfekter linearer Zusammenhang
+    \item $r_{xy} = 0 \Leftrightarrow$ kein linearer Zusammenhang
+\end{itemize}
+\end{statdef}
+
+\begin{statbeispiel}{Körpergröße und Gewicht}{}
+Daten von 8 Personen:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Person} & \textbf{Größe (cm)} & \textbf{Gewicht (kg)} \\
+\hline
+1 & 165 & 60 \\
+2 & 170 & 65 \\
+3 & 175 & 70 \\
+4 & 180 & 75 \\
+5 & 160 & 55 \\
+6 & 185 & 85 \\
+7 & 172 & 68 \\
+8 & 178 & 78 \\
+\hline
+\end{tabular}
+\end{center}
+
+Berechnung:
+\begin{itemize}
+    \item $\bar{x} = 173{,}125$ cm, $\bar{y} = 69{,}5$ kg
+    \item $s_x = 8{,}28$ cm, $s_y = 9{,}93$ kg
+    \item $s_{xy} = 79{,}11$
+    \item $r_{xy} = \frac{79{,}11}{8{,}28 \times 9{,}93} = 0{,}962$
+\end{itemize}
+
+\textbf{Interpretation}: Sehr starker positiver linearer Zusammenhang zwischen Größe und Gewicht.
+\end{statbeispiel}
+
+\subsection{Streudiagramm}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=8cm,
+    xlabel={Körpergröße (cm)},
+    ylabel={Gewicht (kg)},
+    title={Streudiagramm: Körpergröße vs. Gewicht},
+    grid=major,
+    grid style={gray!20},
+    legend pos=north west
+    ]
+    
+\addplot[only marks, mark=*, mark size=3pt, blue] coordinates {
+    (165,60) (170,65) (175,70) (180,75) 
+    (160,55) (185,85) (172,68) (178,78)
+};
+
+% Trendlinie
+\addplot[red, thick, domain=155:190] {0.962*9.93/8.28*(x-173.125) + 69.5};
+
+\legend{Datenpunkte, Trendlinie}
+\end{axis}
+\end{tikzpicture}
+\caption{Streudiagramm mit Trendlinie (r = 0,962)}
+\end{figure}
+
+\subsection{Korrelationsinterpretation}
+
+\begin{center}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{|r|} & \textbf{Interpretation} \\
+\hline
+0,0 - 0,2 & Sehr schwacher Zusammenhang \\
+0,2 - 0,4 & Schwacher Zusammenhang \\
+0,4 - 0,6 & Mittlerer Zusammenhang \\
+0,6 - 0,8 & Starker Zusammenhang \\
+0,8 - 1,0 & Sehr starker Zusammenhang \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Lineare Regression}
+
+Kovarianz und Korrelation zeigen uns, \emph{ob} und \emph{wie stark} zwei Variablen zusammenhängen. Doch oft wollen wir weiter gehen: Können wir eine Variable basierend auf der anderen \emph{vorhersagen}? Hier kommt die Regression ins Spiel.
+
+Die lineare Regression erweitert die Korrelationsanalyse um ein mächtiges Werkzeug: Sie ermöglicht nicht nur die Beschreibung von Zusammenhängen, sondern auch die Vorhersage und Quantifizierung von Effekten.
+
+\subsection{Einfache lineare Regression}
+
+\begin{statdef}{Regressionsmodell}{}
+Das einfache lineare Regressionsmodell lautet:
+\[
+Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i
+\]
+mit:
+\begin{itemize}
+    \item $\beta_0$: y-Achsenabschnitt (Intercept)
+    \item $\beta_1$: Steigung (Regressionskoeffizient)  
+    \item $\varepsilon_i$: Fehlerterm mit $\E[\varepsilon_i] = 0$
+\end{itemize}
+\end{statdef}
+
+\subsection{Methode der kleinsten Quadrate}
+
+Die \textbf{Residuen} $e_i = y_i - \hat{y}_i = y_i - (\hat{\beta}_0 + \hat{\beta}_1 x_i)$ sind die Abweichungen der beobachteten Werte $y_i$ von den durch die Regressionsgerade vorhergesagten Werten $\hat{y}_i$. Sie messen, wie gut die Gerade die einzelnen Datenpunkte approximiert.
+
+\begin{statdef}{KQ-Schätzer}{}
+Die \emph{Kleinste-Quadrate-Schätzer} minimieren die Residuenquadratsumme:
+\[
+\min_{\beta_0, \beta_1} \sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2
+\]
+
+Die Lösungen sind:
+\[
+\hat{\beta}_1 = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^n (x_i - \bar{x})^2} = \frac{s_{xy}}{s_x^2}
+\]
+\[
+\hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x}
+\]
+\end{statdef}
+
+\begin{statbeispiel}{Regression: Größe vs. Gewicht}{}
+Mit den Daten aus dem vorherigen Beispiel:
+
+\[
+\hat{\beta}_1 = \frac{79{,}11}{(8{,}28)^2} = \frac{79{,}11}{68{,}56} = 1{,}154 \text{ kg/cm}
+\]
+\[
+\hat{\beta}_0 = 69{,}5 - 1{,}154 \times 173{,}125 = -130{,}35 \text{ kg}
+\]
+
+\textbf{Regressionsgleichung}: $\hat{y} = -130{,}35 + 1{,}154x$
+
+\textbf{Interpretation}: Pro cm zusätzliche Körpergröße steigt das erwartete Gewicht um 1,154 kg.
+
+\textbf{Vorhersage}: Für eine Person mit 175 cm: $\hat{y} = -130{,}35 + 1{,}154 \times 175 = 71{,}65$ kg
+\end{statbeispiel}
+
+\subsection{Bestimmtheitsmaß}
+
+\begin{statdef}{Bestimmtheitsmaß $R^2$}{}
+Das \emph{Bestimmtheitsmaß} gibt den Anteil der durch die Regression erklärten Varianz an:
+\[
+R^2 = \frac{\text{Erklärte Variation}}{\text{Gesamtvariation}} = \frac{\sum_{i=1}^n (\hat{y}_i - \bar{y})^2}{\sum_{i=1}^n (y_i - \bar{y})^2} = r_{xy}^2
+\]
+
+\textbf{Eigenschaften}:
+\begin{itemize}
+    \item $0 \leq R^2 \leq 1$
+    \item $R^2 = 1$: Perfekte Anpassung
+    \item $R^2 = 0$: Regression erklärt nichts
+\end{itemize}
+\end{statdef}
+\section{Von der univariaten zur bivariaten Analyse}
+\label{sec:univariat-zu-bivariat}
+
+\subsection{Verstehen des grundlegenden Unterschieds}
+
+In den vorherigen Kapiteln konzentrierten wir uns auf die \emph{univariate Analyse} -- die Untersuchung einer Variable zu einer Zeit. Wir lernten, wie man:
+\begin{itemize}
+    \item Das Zentrum der Daten beschreibt (Mittelwert, Median, Modus)
+    \item Die Streuung misst (Varianz, Standardabweichung, IQR)
+    \item Verteilungen visualisiert (Histogramme, Boxplots)
+    \item Ausreißer identifiziert und die Datenform versteht
+\end{itemize}
+
+Nun wenden wir uns der \emph{bivariaten Analyse} zu -- der Untersuchung der Beziehung zwischen zwei Variablen. Dies ist ein fundamentaler Perspektivenwechsel:
+
+\begin{definition}[Univariate vs. Bivariate Daten]
+\begin{itemize}
+    \item \textbf{Univariate Daten}: Beobachtungen einer einzelnen Eigenschaft oder eines Merkmals (z.B. Körpergrößen von Studenten, Tagestemperaturen, Testergebnisse)
+    \item \textbf{Bivariate Daten}: Gepaarte Beobachtungen von zwei Eigenschaften für jedes Subjekt (z.B. Körpergröße UND Gewicht, Lernzeit UND Testergebnis, Temperatur UND Eisverkäufe)
+\end{itemize}
+\end{definition}
+
+\subsection{Warum verschiedene Ansätze benötigt werden}
+
+Der Übergang von der univariaten zur bivariaten Analyse erfordert völlig neue Werkzeuge und Konzepte, weil:
+
+\subsubsection{1. Neue Fragen entstehen}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Univariate Fragen} & \textbf{Bivariate Fragen} \\
+\hline
+Wie groß ist die durchschnittliche Körpergröße? & Neigen größere Menschen dazu, mehr zu wiegen? \\
+Wie stark streuen die Testergebnisse? & Beeinflusst die Lernzeit die Testleistung? \\
+Gibt es Ausreißer in den Einkommensdaten? & Steht das Einkommen in Beziehung zum Bildungsniveau? \\
+Ist die Verteilung symmetrisch? & Wie stark ist die Beziehung? \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{2. Datenstruktur ändert sich}
+
+\textbf{Univariate Datenstruktur}:
+\begin{verbatim}
+Student | Testergebnis
+--------|----------
+A       | 85
+B       | 78
+C       | 92
+\end{verbatim}
+
+\textbf{Bivariate Datenstruktur}:
+\begin{verbatim}
+Student | Lernstunden | Testergebnis
+--------|-------------|----------
+A       | 3,5         | 85
+B       | 2,0         | 78
+C       | 4,5         | 92
+\end{verbatim}
+
+Jede Beobachtung besteht nun aus einem \emph{Paar} von Werten $(x_i, y_i)$. Man muss also von einem \textit{Beobachtungspaar} sprechen.
+
+\subsubsection{3. Neue statistische Maße}
+
+\begin{itemize}
+    \item \textbf{Univariat}: Mittelwert, Median, Varianz beschreiben einzelne Variablen
+    \item \textbf{Bivariat}: Korrelation, Kovarianz beschreiben Beziehungen zwischen Variablen
+\end{itemize}
+
+\subsubsection{4. Visualisierung wird zweidimensional}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Univariate Plots} & \textbf{Bivariate Plots} \\
+\hline
+Histogramm (1D) & Streudiagramm (2D) \\
+Boxplot (1D) & Heatmap (2D) \\
+Punktdiagramm (1D) & Konturdiagramm/Isolinie (2D) \\
+Säulendiagramm (1D) & Kontingenztabellen (2D) \\
+\hline
+\end{tabular}
+\end{center}
+
+
+\subsection{Schlüsselkonzepte in der bivariaten Analyse}
+
+\subsubsection{1. Assoziation vs. Kausalität}
+
+\begin{itemize}
+    \item \textbf{Assoziation}: Zwei Variablen neigen dazu, gemeinsam zu variieren
+    \item \textbf{Kausalität}: Veränderungen in einer Variable verursachen direkt Veränderungen in einer anderen
+    \item \textbf{Kritisches Prinzip}: Korrelation bedeutet nicht Kausalität!
+\end{itemize}
+
+\begin{example}[Eiscreme und Ertrinken]
+Eiscremeverkauf und Ertrinkungsfälle sind positiv korreliert. Verursacht Eiscreme das Ertrinken? Nein! Beide steigen im Sommer (Störvariable: Temperatur).
+\end{example}
+
+\subsubsection{2. Richtung der Beziehung}
+
+\begin{itemize}
+    \item \textbf{Positive Beziehung}: Wenn eine Variable steigt, neigt die andere dazu zu steigen
+    \item \textbf{Negative Beziehung}: Wenn eine Variable steigt, neigt die andere dazu zu fallen
+    \item \textbf{Keine Beziehung}: Variablen variieren unabhängig
+\end{itemize}
+
+\subsubsection{3. Stärke der Beziehung}
+
+\begin{itemize}
+    \item \textbf{Stark}: Variablen folgen einem Muster eng
+    \item \textbf{Mäßig}: Allgemeiner Trend sichtbar, aber mit Variation
+    \item \textbf{Schwach}: Leichte Tendenz, aber erhebliche Streuung
+    \item \textbf{Keine}: Kein erkennbares Muster
+\end{itemize}
+
+\subsubsection{4. Form der Beziehung}
+
+\begin{itemize}
+    \item \textbf{Linear}: Geradlinige Beziehung
+    \item \textbf{Nicht-linear}: Gekrümmte Beziehung (quadratisch, exponentiell, etc.)
+    \item \textbf{Monoton}: Gleichmäßig steigend oder fallend (aber nicht unbedingt linear)
+    \item \textbf{Nicht-monoton}: Ändert die Richtung (z.B. U-förmig)
+\end{itemize}
+
+\subsubsection{5. Das Simpson-Paradoxon}
+
+Das Simpson-Paradoxon ist ein besonders wichtiges und überraschendes Phänomen in der bivariaten Analyse, das zeigt, warum die separate Betrachtung von Variablen zu völlig falschen Schlussfolgerungen führen kann.
+
+\begin{definition}[Simpson-Paradoxon]
+Ein statistisches Phänomen, bei dem ein Trend in verschiedenen Datengruppen verschwindet oder sich umkehrt, wenn die Gruppen kombiniert werden. Eine Beziehung zwischen zwei Variablen kann sich vollständig ändern, wenn eine dritte Variable (Störvariable) berücksichtigt wird.
+\end{definition}
+
+\textbf{Klassisches Beispiel: Universitätszulassungen}
+
+Betrachten Sie Zulassungsraten an einer Universität nach Geschlecht:
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Gesamt} & \textbf{Bewerber} & \textbf{Zugelassen} & \textbf{Rate} \\
+\hline
+Männer & 8442 & 3738 & 44\% \\
+Frauen & 4321 & 1494 & 35\% \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Erste Interpretation}: Es scheint eine Geschlechtsdiskriminierung zu geben (Männer haben höhere Zulassungsrate).
+
+\textbf{Aufschlüsselung nach Fachbereichen}:
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Fachbereich}} & \multicolumn{3}{c|}{\textbf{Männer}} & \multicolumn{3}{c|}{\textbf{Frauen}} \\
+\cline{2-7}
+ & Bewerber & Zugelassen & Rate & Bewerber & Zugelassen & Rate \\
+\hline
+Ingenieurwesen & 825 & 511 & 62\% & 108 & 89 & 82\% \\
+Medizin & 560 & 353 & 63\% & 25 & 17 & 68\% \\
+Naturwissenschaften & 325 & 120 & 37\% & 593 & 202 & 34\% \\
+Geisteswissenschaften & 417 & 138 & 33\% & 375 & 131 & 35\% \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Überraschende Erkenntnis}: In \emph{allen} einzelnen Fachbereichen haben Frauen gleiche oder höhere Zulassungsraten als Männer!
+
+\textbf{Erklärung}:
+\begin{itemize}
+    \item Frauen bewerben sich häufiger in konkurrenzschwächeren Bereichen (Ingenieurwesen, Medizin) mit hohen Zulassungsraten
+    \item Männer bewerben sich häufiger in überfüllten Bereichen (Naturwissenschaften, Geisteswissenschaften) mit niedrigen Zulassungsraten
+    \item Die Störvariable "Fachbereich" erklärt den scheinbaren Geschlechtereffekt
+\end{itemize}
+
+\begin{example}[Medizinisches Simpson-Paradoxon]
+Eine Studie vergleicht zwei Behandlungen für eine Krankheit:
+
+\textbf{Gesamtergebnis}:
+\begin{itemize}
+    \item Behandlung A: 78\% Heilungsrate (273/350 Patienten)
+    \item Behandlung B: 83\% Heilungsrate (289/350 Patienten)
+\end{itemize}
+
+\textbf{Schluss}: Behandlung B ist besser.
+
+\textbf{Aufschlüsselung nach Krankheitsschwere}:
+
+\textit{Leichte Fälle}:
+\begin{itemize}
+    \item Behandlung A: 93\% (81/87 Patienten)
+    \item Behandlung B: 87\% (234/270 Patienten)
+\end{itemize}
+
+\textit{Schwere Fälle}:
+\begin{itemize}
+    \item Behandlung A: 73\% (192/263 Patienten)
+    \item Behandlung B: 69\% (55/80 Patienten)
+\end{itemize}
+
+\textbf{Paradoxon}: Behandlung A ist in \emph{beiden} Untergruppen besser als B, aber insgesamt schlechter!
+
+\textbf{Erklärung}: Behandlung A wurde hauptsächlich bei schweren Fällen eingesetzt (niedrigere Grundheilungsrate), Behandlung B hauptsächlich bei leichten Fällen.
+\end{example}
+
+\textbf{Warum das Simpson-Paradoxon für bivariate Analyse wichtig ist}:
+
+\begin{enumerate}
+    \item \textbf{Störvariablen identifizieren}: Zeigt die Notwendigkeit, potenzielle dritte Variablen zu berücksichtigen
+    \item \textbf{Stratifikation}: Daten sollten nach relevanten Subgruppen analysiert werden
+    \item \textbf{Kausalität vs. Korrelation}: Verstärkt die Warnung, dass Korrelation nicht Kausalität bedeutet
+    \item \textbf{Graphische Analyse}: Streudiagramme mit Gruppierungen können das Paradoxon sichtbar machen
+\end{enumerate}
+
+\textbf{Vermeidungsstrategien}:
+\begin{itemize}
+    \item Immer nach möglichen Störvariablen suchen
+    \item Daten stratifizieren und innerhalb von Schichten analysieren
+    \item Multiple Variablen gleichzeitig betrachten (multivariate Analyse)
+    \item Visualisierungen mit Gruppierungsvariablen erstellen
+\end{itemize}
+
+\subsubsection{Grafische Darstellung des Simpson-Paradoxons}
+
+Streudiagramme sind besonders effektiv, um das Simpson-Paradoxon zu visualisieren. Sie zeigen deutlich, wie sich Trends umkehren können, wenn Gruppierungsvariablen berücksichtigt werden.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.9]
+
+% Definiere feste Datenpunkte für beide Diagramme
+% Gruppe A: niedrig X, hoch Y (8 Punkte)
+\def\dataA{
+(1.1,2.9), (1.3,2.8), (1.5,3.3), (1.7,3.2),
+(1.8,3.7), (2.1,3.9), (2.2,3.8), (2.3,4.1)
+}
+
+% Gruppe B: hoch X, niedrig Y (8 Punkte)
+\def\dataB{
+(4.3,0.9), (4.5,0.8), (4.7,1.3), (4.9,1.2),
+(5.1,1.7), (5.3,1.6), (5.4,1.9), (5.5,2.1)
+}
+
+% Erstes Diagramm: Gesamtdaten ohne Gruppierung
+\begin{scope}[xshift=0cm]
+\node[above] at (3,4.5) {\textbf{Gesamtdaten (ohne Gruppierung)}};
+
+% Achsen
+\draw[->] (0,0) -- (6.5,0) node[right] {Variable X};
+\draw[->] (0,0) -- (0,4.5) node[above] {Variable Y};
+
+% Skalierung
+\foreach \x in {1,2,3,4,5,6}
+    \draw (\x,0.1) -- (\x,-0.1) node[below] {\x};
+\foreach \y in {1,2,3,4}
+    \draw (0.1,\y) -- (-0.1,\y) node[left] {\y};
+
+% Datenpunkte - alle in gleicher Farbe (blau)
+\foreach \point in \dataA {
+    \fill[blue] \point circle (0.08);
+}
+\foreach \point in \dataB {
+    \fill[blue] \point circle (0.08);
+}
+
+% Gesamtregressionslinie (negativ)
+\draw[red,thick] (1,3.8) -- (5.5,0.8);
+\node[red] at (5.8,1) {\small $r < 0$};
+
+\node[below] at (3,-0.7) {\textit{Negativer Gesamttrend}};
+\end{scope}
+
+% Zweites Diagramm: Mit Gruppierungsvariable
+\begin{scope}[xshift=8cm]
+\node[above] at (3,4.5) {\textbf{Aufgeteilt nach Gruppen}};
+
+% Achsen
+\draw[->] (0,0) -- (6.5,0) node[right] {Variable X};
+\draw[->] (0,0) -- (0,4.5) node[above] {Variable Y};
+
+% Skalierung
+\foreach \x in {1,2,3,4,5,6}
+    \draw (\x,0.1) -- (\x,-0.1) node[below] {\x};
+\foreach \y in {1,2,3,4}
+    \draw (0.1,\y) -- (-0.1,\y) node[left] {\y};
+
+% Datenpunkte - dieselben Positionen, aber verschiedene Farben
+\foreach \point in \dataA {
+    \fill[blue] \point circle (0.08);
+}
+\foreach \point in \dataB {
+    \fill[red] \point circle (0.08);
+}
+
+% Regressionslinien für jede Gruppe (beide positiv)
+\draw[blue,thick] (1.0,2.7) -- (2.4,4.2);
+\draw[red,thick] (4.2,0.7) -- (5.6,2.2);
+
+\node[blue] at (1,2.7) {\small $r_A > 0$};
+\node[red] at (5.3,1.9) {\small $r_B > 0$};
+
+% Legende
+\fill[blue] (0.5,4) circle (0.08); \node[right] at (0.7,4) {\small Gruppe A};
+\fill[red] (0.5,3.7) circle (0.08); \node[right] at (0.7,3.7) {\small Gruppe B};
+
+\node[below] at (3,-0.7) {\textit{Positive Trends in beiden Gruppen}};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Simpson-Paradoxon visualisiert: Links zeigen die Gesamtdaten einen negativen Trend, rechts zeigen beide Subgruppen positive Trends. Die Gruppierungsvariable (Farbe) erklärt das Paradoxon.}
+\label{fig:simpson-scatter}
+\end{figure}
+
+\textbf{Interpretation der Grafik}:
+\begin{enumerate}
+    \item \textbf{Linkes Diagramm}: Alle Punkte in einer Farbe zeigen einen negativen Gesamttrend (rote Linie)
+    \item \textbf{Rechtes Diagramm}: Dieselben Daten, aber nach Gruppen gefärbt:
+    \begin{itemize}
+        \item Blaue Gruppe: Niedrige X-Werte, hohe Y-Werte, positiver Trend
+        \item Rote Gruppe: Hohe X-Werte, niedrige Y-Werte, positiver Trend
+    \end{itemize}
+    \item \textbf{Das Paradoxon}: Obwohl beide Gruppen positive Trends zeigen, ist der Gesamttrend negativ
+\end{enumerate}
+
+\begin{example}[Reales Beispiel: Bildung und Einkommen]
+\textbf{Scheinbarer Befund}: "Höhere Bildung führt zu niedrigerem Einkommen" (wenn man Alter ignoriert)
+
+\textbf{Aufschlüsselung}:
+\begin{itemize}
+    \item \textbf{Junge Menschen}: Hohe Bildung, noch niedriges Einkommen (Berufsanfänger)
+    \item \textbf{Ältere Menschen}: Niedrigere formale Bildung, aber hohes Einkommen (Berufserfahrung)
+\end{itemize}
+
+\textbf{Innerhalb jeder Altersgruppe}: Höhere Bildung führt zu höherem Einkommen
+
+\textbf{Störvariable}: Alter erklärt das Paradoxon
+\end{example}
+
+\textbf{Warum Streudiagramme so effektiv sind}:
+
+\begin{enumerate}
+    \item \textbf{Sofortige Visualisierung}: Das Paradoxon wird unmittelbar sichtbar
+    \item \textbf{Intuitive Erfassung}: Trends und Gruppierungen sind leicht erkennbar
+    \item \textbf{Überzeugungskraft}: Grafiken überzeugen oft mehr als Tabellen
+    \item \textbf{Outlier-Erkennung}: Ungewöhnliche Datenpunkte werden sichtbar
+    \item \textbf{Praktische Anwendung}: Einfach in Statistiksoftware zu erstellen
+\end{enumerate}
+
+\textbf{Erstellung in der Praxis}:
+\begin{itemize}
+    \item Verwenden Sie verschiedene Farben oder Symbole für Gruppen
+    \item Zeichnen Sie separate Regressionslinien für jede Gruppe
+    \item Verwenden Sie Transparenz bei überlappenden Punkten
+    \item Fügen Sie aussagekräftige Legenden hinzu
+    \item Beschriften Sie Achsen deutlich mit Einheiten
+\end{itemize}
+
+\subsection{Warum univariate Analyse allein unzureichend ist}
+
+\begin{example}[Die Gefahr separater Analysen]
+Betrachten Sie die Analyse der Studienleistung:
+
+\textbf{Nur univariate Analyse}:
+\begin{itemize}
+    \item Durchschnittliche Lernzeit: 3 Stunden/Tag
+    \item Durchschnittliches Testergebnis: 75\%
+    \item Schlussfolgerung: Studenten lernen mäßig und zeigen adäquate Leistung
+\end{itemize}
+
+\textbf{Was wir übersehen}: Vielleicht erzielen Studenten, die 1 Stunde lernen, 60\%, während solche, die 5 Stunden lernen, 90\% erzielen. Die Beziehung zwischen Lernzeit und Leistung ist in der univariaten Analyse unsichtbar!
+\end{example}
+
+\subsection{Überblick über bivariate Methoden}
+
+Dieses Kapitel wird behandeln:
+
+\begin{enumerate}
+    \item \textbf{Visualisierungstechniken}:
+    \begin{itemize}
+        \item Streudiagramme für kontinuierliche Variablen
+        \item Kontingenztabellen für kategoriale Variablen
+        \item Boxplots nach Gruppen für gemischte Typen
+    \end{itemize}
+
+    \item \textbf{Numerische Maße}:
+    \begin{itemize}
+        \item Korrelationskoeffizienten (Pearson, Spearman)
+        \item Kovarianz
+    \end{itemize}
+
+    \item \textbf{Regressionsanalyse}:
+    \begin{itemize}
+        \item Einfache lineare Regression
+        \item Bestimmtheitsmaß ($R^2$)
+    \end{itemize}
+
+    \item \textbf{Statistische Tests}:
+    \begin{itemize}
+        \item Chi-Quadrat-Test für Unabhängigkeit
+    \end{itemize}
+\end{enumerate}
+
+\textbf{Zentrales Lernziel}: Am Ende dieses Kapitels werden Sie nicht nur verstehen, \emph{was} Ihre Daten für einzelne Variablen zeigen, sondern \emph{wie} Variablen zueinander in Beziehung stehen -- was die Tür zu Vorhersagen, tieferem Verständnis und fundierten Entscheidungen öffnet.
+
+\section{Streudiagramme und Kontingenztabellen}
+
+\subsection{Streudiagramme}
+
+Für zwei kontinuierliche Variablen $(X, Y)$ zeigt ein Streudiagramm jede Beobachtung als Punkt mit Koordinaten $(x_i, y_i)$.
+
+\textbf{Zweck}:
+\begin{itemize}
+    \item Visualisierung der Beziehung zwischen Variablen
+    \item Identifikation von Mustern (linear, nicht-linear)
+    \item Erkennung von Ausreißern
+\end{itemize}
+
+\subsection{Kontingenztabellen}
+
+Für zwei kategoriale Variablen zeigt eine Kontingenztabelle (Kreuztabelle) die Häufigkeitsverteilung.
+
+\begin{example}
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+ & Männlich & Weiblich & Gesamt \\
+\hline
+Zufrieden & 25 & 30 & 55 \\
+Unzufrieden & 15 & 10 & 25 \\
+\hline
+Gesamt & 40 & 40 & 80 \\
+\hline
+\end{tabular}
+\end{center}
+\end{example}
+
+\subsection{Zweidimensionale Häufigkeitstabellen für kontinuierliche Variablen}
+
+Während Streudiagramme ausgezeichnet für die Visualisierung von Beziehungen zwischen zwei kontinuierlichen Variablen sind, können sie bei großen Datensätzen unübersichtlich werden. Ein mächtiger ergänzender Ansatz ist die \textbf{2-dimensionale Häufigkeitstabelle} (oder gebinnte Kontingenztabelle), die kontinuierliche Variablen diskretisiert, um Dichtemuster und Varianz um Regressionslinien zu offenbaren.
+
+\subsubsection{Vom Streudiagramm zur 2D-Häufigkeitstabelle}
+
+Betrachten Sie ein einfaches Beispiel: die Untersuchung der Beziehung zwischen Lernstunden ($X$) und Prüfungsergebnissen ($Y$) für 100 Studenten.
+
+\subsubsection*{Schritt 1: Die Rohdaten und das Streudiagramm}
+
+Stellen Sie sich vor, wir haben 100 Datenpunkte, die um einen allgemeinen aufwärtsgerichteten Trend streuen. Hier ist eine kleine Stichprobe von 15 Datenpunkten aus unserem Datensatz:
+
+\begin{center}
+\begin{tabular}{|c|c||c|c||c|c|}
+\hline
+Stunden & Punkte & Stunden & Punkte & Stunden & Punkte \\
+\hline
+1,2 & 52 & 3,5 & 71 & 5,8 & 85 \\
+1,5 & 58 & 3,7 & 68 & 6,1 & 88 \\
+2,1 & 61 & 4,2 & 75 & 6,5 & 92 \\
+2,3 & 65 & 4,5 & 78 & 7,2 & 91 \\
+2,8 & 64 & 5,1 & 82 & 7,5 & 95 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textit{Hinweis: Dies ist nur eine Stichprobe. Der vollständige Datensatz von 100 Studenten folgt der Verteilung, die in der Häufigkeitstabelle unten gezeigt wird.}
+
+Das Streudiagramm würde Punkte zeigen, die grob einem linearen Muster mit einiger Streuung folgen.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+% Draw axes
+\draw[->] (0,0) -- (8.5,0) node[right] {Study Hours};
+\draw[->] (0,0) -- (0,10.5) node[above] {Exam Score};
+
+% Add axis labels
+\foreach \x in {0,2,4,6,8}
+    \draw (\x,0.1) -- (\x,-0.1) node[below] {\x};
+\foreach \y in {0,20,40,60,80,100}
+    \draw (0.1,\y/10) -- (-0.1,\y/10) node[left] {\y};
+
+% Add grid lines (light gray)
+\draw[gray!20] (0,0) grid[step=1] (8,10);
+
+% Generate many data points to show messiness
+% Data matching the frequency table distribution
+% 0-2 hours: 12 points (8 in 50-60, 4 in 60-70)
+\foreach \i in {1,...,8} {
+    \pgfmathsetmacro{\x}{1.0 + rand*0.8}
+    \pgfmathsetmacro{\y}{5.5 + rand*0.4}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+\foreach \i in {1,...,4} {
+    \pgfmathsetmacro{\x}{1.0 + rand*0.8}
+    \pgfmathsetmacro{\y}{6.5 + rand*0.4}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+
+% 2-4 hours: 30 points (2 in 50-60, 15 in 60-70, 11 in 70-80, 2 in 80-90)
+\foreach \i in {1,...,2} {
+    \pgfmathsetmacro{\x}{3.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{5.5 + rand*0.4}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+\foreach \i in {1,...,15} {
+    \pgfmathsetmacro{\x}{3.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{6.5 + rand*0.4}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+\foreach \i in {1,...,11} {
+    \pgfmathsetmacro{\x}{3.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{7.5 + rand*0.4}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+\foreach \i in {1,...,2} {
+    \pgfmathsetmacro{\x}{3.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{8.5 + rand*0.4}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+
+% 4-6 hours: 31 points (1 in 60-70, 9 in 70-80, 18 in 80-90, 3 in 90-100)
+% 1 point in 60-70 range
+\foreach \i in {1,...,1} {
+    \pgfmathsetmacro{\x}{5.0 + rand*0.8}
+    \pgfmathsetmacro{\y}{6.5}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+% 9 points in 70-80 range - spread them across the full vertical range
+\foreach \i in {1,...,3} {
+    \pgfmathsetmacro{\x}{5.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{7.1 + rand*0.3}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+\foreach \i in {1,...,3} {
+    \pgfmathsetmacro{\x}{5.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{7.5 + rand*0.3}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+\foreach \i in {1,...,3} {
+    \pgfmathsetmacro{\x}{5.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{7.8 + rand*0.2}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+% 18 points in 80-90 range - spread them across the full vertical range
+\foreach \i in {1,...,6} {
+    \pgfmathsetmacro{\x}{5.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{8.1 + rand*0.3}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+\foreach \i in {1,...,6} {
+    \pgfmathsetmacro{\x}{5.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{8.5 + rand*0.3}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+\foreach \i in {1,...,6} {
+    \pgfmathsetmacro{\x}{5.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{8.8 + rand*0.2}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+% 3 points in 90-100 range - spread vertically
+\foreach \i in {1,...,1} {
+    \pgfmathsetmacro{\x}{5.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{9.1}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+\foreach \i in {1,...,2} {
+    \pgfmathsetmacro{\x}{5.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{9.5 + rand*0.4}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+
+% 6-8 hours: 27 points (1 in 70-80, 5 in 80-90, 21 in 90-100)
+\foreach \i in {1,...,1} {
+    \pgfmathsetmacro{\x}{7.0 + rand*0.8}
+    \pgfmathsetmacro{\y}{7.5 + rand*0.3}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+\foreach \i in {1,...,5} {
+    \pgfmathsetmacro{\x}{7.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{8.5 + rand*0.4}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+\foreach \i in {1,...,21} {
+    \pgfmathsetmacro{\x}{7.0 + rand*0.9}
+    \pgfmathsetmacro{\y}{9.5 + rand*0.4}
+    \fill[blue!60,opacity=0.6] (\x,\y) circle (0.08);
+}
+
+% Add regression line (approximate)
+\draw[red,thick,dashed] (0.5,5.5) -- (7.5,9.5);
+
+% Add title
+\node[above] at (4,11.5) {\textbf{Unübersichtliches Streudiagramm mit 100 Datenpunkten}};
+
+% Add note about overlapping
+\node[text width=6cm, below right] at (9,5) {
+\small
+\textbf{Probleme:}
+\begin{itemize}
+\item Punkte überlappen
+\item Dichte unklar
+\item Muster schwer erkennbar
+\item Ausreißer verschmelzen
+\end{itemize}
+};
+\end{tikzpicture}
+\caption{Ein Streudiagramm mit 100 Datenpunkten wird aufgrund überlappender Punkte und visueller Unübersichtlichkeit schwer interpretierbar. Die wahre Dichte der Daten an jedem Ort wird verdeckt.}
+\label{fig:messy-scatter}
+\end{figure}
+
+\subsubsection*{Schritt 2: Binning der Achsen}
+
+Um eine 2D-Häufigkeitstabelle zu erstellen:
+\begin{enumerate}
+    \item \textbf{Binning der X-Achse} (Lernstunden): Intervalle erstellen wie [0-2), [2-4), [4-6), [6-8)
+    \item \textbf{Binning der Y-Achse} (Punkte): Intervalle erstellen wie [50-60), [60-70), [70-80), [80-90), [90-100)
+    \item \textbf{Häufigkeiten zählen}: Für jede Zelle $(i,j)$ zählen, wie viele Datenpunkte in Bin $i$ für $X$ und Bin $j$ für $Y$ fallen
+\end{enumerate}
+
+\subsubsection*{Schritt 3: Die resultierende 2D-Häufigkeitstabelle}
+
+So könnte unsere 2D-Häufigkeitstabelle aussehen:
+
+\begin{center}
+\begin{tabular}{|c||c|c|c|c|c||c|}
+\hline
+\multirow{2}{*}{\textbf{Stunden}} & \multicolumn{5}{c||}{\textbf{Punktebereiche}} & \multirow{2}{*}{\textbf{Gesamt}} \\
+\cline{2-6}
+ & 50-60 & 60-70 & 70-80 & 80-90 & 90-100 & \\
+\hline
+\hline
+0-2 & 8 & 4 & 0 & 0 & 0 & 12 \\
+\hline
+2-4 & 2 & 15 & 11 & 2 & 0 & 30 \\
+\hline
+4-6 & 0 & 1 & 9 & 18 & 3 & 31 \\
+\hline
+6-8 & 0 & 0 & 1 & 5 & 21 & 27 \\
+\hline
+\hline
+\textbf{Gesamt} & 10 & 20 & 21 & 25 & 24 & 100 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.9]
+% Draw axes
+\draw[->] (0,0) -- (8.5,0) node[right] {Study Hours};
+\draw[->] (0,0) -- (0,10.5) node[above] {Exam Score};
+
+% Add axis labels
+\foreach \x/\label in {0/0, 2/2, 4/4, 6/6, 8/8}
+    \draw (\x,0.1) -- (\x,-0.1) node[below] {\label};
+\foreach \y/\label in {0/50, 2/60, 4/70, 6/80, 8/90, 10/100}
+    \draw (0.1,\y) -- (-0.1,\y) node[left] {\label};
+
+% Draw bin boundaries (light gray)
+\foreach \x in {0,2,4,6,8}
+    \draw[gray!50,dashed] (\x,0) -- (\x,10);
+\foreach \y in {0,2,4,6,8,10}
+    \draw[gray!50,dashed] (0,\y) -- (8,\y);
+
+% Fill cells with frequency-based colors
+% Row 1 (0-2 hours)
+\fill[blue!80,opacity=0.8] (0,0) rectangle (2,2); % 8
+\fill[blue!40,opacity=0.8] (0,2) rectangle (2,4); % 4
+
+% Row 2 (2-4 hours)
+\fill[blue!20,opacity=0.8] (2,0) rectangle (4,2); % 2
+\fill[blue!100,opacity=0.8] (2,2) rectangle (4,4); % 15
+\fill[blue!70,opacity=0.8] (2,4) rectangle (4,6); % 11
+\fill[blue!20,opacity=0.8] (2,6) rectangle (4,8); % 2
+
+% Row 3 (4-6 hours)
+\fill[blue!10,opacity=0.8] (4,2) rectangle (6,4); % 1
+\fill[blue!60,opacity=0.8] (4,4) rectangle (6,6); % 9
+\fill[blue!100,opacity=0.9] (4,6) rectangle (6,8); % 18
+\fill[blue!30,opacity=0.8] (4,8) rectangle (6,10); % 3
+
+% Row 4 (6-8 hours)
+\fill[blue!10,opacity=0.8] (6,4) rectangle (8,6); % 1
+\fill[blue!50,opacity=0.8] (6,6) rectangle (8,8); % 5
+\fill[blue!100,opacity=1] (6,8) rectangle (8,10); % 21
+
+% Add frequency values to each cell
+\node at (1,1) {\textbf{8}};
+\node at (1,3) {\textbf{4}};
+\node at (3,1) {2};
+\node at (3,3) {\textbf{15}};
+\node at (3,5) {\textbf{11}};
+\node at (3,7) {2};
+\node at (5,3) {1};
+\node at (5,5) {\textbf{9}};
+\node at (5,7) {\textbf{18}};
+\node at (5,9) {3};
+\node at (7,5) {1};
+\node at (7,7) {5};
+\node at (7,9) {\textbf{21}};
+
+% Add regression line overlay
+\draw[red,ultra thick] (0.5,0.5) -- (7.5,9.5);
+
+% Add title
+\node[above] at (4,11.5) {\textbf{2D-Häufigkeitstabellen-Visualisierung}};
+
+% Add legend
+\node[draw,fill=white] at (11,5) {
+\begin{tabular}{l}
+\textbf{Legende:} \\
+Dunkler = Höhere \\
+Häufigkeit \\
+Rote Linie = \\
+Regression
+\end{tabular}
+};
+\end{tikzpicture}
+\caption{Dieselben Daten dargestellt als 2D-Häufigkeitstabelle mit farbkodierten Zellen. Die Konzentration hoher Häufigkeiten (dunkleres Blau) entlang der Diagonale zeigt deutlich die positive Beziehung, während die Streuung die Varianz um die Regressionslinie anzeigt.}
+\label{fig:2d-frequency-table}
+\end{figure}
+
+\subsubsection{Interpretation der 2D-Häufigkeitstabelle}
+
+\subsubsection*{1. Datendichte-Visualisierung}
+
+Die Tabelle zeigt klar, wo Datenpunkte konzentriert sind:
+\begin{itemize}
+    \item Hohe Häufigkeiten entlang der Diagonale (8, 15, 18, 21) zeigen eine positive Beziehung an
+    \item Leere oder niedrigfrequente Zellen in den oberen linken und unteren rechten Ecken bestätigen den linearen Trend
+    \item Der "Kamm" hoher Häufigkeiten folgt ungefähr dem Pfad der Regressionslinie
+\end{itemize}
+
+\subsubsection*{2. Verstehen der Streuung um die Regressionslinie}
+
+Die Streuung der Häufigkeiten um die Diagonale zeigt die Varianz:
+\begin{itemize}
+    \item \textbf{Enge Beziehung}: Wenn alle Häufigkeiten auf der Diagonale wären, hätten wir perfekte Korrelation
+    \item \textbf{Tatsächliche Streuung}: Das Vorhandensein moderater Häufigkeiten in benachbarten Zellen (wie 11 in Zeile 2, Spalte 3) zeigt die typische Abweichung von der Regressionslinie
+    \item \textbf{Ausreißer-Erkennung}: Eine einzelne hohe Häufigkeit weit von der Diagonale würde Ausreißer anzeigen
+\end{itemize}
+
+\subsubsection*{3. Bedingte Verteilungen}
+
+Jede Zeile zeigt die Verteilung der Punkte für einen gegebenen Lernstundenbereich:
+\begin{itemize}
+    \item Zeile 1 (0-2 Stunden): Die meisten Punkte liegen im Bereich 50-60
+    \item Zeile 3 (4-6 Stunden): Verteilung hat Höchstwert im Bereich 80-90
+    \item Diese Verschiebung der Spitzenlage bestätigt die positive Beziehung
+\end{itemize}
+
+\subsubsection{Vorteile von 2D-Häufigkeitstabellen}
+
+\begin{enumerate}
+    \item \textbf{Umgang mit großen Datensätzen}: Bei tausenden von Punkten werden Streudiagramme zu unlesbaren "Wolken". Die Häufigkeitstabelle fasst die Dichte klar zusammen.
+
+    \item \textbf{Aufdeckung von Mustern in verrauschten Daten}: Zufällige Streuung verdeckt Muster; Binning aggregiert nahe Punkte, um die zugrunde liegende Struktur zu zeigen.
+
+    \item \textbf{Quantifizierung lokaler Dichte}: Im Gegensatz zu Streudiagrammen, wo sich überlappende Punkte die Dichte verbergen, gibt jede Zelle eine exakte Anzahl.
+
+    \item \textbf{Statistische Analyse}: Das Tabellenformat ermöglicht:
+    \begin{itemize}
+        \item Chi-Quadrat-Tests für Unabhängigkeit
+        \item Berechnung bedingter relativer Häufigkeiten (z.B. rel. Häufigkeit von 80-90 Punkten bei 4-6 Stunden = 18/31 ≈ 58\%)
+        \item Einfache Berechnung von Randhäufigkeiten (z.B. rel. Häufigkeit von 4-6 Stunden = 31/100 = 31\%)
+    \end{itemize}
+
+    \item \textbf{Identifikation nicht-linearer Muster}: Wenn die hochfrequenten Zellen eine Kurve statt einer diagonalen Linie bilden, deutet dies auf nicht-lineare Beziehungen hin.
+\end{enumerate}
+
+\subsubsection{Verbindung zur Regressionsanalyse}
+
+Die 2D-Häufigkeitstabelle ergänzt die Regressionsanalyse durch:
+
+\begin{enumerate}
+    \item \textbf{Visualisierung von Residualmustern}: Wenn wir die Regressionslinie über unsere Bins legen, repräsentiert die Streuung der Häufigkeiten um diese Linie die Verteilung der Residuen (Abweichungen der beobachteten von den vorhergesagten Werten).
+
+    \item \textbf{Überprüfung der Varianzgleichheit}: Gleiche Streuung über alle X-Werte zeigt konstante Varianz an. Zunehmende Streuung deutet auf ungleiche Varianz hin (fortgeschrittenes Konzept der Regressionsdiagnostik).
+
+    \item \textbf{Bewertung der Linearität}: Das Muster hoher Häufigkeiten sollte der angenommenen Funktionsform (linear, quadratisch, etc.) folgen.
+\end{enumerate}
+
+\begin{example}[Praktische Anwendung]
+Ein Finanzanalyst untersucht die Beziehung zwischen Unternehmensgröße (Umsatz) und F\&E-Ausgaben mit 10.000 Datenpunkten. Das Streudiagramm ist eine unentschlüsselbare Wolke. Durch Erstellen einer 2D-Häufigkeitstabelle mit 10×10 Bins:
+
+\begin{itemize}
+    \item Entdecken sie, dass die meisten Unternehmen sich unten links häufen (kleine Unternehmen, niedrige F\&E)
+    \item Ein zweiter Cluster erscheint oben rechts (große Unternehmen, hohe F\&E)
+    \item Wenige Unternehmen erscheinen oben links (klein aber hohe F\&E), was innovative Startups identifiziert
+    \item Das leere untere rechte Feld bestätigt, dass große Unternehmen Mindest-F\&E-Investitionen beibehalten
+\end{itemize}
+
+Diese Erkenntnis wäre aus dem überfüllten Streudiagramm allein nahezu unmöglich zu extrahieren.
+\end{example}
+
+\subsubsection*{Best Practices für 2D-Häufigkeitstabellen}
+
+\begin{enumerate}
+    \item \textbf{Bin-Auswahl}: Zu wenige Bins verlieren Details; zu viele Bins fragmentieren Muster. Beginnen Sie mit $\sqrt{n}$ Bins pro Dimension als Faustregel.
+
+    \item \textbf{Gleiche vs. Quantil-Binning}:
+    \begin{itemize}
+        \item Gleiche Breite: Einfach zu interpretieren, aber möglicherweise leere Zellen
+        \item Quantil-Bins: Gewährleisten gleiche Anzahlen pro Randbin, verkomplizieren aber die Interpretation
+    \end{itemize}
+
+    \item \textbf{Ergänzende Verwendung}: Immer zusammen mit Streudiagrammen und Regressionsergebnissen verwenden, nicht als Ersatz.
+
+    \item \textbf{Farbkodierung}: In der Praxis Heatmaps verwenden, wo Farbintensität die Häufigkeit repräsentiert und Muster visuell offensichtlich macht.
+\end{enumerate}
+
+\subsubsection{Farbschema-Richtlinien für Häufigkeitstabellen}
+
+Die Auswahl geeigneter Farben für Häufigkeitstabellen-Visualisierungen ist entscheidend für effektive Datenkommunikation. Hier sind etablierte Prinzipien:
+
+\subsubsection*{1. Sequenzielle Farbschemata (am häufigsten)}
+
+Für Häufigkeitsdaten verwenden Sie \textbf{sequenzielle Farbschemata}, die von hell zu dunkel oder durch einen Gradienten fortschreiten:
+\begin{itemize}
+    \item \textbf{Einfarbiger Verlauf}: Hellblau $\rightarrow$ Dunkelblau (wie in unserem Beispiel)
+    \item \textbf{Mehrfarbiger Verlauf}: Gelb $\rightarrow$ Orange $\rightarrow$ Rot (gut zur Betonung hoher Werte)
+    \item \textbf{Graustufen}: Weiß $\rightarrow$ Schwarz (druckerfreundlich, farbenblindensicher)
+\end{itemize}
+
+\textit{Regel}: Niedrige Häufigkeiten sollten hell/blass sein, hohe Häufigkeiten dunkel/intensiv.
+
+\subsubsection*{2. Perzeptuelle Gleichmäßigkeit}
+
+\begin{itemize}
+    \item Verwenden Sie Farbskalen, bei denen gleiche Schritte in den Daten gleichen Schritten in der wahrgenommenen Farbdifferenz entsprechen
+    \item \textbf{Empfohlen}: Viridis-, Cividis- oder Plasma-Farbskalen (perzeptuell gleichmäßig)
+    \item \textbf{Vermeiden}: Regenbogen-/Jet-Farbschemata (erzeugen falsche Muster durch ungleichmäßige Wahrnehmung)
+\end{itemize}
+
+\subsubsection*{3. Behandlung von Null-Häufigkeiten}
+
+\begin{itemize}
+    \item \textbf{Weiß oder sehr helle Farbe}: Macht leere Zellen offensichtlich
+    \item \textbf{Unterschiedliche Farbe}: Manche bevorzugen Hellgrau, um "keine Daten" von "Null-Häufigkeit" zu unterscheiden
+    \item \textbf{Transparenz}: Eine andere Option ist, leere Zellen transparent zu lassen
+\end{itemize}
+
+\subsubsection*{4. Barrierefreiheits-Überlegungen}
+
+\begin{itemize}
+    \item \textbf{Farbenblinden-freundliche Paletten}:
+    \begin{itemize}
+        \item Blau-Verläufe (am sichersten)
+        \item Orange zu Violett (Rot-Grün vermeiden)
+        \item Viridis-Familie (für Barrierefreiheit entwickelt)
+    \end{itemize}
+    \item \textbf{Ausreichender Kontrast}: Mindestens 3:1 Kontrastverhältnis zwischen benachbarten Ebenen sicherstellen
+    \item \textbf{Nicht nur auf Farbe verlassen}: Textbeschriftungen für exakte Werte hinzufügen
+\end{itemize}
+
+\subsubsection*{5. Kontext-spezifische Richtlinien}
+
+\begin{itemize}
+    \item \textbf{Wissenschaftliche Veröffentlichungen}: Bevorzugen oft konservative Schemata (Blau, Grau)
+    \item \textbf{Hervorhebung von Ausreißern}: Verwenden Sie divergierende Schemata, wenn Sie Abweichungen von einem Mittelwert betonen möchten
+    \item \textbf{Großer Wertebereich}: Erwägen Sie logarithmische Farbgebung, wenn Häufigkeiten um Größenordnungen variieren
+\end{itemize}
+
+\begin{example}[Farbschema-Auswahl]
+Für unsere Lernstunden vs. Prüfungsergebnis-Daten:
+\begin{itemize}
+    \item \textbf{Gute Wahl}: Hellblau zu Dunkelblau (was wir verwendet haben)
+    \item \textbf{Alternative}: Weiß $\rightarrow$ Gelb $\rightarrow$ Orange $\rightarrow$ Rot (Heatmap-Stil)
+    \item \textbf{Schlechte Wahl}: Regenbogen (Rot-Gelb-Grün-Blau) - erzeugt künstliche Grenzen
+\end{itemize}
+\end{example}
+
+\subsubsection*{6. Implementierungs-Tipps}
+
+\begin{itemize}
+    \item \textbf{Farblegende einschließen}: Immer die Zuordnung zwischen Farben und Häufigkeitswerten zeigen
+    \item \textbf{Konsistente Skalierung verwenden}: Beim Vergleich mehrerer Häufigkeitstabellen dieselbe Farbskala verwenden
+    \item \textbf{Farb-Binning erwägen}: Statt kontinuierlicher Verläufe 5-7 diskrete Farbebenen für Klarheit verwenden
+    \item \textbf{Visualisierung testen}: In Graustufen betrachten, um sicherzustellen, dass Muster sichtbar bleiben
+\end{itemize}
+
+\subsubsection{Auswahl der Anzahl und Stufen von Farbgradationen}
+
+Die Anzahl der Farbgradationen und wie Häufigkeiten auf Farben abgebildet werden, beeinflusst die Wirksamkeit einer Heatmap erheblich. Hier sind etablierte Methoden und Regeln:
+
+\subsubsection*{1. Anzahl der Farbgradationen}
+
+\textbf{Millers Gesetz (7±2 Regel)}: Menschen können etwa 5-9 verschiedene Stufen gleichzeitig unterscheiden
+\begin{itemize}
+    \item \textbf{Optimaler Bereich}: 5-7 verschiedene Farbstufen für kategoriale Wahrnehmung
+    \item \textbf{Zu wenige} ($<$4): Detailverlust, Übergeneralisierung
+    \item \textbf{Zu viele} ($>$9): Schwierig, benachbarte Farben zu unterscheiden
+\end{itemize}
+
+\textbf{Datengetriebene Regeln}:
+\begin{enumerate}
+    \item \textbf{Angepasste Sturges-Regel}: $k = \lceil \log_2(n_{unique}) + 1 \rceil$ wobei $n_{unique}$ die Anzahl eindeutiger Häufigkeitswerte ist
+    \item \textbf{Angepasste Scott-Regel}: Bereich und Verteilung der Häufigkeiten berücksichtigen
+    \item \textbf{Praktische Regel}: $k = \min(7, \text{Anzahl eindeutiger Häufigkeiten})$
+\end{enumerate}
+
+\subsubsection*{2. Berechnungsmethoden für Gradationsstufen}
+
+\begin{enumerate}
+    \item \textbf{Gleiche Intervalle (Linear)}
+    \begin{itemize}
+        \item Den Häufigkeitsbereich in gleiche Teile aufteilen
+        \item \textbf{Formel}: Für $k$ Farben, Grenzen bei $f_{min} + i \cdot \frac{f_{max} - f_{min}}{k}$ für $i = 0, 1, ..., k$
+        \item \textbf{Am besten für}: Gleichmäßig verteilte Häufigkeiten
+        \item \textbf{Beispiel}: Häufigkeiten 0-20 mit 5 Farben $\rightarrow$ [0-4], [4-8], [8-12], [12-16], [16-20]
+    \end{itemize}
+
+    \item \textbf{Quantil-basiert}
+    \begin{itemize}
+        \item Jede Farbe repräsentiert gleiche Anzahlen von Zellen
+        \item \textbf{Formel}: Häufigkeits-Perzentile verwenden: 0\%, 20\%, 40\%, 60\%, 80\%, 100\% für 5 Farben
+        \item \textbf{Am besten für}: Schiefe Häufigkeitsverteilungen
+        \item \textbf{Beispiel}: Wenn viele Zellen niedrige Zählungen haben, gewährleistet Unterscheidung im niedrigen Bereich
+    \end{itemize}
+
+    \item \textbf{Logarithmische Skalierung}
+    \begin{itemize}
+        \item Für Daten, die Größenordnungen umspannen
+        \item \textbf{Formel}: $\log(f + 1)$-Transformation vor Farbauftragung
+        \item \textbf{Am besten für}: Schwerlastige Verteilungen (wenige sehr hohe Häufigkeiten)
+        \item \textbf{Beispiel}: Häufigkeiten 1, 10, 100, 1000 $\rightarrow$ gleichmäßig auf log-Skala verteilt
+    \end{itemize}
+
+    \item \textbf{Natürliche Brüche (Jenks)}
+    \begin{itemize}
+        \item Minimierung der Intra-Klassen-Varianz, Maximierung der Inter-Klassen-Varianz
+        \item \textbf{Algorithmus}: Jenks Natural Breaks Optimierung
+        \item \textbf{Am besten für}: Daten mit natürlicher Clusterbildung
+        \item \textbf{Identifiziert}: Inhärente Gruppierungen in der Häufigkeitsverteilung
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection*{3. Spezifische Regeln und Richtlinien}
+
+\begin{enumerate}
+    \item \textbf{Null einschließen}
+    \begin{itemize}
+        \item Immer die erste Gradation Null einschließen lassen (falls zutreffend)
+        \item Zwischen "0" und "1" unterscheiden, wenn beide aussagekräftig sind
+    \end{itemize}
+
+    \item \textbf{Grenzen runden}
+    \begin{itemize}
+        \item Menschenfreundliche Zahlen verwenden (5, 10, 20, nicht 4,7, 9,4, 18,8)
+        \item \textbf{Formel}: Auf nächste $10^{\lfloor \log_{10}(\text{Bereich}/k) \rfloor}$ runden
+    \end{itemize}
+
+    \item \textbf{Perzeptuelle Skalierung}
+    \begin{itemize}
+        \item Menschliche Farbwahrnehmung ist nicht-linear
+        \item \textbf{Stevens' Potenzgesetz}: Wahrgenommene Intensität $\propto$ (tatsächliche Intensität)$^{0,3-0,5}$
+        \item Erwägen Sie $f^{0,45}$-Transformation für perzeptuelle Gleichmäßigkeit
+    \end{itemize}
+\end{enumerate}
+
+\begin{statbeispiel}{Praktisches Beispiel: Farbkodierung für Lernstunden-Daten}{}
+
+Gegeben unsere Lernstunden-Daten mit Häufigkeiten von 0-21:
+
+\textbf{Linearer Ansatz (5 Stufen)}:
+\begin{itemize}
+    \item Stufe 1: 0-4 (weiß/sehr hellblau)
+    \item Stufe 2: 5-8 (hellblau)
+    \item Stufe 3: 9-12 (mittelblau)
+    \item Stufe 4: 13-16 (dunkelblau)
+    \item Stufe 5: 17-21 (sehr dunkelblau)
+\end{itemize}
+
+\textbf{Quantil-Ansatz} (basierend auf tatsächlichen Zellhäufigkeiten):
+\begin{itemize}
+    \item Stufe 1: 0 (weiß)
+    \item Stufe 2: 1-3 (hellblau)
+    \item Stufe 3: 4-9 (mittelblau)
+    \item Stufe 4: 10-15 (dunkelblau)
+    \item Stufe 5: 16-21 (sehr dunkelblau)
+\end{itemize}
+
+\end{statbeispiel}
+
+\subsubsection*{5. Adaptive Algorithmen}
+
+Moderne Visualisierungstools verwenden oft adaptive Algorithmen:
+
+\begin{enumerate}
+    \item \textbf{Head/Tail Breaks}: Für schwerlastige Verteilungen
+    \begin{itemize}
+        \item Daten rekursiv am Mittelwert teilen
+        \item Fortsetzen bis der "Tail" klein genug ist
+    \end{itemize}
+
+    \item \textbf{Standardabweichungs-Methode}:
+    \begin{itemize}
+        \item Farben basierend auf Abstand vom Mittelwert in Standardabweichungen
+        \item Gut zur Hervorhebung von Ausreißern
+    \end{itemize}
+
+    \item \textbf{CDF-basiert}:
+    \begin{itemize}
+        \item Kumulative Verteilungsfunktion auf Farbskala abbilden
+        \item Gewährleistet gleichmäßige Verwendung aller Farben
+    \end{itemize}
+\end{enumerate}
+
+\begin{example}[Auswahl von Gradationen für verschiedene Szenarien]
+\textbf{Szenario 1}: Akademische Noten (0-100) mit den meisten Ergebnissen 70-90
+\begin{itemize}
+    \item Quantil-Methode verwenden, um Variation im gemeinsamen Bereich zu zeigen
+    \item 5-7 Gradationen zur Unterscheidung von Leistungsstufen
+\end{itemize}
+
+\textbf{Szenario 2}: Website-Besuche (1 bis 1.000.000)
+\begin{itemize}
+    \item Logarithmische Skalierung verwenden
+    \item 6-8 Gradationen auf log-Skala
+\end{itemize}
+
+\textbf{Szenario 3}: Temperaturabweichungen (-5°C bis +5°C)
+\begin{itemize}
+    \item Divergierendes Farbschema zentriert bei 0 verwenden
+    \item 7-9 Gradationen (3-4 in jede Richtung plus neutral)
+\end{itemize}
+\end{example}
+
+\subsubsection{Visuelles Beispiel: Gleiche Daten, verschiedene Farbschemata}
+
+Um zu veranschaulichen, wie die Farbwahl die Interpretation beeinflusst, hier ist dieselbe Häufigkeitstabelle mit zwei verschiedenen Schemata visualisiert:
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+% First color scheme: Sequential Blue (Linear gradation)
+\begin{scope}
+\node[above] at (4,6.5) {\textbf{Schema 1: Sequenzielles Blau (Linear)}};
+
+% Draw grid
+\draw[gray] (0,0) grid (8,5);
+
+% Add axis labels
+\node[rotate=90] at (-0.5,2.5) {Score Range};
+\node at (4,-0.5) {Study Hours};
+
+% Column labels
+\node[font=\small] at (1,-0.3) {0-2};
+\node[font=\small] at (3,-0.3) {2-4};
+\node[font=\small] at (5,-0.3) {4-6};
+\node[font=\small] at (7,-0.3) {6-8};
+
+% Row labels
+\node[font=\small,right] at (-0.1,0.5) {50-60};
+\node[font=\small,right] at (-0.1,1.5) {60-70};
+\node[font=\small,right] at (-0.1,2.5) {70-80};
+\node[font=\small,right] at (-0.1,3.5) {80-90};
+\node[font=\small,right] at (-0.1,4.5) {90-100};
+
+% Fill cells with linear blue gradient
+% Color mapping: 0-4 (very light), 5-8 (light), 9-12 (medium), 13-16 (dark), 17-21 (very dark)
+% Row 1 (50-60)
+\fill[blue!30] (0,0) rectangle (2,1); % 8 - light
+\fill[blue!15] (2,0) rectangle (4,1); % 2 - very light
+\fill[white] (4,0) rectangle (6,1); % 0 - white
+\fill[white] (6,0) rectangle (8,1); % 0 - white
+
+% Row 2 (60-70)
+\fill[blue!15] (0,1) rectangle (2,2); % 4 - very light
+\fill[blue!70] (2,1) rectangle (4,2); % 15 - dark
+\fill[blue!15] (4,1) rectangle (6,2); % 1 - very light
+\fill[white] (6,1) rectangle (8,2); % 0 - white
+
+% Row 3 (70-80)
+\fill[white] (0,2) rectangle (2,3); % 0 - white
+\fill[blue!50] (2,2) rectangle (4,3); % 11 - medium
+\fill[blue!50] (4,2) rectangle (6,3); % 9 - medium
+\fill[blue!15] (6,2) rectangle (8,3); % 1 - very light
+
+% Row 4 (80-90)
+\fill[white] (0,3) rectangle (2,4); % 0 - white
+\fill[blue!15] (2,3) rectangle (4,4); % 2 - very light
+\fill[blue!90] (4,3) rectangle (6,4); % 18 - very dark
+\fill[blue!30] (6,3) rectangle (8,4); % 5 - light
+
+% Row 5 (90-100)
+\fill[white] (0,4) rectangle (2,5); % 0 - white
+\fill[white] (2,4) rectangle (4,5); % 0 - white
+\fill[blue!15] (4,4) rectangle (6,5); % 3 - very light
+\fill[blue!100] (6,4) rectangle (8,5); % 21 - very dark
+
+% Add frequency values
+\node at (1,0.5) {8};
+\node at (3,0.5) {2};
+\node at (1,1.5) {4};
+\node at (3,1.5) {\textbf{15}};
+\node at (5,1.5) {1};
+\node at (3,2.5) {11};
+\node at (5,2.5) {9};
+\node at (7,2.5) {1};
+\node at (3,3.5) {2};
+\node at (5,3.5) {\textbf{18}};
+\node at (7,3.5) {5};
+\node at (5,4.5) {3};
+\node at (7,4.5) {\textbf{21}};
+
+% Legend
+\begin{scope}[xshift=9cm,yshift=1cm]
+\node[above] at (1.5,3.5) {\small\textbf{Lineare Skala}};
+\fill[white,draw=black] (0,3) rectangle (0.5,3.3);
+\node[right,font=\tiny] at (0.5,3.15) {0};
+\fill[blue!15,draw=black] (0,2.6) rectangle (0.5,2.9);
+\node[right,font=\tiny] at (0.5,2.75) {1-4};
+\fill[blue!30,draw=black] (0,2.2) rectangle (0.5,2.5);
+\node[right,font=\tiny] at (0.5,2.35) {5-8};
+\fill[blue!50,draw=black] (0,1.8) rectangle (0.5,2.1);
+\node[right,font=\tiny] at (0.5,1.95) {9-12};
+\fill[blue!70,draw=black] (0,1.4) rectangle (0.5,1.7);
+\node[right,font=\tiny] at (0.5,1.55) {13-16};
+\fill[blue!90,draw=black] (0,1) rectangle (0.5,1.3);
+\node[right,font=\tiny] at (0.5,1.15) {17-20};
+\fill[blue!100,draw=black] (0,0.6) rectangle (0.5,0.9);
+\node[right,font=\tiny] at (0.5,0.75) {21};
+\end{scope}
+\end{scope}
+
+% Second color scheme: Heat map (Yellow-Orange-Red) with quantile-based gradation
+\begin{scope}[yshift=-7cm]
+\node[above] at (4,5.5) {\textbf{Schema 2: Heatmap (Quantil-basiert)}};
+
+% Draw grid
+\draw[gray] (0,0) grid (8,5);
+
+% Column labels
+\node[font=\small] at (1,-0.3) {0-2};
+\node[font=\small] at (3,-0.3) {2-4};
+\node[font=\small] at (5,-0.3) {4-6};
+\node[font=\small] at (7,-0.3) {6-8};
+
+% Row labels
+\node[font=\small,right] at (-0.1,0.5) {50-60};
+\node[font=\small,right] at (-0.1,1.5) {60-70};
+\node[font=\small,right] at (-0.1,2.5) {70-80};
+\node[font=\small,right] at (-0.1,3.5) {80-90};
+\node[font=\small,right] at (-0.1,4.5) {90-100};
+
+% Define custom colors for heat map
+\definecolor{heat1}{RGB}{255,255,224} % Light yellow
+\definecolor{heat2}{RGB}{255,237,160} % Yellow
+\definecolor{heat3}{RGB}{254,217,118} % Yellow-orange
+\definecolor{heat4}{RGB}{254,178,76}  % Orange
+\definecolor{heat5}{RGB}{253,141,60}  % Dark orange
+\definecolor{heat6}{RGB}{240,59,32}   % Red-orange
+\definecolor{heat7}{RGB}{189,0,38}    % Dark red
+
+% Fill cells with quantile-based heat gradient
+% Quantiles: 0(12 cells), 1-3(4 cells), 4-5(2 cells), 8-9(2 cells), 11(1 cell), 15(1 cell), 18(1 cell), 21(1 cell)
+% Row 1 (50-60)
+\fill[heat4] (0,0) rectangle (2,1); % 8 - medium-high
+\fill[heat2] (2,0) rectangle (4,1); % 2 - low
+\fill[white] (4,0) rectangle (6,1); % 0 - white
+\fill[white] (6,0) rectangle (8,1); % 0 - white
+
+% Row 2 (60-70)
+\fill[heat3] (0,1) rectangle (2,2); % 4 - medium-low
+\fill[heat6] (2,1) rectangle (4,2); % 15 - very high
+\fill[heat2] (4,1) rectangle (6,2); % 1 - low
+\fill[white] (6,1) rectangle (8,2); % 0 - white
+
+% Row 3 (70-80)
+\fill[white] (0,2) rectangle (2,3); % 0 - white
+\fill[heat5] (2,2) rectangle (4,3); % 11 - high
+\fill[heat4] (4,2) rectangle (6,3); % 9 - medium-high
+\fill[heat2] (6,2) rectangle (8,3); % 1 - low
+
+% Row 4 (80-90)
+\fill[white] (0,3) rectangle (2,4); % 0 - white
+\fill[heat2] (2,3) rectangle (4,4); % 2 - low
+\fill[heat6] (4,3) rectangle (6,4); % 18 - very high
+\fill[heat3] (6,3) rectangle (8,4); % 5 - medium-low
+
+% Row 5 (90-100)
+\fill[white] (0,4) rectangle (2,5); % 0 - white
+\fill[white] (2,4) rectangle (4,5); % 0 - white
+\fill[heat2] (4,4) rectangle (6,5); % 3 - low
+\fill[heat7] (6,4) rectangle (8,5); % 21 - extreme
+
+% Add frequency values
+\node at (1,0.5) {8};
+\node at (3,0.5) {2};
+\node at (1,1.5) {4};
+\node at (3,1.5) {\textbf{15}};
+\node at (5,1.5) {1};
+\node at (3,2.5) {11};
+\node at (5,2.5) {9};
+\node at (7,2.5) {1};
+\node at (3,3.5) {2};
+\node at (5,3.5) {\textbf{18}};
+\node at (7,3.5) {5};
+\node at (5,4.5) {3};
+\node at (7,4.5) {\textbf{21}};
+
+% Legend
+\begin{scope}[xshift=9cm,yshift=1cm]
+\node[above] at (1.5,3.5) {\small\textbf{Quantil-Skala}};
+\fill[white,draw=black] (0,3) rectangle (0.5,3.3);
+\node[right,font=\tiny] at (0.5,3.15) {0};
+\fill[heat2,draw=black] (0,2.6) rectangle (0.5,2.9);
+\node[right,font=\tiny] at (0.5,2.75) {1-3};
+\fill[heat3,draw=black] (0,2.2) rectangle (0.5,2.5);
+\node[right,font=\tiny] at (0.5,2.35) {4-5};
+\fill[heat4,draw=black] (0,1.8) rectangle (0.5,2.1);
+\node[right,font=\tiny] at (0.5,1.95) {8-9};
+\fill[heat5,draw=black] (0,1.4) rectangle (0.5,1.7);
+\node[right,font=\tiny] at (0.5,1.55) {11};
+\fill[heat6,draw=black] (0,1) rectangle (0.5,1.3);
+\node[right,font=\tiny] at (0.5,1.15) {15-18};
+\fill[heat7,draw=black] (0,0.6) rectangle (0.5,0.9);
+\node[right,font=\tiny] at (0.5,0.75) {21};
+\end{scope}
+\end{scope}
+
+% Third color scheme: Sequential Blue with Quantile-based gradation
+\begin{scope}[yshift=-14cm]
+\node[above] at (4,5.5) {\textbf{Schema 3: Sequenzielles Blau (Quantil-basiert)}};
+
+% Draw grid
+\draw[gray] (0,0) grid (8,5);
+
+% Column labels
+\node[font=\small] at (1,-0.3) {0-2};
+\node[font=\small] at (3,-0.3) {2-4};
+\node[font=\small] at (5,-0.3) {4-6};
+\node[font=\small] at (7,-0.3) {6-8};
+
+% Row labels
+\node[font=\small,right] at (-0.1,0.5) {50-60};
+\node[font=\small,right] at (-0.1,1.5) {60-70};
+\node[font=\small,right] at (-0.1,2.5) {70-80};
+\node[font=\small,right] at (-0.1,3.5) {80-90};
+\node[font=\small,right] at (-0.1,4.5) {90-100};
+
+% Fill cells with quantile-based blue gradient
+% Using same quantile breaks but blue colors
+% Row 1 (50-60)
+\fill[blue!55] (0,0) rectangle (2,1); % 8 - level 4
+\fill[blue!25] (2,0) rectangle (4,1); % 2 - level 2
+\fill[white] (4,0) rectangle (6,1); % 0 - white
+\fill[white] (6,0) rectangle (8,1); % 0 - white
+
+% Row 2 (60-70)
+\fill[blue!40] (0,1) rectangle (2,2); % 4 - level 3
+\fill[blue!85] (2,1) rectangle (4,2); % 15 - level 6
+\fill[blue!25] (4,1) rectangle (6,2); % 1 - level 2
+\fill[white] (6,1) rectangle (8,2); % 0 - white
+
+% Row 3 (70-80)
+\fill[white] (0,2) rectangle (2,3); % 0 - white
+\fill[blue!70] (2,2) rectangle (4,3); % 11 - level 5
+\fill[blue!55] (4,2) rectangle (6,3); % 9 - level 4
+\fill[blue!25] (6,2) rectangle (8,3); % 1 - level 2
+
+% Row 4 (80-90)
+\fill[white] (0,3) rectangle (2,4); % 0 - white
+\fill[blue!25] (2,3) rectangle (4,4); % 2 - level 2
+\fill[blue!85] (4,3) rectangle (6,4); % 18 - level 6
+\fill[blue!40] (6,3) rectangle (8,4); % 5 - level 3
+
+% Row 5 (90-100)
+\fill[white] (0,4) rectangle (2,5); % 0 - white
+\fill[white] (2,4) rectangle (4,5); % 0 - white
+\fill[blue!25] (4,4) rectangle (6,5); % 3 - level 2
+\fill[blue!100] (6,4) rectangle (8,5); % 21 - level 7
+
+% Add frequency values
+\node at (1,0.5) {8};
+\node at (3,0.5) {2};
+\node at (1,1.5) {4};
+\node at (3,1.5) {\textbf{15}};
+\node at (5,1.5) {1};
+\node at (3,2.5) {11};
+\node at (5,2.5) {9};
+\node at (7,2.5) {1};
+\node at (3,3.5) {2};
+\node at (5,3.5) {\textbf{18}};
+\node at (7,3.5) {5};
+\node at (5,4.5) {3};
+\node at (7,4.5) {\textbf{21}};
+
+% Legend
+\begin{scope}[xshift=9cm,yshift=1cm]
+\node[above] at (1.5,3.5) {\small\textbf{Quantil-Skala}};
+\fill[white,draw=black] (0,3) rectangle (0.5,3.3);
+\node[right,font=\tiny] at (0.5,3.15) {0};
+\fill[blue!25,draw=black] (0,2.6) rectangle (0.5,2.9);
+\node[right,font=\tiny] at (0.5,2.75) {1-3};
+\fill[blue!40,draw=black] (0,2.2) rectangle (0.5,2.5);
+\node[right,font=\tiny] at (0.5,2.35) {4-5};
+\fill[blue!55,draw=black] (0,1.8) rectangle (0.5,2.1);
+\node[right,font=\tiny] at (0.5,1.95) {8-9};
+\fill[blue!70,draw=black] (0,1.4) rectangle (0.5,1.7);
+\node[right,font=\tiny] at (0.5,1.55) {11};
+\fill[blue!85,draw=black] (0,1) rectangle (0.5,1.3);
+\node[right,font=\tiny] at (0.5,1.15) {15-18};
+\fill[blue!100,draw=black] (0,0.6) rectangle (0.5,0.9);
+\node[right,font=\tiny] at (0.5,0.75) {21};
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{Dieselbe Häufigkeitstabelle mit drei verschiedenen Ansätzen. Schemata 1 und 3 verwenden beide blaue Farben, aber verschiedene Skalierungsmethoden, während Schema 2 Heatmap-Farben mit Quantil-Skalierung kombiniert. Beachten Sie, wie die Skalierungsmethode (linear vs. Quantil) die Betonung unabhängig von der Farbwahl beeinflusst.}
+\label{fig:color-comparison}
+\end{figure}
+
+\textbf{Wichtige Beobachtungen}:
+\begin{itemize}
+    \item \textbf{Schema 1 (Blau + Linear)}: Zeigt graduellen Verlauf; moderate Werte verschmelzen
+    \item \textbf{Schema 2 (Heat + Quantil)}: Maximale visuelle Wirkung; extreme Werte sind durch Farbe und Skalierung sehr prominent
+    \item \textbf{Schema 3 (Blau + Quantil)}: Zeigt, wie Quantil-Skalierung allein Betonung schafft, selbst mit konservativen blauen Farben
+    \item \textbf{Skalierung vs. Farbe}: Der Vergleich der Schemata 1 und 3 zeigt, dass die Skalierungsmethode (linear vs. Quantil) einen erheblichen Einfluss unabhängig von der Farbwahl hat
+    \item \textbf{Farbpsychologie}: Schema 2 wirkt dringlicher/alarmierender als Schema 3, selbst bei identischer Skalierung
+\end{itemize}
+
+
+\section{Korrelationsmaße}
+
+\subsection{Pearson-Korrelationskoeffizient}
+
+\begin{definition}[Pearson-Korrelationskoeffizient]
+Für zwei Variablen $X$ und $Y$:
+\[
+r = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2} \sqrt{\sum_{i=1}^{n} (y_i - \bar{y})^2}}
+\]
+\end{definition}
+
+\textbf{Eigenschaften}:
+\begin{itemize}
+    \item $-1 \leq r \leq 1$
+    \item $r = 1$: Perfekte positive lineare Beziehung
+    \item $r = -1$: Perfekte negative lineare Beziehung
+    \item $r = 0$: Keine lineare Beziehung
+\end{itemize}
+
+\subsection{Spearman-Rangkorrelation}
+
+Für ordinale Daten oder wenn die Beziehung monoton, aber nicht linear ist:
+\[
+r_s = 1 - \frac{6 \sum_{i=1}^{n} d_i^2}{n(n^2 - 1)}
+\]
+wobei $d_i$ die Differenz zwischen den Rängen ist.
+
+\subsection{Chi-Quadrat-Test für Unabhängigkeit}
+
+Für kategoriale Variablen in einer Kontingenztabelle:
+\[
+\chi^2 = \sum_{i,j} \frac{(O_{ij} - E_{ij})^2}{E_{ij}}
+\]
+wobei:
+\begin{itemize}
+    \item $O_{ij}$: Beobachtete Häufigkeit
+    \item $E_{ij}$: Erwartete Häufigkeit unter Unabhängigkeit
+\end{itemize}
+
+\end{document}

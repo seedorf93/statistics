@@ -1,0 +1,1051 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Übungsaufgaben: Lageparameter und Streuungsparameter}
+\author{}
+\date{}
+
+\newtheorem{aufgabe}{Aufgabe}
+
+\begin{document}
+
+\maketitle
+
+\section*{Übungsaufgaben zu Lageparametern}
+
+\begin{aufgabe}[Modus, Median und arithmetisches Mittel]
+Gegeben sind die Testergebnisse von 11 Studierenden (in Punkten):
+\begin{center}
+52, 58, 62, 65, 65, 68, 68, 68, 72, 75, 88
+\end{center}
+
+\textbf{a)} Bestimmen Sie den Modus.
+
+\textbf{b)} Berechnen Sie den Median.
+
+\textbf{c)} Berechnen Sie das arithmetische Mittel.
+
+\textbf{d)} Welcher der drei Parameter ist am besten geeignet, um die „typische" Leistung zu beschreiben? Begründen Sie Ihre Antwort.
+\end{aufgabe}
+
+\begin{aufgabe}[Median bei gerader und ungerader Anzahl]
+\textbf{a)} Berechnen Sie den Median der folgenden Werte:
+\begin{center}
+12, 18, 23, 29, 34, 41, 47
+\end{center}
+
+\textbf{b)} Berechnen Sie den Median der folgenden Werte:
+\begin{center}
+15, 20, 25, 30, 35, 40, 45, 50
+\end{center}
+
+\textbf{c)} Was ist der Unterschied zwischen beiden Berechnungen?
+\end{aufgabe}
+
+\begin{aufgabe}[Einfluss von Ausreißern]
+Die monatlichen Gehälter von 7 Angestellten einer Firma betragen (in Euro):
+\begin{center}
+2800, 3000, 3200, 3200, 3400, 3600, 8500
+\end{center}
+
+\textbf{a)} Berechnen Sie das arithmetische Mittel.
+
+\textbf{b)} Berechnen Sie den Median.
+
+\textbf{c)} Welcher Parameter beschreibt das „typische" Gehalt besser? Warum?
+
+\textbf{d)} Was passiert mit Mittelwert und Median, wenn das höchste Gehalt von 8500€ auf 6000€ sinkt?
+\end{aufgabe}
+
+\begin{aufgabe}[Skalenniveau und Lageparameter]
+Für jede der folgenden Situationen: Bestimmen Sie das Skalenniveau und geben Sie an, welche Lageparameter (Modus, Median, arithmetisches Mittel) sinnvoll berechnet werden können.
+
+\textbf{a)} Lieblingsfarben von 50 Personen (Rot, Blau, Grün, Gelb, etc.)
+
+\textbf{b)} Zufriedenheit mit einem Service (sehr unzufrieden, unzufrieden, neutral, zufrieden, sehr zufrieden)
+
+\textbf{c)} Körpergewicht von 30 Sportlern (in kg)
+
+\textbf{d)} Schulnoten von 1 bis 6
+
+\textbf{e)} Temperatur in Celsius an 20 aufeinanderfolgenden Tagen
+\end{aufgabe}
+
+\begin{aufgabe}[Geometrisches Mittel]
+Ein Sparvertrag hat in den letzten 3 Jahren folgende jährliche Wachstumsraten erzielt:
+\begin{itemize}
+    \item Jahr 1: +8\% (Faktor 1,08)
+    \item Jahr 2: -3\% (Faktor 0,97)
+    \item Jahr 3: +12\% (Faktor 1,12)
+\end{itemize}
+
+\textbf{a)} Berechnen Sie die durchschnittliche jährliche Wachstumsrate mit dem arithmetischen Mittel der Prozentsätze.
+
+\textbf{b)} Berechnen Sie die durchschnittliche jährliche Wachstumsrate mit dem geometrischen Mittel der Wachstumsfaktoren.
+
+\textbf{c)} Welches Mittel ist hier angemessen? Begründen Sie.
+
+\textbf{d)} Überprüfen Sie Ihr Ergebnis: Ein Anfangskapital von 1000€ wird mit den drei jährlichen Raten multipliziert. Vergleichen Sie das mit dem geometrischen Mittel.
+\end{aufgabe}
+
+\begin{aufgabe}[Harmonisches Mittel]
+Ein Auto fährt eine Strecke von 100 km mit 60 km/h und die Rückfahrt (ebenfalls 100 km) mit 100 km/h.
+
+\textbf{a)} Wie hoch ist die Durchschnittsgeschwindigkeit für die gesamte Fahrt? (Hinweis: Nutzen Sie das harmonische Mittel!)
+
+\textbf{b)} Warum ist das arithmetische Mittel hier falsch?
+
+\textbf{c)} Überprüfen Sie Ihr Ergebnis: Berechnen Sie die Gesamtzeit für beide Strecken und daraus die Durchschnittsgeschwindigkeit.
+\end{aufgabe}
+
+\begin{aufgabe}[Verteilungsform und Lageparameter]
+Für drei verschiedene Datensätze wurden folgende Lageparameter berechnet:
+
+\textbf{Datensatz A}: Modus = 50, Median = 55, Mittelwert = 65
+
+\textbf{Datensatz B}: Modus = 70, Median = 65, Mittelwert = 55
+
+\textbf{Datensatz C}: Modus = 60, Median = 60, Mittelwert = 60
+
+\textbf{a)} Welche Verteilungsform (symmetrisch, rechtsschief, linksschief) hat jeder Datensatz?
+
+\textbf{b)} Skizzieren Sie verbal die ungefähre Form jeder Verteilung.
+
+\textbf{c)} Geben Sie für jeden Datensatz ein Praxisbeispiel, das diese Verteilungsform haben könnte.
+\end{aufgabe}
+
+\section*{Übungsaufgaben zu Streuungsparametern}
+
+\begin{aufgabe}[Spannweite und Quartilsabstand]
+Die Anzahl der verkauften Produkte an 15 aufeinanderfolgenden Tagen:
+\begin{center}
+23, 28, 31, 34, 36, 38, 40, 42, 44, 46, 48, 51, 55, 60, 95
+\end{center}
+
+\textbf{a)} Berechnen Sie die Spannweite.
+
+\textbf{b)} Bestimmen Sie $Q_1$, $Q_2$ (Median) und $Q_3$.
+
+\textbf{c)} Berechnen Sie den Quartilsabstand (IQR).
+
+\textbf{d)} Warum ist der IQR ein besseres Streuungsmaß als die Spannweite für diese Daten?
+\end{aufgabe}
+
+\begin{aufgabe}[Varianz und Standardabweichung]
+Die Wartezeiten (in Minuten) von 6 Kunden an einer Kasse:
+\begin{center}
+3, 5, 7, 8, 10, 15
+\end{center}
+
+\textbf{a)} Berechnen Sie das arithmetische Mittel.
+
+\textbf{b)} Berechnen Sie die Varianz $s^2$.
+
+\textbf{c)} Berechnen Sie die Standardabweichung $s$.
+
+\textbf{d)} Interpretieren Sie die Standardabweichung: Was sagt sie über die Wartezeiten aus?
+\end{aufgabe}
+
+\begin{aufgabe}[Perzentile und Quartile]
+Die Körpergrößen (in cm) von 20 Personen (bereits geordnet):
+\begin{center}
+160, 162, 164, 165, 167, 168, 170, 172, 174, 175, \\
+176, 178, 180, 182, 184, 185, 187, 189, 190, 192
+\end{center}
+
+\textbf{a)} Berechnen Sie das 25. Perzentil ($P_{25} = Q_1$).
+
+\textbf{b)} Berechnen Sie das 50. Perzentil ($P_{50} = Q_2 = $ Median).
+
+\textbf{c)} Berechnen Sie das 75. Perzentil ($P_{75} = Q_3$).
+
+\textbf{d)} Berechnen Sie das 90. Perzentil ($P_{90}$).
+
+\textbf{e)} Interpretieren Sie $P_{90}$: Was bedeutet dieser Wert?
+\end{aufgabe}
+
+\begin{aufgabe}[Variationskoeffizient]
+Zwei Datensätze:
+
+\textbf{Datensatz A} (Monatseinkommen in Euro): $\bar{x}_A = 4000$, $s_A = 800$
+
+\textbf{Datensatz B} (Körpergewicht in kg): $\bar{x}_B = 75$, $s_B = 12$
+
+\textbf{a)} Berechnen Sie den Variationskoeffizienten für beide Datensätze.
+
+\textbf{b)} Welcher Datensatz ist relativ homogener (weniger variabel)?
+
+\textbf{c)} Warum kann man die Standardabweichungen nicht direkt vergleichen?
+
+\textbf{d)} Ein dritter Datensatz C hat $CV_C = 0{,}45$. Ist Datensatz C homogener oder heterogener als A und B?
+\end{aufgabe}
+
+\begin{aufgabe}[Vergleich von Streuungsmaßen]
+Gegeben sind zwei Klassen mit Testergebnissen (in Punkten):
+
+\textbf{Klasse A}: 45, 50, 55, 60, 65, 70, 75
+
+\textbf{Klasse B}: 20, 55, 60, 60, 65, 70, 95
+
+\textbf{a)} Berechnen Sie für beide Klassen: Spannweite, Median, IQR.
+
+\textbf{b)} Berechnen Sie für beide Klassen: Mittelwert und Standardabweichung.
+
+\textbf{c)} Welche Klasse hat homogenere Leistungen? Begründen Sie anhand mehrerer Streuungsmaße.
+
+\textbf{d)} Welche Klasse zeigt größere Unterschiede zwischen den Schülern?
+\end{aufgabe}
+
+\begin{aufgabe}[Schiefe einer Verteilung]
+Betrachten Sie die folgenden Aussagen über drei Datensätze:
+
+\textbf{Datensatz A}: Die meisten Werte liegen im unteren Bereich, aber es gibt einige sehr hohe Ausreißer.
+
+\textbf{Datensatz B}: Die Verteilung ist perfekt symmetrisch um den Mittelwert.
+
+\textbf{Datensatz C}: Die meisten Werte sind hoch, aber es gibt einige niedrige Ausreißer.
+
+\textbf{a)} Ordnen Sie jedem Datensatz eine Verteilungsform zu (symmetrisch, rechtsschief, linksschief).
+
+\textbf{b)} Für jeden Datensatz: Wie würden Sie die Beziehung zwischen Modus, Median und Mittelwert erwarten?
+
+\textbf{c)} Geben Sie ein praktisches Beispiel für jeden Typ.
+
+\textbf{d)} Bei welchen Datensätzen wäre der Median dem Mittelwert vorzuziehen?
+\end{aufgabe}
+
+\begin{aufgabe}[Kombination: Lage- und Streuungsparameter]
+Die Punktzahlen in einem Test sind normalverteilt mit $\bar{x} = 70$ und $s = 10$.
+
+\textbf{a)} In welchem Bereich liegen ungefähr 68\% der Punktzahlen? (Hinweis: Bei Normalverteilung liegen ca. 68\% der Werte innerhalb von $\pm 1$ Standardabweichung vom Mittelwert)
+
+\textbf{b)} Eine Schülerin hat 85 Punkte erreicht. Wie viele Standardabweichungen liegt sie über dem Mittelwert?
+
+\textbf{c)} Ein Schüler mit 55 Punkten fragt, ob seine Leistung „weit unter dem Durchschnitt" liegt. Was würden Sie antworten?
+
+\textbf{d)} Der beste Schüler hat 95 Punkte. Wie bewertet sich diese Leistung im Kontext der Verteilung?
+\end{aufgabe}
+
+\begin{aufgabe}[Anwendung: Ausreißererkennung]
+Die täglichen Besucherzahlen einer Website über 15 Tage:
+\begin{center}
+120, 135, 142, 138, 145, 150, 148, 152, 140, 147, 155, 143, 149, 146, 520
+\end{center}
+
+\textbf{a)} Berechnen Sie $Q_1$, $Q_3$ und IQR.
+
+\textbf{b)} Die 1,5×IQR-Regel definiert Ausreißer als Werte außerhalb von $[Q_1 - 1{,}5 \cdot IQR, Q_3 + 1{,}5 \cdot IQR]$. Berechnen Sie diese Grenzen.
+
+\textbf{c)} Identifizieren Sie alle Ausreißer nach dieser Regel.
+
+\textbf{d)} Vergleichen Sie Mittelwert und Median mit und ohne den Ausreißer. Was stellen Sie fest?
+
+\textbf{e)} Welches Maß der zentralen Tendenz ist hier besser geeignet? Warum?
+\end{aufgabe}
+
+\begin{aufgabe}[Interpretation in der Praxis]
+Ein Unternehmen analysiert die Gehälter seiner Mitarbeiter und findet:
+\begin{itemize}
+    \item Mittelwert: 65.000€
+    \item Median: 52.000€
+    \item Modus: 48.000€
+    \item Standardabweichung: 28.000€
+    \item IQR: 25.000€
+\end{itemize}
+
+\textbf{a)} Was sagt die Beziehung zwischen Mittelwert, Median und Modus über die Verteilung der Gehälter?
+
+\textbf{b)} Warum unterscheiden sich Mittelwert und Median so stark?
+
+\textbf{c)} Welchen Wert sollte das Unternehmen in einer Stellenausschreibung als „Durchschnittsgehalt" angeben? Begründen Sie.
+
+\textbf{d)} Was sagt die hohe Standardabweichung (28.000€) im Verhältnis zum Median aus?
+
+\textbf{e)} Berechnen Sie den Variationskoeffizienten. Was sagt dieser Wert aus?
+\end{aufgabe}
+
+\newpage
+\section*{Musterlösungen}
+
+\subsection*{Lösung zu Aufgabe 1: Modus, Median und arithmetisches Mittel}
+
+Daten: 52, 58, 62, 65, 65, 68, 68, 68, 72, 75, 88
+
+\textbf{a)} Modus:
+
+Der Modus ist der häufigste Wert. Der Wert 68 kommt 3-mal vor (häufiger als alle anderen Werte).
+
+\textit{Antwort:} Modus = 68 Punkte
+
+\textbf{b)} Median:
+
+$n = 11$ (ungerade), also ist der Median der mittlere Wert an Position $\frac{n+1}{2} = \frac{11+1}{2} = 6$
+
+Die geordneten Werte: 52, 58, 62, 65, 65, \textbf{68}, 68, 68, 72, 75, 88
+
+\textit{Antwort:} Median = 68 Punkte
+
+\textbf{c)} Arithmetisches Mittel:
+
+\[
+\bar{x} = \frac{52 + 58 + 62 + 65 + 65 + 68 + 68 + 68 + 72 + 75 + 88}{11} = \frac{741}{11} = 67{,}36 \text{ Punkte}
+\]
+
+\textbf{d)} Interpretation:
+
+Alle drei Parameter liegen nahe beieinander (67,36 bis 68), was auf eine relativ symmetrische Verteilung hindeutet. Der Median (68) ist am besten geeignet, weil:
+\begin{itemize}
+    \item Er robust gegen den hohen Ausreißer (88) ist
+    \item Er die mittlere Position der Studierenden zeigt
+    \item Der Modus (68) stimmt mit dem Median überein, was die Aussagekraft stärkt
+    \item Das arithmetische Mittel (67,36) wird leicht durch den Ausreißer 88 nach oben gezogen
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 2: Median bei gerader und ungerader Anzahl}
+
+\textbf{a)} Ungerade Anzahl: 12, 18, 23, 29, 34, 41, 47
+
+$n = 7$ (ungerade), Position: $\frac{7+1}{2} = 4$
+
+\textit{Median = 29}
+
+\textbf{b)} Gerade Anzahl: 15, 20, 25, 30, 35, 40, 45, 50
+
+$n = 8$ (gerade), Positionen: $\frac{8}{2} = 4$ und $\frac{8}{2} + 1 = 5$
+
+\[
+\text{Median} = \frac{x_4 + x_5}{2} = \frac{30 + 35}{2} = 32{,}5
+\]
+
+\textbf{c)} Unterschied:
+
+\begin{itemize}
+    \item \textbf{Ungerade Anzahl}: Der Median ist ein tatsächlicher Datenwert (der mittlere Wert)
+    \item \textbf{Gerade Anzahl}: Der Median ist der Durchschnitt der beiden mittleren Werte und kann ein Wert sein, der in den Daten nicht vorkommt
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 3: Einfluss von Ausreißern}
+
+Daten: 2800, 3000, 3200, 3200, 3400, 3600, 8500
+
+\textbf{a)} Arithmetisches Mittel:
+
+\[
+\bar{x} = \frac{2800 + 3000 + 3200 + 3200 + 3400 + 3600 + 8500}{7} = \frac{27700}{7} = 3957{,}14 \text{ Euro}
+\]
+
+\textbf{b)} Median:
+
+$n = 7$ (ungerade), Position: $\frac{7+1}{2} = 4$
+
+Median = 3200 Euro (der 4. Wert)
+
+\textbf{c)} Vergleich:
+
+Der \textbf{Median (3200€)} beschreibt das typische Gehalt besser, weil:
+\begin{itemize}
+    \item 6 von 7 Gehältern liegen zwischen 2800€ und 3600€
+    \item Das Gehalt von 8500€ ist ein extremer Ausreißer (vermutlich Management)
+    \item Das arithmetische Mittel (3957€) wird stark nach oben verzerrt
+    \item Kein „normaler" Angestellter verdient annähernd 3957€
+\end{itemize}
+
+\textbf{d)} Änderung bei Reduktion auf 6000€:
+
+\textit{Neues Mittel:}
+\[
+\bar{x}_{\text{neu}} = \frac{27700 - 8500 + 6000}{7} = \frac{25200}{7} = 3600 \text{ Euro}
+\]
+
+\textit{Neuer Median:} Bleibt 3200€ (der mittlere Wert ändert sich nicht!)
+
+\textbf{Erkenntnisse:}
+\begin{itemize}
+    \item Das Mittel sank von 3957€ auf 3600€ (um 357€)
+    \item Der Median blieb völlig unverändert
+    \item Dies zeigt die Robustheit des Medians gegenüber Ausreißern
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 4: Skalenniveau und Lageparameter}
+
+\textbf{a)} Lieblingsfarben
+
+\begin{itemize}
+    \item \textbf{Skalenniveau}: Nominalskala
+    \item \textbf{Geeignete Parameter}: Nur \textbf{Modus} (z.B. „Blau wurde am häufigsten genannt")
+    \item \textbf{Nicht geeignet}: Median und Mittel (keine natürliche Ordnung)
+\end{itemize}
+
+\textbf{b)} Zufriedenheit mit Service
+
+\begin{itemize}
+    \item \textbf{Skalenniveau}: Ordinalskala
+    \item \textbf{Geeignete Parameter}: \textbf{Modus} und \textbf{Median}
+    \item \textbf{Nicht geeignet}: Arithmetisches Mittel (Abstände zwischen Kategorien nicht quantifizierbar)
+\end{itemize}
+
+\textbf{c)} Körpergewicht in kg
+
+\begin{itemize}
+    \item \textbf{Skalenniveau}: Verhältnisskala
+    \item \textbf{Geeignete Parameter}: \textbf{Alle drei} (Modus, Median, Mittel)
+    \item Mittel und Median sind hier am aussagekräftigsten
+\end{itemize}
+
+\textbf{d)} Schulnoten von 1 bis 6
+
+\begin{itemize}
+    \item \textbf{Skalenniveau}: Ordinalskala (umstritten, oft als Intervallskala behandelt)
+    \item \textbf{Geeignete Parameter}: \textbf{Modus} und \textbf{Median} (sicher)
+    \item \textbf{Arithmetisches Mittel}: In der Praxis üblich (z.B. Notendurchschnitt), aber theoretisch fragwürdig, da Abstände zwischen Noten nicht notwendigerweise gleich sind
+\end{itemize}
+
+\textbf{e)} Temperatur in Celsius
+
+\begin{itemize}
+    \item \textbf{Skalenniveau}: Intervallskala (kein natürlicher Nullpunkt)
+    \item \textbf{Geeignete Parameter}: \textbf{Alle drei} (Modus, Median, Mittel)
+    \item Mittel ist hier üblich für Durchschnittstemperaturen
+    \item Geometrisches/Harmonisches Mittel nicht geeignet (kein natürlicher Nullpunkt)
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 5: Geometrisches Mittel}
+
+Wachstumsraten: +8\%, -3\%, +12\% (Faktoren: 1,08; 0,97; 1,12)
+
+\textbf{a)} Arithmetisches Mittel der Prozentsätze:
+
+\[
+\bar{x} = \frac{8 + (-3) + 12}{3} = \frac{17}{3} = 5{,}67\%
+\]
+
+\textbf{b)} Geometrisches Mittel der Faktoren:
+
+\[
+\bar{x}_g = \sqrt[3]{1{,}08 \times 0{,}97 \times 1{,}12} = \sqrt[3]{1{,}1741} = 1{,}0551
+\]
+
+Durchschnittliche Wachstumsrate: $(1{,}0551 - 1) \times 100\% = 5{,}51\%$
+
+\textbf{c)} Welches Mittel ist angemessen?
+
+Das \textbf{geometrische Mittel} ist angemessen, weil:
+\begin{itemize}
+    \item Wachstumsraten multiplikativ wirken, nicht additiv
+    \item Das geometrische Mittel die tatsächliche durchschnittliche Wachstumsrate über den Zeitraum angibt
+    \item Das arithmetische Mittel die Wachstumsrate überschätzt (5,67\% vs. 5,51\%)
+\end{itemize}
+
+\textbf{d)} Überprüfung:
+
+\textit{Tatsächliches Endkapital:}
+\[
+1000 \times 1{,}08 \times 0{,}97 \times 1{,}12 = 1000 \times 1{,}1741 = 1174{,}1 \text{ Euro}
+\]
+
+\textit{Mit geometrischem Mittel:}
+\[
+1000 \times 1{,}0551^3 = 1000 \times 1{,}1741 = 1174{,}1 \text{ Euro} \quad \checkmark
+\]
+
+\textit{Mit arithmetischem Mittel:}
+\[
+1000 \times 1{,}0567^3 = 1000 \times 1{,}1801 = 1180{,}1 \text{ Euro} \quad \times
+\]
+
+Das geometrische Mittel gibt die korrekte durchschnittliche Wachstumsrate an!
+
+\subsection*{Lösung zu Aufgabe 6: Harmonisches Mittel}
+
+Hinfahrt: 100 km mit 60 km/h, Rückfahrt: 100 km mit 100 km/h
+
+\textbf{a)} Harmonisches Mittel:
+
+\[
+\bar{x}_h = \frac{2}{\frac{1}{60} + \frac{1}{100}} = \frac{2}{\frac{5}{300} + \frac{3}{300}} = \frac{2}{\frac{8}{300}} = \frac{2 \times 300}{8} = \frac{600}{8} = 75 \text{ km/h}
+\]
+
+\textbf{b)} Warum ist das arithmetische Mittel falsch?
+
+Das arithmetische Mittel wäre: $\frac{60 + 100}{2} = 80$ km/h
+
+Dies ist falsch, weil:
+\begin{itemize}
+    \item Bei gleichen Strecken verbringt man \textit{mehr Zeit} bei der niedrigeren Geschwindigkeit
+    \item Die langsamere Fahrt (60 km/h) dauert $\frac{100}{60} = 1{,}67$ Stunden
+    \item Die schnellere Fahrt (100 km/h) dauert $\frac{100}{100} = 1$ Stunde
+    \item Die langsame Fahrt hat mehr Gewicht im Durchschnitt
+    \item Das harmonische Mittel berücksichtigt dies korrekt
+\end{itemize}
+
+\textbf{c)} Überprüfung durch Zeitberechnung:
+
+\textit{Zeit Hinfahrt:} $t_1 = \frac{100}{60} = 1{,}667$ Stunden
+
+\textit{Zeit Rückfahrt:} $t_2 = \frac{100}{100} = 1$ Stunde
+
+\textit{Gesamtzeit:} $t_{\text{gesamt}} = 1{,}667 + 1 = 2{,}667$ Stunden
+
+\textit{Gesamtstrecke:} 200 km
+
+\textit{Durchschnittsgeschwindigkeit:}
+\[
+v_{\text{durchschnitt}} = \frac{200}{2{,}667} = 75 \text{ km/h} \quad \checkmark
+\]
+
+\subsection*{Lösung zu Aufgabe 7: Verteilungsform und Lageparameter}
+
+\textbf{a)} Verteilungsformen:
+
+\begin{itemize}
+    \item \textbf{Datensatz A}: Modus $<$ Median $<$ Mittelwert (50 $<$ 55 $<$ 65) → \textbf{Rechtsschief} (positive Schiefe)
+    \item \textbf{Datensatz B}: Mittelwert $<$ Median $<$ Modus (55 $<$ 65 $<$ 70) → \textbf{Linksschief} (negative Schiefe)
+    \item \textbf{Datensatz C}: Modus = Median = Mittelwert (alle 60) → \textbf{Symmetrisch}
+\end{itemize}
+
+\textbf{b)} Beschreibung der Verteilungen:
+
+\textit{Datensatz A (rechtsschief):}
+\begin{itemize}
+    \item Gipfel (Modus) liegt bei 50
+    \item Die meisten Werte konzentrieren sich im unteren Bereich
+    \item Einige hohe Ausreißer ziehen den Mittelwert nach rechts auf 65
+    \item Der Median (55) liegt zwischen Modus und Mittel
+    \item Lange rechte Flanke (wenige sehr hohe Werte)
+\end{itemize}
+
+\textit{Datensatz B (linksschief):}
+\begin{itemize}
+    \item Gipfel (Modus) liegt bei 70
+    \item Die meisten Werte konzentrieren sich im oberen Bereich
+    \item Einige niedrige Ausreißer ziehen den Mittelwert nach links auf 55
+    \item Der Median (65) liegt zwischen Mittel und Modus
+    \item Lange linke Flanke (wenige sehr niedrige Werte)
+\end{itemize}
+
+\textit{Datensatz C (symmetrisch):}
+\begin{itemize}
+    \item Gipfel in der Mitte bei 60
+    \item Gleichmäßige Verteilung um das Zentrum
+    \item Keine systematische Verschiebung durch Ausreißer
+    \item Alle Lageparameter fallen zusammen
+\end{itemize}
+
+\textbf{c)} Praxisbeispiele:
+
+\textit{Datensatz A (rechtsschief):}
+\begin{itemize}
+    \item \textbf{Einkommen}: Die meisten verdienen moderat, wenige Topverdiener
+    \item \textbf{Immobilienpreise}: Viele normale Häuser, wenige Luxusimmobilien
+    \item \textbf{Bearbeitungszeit}: Die meisten schnell, einige extrem langsam
+\end{itemize}
+
+\textit{Datensatz B (linksschief):}
+\begin{itemize}
+    \item \textbf{Lebenserwartung}: Die meisten erreichen hohes Alter, wenige sterben früh
+    \item \textbf{Prüfungsergebnisse} (leichte Prüfung): Die meisten haben hohe Punktzahl, wenige versagen
+    \item \textbf{Produktqualität}: Die meisten Produkte sind gut, wenige Ausschuss
+\end{itemize}
+
+\textit{Datensatz C (symmetrisch):}
+\begin{itemize}
+    \item \textbf{Körpergröße}: Normalverteilt um den Durchschnitt
+    \item \textbf{IQ-Werte}: Per Definition symmetrisch
+    \item \textbf{Messfehler}: Zufällige Abweichungen in beide Richtungen
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 8: Spannweite und Quartilsabstand}
+
+Daten: 23, 28, 31, 34, 36, 38, 40, 42, 44, 46, 48, 51, 55, 60, 95
+
+\textbf{a)} Spannweite:
+
+\[
+R = x_{\max} - x_{\min} = 95 - 23 = 72
+\]
+
+\textbf{b)} Quartile:
+
+$n = 15$
+
+\textit{Median ($Q_2$):} Position $\frac{15+1}{2} = 8$
+
+$Q_2 = 42$
+
+\textit{$Q_1$ (25. Perzentil):} Position $0{,}25 \times 15 = 3{,}75$ → aufrunden auf 4
+
+$Q_1 = 34$
+
+\textit{$Q_3$ (75. Perzentil):} Position $0{,}75 \times 15 = 11{,}25$ → aufrunden auf 12
+
+$Q_3 = 51$
+
+\textbf{c)} Quartilsabstand:
+
+\[
+IQR = Q_3 - Q_1 = 51 - 34 = 17
+\]
+
+\textbf{d)} Warum ist IQR besser?
+
+Der IQR ist besser, weil:
+\begin{itemize}
+    \item Die Spannweite (72) wird stark durch den Ausreißer 95 verzerrt
+    \item Ohne den Ausreißer wäre die Spannweite nur $60 - 23 = 37$
+    \item Der IQR (17) ist robust: Er beschreibt die Streuung der mittleren 50\% der Daten
+    \item Der IQR wird durch Extremwerte nicht beeinflusst
+    \item Der IQR (17) zeigt, dass die „normalen" Verkaufszahlen relativ stabil sind
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 9: Varianz und Standardabweichung}
+
+Daten: 3, 5, 7, 8, 10, 15 (Minuten)
+
+\textbf{a)} Arithmetisches Mittel:
+
+\[
+\bar{x} = \frac{3 + 5 + 7 + 8 + 10 + 15}{6} = \frac{48}{6} = 8 \text{ Minuten}
+\]
+
+\textbf{b)} Varianz:
+
+\begin{align*}
+s^2 &= \frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2 \\
+&= \frac{1}{5} \left[(3-8)^2 + (5-8)^2 + (7-8)^2 + (8-8)^2 + (10-8)^2 + (15-8)^2\right] \\
+&= \frac{1}{5} \left[25 + 9 + 1 + 0 + 4 + 49\right] \\
+&= \frac{88}{5} = 17{,}6 \text{ Minuten}^2
+\end{align*}
+
+\textbf{c)} Standardabweichung:
+
+\[
+s = \sqrt{s^2} = \sqrt{17{,}6} \approx 4{,}20 \text{ Minuten}
+\]
+
+\textbf{d)} Interpretation:
+
+Die Standardabweichung von 4,20 Minuten bedeutet:
+\begin{itemize}
+    \item Die typische Abweichung vom Durchschnitt (8 Min.) beträgt etwa 4,2 Minuten
+    \item Die meisten Wartezeiten liegen zwischen $8 - 4{,}2 = 3{,}8$ und $8 + 4{,}2 = 12{,}2$ Minuten
+    \item Die Wartezeiten sind relativ variabel (Streuung von 53\% des Mittelwerts)
+    \item Der Wert 15 Minuten liegt mehr als 1,5 Standardabweichungen über dem Mittel (ungewöhnlich lang)
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 10: Perzentile und Quartile}
+
+Daten (geordnet): 160, 162, 164, 165, 167, 168, 170, 172, 174, 175, 176, 178, 180, 182, 184, 185, 187, 189, 190, 192
+
+$n = 20$
+
+\textbf{a)} $P_{25} = Q_1$:
+
+Position: $0{,}25 \times 20 = 5$
+
+Da 5 ganzzahlig: $Q_1 = \frac{x_5 + x_6}{2} = \frac{167 + 168}{2} = 167{,}5$ cm
+
+\textbf{b)} $P_{50} = Q_2 = $ Median:
+
+Position: $0{,}50 \times 20 = 10$
+
+Da 10 ganzzahlig: $Q_2 = \frac{x_{10} + x_{11}}{2} = \frac{175 + 176}{2} = 175{,}5$ cm
+
+\textbf{c)} $P_{75} = Q_3$:
+
+Position: $0{,}75 \times 20 = 15$
+
+Da 15 ganzzahlig: $Q_3 = \frac{x_{15} + x_{16}}{2} = \frac{184 + 185}{2} = 184{,}5$ cm
+
+\textbf{d)} $P_{90}$:
+
+Position: $0{,}90 \times 20 = 18$
+
+Da 18 ganzzahlig: $P_{90} = \frac{x_{18} + x_{19}}{2} = \frac{189 + 190}{2} = 189{,}5$ cm
+
+\textbf{e)} Interpretation von $P_{90}$:
+
+$P_{90} = 189{,}5$ cm bedeutet:
+\begin{itemize}
+    \item 90\% der Personen sind kleiner oder gleich 189,5 cm
+    \item 10\% der Personen sind größer als 189,5 cm
+    \item Eine Person mit 189,5 cm gehört zu den größten 10\%
+    \item Dies ist ein Schwellenwert für „sehr groß" in dieser Gruppe
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 11: Variationskoeffizient}
+
+\textbf{a)} Variationskoeffizienten:
+
+\textit{Datensatz A (Einkommen):}
+\[
+CV_A = \frac{s_A}{\bar{x}_A} = \frac{800}{4000} = 0{,}20 = 20\%
+\]
+
+\textit{Datensatz B (Körpergewicht):}
+\[
+CV_B = \frac{s_B}{\bar{x}_B} = \frac{12}{75} = 0{,}16 = 16\%
+\]
+
+\textbf{b)} Welcher ist homogener?
+
+\textbf{Datensatz B} (Körpergewicht) ist relativ homogener mit $CV = 16\%$ gegenüber Datensatz A mit $CV = 20\%$.
+
+\textbf{c)} Warum nicht direkt vergleichen?
+
+Die Standardabweichungen können nicht direkt verglichen werden, weil:
+\begin{itemize}
+    \item \textbf{Unterschiedliche Einheiten}: 800 Euro vs. 12 kg (nicht vergleichbar)
+    \item \textbf{Unterschiedliche Größenordnungen}: Einkommen (Tausende) vs. Gewicht (Dutzende)
+    \item \textbf{Unterschiedlicher Kontext}: 800€ Streuung bei 4000€ Durchschnitt hat andere Bedeutung als 12 kg bei 75 kg
+    \item Der Variationskoeffizient normalisiert auf den Mittelwert und macht die relative Streuung vergleichbar
+\end{itemize}
+
+\textbf{d)} Datensatz C mit $CV_C = 0{,}45$:
+
+Datensatz C ist \textbf{deutlich heterogener} als A und B:
+\begin{itemize}
+    \item $CV_C = 45\%$ bedeutet sehr hohe relative Variabilität
+    \item Zum Vergleich: $CV_A = 20\%$, $CV_B = 16\%$
+    \item Die Streuung beträgt 45\% des Mittelwerts
+    \item Dies deutet auf sehr uneinheitliche Daten hin
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 12: Vergleich von Streuungsmaßen}
+
+Klasse A: 45, 50, 55, 60, 65, 70, 75
+
+Klasse B: 20, 55, 60, 60, 65, 70, 95
+
+\textbf{a)} Spannweite, Median, IQR:
+
+\textit{Klasse A:}
+\begin{itemize}
+    \item Spannweite: $75 - 45 = 30$
+    \item Median: $n = 7$ (ungerade), Position 4: Median = 60
+    \item $Q_1$: Position $0{,}25 \times 7 = 1{,}75$ → aufgerundet Position 2: $Q_1 = 50$
+    \item $Q_3$: Position $0{,}75 \times 7 = 5{,}25$ → aufgerundet Position 6: $Q_3 = 70$
+    \item $IQR = 70 - 50 = 20$
+\end{itemize}
+
+\textit{Klasse B:}
+\begin{itemize}
+    \item Spannweite: $95 - 20 = 75$
+    \item Median: $n = 7$ (ungerade), Position 4: Median = 60
+    \item $Q_1$: Position 2: $Q_1 = 55$
+    \item $Q_3$: Position 6: $Q_3 = 70$
+    \item $IQR = 70 - 55 = 15$
+\end{itemize}
+
+\textbf{b)} Mittelwert und Standardabweichung:
+
+\textit{Klasse A:}
+\[
+\bar{x}_A = \frac{45 + 50 + 55 + 60 + 65 + 70 + 75}{7} = \frac{420}{7} = 60
+\]
+
+\begin{align*}
+s_A^2 &= \frac{1}{6} \left[(45-60)^2 + (50-60)^2 + (55-60)^2 + (60-60)^2 + (65-60)^2 + (70-60)^2 + (75-60)^2\right] \\
+&= \frac{1}{6} \left[225 + 100 + 25 + 0 + 25 + 100 + 225\right] = \frac{700}{6} = 116{,}67
+\end{align*}
+
+\[
+s_A = \sqrt{116{,}67} \approx 10{,}80
+\]
+
+\textit{Klasse B:}
+\[
+\bar{x}_B = \frac{20 + 55 + 60 + 60 + 65 + 70 + 95}{7} = \frac{425}{7} \approx 60{,}71
+\]
+
+\begin{align*}
+s_B^2 &= \frac{1}{6} \left[(20-60{,}71)^2 + (55-60{,}71)^2 + \ldots + (95-60{,}71)^2\right] \\
+&= \frac{1}{6} \left[1657{,}25 + 32{,}61 + 0{,}51 + 0{,}51 + 18{,}41 + 86{,}31 + 1175{,}31\right] \\
+&= \frac{2970{,}91}{6} \approx 495{,}15
+\end{align*}
+
+\[
+s_B = \sqrt{495{,}15} \approx 22{,}25
+\]
+
+\textbf{c)} Homogenität:
+
+\textbf{Klasse A} hat homogenere Leistungen:
+\begin{itemize}
+    \item \textbf{Spannweite A}: 30 vs. B: 75 (A deutlich geringer)
+    \item \textbf{Standardabweichung A}: 10,80 vs. B: 22,25 (A etwa halb so groß)
+    \item \textbf{IQR A}: 20 vs. B: 15 (hier ist B geringfügig besser, aber...)
+    \item Der niedrigere IQR bei B ist irreführend, da die Extremwerte (20 und 95) außerhalb der mittleren 50\% liegen
+    \item Klasse A zeigt gleichmäßigere Verteilung (gleichabständige Werte: 45, 50, 55, 60, 65, 70, 75)
+\end{itemize}
+
+\textbf{d)} Unterschiede:
+
+\textbf{Klasse B} zeigt größere Unterschiede:
+\begin{itemize}
+    \item Spannweite 2,5-mal so groß wie A
+    \item Standardabweichung mehr als doppelt so groß wie A
+    \item Extreme Ausreißer bei 20 und 95 Punkten
+    \item Große Leistungsspanne zwischen schwächstem und bestem Schüler
+    \item Klasse B ist sehr heterogen
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 13: Schiefe einer Verteilung}
+
+\textbf{a)} Verteilungsformen:
+
+\begin{itemize}
+    \item \textbf{Datensatz A}: Meiste Werte unten, hohe Ausreißer → \textbf{Rechtsschief} (positive Schiefe)
+    \item \textbf{Datensatz B}: Perfekt symmetrisch → \textbf{Symmetrisch}
+    \item \textbf{Datensatz C}: Meiste Werte oben, niedrige Ausreißer → \textbf{Linksschief} (negative Schiefe)
+\end{itemize}
+
+\textbf{b)} Beziehung zwischen Parametern:
+
+\textit{Datensatz A (rechtsschief):}
+\[
+\text{Modus} < \text{Median} < \text{Mittelwert}
+\]
+Die hohen Ausreißer ziehen den Mittelwert nach rechts.
+
+\textit{Datensatz B (symmetrisch):}
+\[
+\text{Modus} = \text{Median} = \text{Mittelwert}
+\]
+Alle Lageparameter fallen zusammen.
+
+\textit{Datensatz C (linksschief):}
+\[
+\text{Mittelwert} < \text{Median} < \text{Modus}
+\]
+Die niedrigen Ausreißer ziehen den Mittelwert nach links.
+
+\textbf{c)} Praktische Beispiele:
+
+\textit{Datensatz A (rechtsschief):}
+\begin{itemize}
+    \item \textbf{Einkommensverteilung}: Viele verdienen wenig, wenige verdienen sehr viel
+    \item \textbf{Immobilienpreise}: Viele günstige Wohnungen, wenige Luxusimmobilien
+    \item \textbf{Wartezeiten am Flughafen}: Meist kurz, gelegentlich extreme Verzögerungen
+\end{itemize}
+
+\textit{Datensatz B (symmetrisch):}
+\begin{itemize}
+    \item \textbf{Körpergröße}: Normalverteilt um Durchschnitt
+    \item \textbf{Messfehler}: Zufällige Abweichungen in beide Richtungen gleich wahrscheinlich
+    \item \textbf{IQ-Werte}: Per Design symmetrisch verteilt
+\end{itemize}
+
+\textit{Datensatz C (linksschief):}
+\begin{itemize}
+    \item \textbf{Lebensalter bei Tod}: Die meisten erreichen hohes Alter, wenige sterben früh
+    \item \textbf{Prüfungsergebnisse} (leichte Prüfung): Die meisten bestehen gut, wenige versagen
+    \item \textbf{Produktqualität}: Die meisten Produkte sind hochwertig, wenige Ausschussware
+\end{itemize}
+
+\textbf{d)} Wann Median bevorzugen?
+
+Der Median ist dem Mittelwert vorzuziehen bei:
+\begin{itemize}
+    \item \textbf{Datensatz A} (rechtsschief): Die hohen Ausreißer verzerren den Mittelwert nach oben. Der Median zeigt das „typische" Einkommen/den typischen Wert besser.
+    \item \textbf{Datensatz C} (linksschief): Die niedrigen Ausreißer verzerren den Mittelwert nach unten. Der Median ist robuster.
+    \item \textbf{Datensatz B} (symmetrisch): Hier sind Median und Mittelwert gleich, beide sind geeignet.
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 14: Kombination Lage- und Streuungsparameter}
+
+Normalverteilung mit $\bar{x} = 70$ und $s = 10$
+
+\textbf{a)} Bereich für 68\% der Werte:
+
+Bei Normalverteilung liegen ca. 68\% der Werte innerhalb von $\pm 1$ Standardabweichung:
+\[
+[\bar{x} - s, \bar{x} + s] = [70 - 10, 70 + 10] = [60, 80]
+\]
+
+\textit{Antwort:} Ungefähr 68\% der Punktzahlen liegen zwischen 60 und 80 Punkten.
+
+\textbf{b)} Schülerin mit 85 Punkten:
+
+\[
+z = \frac{x - \bar{x}}{s} = \frac{85 - 70}{10} = \frac{15}{10} = 1{,}5
+\]
+
+\textit{Antwort:} Sie liegt 1,5 Standardabweichungen über dem Mittelwert.
+
+\textbf{c)} Schüler mit 55 Punkten:
+
+\[
+z = \frac{55 - 70}{10} = \frac{-15}{10} = -1{,}5
+\]
+
+\textit{Antwort:} „Ihre Leistung liegt 1,5 Standardabweichungen unter dem Durchschnitt. Das ist unterdurchschnittlich, aber nicht extrem. Bei einer Normalverteilung haben etwa 7\% der Schüler eine noch niedrigere Punktzahl. Sie liegen im unteren Bereich, aber durchaus im Rahmen der normalen Streuung."
+
+\textbf{d)} Bester Schüler mit 95 Punkten:
+
+\[
+z = \frac{95 - 70}{10} = \frac{25}{10} = 2{,}5
+\]
+
+\textit{Bewertung:}
+\begin{itemize}
+    \item 2,5 Standardabweichungen über dem Mittelwert
+    \item Bei Normalverteilung liegen 95\% der Werte innerhalb von $\pm 2$ Standardabweichungen
+    \item 99\% liegen innerhalb von $\pm 2{,}5$ Standardabweichungen
+    \item Diese Leistung ist außergewöhnlich gut
+    \item Nur etwa 0,6\% erreichen eine noch höhere Punktzahl
+    \item Dies ist eine herausragende Leistung
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 15: Ausreißererkennung}
+
+Daten: 120, 135, 138, 140, 142, 143, 145, 146, 147, 148, 149, 150, 152, 155, 520
+
+\textbf{a)} $Q_1$, $Q_3$ und IQR:
+
+$n = 15$
+
+Sortierte Daten: 120, 135, 138, 140, 142, 143, 145, 146, 147, 148, 149, 150, 152, 155, 520
+
+\textit{$Q_2$ (Median):} Position 8: $Q_2 = 146$
+
+\textit{$Q_1$:} Position $0{,}25 \times 15 = 3{,}75$ → aufrunden auf 4: $Q_1 = 140$
+
+\textit{$Q_3$:} Position $0{,}75 \times 15 = 11{,}25$ → aufrunden auf 12: $Q_3 = 150$
+
+\textit{IQR:}
+\[
+IQR = Q_3 - Q_1 = 150 - 140 = 10
+\]
+
+\textbf{b)} Ausreißergrenzen nach 1,5×IQR-Regel:
+
+\textit{Untere Grenze:}
+\[
+Q_1 - 1{,}5 \times IQR = 140 - 1{,}5 \times 10 = 140 - 15 = 125
+\]
+
+\textit{Obere Grenze:}
+\[
+Q_3 + 1{,}5 \times IQR = 150 + 1{,}5 \times 10 = 150 + 15 = 165
+\]
+
+\textit{Ausreißerbereich:} $x < 125$ oder $x > 165$
+
+\textbf{c)} Identifizierte Ausreißer:
+
+\begin{itemize}
+    \item \textbf{120}: Liegt unter 125 → \textbf{Ausreißer} (mild)
+    \item \textbf{520}: Liegt über 165 → \textbf{Extremer Ausreißer}
+\end{itemize}
+
+\textbf{d)} Vergleich mit/ohne Ausreißer:
+
+\textit{Mit allen Werten (inkl. 520):}
+\[
+\bar{x} = \frac{120 + 135 + \ldots + 155 + 520}{15} = \frac{2430}{15} = 162
+\]
+Median = 146
+
+\textit{Ohne 520:}
+\[
+\bar{x} = \frac{120 + 135 + \ldots + 155}{14} = \frac{1910}{14} \approx 136{,}4
+\]
+Median = 145,5 (Durchschnitt von 145 und 146)
+
+\textit{Feststellungen:}
+\begin{itemize}
+    \item Der Mittelwert sinkt dramatisch von 162 auf 136,4 (Differenz: 25,6)
+    \item Der Median ändert sich kaum: von 146 auf 145,5 (Differenz: 0,5)
+    \item Dies zeigt die extreme Sensitivität des Mittelwerts gegenüber Ausreißern
+    \item Der Median ist robust und bleibt stabil
+\end{itemize}
+
+\textbf{e)} Besser geeignetes Maß:
+
+Der \textbf{Median} ist hier deutlich besser geeignet, weil:
+\begin{itemize}
+    \item Der Wert 520 ist offensichtlich ein extremer Ausreißer (technischer Fehler? Besonderer Event?)
+    \item Der Mittelwert (162) liegt über fast allen tatsächlichen Werten
+    \item Der Median (146) repräsentiert die „typischen" Besucherzahlen viel besser
+    \item 14 von 15 Tagen liegen zwischen 120 und 155
+    \item Der Median gibt ein realistisches Bild der normalen Besucherzahlen
+\end{itemize}
+
+\subsection*{Lösung zu Aufgabe 16: Interpretation in der Praxis}
+
+Gehaltsdaten: Mittelwert 65.000€, Median 52.000€, Modus 48.000€, $s$ = 28.000€, IQR = 25.000€
+
+\textbf{a)} Verteilungsform:
+
+Beziehung: Modus $<$ Median $<$ Mittelwert (48.000 $<$ 52.000 $<$ 65.000)
+
+\textit{Interpretation:} Die Gehälterverteilung ist \textbf{rechtsschief} (positiv schief):
+\begin{itemize}
+    \item Der typische Gehaltswert liegt bei 48.000€ (Modus)
+    \item Die Hälfte verdient unter 52.000€ (Median)
+    \item Einige Spitzenverdiener ziehen den Durchschnitt auf 65.000€ hoch
+    \item Typisch für Gehaltsstrukturen: Viele „normale" Gehälter, wenige sehr hohe
+\end{itemize}
+
+\textbf{b)} Unterschied zwischen Mittelwert und Median:
+
+Der große Unterschied (13.000€) entsteht durch:
+\begin{itemize}
+    \item \textbf{Spitzenverdiener}: Wenige Führungskräfte mit sehr hohen Gehältern (z.B. 150.000€+)
+    \item \textbf{Rechtsschiefe Verteilung}: Die hohen Gehälter ziehen den Mittelwert nach oben
+    \item \textbf{Asymmetrische Struktur}: Mehr Mitarbeiter im unteren/mittleren Segment
+    \item Der Median ist robust und zeigt das „mittlere" Gehalt
+    \item Der Mittelwert wird von den Topverdienern dominiert
+\end{itemize}
+
+\textbf{c)} Welchen Wert angeben?
+
+Das Unternehmen sollte den \textbf{Median (52.000€)} angeben, weil:
+\begin{itemize}
+    \item Er das „typische" Gehalt besser repräsentiert
+    \item 50\% der Mitarbeiter verdienen mehr, 50\% weniger (faire Darstellung)
+    \item Der Mittelwert (65.000€) wäre irreführend - die meisten verdienen deutlich weniger
+    \item Transparenz: Der Median ist ehrlicher gegenüber Bewerbern
+    \item Alternativ: Beide Werte angeben mit Erklärung zur Gehaltsstruktur
+\end{itemize}
+
+\textit{Empfohlene Formulierung:} „Das Mediangehalt beträgt 52.000€, das bedeutet, die Hälfte unserer Mitarbeiter verdient mehr, die Hälfte weniger."
+
+\textbf{d)} Interpretation der Standardabweichung:
+
+$s = 28.000€$ im Verhältnis zu Median 52.000€:
+\begin{itemize}
+    \item Die Standardabweichung ist sehr hoch (54\% des Medians)
+    \item Dies zeigt eine \textbf{sehr heterogene Gehaltsstruktur}
+    \item Große Unterschiede zwischen verschiedenen Positionen/Hierarchieebenen
+    \item Spannweite der „normalen" Gehälter: etwa $52.000 \pm 28.000 = 24.000$ bis 80.000€
+    \item Die hohe Streuung bestätigt die Existenz von Spitzenverdienern
+\end{itemize}
+
+\textbf{e)} Variationskoeffizient:
+
+Mit Mittelwert:
+\[
+CV = \frac{s}{\bar{x}} = \frac{28.000}{65.000} = 0{,}43 = 43\%
+\]
+
+Alternativ mit Median (robuster bei schiefen Verteilungen):
+\[
+CV_{\text{Median}} = \frac{s}{\text{Median}} = \frac{28.000}{52.000} = 0{,}54 = 54\%
+\]
+
+\textit{Interpretation:}
+\begin{itemize}
+    \item Ein CV von 43-54\% ist \textbf{sehr hoch}
+    \item Zum Vergleich: CV $<$ 15\% gilt als homogen, CV $>$ 30\% als heterogen
+    \item Dies bedeutet: Sehr uneinheitliche Gehaltsstruktur
+    \item Große Unterschiede zwischen verschiedenen Funktionen/Hierarchien
+    \item Typisch für Unternehmen mit breiter Hierarchie (von Einsteigern bis Top-Management)
+\end{itemize}
+
+\end{document}

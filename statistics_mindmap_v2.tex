@@ -1,0 +1,136 @@
+\documentclass[landscape,a3paper]{article}
+\usepackage[margin=0.5cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,calc}
+\usepackage{xcolor}
+
+% Define clean colors
+\definecolor{center}{RGB}{70,70,70}
+\definecolor{branch1}{RGB}{52,152,219}
+\definecolor{branch2}{RGB}{46,204,113}
+\definecolor{branch3}{RGB}{231,76,60}
+\definecolor{branch4}{RGB}{230,126,34}
+\definecolor{branch5}{RGB}{155,89,182}
+\definecolor{branch6}{RGB}{26,188,156}
+\definecolor{branch7}{RGB}{241,196,15}
+\definecolor{branch8}{RGB}{233,30,99}
+\definecolor{branch9}{RGB}{121,85,72}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{tikzpicture}[
+    main/.style={circle, draw=center, fill=center!20, text=white, font=\Large\bfseries, minimum size=3cm, text width=2.5cm, align=center},
+    level1/.style={ellipse, draw=#1, fill=#1!20, text=black, font=\normalsize\bfseries, minimum height=1.5cm, minimum width=3cm, text width=2.8cm, align=center},
+    level2/.style={rectangle, rounded corners=5pt, draw=#1, fill=#1!15, text=black, font=\small, minimum height=1cm, minimum width=2.5cm, text width=2.3cm, align=center},
+    level3/.style={rectangle, rounded corners=3pt, draw=#1, fill=#1!10, text=black, font=\footnotesize, minimum height=0.8cm, minimum width=2cm, text width=1.8cm, align=center},
+    connector/.style={->, thick, color=#1}
+]
+
+% Central node
+\node[main] (center) {Fundamentals\\of\\Statistics};
+
+% Level 1 nodes positioned around center
+\node[level1=branch1, above=4cm of center, xshift=-6cm] (stats) {Types of\\Statistics};
+\node[level1=branch2, above=2cm of center, xshift=-8cm] (variable) {Statistical\\Variable};
+\node[level1=branch3, left=8cm of center] (unit) {Statistical\\Unit};
+\node[level1=branch4, below=2cm of center, xshift=-8cm] (mass) {Statistical\\Mass};
+\node[level1=branch5, below=4cm of center, xshift=-6cm] (classes) {Statistical\\Classes};
+\node[level1=branch6, below=4cm of center, xshift=6cm] (collection) {Data\\Collection};
+\node[level1=branch7, below=2cm of center, xshift=8cm] (errors) {Types of\\Errors};
+\node[level1=branch8, right=8cm of center] (scaling) {Scaling};
+\node[level1=branch9, above=2cm of center, xshift=8cm] (frequencies) {Statistical Series\\& Frequencies};
+
+% Connect center to level 1
+\foreach \node in {stats,variable,unit,mass,classes,collection,errors,scaling,frequencies} {
+    \draw[connector=gray] (center) -- (\node);
+}
+
+% Level 2 nodes for Types of Statistics
+\node[level2=branch1, above=1.5cm of stats, xshift=-2cm] (primary) {Primary\\Statistics};
+\node[level2=branch1, above=1.5cm of stats, xshift=2cm] (secondary) {Secondary\\Statistics};
+\draw[connector=branch1] (stats) -- (primary);
+\draw[connector=branch1] (stats) -- (secondary);
+
+% Level 2 nodes for Statistical Variable
+\node[level2=branch2, above=1.5cm of variable, xshift=-2.5cm] (discrete) {Discrete\\Variable};
+\node[level2=branch2, above=1.5cm of variable] (continuous) {Continuous\\Variable};
+\node[level2=branch2, above=1.5cm of variable, xshift=2.5cm] (quasi) {Quasi-continuous\\Variable};
+\draw[connector=branch2] (variable) -- (discrete);
+\draw[connector=branch2] (variable) -- (continuous);
+\draw[connector=branch2] (variable) -- (quasi);
+
+% Level 2 nodes for Statistical Mass
+\node[level2=branch4, below=1.5cm of mass, xshift=-1.5cm] (stock) {Stock\\Mass};
+\node[level2=branch4, below=1.5cm of mass, xshift=1.5cm] (flow) {Flow\\Mass};
+\draw[connector=branch4] (mass) -- (stock);
+\draw[connector=branch4] (mass) -- (flow);
+
+% Level 2 nodes for Statistical Classes
+\node[level2=branch5, below=1.5cm of classes, xshift=-2.5cm] (boundary) {Class\\Boundary};
+\node[level2=branch5, below=1.5cm of classes] (width) {Class\\Width};
+\node[level2=branch5, below=1.5cm of classes, xshift=2.5cm] (midpoint) {Class\\Midpoint};
+\draw[connector=branch5] (classes) -- (boundary);
+\draw[connector=branch5] (classes) -- (width);
+\draw[connector=branch5] (classes) -- (midpoint);
+
+% Level 2 nodes for Data Collection
+\node[level2=branch6, below=1.5cm of collection, xshift=-3cm] (census) {Census};
+\node[level2=branch6, below=1.5cm of collection, xshift=1cm] (sample) {Sample Survey\\Methods};
+\draw[connector=branch6] (collection) -- (census);
+\draw[connector=branch6] (collection) -- (sample);
+
+% Level 3 nodes for Sample Survey Methods
+\node[level3=branch6, below=1.3cm of sample, xshift=-3cm] (simple) {Simple};
+\node[level3=branch6, below=1.3cm of sample, xshift=-1cm] (stratified) {Stratified};
+\node[level3=branch6, below=1.3cm of sample, xshift=1cm] (multistage) {Multistage};
+\node[level3=branch6, below=1.3cm of sample, xshift=3cm] (cluster) {Cluster\\Sample};
+\draw[connector=branch6] (sample) -- (simple);
+\draw[connector=branch6] (sample) -- (stratified);
+\draw[connector=branch6] (sample) -- (multistage);
+\draw[connector=branch6] (sample) -- (cluster);
+
+% Level 2 nodes for Types of Errors
+\node[level2=branch7, below=1.5cm of errors, xshift=-2.5cm] (absolute) {Absolute\\Error};
+\node[level2=branch7, below=1.5cm of errors, xshift=-0.8cm] (relative) {Relative\\Error};
+\node[level2=branch7, below=1.5cm of errors, xshift=0.8cm] (random) {Random\\Error};
+\node[level2=branch7, below=1.5cm of errors, xshift=2.5cm] (systematic) {Systematic\\Error};
+\draw[connector=branch7] (errors) -- (absolute);
+\draw[connector=branch7] (errors) -- (relative);
+\draw[connector=branch7] (errors) -- (random);
+\draw[connector=branch7] (errors) -- (systematic);
+
+% Level 2 nodes for Scaling
+\node[level2=branch8, above=1.5cm of scaling, xshift=-2.5cm] (nominal) {Nominal\\Scale};
+\node[level2=branch8, above=1.5cm of scaling, xshift=-0.8cm] (ordinal) {Ordinal\\Scale};
+\node[level2=branch8, above=1.5cm of scaling, xshift=1.2cm] (metric) {Metric Scale\\(Cardinal)};
+\node[level2=branch8, below=1.5cm of scaling] (transform) {Scale\\Transformation};
+\draw[connector=branch8] (scaling) -- (nominal);
+\draw[connector=branch8] (scaling) -- (ordinal);
+\draw[connector=branch8] (scaling) -- (metric);
+\draw[connector=branch8] (scaling) -- (transform);
+
+% Level 3 nodes for Metric Scale
+\node[level3=branch8, above=1.3cm of metric, xshift=-2cm] (interval) {Interval\\Scale};
+\node[level3=branch8, above=1.3cm of metric] (ratio) {Ratio\\Scale};
+\node[level3=branch8, above=1.3cm of metric, xshift=2cm] (absolutescale) {Absolute\\Scale};
+\draw[connector=branch8] (metric) -- (interval);
+\draw[connector=branch8] (metric) -- (ratio);
+\draw[connector=branch8] (metric) -- (absolutescale);
+
+% Level 2 nodes for Statistical Series & Frequencies
+\node[level2=branch9, above=1.5cm of frequencies, xshift=-2.5cm] (absfreq) {Absolute\\Frequency};
+\node[level2=branch9, above=1.5cm of frequencies] (relfreq) {Relative\\Frequency};
+\node[level2=branch9, above=1.5cm of frequencies, xshift=2.5cm] (density) {Frequency\\Density};
+\draw[connector=branch9] (frequencies) -- (absfreq);
+\draw[connector=branch9] (frequencies) -- (relfreq);
+\draw[connector=branch9] (frequencies) -- (density);
+
+\end{tikzpicture}
+
+\vspace{0.5cm}
+\begin{center}
+    \textbf{\large Fundamentals of Statistics - Structured Overview}
+\end{center}
+
+\end{document}

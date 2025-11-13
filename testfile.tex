@@ -1,0 +1,63 @@
+\documentclass[a4paper,12pt]{book}
+
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{amsmath} % für Mathe (z. B. \mid)
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{amsthm}
+\usepackage{enumitem}
+\usepackage{float}
+
+\pgfplotsset{compat=1.18}
+
+% Define theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{exercise}{Exercise}[section]
+
+% ==== Styles ====
+\tcbset{
+  probstyle/.style={
+    colback=Teal!6, colframe=Teal!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{probnote}[1][]{probstyle, title={#1}}
+
+% Text-inline (für normale Wörter/Sätze)
+\newcommand{\probtext}[1]{\textcolor{Teal!70!black}{#1}}
+
+% Mathe-inline (funktioniert im Textmodus UND im Mathemodus)
+\newcommand{\prob}[1]{\ensuremath{\color{Teal!70!black}{#1}}}
+
+% Abschnittstitel-Variante
+\newcommand{\probsection}[1]{%
+  \section{\textcolor{Teal!80!black}{#1}\,\textcolor{Teal!70}{\small\,(W-Theorie)}}}
+
+\begin{document}
+
+\chapter{Einführung}
+Dies ist normales Statistik-Material.  
+Wir sprechen über \probtext{Zufallsvariablen} und \prob{P(A\mid B)} im Text.
+
+\begin{probnote}[Hinweis]
+Dieser Kasten ist speziell für Wahrscheinlichkeitstheorie gedacht.
+\end{probnote}
+
+\chapter{Grundlagen}
+\section{Statistik in der Praxis}
+Hier steht normaler Statistiktext. Auch im Mathemodus funktioniert es:
+\[
+  \prob{P(A\mid B)} = \frac{\prob{P(A\cap B)}}{\prob{P(B)}}
+\]
+
+\probsection{Gesetz der großen Zahlen}
+Dies ist ein ganzer Abschnitt, farblich markiert.
+\begin{probnote}[Beispiel]
+Bei fairer Münze nähert sich die relative Häufigkeit \prob{\hat p_n} der wahren Wahrscheinlichkeit \prob{p=0.5} an.
+\end{probnote}
+
+\end{document}

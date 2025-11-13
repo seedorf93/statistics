@@ -1,0 +1,533 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{statistics}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{array}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Custom colors
+\definecolor{StatBlue}{RGB}{0,84,164}
+\definecolor{StatBack}{RGB}{232,242,254}
+\definecolor{StatBackLight}{RGB}{248,251,254}
+
+% Theorem environments
+\usepackage[most]{tcolorbox}
+\newtcolorbox{statbox}[1][]{
+    colback=StatBackLight,
+    colframe=StatBlue,
+    boxrule=0.6pt,
+    arc=1.5mm,
+    left=3mm, right=3mm, top=1mm, bottom=1mm,
+    title={#1}
+}
+
+\newtcolorbox{wichtig}[1][Wichtig]{
+    colback=red!5,
+    colframe=red!70,
+    boxrule=0.8pt,
+    arc=1.5mm,
+    left=3mm, right=3mm, top=1mm, bottom=1mm,
+    title={\textbf{#1}}
+}
+
+\newtcolorbox{beispiel}[1][Beispiel]{
+    colback=green!5,
+    colframe=green!70,
+    boxrule=0.6pt,
+    arc=1.5mm,
+    left=3mm, right=3mm, top=1mm, bottom=1mm,
+    title={\textbf{#1}}
+}
+
+\title{Histogramme erstellen:\\[0.5em]
+Eine Schritt-für-Schritt Anleitung}
+\author{Ergänzung zum Statistik-Skript}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Was ist ein Histogramm?}
+
+\begin{statbox}[Definition: Histogramm]
+Ein \textbf{Histogramm} ist eine grafische Darstellung der Häufigkeitsverteilung einer kontinuierlichen (metrischen) Variable. Es besteht aus aneinandergrenzenden Rechtecken, deren:
+\begin{itemize}
+    \item \textbf{Breite} dem Klassenintervall entspricht
+    \item \textbf{Höhe} der Häufigkeit (oder Häufigkeitsdichte) entspricht
+    \item \textbf{Fläche} der relativen Häufigkeit der Klasse entspricht
+\end{itemize}
+\end{statbox}
+
+\subsection{Unterschied zu Balkendiagrammen}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Eigenschaft} & \textbf{Histogramm} & \textbf{Balkendiagramm} \\
+\hline
+Datentyp & Kontinuierlich (metrisch) & Kategoriell (nominal/ordinal) \\
+\hline
+Balkenabstand & Keine Lücken & Lücken zwischen Balken \\
+\hline
+X-Achse & Zahlenstrahl & Kategorien \\
+\hline
+Klassenbreite & Meist gleich & Nicht anwendbar \\
+\hline
+Interpretation & Verteilungsform sichtbar & Vergleich von Kategorien \\
+\hline
+Beispiele & Körpergröße, Einkommen & Lieblingsfächer, Marktanteile \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Schritt-für-Schritt Anleitung}
+
+\subsection{Schritt 1: Daten sammeln und prüfen}
+
+\wichtig[Voraussetzungen prüfen]
+\begin{enumerate}
+    \item \textbf{Datentyp}: Ist die Variable wirklich kontinuierlich/metrisch?
+    \item \textbf{Stichprobengröße}: Mindestens n = 30 für sinnvolle Histogramme
+    \item \textbf{Datenqualität}: Ausreißer identifizieren und dokumentieren
+\end{enumerate}
+
+\beispiel[Beispieldatensatz]
+Körpergröße von 80 Studierenden (in cm):
+\begin{verbatim}
+162, 165, 167, 168, 170, 171, 172, 172, 173, 174,
+175, 175, 176, 177, 178, 178, 179, 180, 181, 182,
+...
+(weitere 60 Werte)
+\end{verbatim}
+
+\textbf{Datenbereich}: 162 cm bis 189 cm\\
+\textbf{Spannweite}: 189 - 162 = 27 cm
+\end{beispiel}
+
+\subsection{Schritt 2: Anzahl der Klassen bestimmen}
+
+Es gibt mehrere bewährte Regeln zur Bestimmung der optimalen Klassenanzahl:
+
+\subsubsection{Regel 1: Sturges-Regel (am häufigsten verwendet)}
+\[
+k = 1 + \log_2(n) = 1 + \frac{\ln(n)}{\ln(2)}
+\]
+
+\subsubsection{Regel 2: Rice-Regel}
+\[
+k = 2 \cdot \sqrt[3]{n}
+\]
+
+\subsubsection{Regel 3: Quadratwurzel-Regel}
+\[
+k = \sqrt{n}
+\]
+
+\beispiel[Klassenanzahl berechnen]
+Für unsere 80 Studierenden:
+
+\textbf{Sturges-Regel}:
+\[
+k = 1 + \log_2(80) = 1 + \frac{\ln(80)}{\ln(2)} = 1 + 6,32 = 7,32 \approx 7 \text{ Klassen}
+\]
+
+\textbf{Rice-Regel}:
+\[
+k = 2 \cdot \sqrt[3]{80} = 2 \cdot 4,31 = 8,62 \approx 9 \text{ Klassen}
+\]
+
+\textbf{Quadratwurzel-Regel}:
+\[
+k = \sqrt{80} = 8,94 \approx 9 \text{ Klassen}
+\]
+
+\textbf{Entscheidung}: Wir wählen 8 Klassen (Kompromiss zwischen den Regeln)
+\end{beispiel}
+
+\subsection{Schritt 3: Klassenbreite berechnen}
+
+\begin{statbox}[Klassenbreite]
+\[
+\text{Klassenbreite} = \frac{\text{Spannweite}}{\text{Anzahl Klassen}} = \frac{x_{\max} - x_{\min}}{k}
+\]
+
+\textbf{Wichtig}: Runden Sie auf eine sinnvolle Zahl auf (nicht ab!)
+\end{statbox}
+
+\beispiel[Klassenbreite berechnen]
+\[
+\text{Klassenbreite} = \frac{189 - 162}{8} = \frac{27}{8} = 3,375 \text{ cm}
+\]
+
+Da 3,375 unpraktisch ist, runden wir auf: \textbf{Klassenbreite = 4 cm}
+
+\textbf{Anpassung}: Mit 4 cm Klassenbreite benötigen wir:
+\[
+\text{Neue Anzahl Klassen} = \frac{27}{4} = 6,75 \approx 7 \text{ Klassen}
+\]
+\end{beispiel}
+
+\subsection{Schritt 4: Klassengrenzen festlegen}
+
+\wichtig[Regeln für Klassengrenzen]
+\begin{enumerate}
+    \item \textbf{Untere Grenze}: Sollte kleiner oder gleich dem kleinsten Wert sein
+    \item \textbf{Obere Grenze}: Sollte größer als der größte Wert sein
+    \item \textbf{Eindeutigkeit}: Jeder Wert muss genau einer Klasse zuordenbar sein
+    \item \textbf{Notation}: Verwenden Sie [a,b) oder (a,b] konsequent
+\end{enumerate}
+
+\beispiel[Klassengrenzen definieren]
+Mit Klassenbreite 4 cm, beginnend bei 160 cm:
+
+\begin{center}
+\begin{tabular}{|c|l|c|}
+\hline
+\textbf{Klasse} & \textbf{Intervall} & \textbf{Klassenmitte} \\
+\hline
+1 & {[}160, 164) & 162 \\
+2 & {[}164, 168) & 166 \\
+3 & {[}168, 172) & 170 \\
+4 & {[}172, 176) & 174 \\
+5 & {[}176, 180) & 178 \\
+6 & {[}180, 184) & 182 \\
+7 & {[}184, 188) & 186 \\
+8 & {[}188, 192) & 190 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Notation}: {[}160, 164) bedeutet 160 ≤ Größe < 164
+\end{beispiel}
+
+\subsection{Schritt 5: Häufigkeiten zählen}
+
+Gehen Sie systematisch durch alle Daten und zählen Sie, wie viele Werte in jede Klasse fallen.
+
+\beispiel[Häufigkeiten zählen]
+\begin{center}
+\begin{tabular}{|c|l|c|c|c|}
+\hline
+\textbf{Klasse} & \textbf{Intervall} & \textbf{Strichliste} & \textbf{Absolute Häufigkeit} & \textbf{Relative Häufigkeit} \\
+\hline
+1 & {[}160, 164) & |||| & 4 & 0,05 \\
+2 & {[}164, 168) & |||| |||| | & 11 & 0,14 \\
+3 & {[}168, 172) & |||| |||| |||| |||| |||| & 25 & 0,31 \\
+4 & {[}172, 176) & |||| |||| |||| ||| & 18 & 0,23 \\
+5 & {[}176, 180) & |||| |||| || & 12 & 0,15 \\
+6 & {[}180, 184) & |||| || & 7 & 0,09 \\
+7 & {[}184, 188) & ||| & 3 & 0,04 \\
+8 & {[}188, 192) & 0 & 0 & 0,00 \\
+\hline
+\textbf{Gesamt} &  &  & \textbf{80} & \textbf{1,00} \\
+\hline
+\end{tabular}
+\end{center}
+\end{beispiel}
+
+\subsection{Schritt 6: Histogramm zeichnen}
+
+\subsubsection{Achsen vorbereiten}
+\begin{itemize}
+    \item \textbf{X-Achse}: Kontinuierliche Skala mit Klassengrenzen
+    \item \textbf{Y-Achse}: Beginnt bei 0, geht bis über die höchste Häufigkeit
+    \item \textbf{Beschriftung}: Aussagekräftige Achsentitel mit Einheiten
+\end{itemize}
+
+\subsubsection{Balken zeichnen}
+\begin{itemize}
+    \item \textbf{Keine Lücken}: Balken grenzen direkt aneinander
+    \item \textbf{Höhe}: Entspricht der Häufigkeit
+    \item \textbf{Breite}: Entspricht der Klassenbreite
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar interval,
+    width=14cm,
+    height=9cm,
+    enlargelimits=false,
+    ymin=0,
+    ymax=30,
+    ylabel={Absolute Häufigkeit (Anzahl Personen)},
+    xlabel={Körpergröße (cm)},
+    xtick={160,164,168,172,176,180,184,188,192},
+    ytick={0,5,10,15,20,25,30},
+    xmin=160, xmax=192,
+    grid=major,
+    grid style={gray!20},
+    every axis plot/.append style={
+        fill=blue!50,
+        draw=blue!80
+    },
+    title={Histogramm: Körpergrößenverteilung von 80 Studierenden}
+    ]
+\addplot coordinates {
+    (160,4) (164,11) (168,25) (172,18) (176,12) (180,7) (184,3) (188,0) (192,0)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Professionelles Histogramm mit optimaler Klassenanzahl}
+\end{figure}
+
+\section{Häufigkeitsdichte vs. Absolute Häufigkeit}
+
+\subsection{Wann Häufigkeitsdichte verwenden?}
+
+\wichtig[Häufigkeitsdichte erforderlich]
+Verwenden Sie Häufigkeitsdichte, wenn:
+\begin{itemize}
+    \item Klassen unterschiedliche Breiten haben
+    \item Sie relative Häufigkeiten darstellen möchten
+    \item Verschiedene Histogramme vergleichen möchten
+\end{itemize}
+
+\[
+\text{Häufigkeitsdichte} = \frac{\text{Häufigkeit}}{\text{Klassenbreite}}
+\]
+\end{subsection}
+
+\beispiel[Häufigkeitsdichte berechnen]
+Für unsere Klasse {[}168, 172):
+\[
+\text{Häufigkeitsdichte} = \frac{25}{4} = 6,25 \text{ Personen pro cm}
+\]
+
+\textbf{Interpretation}: Pro cm Körpergröße in diesem Bereich sind 6,25 Personen zu erwarten.
+\end{beispiel}
+
+\section{Qualitätskriterien und häufige Fehler}
+
+\subsection{Qualitätskriterien für gute Histogramme}
+
+\begin{statbox}[Checkliste: Gutes Histogramm]
+\begin{enumerate}
+    \item ✓ Y-Achse beginnt bei 0
+    \item ✓ Angemessene Anzahl Klassen (5-15)
+    \item ✓ Gleiche Klassenbreiten (außer bei begründeten Ausnahmen)
+    \item ✓ Keine Lücken zwischen Balken
+    \item ✓ Aussagekräftige Achsenbeschriftung mit Einheiten
+    \item ✓ Informative Überschrift
+    \item ✓ Gesamte Spannweite der Daten abgedeckt
+    \item ✓ Verteilungsform erkennbar
+\end{enumerate}
+\end{statbox}
+
+\subsection{Häufige Fehler}
+
+\begin{wichtig}[Fehler 1: Zu viele oder zu wenige Klassen]
+\textbf{Problem}: 
+\begin{itemize}
+    \item Zu wenige Klassen ($k < 5$): Verteilungsform nicht erkennbar
+    \item Zu viele Klassen ($k > 15$): Zufälliges Rauschen dominiert
+\end{itemize}
+
+\textbf{Lösung}: Verwenden Sie die Sturges-Regel als Ausgangspunkt
+\end{wichtig}
+
+\begin{wichtig}[Fehler 2: Ungleiche Klassenbreiten ohne Anpassung]
+\textbf{Problem}: 
+Verschiedene Klassenbreiten ohne Verwendung der Häufigkeitsdichte führen zu falscher Interpretation.
+
+\textbf{Beispiel}:
+\begin{itemize}
+    \item Klasse 1: {[}160, 165) - Breite 5 cm, 10 Personen
+    \item Klasse 2: {[}165, 170) - Breite 5 cm, 20 Personen  
+    \item Klasse 3: {[}170, 180) - Breite 10 cm, 30 Personen
+\end{itemize}
+
+\textbf{Falsch}: Alle Balken mit Höhe = absolute Häufigkeit\\
+\textbf{Richtig}: Höhe = Häufigkeitsdichte (10/5, 20/5, 30/10) = (2, 4, 3)
+\end{wichtig}
+
+\begin{wichtig}[Fehler 3: Y-Achse beginnt nicht bei 0]
+\textbf{Problem}: Verzerrte Darstellung der Verteilung
+
+\textbf{Falsch}: Y-Achse von 15 bis 30\\
+\textbf{Richtig}: Y-Achse von 0 bis 30+
+\end{wichtig}
+
+\begin{wichtig}[Fehler 4: Lücken zwischen Balken]
+\textbf{Problem}: Histogramm sieht aus wie Balkendiagramm
+
+\textbf{Grund}: Kontinuierliche Daten erfordern aneinandergrenzende Balken
+\end{wichtig}
+
+\section{Interpretation von Histogrammen}
+
+\subsection{Verteilungsformen erkennen}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.6]
+% Normalverteilung
+\begin{scope}[xshift=0cm]
+\begin{axis}[
+    width=6cm, height=4cm,
+    ybar interval,
+    title={Normalverteilung (symmetrisch)},
+    xlabel={Werte}, ylabel={Häufigkeit},
+    xtick=\empty, ytick=\empty,
+    enlargelimits=false
+]
+\addplot coordinates {
+    (0,2) (1,5) (2,12) (3,20) (4,25) (5,20) (6,12) (7,5) (8,2) (9,0)
+};
+\end{axis}
+\end{scope}
+
+% Rechtsschief
+\begin{scope}[xshift=7cm]
+\begin{axis}[
+    width=6cm, height=4cm,
+    ybar interval,
+    title={Rechtsschief},
+    xlabel={Werte}, ylabel={Häufigkeit},
+    xtick=\empty, ytick=\empty,
+    enlargelimits=false
+]
+\addplot coordinates {
+    (0,25) (1,20) (2,15) (3,10) (4,8) (5,5) (6,3) (7,2) (8,1) (9,0)
+};
+\end{axis}
+\end{scope}
+
+% Linksschief
+\begin{scope}[xshift=0cm, yshift=-5cm]
+\begin{axis}[
+    width=6cm, height=4cm,
+    ybar interval,
+    title={Linksschief},
+    xlabel={Werte}, ylabel={Häufigkeit},
+    xtick=\empty, ytick=\empty,
+    enlargelimits=false
+]
+\addplot coordinates {
+    (0,1) (1,2) (2,3) (3,5) (4,8) (5,10) (6,15) (7,20) (8,25) (9,0)
+};
+\end{axis}
+\end{scope}
+
+% Bimodal
+\begin{scope}[xshift=7cm, yshift=-5cm]
+\begin{axis}[
+    width=6cm, height=4cm,
+    ybar interval,
+    title={Bimodal (zwei Gipfel)},
+    xlabel={Werte}, ylabel={Häufigkeit},
+    xtick=\empty, ytick=\empty,
+    enlargelimits=false
+]
+\addplot coordinates {
+    (0,3) (1,8) (2,15) (3,8) (4,3) (5,8) (6,15) (7,8) (8,3) (9,0)
+};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{Verschiedene Verteilungsformen im Histogramm}
+\end{figure}
+
+\subsection{Was Histogramme uns verraten}
+
+\begin{statbox}[Informationen aus Histogrammen]
+\begin{itemize}
+    \item \textbf{Zentrale Tendenz}: Wo liegt das Zentrum der Verteilung?
+    \item \textbf{Streuung}: Wie breit ist die Verteilung?
+    \item \textbf{Schiefe}: Ist die Verteilung symmetrisch oder schief?
+    \item \textbf{Ausreißer}: Gibt es ungewöhnlich isolierte Werte?
+    \item \textbf{Modalität}: Ein Gipfel (unimodal) oder mehrere (multimodal)?
+    \item \textbf{Form}: Normal, gleichmäßig, exponentiell, etc.
+\end{itemize}
+\end{statbox}
+
+\section{Erweiterte Techniken}
+
+\subsection{Histogramme mit unterschiedlichen Klassenbreiten}
+
+Manchmal sind ungleiche Klassenbreiten sinnvoll:
+\begin{itemize}
+    \item Bei sehr schiefen Verteilungen
+    \item Wenn bestimmte Bereiche besonders interessant sind
+    \item Bei sehr großen Datensätzen mit extremen Werten
+\end{itemize}
+
+\beispiel[Einkommensverteilung mit ungleichen Klassen]
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Einkommensklasse} & \textbf{Klassenbreite} & \textbf{Häufigkeit} & \textbf{Häufigkeitsdichte} \\
+\hline
+{[}0, 20.000) & 20.000 & 150 & 0,0075 \\
+{[}20.000, 40.000) & 20.000 & 200 & 0,0100 \\
+{[}40.000, 60.000) & 20.000 & 100 & 0,0050 \\
+{[}60.000, 100.000) & 40.000 & 40 & 0,0010 \\
+{[}100.000, 200.000) & 100.000 & 10 & 0,0001 \\
+\hline
+\end{tabular}
+\end{center}
+\end{beispiel}
+
+\subsection{Relative vs. Absolute Häufigkeiten}
+
+\textbf{Absolute Häufigkeiten} verwenden, wenn:
+\begin{itemize}
+    \item Die tatsächliche Anzahl wichtig ist
+    \item Ein einzelner Datensatz dargestellt wird
+    \item Die Stichprobengröße relevant ist
+\end{itemize}
+
+\textbf{Relative Häufigkeiten} verwenden, wenn:
+\begin{itemize}
+    \item Verschiedene Datensätze verglichen werden
+    \item Die Proportionen wichtiger sind als absolute Zahlen
+    \item Standardisierte Darstellung gewünscht ist
+\end{itemize}
+
+\section{Zusammenfassung}
+
+\begin{statbox}[Workflow: Histogramm erstellen]
+\begin{enumerate}
+    \item \textbf{Daten prüfen}: Kontinuierlich? Ausreichend groß? (n ≥ 30)
+    \item \textbf{Klassenanzahl}: Sturges-Regel anwenden ($k = 1 + \log_2(n)$)
+    \item \textbf{Klassenbreite}: Spannweite durch Klassenanzahl, sinnvoll runden
+    \item \textbf{Klassengrenzen}: Eindeutig definieren, gesamte Spannweite abdecken
+    \item \textbf{Häufigkeiten zählen}: Systematisch alle Werte zuordnen
+    \item \textbf{Zeichnen}: Keine Lücken, Y-Achse bei 0, aussagekräftige Beschriftung
+    \item \textbf{Interpretieren}: Verteilungsform, zentrale Tendenz, Streuung analysieren
+\end{enumerate}
+\end{statbox}
+
+\wichtig[Abschließende Tipps]
+\begin{itemize}
+    \item \textbf{Software nutzen}: Moderne Statistikprogramme berechnen optimale Parameter automatisch
+    \item \textbf{Experimentieren}: Probieren Sie verschiedene Klassenanzahlen aus
+    \item \textbf{Kontext beachten}: Die fachliche Interpretation ist wichtiger als mathematische Perfektion
+    \item \textbf{Dokumentieren}: Notieren Sie Ihre Entscheidungen (Klassenanzahl, -breite, etc.)
+\end{itemize}
+
+\end{document}

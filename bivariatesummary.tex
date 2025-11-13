@@ -1,0 +1,37 @@
+\subsection{Arten bivariater Beziehungen basierend auf Messniveaus}
+
+Das Verstehen von Beziehungen zwischen Variablen steht im Zentrum der bivariaten Analyse. Die geeignete Analysemethode hängt von den \emph{Messniveaus} beider beteiligten Variablen ab. Erinnern Sie sich an die Messniveaus aus früheren Kapiteln:  \textit{nominal},  \textit{ordinal},  \textit{Intervall} und  \textit{Verhältnis}.
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Variable 1} & \textbf{Variable 2} & \textbf{Analysemethode} & \textbf{Beispiel} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{Beide Variablen auf gleichem Niveau}} \\
+\hline
+Nominal & Nominal & Chi-Quadrat-Test, Kontingenztabellen & Geschlecht vs. bevorzugte Marke \\
+Ordinal & Ordinal & Spearman-Korrelation, Gamma & Bildungsniveau vs. Arbeitszufriedenheit \\
+Intervall/Verhältnis & Intervall/Verhältnis & Pearson-Korrelation, Regression & Körpergröße vs. Gewicht \\
+\hline
+\multicolumn{4}{|c|}{\textbf{Variablen auf verschiedenen Niveaus}} \\
+\hline
+Intervall/Verhältnis & Nominal & t-Test, ANOVA, Boxplots nach Gruppen & Gehalt vs. Abteilung \\
+Intervall/Verhältnis & Ordinal & Spearman-Korrelation, Kruskal-Wallis & Alter vs. Zufriedenheitsbewertung \\
+Ordinal & Nominal & Mann-Whitney-U, Chi-Quadrat & Schmerzniveau vs. Behandlungsart \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Schlüsselprinzip}: Die Analysemethode wird durch das \emph{niedrigste} Messniveau zwischen den beiden Variablen bestimmt. Zum Beispiel:
+\begin{itemize}
+    \item Wenn eine Variable nominal ist, verwenden Sie Methoden, die für kategoriale Daten geeignet sind
+    \item Wenn eine Variable ordinal und die andere Intervall/Verhältnis ist, verwenden Sie ordinale Methoden
+    \item Nur wenn beide Variablen Intervall/Verhältnis sind, können wir die volle Bandbreite parametrischer Methoden verwenden
+\end{itemize}
+
+\textbf{Praktischer Hinweis}: In der Praxis vereinfachen wir oft auf drei Kategorien:
+\begin{enumerate}
+    \item \textbf{Beide kategorial} (nominal oder ordinal): Verwenden Sie Kontingenztabellen und Chi-Quadrat-Tests
+    \item \textbf{Beide kontinuierlich} (Intervall oder Verhältnis): Verwenden Sie Korrelation und Regression
+    \item \textbf{Gemischte Typen}: Verwenden Sie Gruppenvergleichsmethoden (t-Tests, ANOVA) oder konvertieren Sie die kontinuierliche Variable in Kategorien
+\end{enumerate}

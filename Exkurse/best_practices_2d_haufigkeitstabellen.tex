@@ -1,0 +1,553 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{float}
+
+% Define custom environments
+\newtheorem{definition}{Definition}
+\newtheorem{statdef}{Definition}[section]
+\newtheorem{statbeispiel}{Beispiel}[section]
+
+\title{Best Practices für 2D-Häufigkeitstabellen}
+\author{Statistik-Kurs}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\subsubsection*{Best Practices für 2D-Häufigkeitstabellen}
+
+\begin{enumerate}
+    \item \textbf{Bin-Auswahl}: Zu wenige Bins verlieren Details; zu viele Bins fragmentieren Muster. Beginnen Sie mit $\sqrt{n}$ Bins pro Dimension als Faustregel.
+
+    \item \textbf{Gleiche vs. Quantil-Binning}:
+    \begin{itemize}
+        \item Gleiche Breite: Einfach zu interpretieren, aber möglicherweise leere Zellen
+        \item Quantil-Bins: Gewährleisten gleiche Anzahlen pro Randbin, verkomplizieren aber die Interpretation
+    \end{itemize}
+
+    \item \textbf{Ergänzende Verwendung}: Immer zusammen mit Streudiagrammen und Regressionsergebnissen verwenden, nicht als Ersatz.
+
+    \item \textbf{Farbkodierung}: In der Praxis Heatmaps verwenden, wo Farbintensität die Häufigkeit repräsentiert und Muster visuell offensichtlich macht.
+\end{enumerate}
+
+\textbf{Farbschema-Richtlinien für Häufigkeitstabellen}
+
+Die Auswahl geeigneter Farben für Häufigkeitstabellen-Visualisierungen ist entscheidend für effektive Datenkommunikation. Hier sind etablierte Prinzipien:
+
+\subsubsection*{1. Sequenzielle Farbschemata (am häufigsten)}
+
+Für Häufigkeitsdaten verwenden Sie \textbf{sequenzielle Farbschemata}, die von hell zu dunkel oder durch einen Gradienten fortschreiten:
+\begin{itemize}
+    \item \textbf{Einfarbiger Verlauf}: Hellblau $\rightarrow$ Dunkelblau (wie in unserem Beispiel)
+    \item \textbf{Mehrfarbiger Verlauf}: Gelb $\rightarrow$ Orange $\rightarrow$ Rot (gut zur Betonung hoher Werte)
+    \item \textbf{Graustufen}: Weiß $\rightarrow$ Schwarz (druckerfreundlich, farbenblindensicher)
+\end{itemize}
+
+\textit{Regel}: Niedrige Häufigkeiten sollten hell/blass sein, hohe Häufigkeiten dunkel/intensiv.
+
+\subsubsection*{2. Perzeptuelle Gleichmäßigkeit}
+
+\begin{itemize}
+    \item Verwenden Sie Farbskalen, bei denen gleiche Schritte in den Daten gleichen Schritten in der wahrgenommenen Farbdifferenz entsprechen
+    \item \textbf{Empfohlen}: Viridis-, Cividis- oder Plasma-Farbskalen (perzeptuell gleichmäßig)
+    \item \textbf{Vermeiden}: Regenbogen-/Jet-Farbschemata (erzeugen falsche Muster durch ungleichmäßige Wahrnehmung)
+\end{itemize}
+
+\subsubsection*{3. Behandlung von Null-Häufigkeiten}
+
+\begin{itemize}
+    \item \textbf{Weiß oder sehr helle Farbe}: Macht leere Zellen offensichtlich
+    \item \textbf{Unterschiedliche Farbe}: Manche bevorzugen Hellgrau, um "keine Daten" von "Null-Häufigkeit" zu unterscheiden
+    \item \textbf{Transparenz}: Eine andere Option ist, leere Zellen transparent zu lassen
+\end{itemize}
+
+\subsubsection*{4. Barrierefreiheits-Überlegungen}
+
+\begin{itemize}
+    \item \textbf{Farbenblinden-freundliche Paletten}:
+    \begin{itemize}
+        \item Blau-Verläufe (am sichersten)
+        \item Orange zu Violett (Rot-Grün vermeiden)
+        \item Viridis-Familie (für Barrierefreiheit entwickelt)
+    \end{itemize}
+    \item \textbf{Ausreichender Kontrast}: Mindestens 3:1 Kontrastverhältnis zwischen benachbarten Ebenen sicherstellen
+    \item \textbf{Nicht nur auf Farbe verlassen}: Textbeschriftungen für exakte Werte hinzufügen
+\end{itemize}
+
+\subsubsection*{5. Kontext-spezifische Richtlinien}
+
+\begin{itemize}
+    \item \textbf{Wissenschaftliche Veröffentlichungen}: Bevorzugen oft konservative Schemata (Blau, Grau)
+    \item \textbf{Hervorhebung von Ausreißern}: Verwenden Sie divergierende Schemata, wenn Sie Abweichungen von einem Mittelwert betonen möchten
+    \item \textbf{Großer Wertebereich}: Erwägen Sie logarithmische Farbgebung, wenn Häufigkeiten um Größenordnungen variieren
+\end{itemize}
+
+\begin{statbeispiel}{Farbschema-Auswahl}{}
+Für unsere Lernstunden vs. Prüfungsergebnis-Daten:
+\begin{itemize}
+    \item \textbf{Gute Wahl}: Hellblau zu Dunkelblau (was wir verwendet haben)
+    \item \textbf{Alternative}: Weiß $\rightarrow$ Gelb $\rightarrow$ Orange $\rightarrow$ Rot (Heatmap-Stil)
+    \item \textbf{Schlechte Wahl}: Regenbogen (Rot-Gelb-Grün-Blau) - erzeugt künstliche Grenzen
+\end{itemize}
+\end{statbeispiel}
+
+\subsubsection*{6. Implementierungs-Tipps}
+
+\begin{itemize}
+    \item \textbf{Farblegende einschließen}: Immer die Zuordnung zwischen Farben und Häufigkeitswerten zeigen
+    \item \textbf{Konsistente Skalierung verwenden}: Beim Vergleich mehrerer Häufigkeitstabellen dieselbe Farbskala verwenden
+    \item \textbf{Farb-Binning erwägen}: Statt kontinuierlicher Verläufe 5-7 diskrete Farbebenen für Klarheit verwenden
+    \item \textbf{Visualisierung testen}: In Graustufen betrachten, um sicherzustellen, dass Muster sichtbar bleiben
+\end{itemize}
+
+\textbf{Auswahl der Anzahl und Stufen von Farbgradationen}
+
+Die Anzahl der Farbgradationen und wie Häufigkeiten auf Farben abgebildet werden, beeinflusst die Wirksamkeit einer Heatmap erheblich. Hier sind etablierte Methoden und Regeln:
+
+\subsubsection*{1. Anzahl der Farbgradationen}
+
+\textbf{Millers Gesetz (7±2 Regel)}: Menschen können etwa 5-9 verschiedene Stufen gleichzeitig unterscheiden
+\begin{itemize}
+    \item \textbf{Optimaler Bereich}: 5-7 verschiedene Farbstufen für kategoriale Wahrnehmung
+    \item \textbf{Zu wenige} ($<$4): Detailverlust, Übergeneralisierung
+    \item \textbf{Zu viele} ($>$9): Schwierig, benachbarte Farben zu unterscheiden
+\end{itemize}
+
+\textbf{Datengetriebene Regeln}:
+\begin{enumerate}
+    \item \textbf{Angepasste Sturges-Regel}: $k = \lceil \log_2(n_{unique}) + 1 \rceil$ wobei $n_{unique}$ die Anzahl eindeutiger Häufigkeitswerte ist
+    \item \textbf{Angepasste Scott-Regel}: Bereich und Verteilung der Häufigkeiten berücksichtigen
+    \item \textbf{Praktische Regel}: $k = \min(7, \text{Anzahl eindeutiger Häufigkeiten})$
+\end{enumerate}
+
+\subsubsection*{2. Berechnungsmethoden für Gradationsstufen}
+
+\begin{enumerate}
+    \item \textbf{Gleiche Intervalle (Linear)}
+    \begin{itemize}
+        \item Den Häufigkeitsbereich in gleiche Teile aufteilen
+        \item \textbf{Formel}: Für $k$ Farben, Grenzen bei $f_{min} + i \cdot \frac{f_{max} - f_{min}}{k}$ für $i = 0, 1, ..., k$
+        \item \textbf{Am besten für}: Gleichmäßig verteilte Häufigkeiten
+        \item \textbf{Beispiel}: Häufigkeiten 0-20 mit 5 Farben $\rightarrow$ [0-4], [4-8], [8-12], [12-16], [16-20]
+    \end{itemize}
+
+    \item \textbf{Quantil-basiert}
+    \begin{itemize}
+        \item Jede Farbe repräsentiert gleiche Anzahlen von Zellen
+        \item \textbf{Formel}: Häufigkeits-Perzentile verwenden: 0\%, 20\%, 40\%, 60\%, 80\%, 100\% für 5 Farben
+        \item \textbf{Am besten für}: Schiefe Häufigkeitsverteilungen
+        \item \textbf{Beispiel}: Wenn viele Zellen niedrige Zählungen haben, gewährleistet Unterscheidung im niedrigen Bereich
+    \end{itemize}
+
+    \item \textbf{Logarithmische Skalierung}
+    \begin{itemize}
+        \item Für Daten, die Größenordnungen umspannen
+        \item \textbf{Formel}: $\log(f + 1)$-Transformation vor Farbauftragung
+        \item \textbf{Am besten für}: Schwerlastige Verteilungen (wenige sehr hohe Häufigkeiten)
+        \item \textbf{Beispiel}: Häufigkeiten 1, 10, 100, 1000 $\rightarrow$ gleichmäßig auf log-Skala verteilt
+    \end{itemize}
+
+    \item \textbf{Natürliche Brüche (Jenks)}
+    \begin{itemize}
+        \item Minimierung der Intra-Klassen-Varianz, Maximierung der Inter-Klassen-Varianz
+        \item \textbf{Algorithmus}: Jenks Natural Breaks Optimierung
+        \item \textbf{Am besten für}: Daten mit natürlicher Clusterbildung
+        \item \textbf{Identifiziert}: Inhärente Gruppierungen in der Häufigkeitsverteilung
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection*{3. Spezifische Regeln und Richtlinien}
+
+\begin{enumerate}
+    \item \textbf{Null einschließen}
+    \begin{itemize}
+        \item Immer die erste Gradation Null einschließen lassen (falls zutreffend)
+        \item Zwischen "0" und "1" unterscheiden, wenn beide aussagekräftig sind
+    \end{itemize}
+
+    \item \textbf{Grenzen runden}
+    \begin{itemize}
+        \item Menschenfreundliche Zahlen verwenden (5, 10, 20, nicht 4,7, 9,4, 18,8)
+        \item \textbf{Formel}: Auf nächste $10^{\lfloor \log_{10}(\text{Bereich}/k) \rfloor}$ runden
+    \end{itemize}
+
+    \item \textbf{Perzeptuelle Skalierung}
+    \begin{itemize}
+        \item Menschliche Farbwahrnehmung ist nicht-linear
+        \item \textbf{Stevens' Potenzgesetz}: Wahrgenommene Intensität $\propto$ (tatsächliche Intensität)$^{0,3-0,5}$
+        \item Erwägen Sie $f^{0,45}$-Transformation für perzeptuelle Gleichmäßigkeit
+    \end{itemize}
+\end{enumerate}
+
+\begin{statbeispiel}{Praktisches Beispiel: Farbkodierung für Lernstunden-Daten}{}
+
+Gegeben unsere Lernstunden-Daten mit Häufigkeiten von 0-21:
+
+\textbf{Linearer Ansatz (5 Stufen)}:
+\begin{itemize}
+    \item Stufe 1: 0-4 (weiß/sehr hellblau)
+    \item Stufe 2: 5-8 (hellblau)
+    \item Stufe 3: 9-12 (mittelblau)
+    \item Stufe 4: 13-16 (dunkelblau)
+    \item Stufe 5: 17-21 (sehr dunkelblau)
+\end{itemize}
+
+\textbf{Quantil-Ansatz} (basierend auf tatsächlichen Zellhäufigkeiten):
+\begin{itemize}
+    \item Stufe 1: 0 (weiß)
+    \item Stufe 2: 1-3 (hellblau)
+    \item Stufe 3: 4-9 (mittelblau)
+    \item Stufe 4: 10-15 (dunkelblau)
+    \item Stufe 5: 16-21 (sehr dunkelblau)
+\end{itemize}
+
+\end{statbeispiel}
+
+\subsubsection*{5. Adaptive Algorithmen}
+
+Moderne Visualisierungstools verwenden oft adaptive Algorithmen:
+
+\begin{enumerate}
+    \item \textbf{Head/Tail Breaks}: Für schwerlastige Verteilungen
+    \begin{itemize}
+        \item Daten rekursiv am Mittelwert teilen
+        \item Fortsetzen bis der "Tail" klein genug ist
+    \end{itemize}
+
+    \item \textbf{Standardabweichungs-Methode}:
+    \begin{itemize}
+        \item Farben basierend auf Abstand vom Mittelwert in Standardabweichungen
+        \item Gut zur Hervorhebung von Ausreißern
+    \end{itemize}
+
+    \item \textbf{CDF-basiert}:
+    \begin{itemize}
+        \item Kumulative Verteilungsfunktion auf Farbskala abbilden
+        \item Gewährleistet gleichmäßige Verwendung aller Farben
+    \end{itemize}
+\end{enumerate}
+
+\begin{statbeispiel}{Auswahl von Gradationen für verschiedene Szenarien}{}
+\textbf{Szenario 1}: Akademische Noten (0-100) mit den meisten Ergebnissen 70-90
+\begin{itemize}
+    \item Quantil-Methode verwenden, um Variation im gemeinsamen Bereich zu zeigen
+    \item 5-7 Gradationen zur Unterscheidung von Leistungsstufen
+\end{itemize}
+
+\textbf{Szenario 2}: Website-Besuche (1 bis 1.000.000)
+\begin{itemize}
+    \item Logarithmische Skalierung verwenden
+    \item 6-8 Gradationen auf log-Skala
+\end{itemize}
+
+\textbf{Szenario 3}: Temperaturabweichungen (-5°C bis +5°C)
+\begin{itemize}
+    \item Divergierendes Farbschema zentriert bei 0 verwenden
+    \item 7-9 Gradationen (3-4 in jede Richtung plus neutral)
+\end{itemize}
+\end{statbeispiel}
+
+\textbf{Visuelles Beispiel: Gleiche Daten, verschiedene Farbschemata}
+
+Um zu veranschaulichen, wie die Farbwahl die Interpretation beeinflusst, hier ist dieselbe Häufigkeitstabelle mit zwei verschiedenen Schemata visualisiert:
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+% First color scheme: Sequential Blue (Linear gradation)
+\begin{scope}
+\node[above] at (4,6.5) {\textbf{Schema 1: Sequenzielles Blau (Linear)}};
+
+% Draw grid
+\draw[gray] (0,0) grid (8,5);
+
+% Add axis labels
+\node[rotate=90] at (-0.5,2.5) {Score Range};
+\node at (4,-1.05) {Study Hours};
+
+% Column labels
+\node[font=\small] at (1,-0.3) {0-2};
+\node[font=\small] at (3,-0.3) {2-4};
+\node[font=\small] at (5,-0.3) {4-6};
+\node[font=\small] at (7,-0.3) {6-8};
+
+% Row labels
+\node[font=\small,right] at (-0.1,0.5) {50-60};
+\node[font=\small,right] at (-0.1,1.5) {60-70};
+\node[font=\small,right] at (-0.1,2.5) {70-80};
+\node[font=\small,right] at (-0.1,3.5) {80-90};
+\node[font=\small,right] at (-0.1,4.5) {90-100};
+
+% Fill cells with linear blue gradient
+% Color mapping: 0-4 (very light), 5-8 (light), 9-12 (medium), 13-16 (dark), 17-21 (very dark)
+% Row 1 (50-60)
+\fill[blue!30] (0,0) rectangle (2,1); % 8 - light
+\fill[blue!15] (2,0) rectangle (4,1); % 2 - very light
+\fill[white] (4,0) rectangle (6,1); % 0 - white
+\fill[white] (6,0) rectangle (8,1); % 0 - white
+
+% Row 2 (60-70)
+\fill[blue!15] (0,1) rectangle (2,2); % 4 - very light
+\fill[blue!70] (2,1) rectangle (4,2); % 15 - dark
+\fill[blue!15] (4,1) rectangle (6,2); % 1 - very light
+\fill[white] (6,1) rectangle (8,2); % 0 - white
+
+% Row 3 (70-80)
+\fill[white] (0,2) rectangle (2,3); % 0 - white
+\fill[blue!50] (2,2) rectangle (4,3); % 11 - medium
+\fill[blue!50] (4,2) rectangle (6,3); % 9 - medium
+\fill[blue!15] (6,2) rectangle (8,3); % 1 - very light
+
+% Row 4 (80-90)
+\fill[white] (0,3) rectangle (2,4); % 0 - white
+\fill[blue!15] (2,3) rectangle (4,4); % 2 - very light
+\fill[blue!90] (4,3) rectangle (6,4); % 18 - very dark
+\fill[blue!30] (6,3) rectangle (8,4); % 5 - light
+
+% Row 5 (90-100)
+\fill[white] (0,4) rectangle (2,5); % 0 - white
+\fill[white] (2,4) rectangle (4,5); % 0 - white
+\fill[blue!15] (4,4) rectangle (6,5); % 3 - very light
+\fill[blue!100] (6,4) rectangle (8,5); % 21 - very dark
+
+% Add frequency values
+\node at (1,0.5) {8};
+\node at (3,0.5) {2};
+\node at (1,1.5) {4};
+\node at (3,1.5) {\textbf{15}};
+\node at (5,1.5) {1};
+\node at (3,2.5) {11};
+\node at (5,2.5) {9};
+\node at (7,2.5) {1};
+\node at (3,3.5) {2};
+\node at (5,3.5) {\textbf{18}};
+\node at (7,3.5) {5};
+\node at (5,4.5) {3};
+\node at (7,4.5) {\textbf{21}};
+
+% Legend
+\begin{scope}[xshift=9cm,yshift=1cm]
+\node[above] at (1.5,3.5) {\small\textbf{Lineare Skala}};
+\fill[white,draw=black] (0,3) rectangle (0.5,3.3);
+\node[right,font=\tiny] at (0.5,3.15) {0};
+\fill[blue!15,draw=black] (0,2.6) rectangle (0.5,2.9);
+\node[right,font=\tiny] at (0.5,2.75) {1-4};
+\fill[blue!30,draw=black] (0,2.2) rectangle (0.5,2.5);
+\node[right,font=\tiny] at (0.5,2.35) {5-8};
+\fill[blue!50,draw=black] (0,1.8) rectangle (0.5,2.1);
+\node[right,font=\tiny] at (0.5,1.95) {9-12};
+\fill[blue!70,draw=black] (0,1.4) rectangle (0.5,1.7);
+\node[right,font=\tiny] at (0.5,1.55) {13-16};
+\fill[blue!90,draw=black] (0,1) rectangle (0.5,1.3);
+\node[right,font=\tiny] at (0.5,1.15) {17-20};
+\fill[blue!100,draw=black] (0,0.6) rectangle (0.5,0.9);
+\node[right,font=\tiny] at (0.5,0.75) {21};
+\end{scope}
+\end{scope}
+
+% Second color scheme: Heat map (Yellow-Orange-Red) with quantile-based gradation
+\begin{scope}[yshift=-8cm]
+\node[above] at (4,6.0) {\textbf{Schema 2: Heatmap (Quantil-basiert)}};
+
+% Draw grid
+\draw[gray] (0,0) grid (8,5);
+
+% Column labels
+\node[font=\small] at (1,-0.3) {0-2};
+\node[font=\small] at (3,-0.3) {2-4};
+\node[font=\small] at (5,-0.3) {4-6};
+\node[font=\small] at (7,-0.3) {6-8};
+
+% Row labels
+\node[font=\small,right] at (-0.1,0.5) {50-60};
+\node[font=\small,right] at (-0.1,1.5) {60-70};
+\node[font=\small,right] at (-0.1,2.5) {70-80};
+\node[font=\small,right] at (-0.1,3.5) {80-90};
+\node[font=\small,right] at (-0.1,4.5) {90-100};
+
+% Define custom colors for heat map
+\definecolor{heat1}{RGB}{255,255,224} % Light yellow
+\definecolor{heat2}{RGB}{255,237,160} % Yellow
+\definecolor{heat3}{RGB}{254,217,118} % Yellow-orange
+\definecolor{heat4}{RGB}{254,178,76}  % Orange
+\definecolor{heat5}{RGB}{253,141,60}  % Dark orange
+\definecolor{heat6}{RGB}{240,59,32}   % Red-orange
+\definecolor{heat7}{RGB}{189,0,38}    % Dark red
+
+% Fill cells with quantile-based heat gradient
+% Quantiles: 0(12 cells), 1-3(4 cells), 4-5(2 cells), 8-9(2 cells), 11(1 cell), 15(1 cell), 18(1 cell), 21(1 cell)
+% Row 1 (50-60)
+\fill[heat4] (0,0) rectangle (2,1); % 8 - medium-high
+\fill[heat2] (2,0) rectangle (4,1); % 2 - low
+\fill[white] (4,0) rectangle (6,1); % 0 - white
+\fill[white] (6,0) rectangle (8,1); % 0 - white
+
+% Row 2 (60-70)
+\fill[heat3] (0,1) rectangle (2,2); % 4 - medium-low
+\fill[heat6] (2,1) rectangle (4,2); % 15 - very high
+\fill[heat2] (4,1) rectangle (6,2); % 1 - low
+\fill[white] (6,1) rectangle (8,2); % 0 - white
+
+% Row 3 (70-80)
+\fill[white] (0,2) rectangle (2,3); % 0 - white
+\fill[heat5] (2,2) rectangle (4,3); % 11 - high
+\fill[heat4] (4,2) rectangle (6,3); % 9 - medium-high
+\fill[heat2] (6,2) rectangle (8,3); % 1 - low
+
+% Row 4 (80-90)
+\fill[white] (0,3) rectangle (2,4); % 0 - white
+\fill[heat2] (2,3) rectangle (4,4); % 2 - low
+\fill[heat6] (4,3) rectangle (6,4); % 18 - very high
+\fill[heat3] (6,3) rectangle (8,4); % 5 - medium-low
+
+% Row 5 (90-100)
+\fill[white] (0,4) rectangle (2,5); % 0 - white
+\fill[white] (2,4) rectangle (4,5); % 0 - white
+\fill[heat2] (4,4) rectangle (6,5); % 3 - low
+\fill[heat7] (6,4) rectangle (8,5); % 21 - extreme
+
+% Add frequency values
+\node at (1,0.5) {8};
+\node at (3,0.5) {2};
+\node at (1,1.5) {4};
+\node at (3,1.5) {\textbf{15}};
+\node at (5,1.5) {1};
+\node at (3,2.5) {11};
+\node at (5,2.5) {9};
+\node at (7,2.5) {1};
+\node at (3,3.5) {2};
+\node at (5,3.5) {\textbf{18}};
+\node at (7,3.5) {5};
+\node at (5,4.5) {3};
+\node at (7,4.5) {\textbf{21}};
+
+% Legend
+\begin{scope}[xshift=9cm,yshift=1cm]
+\node[above] at (1.5,3.5) {\small\textbf{Quantil-Skala}};
+\fill[white,draw=black] (0,3) rectangle (0.5,3.3);
+\node[right,font=\tiny] at (0.5,3.15) {0};
+\fill[heat2,draw=black] (0,2.6) rectangle (0.5,2.9);
+\node[right,font=\tiny] at (0.5,2.75) {1-3};
+\fill[heat3,draw=black] (0,2.2) rectangle (0.5,2.5);
+\node[right,font=\tiny] at (0.5,2.35) {4-5};
+\fill[heat4,draw=black] (0,1.8) rectangle (0.5,2.1);
+\node[right,font=\tiny] at (0.5,1.95) {8-9};
+\fill[heat5,draw=black] (0,1.4) rectangle (0.5,1.7);
+\node[right,font=\tiny] at (0.5,1.55) {11};
+\fill[heat6,draw=black] (0,1) rectangle (0.5,1.3);
+\node[right,font=\tiny] at (0.5,1.15) {15-18};
+\fill[heat7,draw=black] (0,0.6) rectangle (0.5,0.9);
+\node[right,font=\tiny] at (0.5,0.75) {21};
+\end{scope}
+\end{scope}
+
+% Third color scheme: Sequential Blue with Quantile-based gradation
+\begin{scope}[yshift=-16cm]
+\node[above] at (4,5.2) {\textbf{Schema 3: Sequenzielles Blau (Quantil-basiert)}};
+
+% Draw grid
+\draw[gray] (0,0) grid (8,5);
+
+% Column labels
+\node[font=\small] at (1,-0.3) {0-2};
+\node[font=\small] at (3,-0.3) {2-4};
+\node[font=\small] at (5,-0.3) {4-6};
+\node[font=\small] at (7,-0.3) {6-8};
+
+% Row labels
+\node[font=\small,right] at (-0.1,0.5) {50-60};
+\node[font=\small,right] at (-0.1,1.5) {60-70};
+\node[font=\small,right] at (-0.1,2.5) {70-80};
+\node[font=\small,right] at (-0.1,3.5) {80-90};
+\node[font=\small,right] at (-0.1,4.5) {90-100};
+
+% Fill cells with quantile-based blue gradient
+% Using same quantile breaks but blue colors
+% Row 1 (50-60)
+\fill[blue!55] (0,0) rectangle (2,1); % 8 - level 4
+\fill[blue!25] (2,0) rectangle (4,1); % 2 - level 2
+\fill[white] (4,0) rectangle (6,1); % 0 - white
+\fill[white] (6,0) rectangle (8,1); % 0 - white
+
+% Row 2 (60-70)
+\fill[blue!40] (0,1) rectangle (2,2); % 4 - level 3
+\fill[blue!85] (2,1) rectangle (4,2); % 15 - level 6
+\fill[blue!25] (4,1) rectangle (6,2); % 1 - level 2
+\fill[white] (6,1) rectangle (8,2); % 0 - white
+
+% Row 3 (70-80)
+\fill[white] (0,2) rectangle (2,3); % 0 - white
+\fill[blue!70] (2,2) rectangle (4,3); % 11 - level 5
+\fill[blue!55] (4,2) rectangle (6,3); % 9 - level 4
+\fill[blue!25] (6,2) rectangle (8,3); % 1 - level 2
+
+% Row 4 (80-90)
+\fill[white] (0,3) rectangle (2,4); % 0 - white
+\fill[blue!25] (2,3) rectangle (4,4); % 2 - level 2
+\fill[blue!85] (4,3) rectangle (6,4); % 18 - level 6
+\fill[blue!40] (6,3) rectangle (8,4); % 5 - level 3
+
+% Row 5 (90-100)
+\fill[white] (0,4) rectangle (2,5); % 0 - white
+\fill[white] (2,4) rectangle (4,5); % 0 - white
+\fill[blue!25] (4,4) rectangle (6,5); % 3 - level 2
+\fill[blue!100] (6,4) rectangle (8,5); % 21 - level 7
+
+% Add frequency values
+\node at (1,0.5) {8};
+\node at (3,0.5) {2};
+\node at (1,1.5) {4};
+\node at (3,1.5) {\textbf{15}};
+\node at (5,1.5) {1};
+\node at (3,2.5) {11};
+\node at (5,2.5) {9};
+\node at (7,2.5) {1};
+\node at (3,3.5) {2};
+\node at (5,3.5) {\textbf{18}};
+\node at (7,3.5) {5};
+\node at (5,4.5) {3};
+\node at (7,4.5) {\textbf{21}};
+
+% Legend
+\begin{scope}[xshift=9cm,yshift=1cm]
+\node[above] at (1.5,3.5) {\small\textbf{Quantil-Skala}};
+\fill[white,draw=black] (0,3) rectangle (0.5,3.3);
+\node[right,font=\tiny] at (0.5,3.15) {0};
+\fill[blue!25,draw=black] (0,2.6) rectangle (0.5,2.9);
+\node[right,font=\tiny] at (0.5,2.75) {1-3};
+\fill[blue!40,draw=black] (0,2.2) rectangle (0.5,2.5);
+\node[right,font=\tiny] at (0.5,2.35) {4-5};
+\fill[blue!55,draw=black] (0,1.8) rectangle (0.5,2.1);
+\node[right,font=\tiny] at (0.5,1.95) {8-9};
+\fill[blue!70,draw=black] (0,1.4) rectangle (0.5,1.7);
+\node[right,font=\tiny] at (0.5,1.55) {11};
+\fill[blue!85,draw=black] (0,1) rectangle (0.5,1.3);
+\node[right,font=\tiny] at (0.5,1.15) {15-18};
+\fill[blue!100,draw=black] (0,0.6) rectangle (0.5,0.9);
+\node[right,font=\tiny] at (0.5,0.75) {21};
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{Dieselbe Häufigkeitstabelle mit drei verschiedenen Ansätzen. Schemata 1 und 3 verwenden beide blaue Farben, aber verschiedene Skalierungsmethoden, während Schema 2 Heatmap-Farben mit Quantil-Skalierung kombiniert. Beachten Sie, wie die Skalierungsmethode (linear vs. Quantil) die Betonung unabhängig von der Farbwahl beeinflusst.}
+\label{fig:color-comparison}
+\end{figure}
+
+\textbf{Wichtige Beobachtungen}:
+\begin{itemize}
+    \item \textbf{Schema 1 (Blau + Linear)}: Zeigt graduellen Verlauf; moderate Werte verschmelzen
+    \item \textbf{Schema 2 (Heat + Quantil)}: Maximale visuelle Wirkung; extreme Werte sind durch Farbe und Skalierung sehr prominent
+    \item \textbf{Schema 3 (Blau + Quantil)}: Zeigt, wie Quantil-Skalierung allein Betonung schafft, selbst mit konservativen blauen Farben
+    \item \textbf{Skalierung vs. Farbe}: Der Vergleich der Schemata 1 und 3 zeigt, dass die Skalierungsmethode (linear vs. Quantil) einen erheblichen Einfluss unabhängig von der Farbwahl hat
+    \item \textbf{Farbpsychologie}: Schema 2 wirkt dringlicher/alarmierender als Schema 3, selbst bei identischer Skalierung
+\end{itemize}
+
+\end{document}
