@@ -821,131 +821,20 @@ lässt sich ihr Zusammenhang (etwa die Korrelation von $X_1$ und $X_2$)
 überhaupt untersuchen.
 \end{probbeispiel}
 
-\subsection{Univariate und Multivariate Analyse in der Statistik}
-Vorliegende erhobene Daten können nun bezüglich auf ihre Merkmale ebenfalls als univariat oder multivariat eingeteilt werden. Es hängt nur davon ab, ob man genau ein oder mehrere Merkmale gleichzeitig analysiert.
-
-\begin{statdef}{Univariate Analyse}{}
-\emph{Univariate Analyse} bedeutet die Analyse eines einzelnen statistischen Merkmals bei Merkmalsträgern. Diese Merkmale werden in der Statistik als Realisation einer einzelnen Zufallsvariablen, also ein einziges Merkmal pro Individuum (z.\,B.\ Körpergröße), verstanden. Die Analyse betrifft an erster Stelle der Verteilung der beobachteten Werte.
-\end{statdef}
-
-\begin{statdef}{Multivariate Analyse}{}
-\emph{Multivariate Analyse} bedeutet die gleichzeitige Analyse mehrerer Merkmale bei Merkmalsträgern, um Beziehungen zwischen diesen Merkmalen zu verstehen. Die Merkmale werden dabei als Realisationen \emph{jeweils einer} Zufallsvariablen verstanden. Ziel ist es, Interaktionen und Korrelationen zwischen den verschiedenen Variablen zu untersuchen.
-\end{statdef}
-Zwischen uni- oder multivariater Analyse und uni- oder multivariater Zufallsvariablen aus der Wahrscheinlichkeit gibt es also eine Verbindung -- nämlich mit dem Verständnis, Observationen als Ergebnisse von Zufallsexperimenten mit dazugehörigen Zufallsvariablen zu verstehen.
-
-\begin{statbeispiel}{Univariate Analyse}{}
-Sei $\Omega$ die Menge aller betrachteten Aktien, z.\,B.\ alle Aktien eines Aktienindex. Eine Zufallsvariable
-\[
-X : \Omega \to \mathbb{R}, \quad X(\omega) = \text{Tagesrendite der Aktie } \omega,
-\]
-ordnet jeder Aktie genau ein Merkmal (die Tagesrendite) zu. In der Statistik entspricht dies der univariaten Analyse eines einzelnen Merkmals (der Tagesrendite) von Aktien.
-\end{statbeispiel}
-
-\begin{statbeispiel}{Multivariate Analyse}{}
-Sei wieder $\Omega$ die Menge aller betrachteten Aktien. Mehrere Zufallsvariablen
-\[
-X_1(\omega) = \text{Tagesrendite}, \quad
-X_2(\omega) = \text{Handelsvolumen}, \quad
-X_3(\omega) = \text{Marktkapitalisierung der Aktie } \omega
-\]
-beschreiben gemeinsam einen Zufallsvektor
-\[
-(X_1, X_2, X_3) : \Omega \to \mathbb{R}^3.
-\]
-In der Statistik entspricht dies der multivariaten Analyse mehrerer Merkmale (Tagesrendite, Handelsvolumen, Marktkapitalisierung) von Aktien gleichzeitig -- etwa um zu untersuchen, ob Renditen und Handelsvolumen zusammenhängen.
-\end{statbeispiel}
-\section{Häufigkeitsverteilungen}
-Zunächst möchten wir \emph{Anteile} von beobachteten Werten bilden und verstehen, wie diese sich je nach Wert unterscheiden. Dafür ist 
-eine \emph{Häufigkeitsverteilung} da. Diese beschreibt die empirisch beobachteten absoluten und relativen Häufigkeiten in einer Stichprobe. 
-
-
-\subsection{Absolute und relative Häufigkeiten}
-
-\begin{statbemerkung}{Notation}{wichtigeterms}
-In den folgenden Definitionen verwenden wir folgende Notation:
-\begin{itemize}
-    \item $E$: Der \emph{Wertebereich} -- die Menge aller möglichen Merkmalsausprägungen
-    \item $x_1, x_2, \dots, x_n$: Die \emph{beobachteten Werte} in unserer Stichprobe -- dies sind die konkreten Messungen oder Beobachtungen bei den einzelnen Merkmalsträgern. Es gilt $x_i \in E$ für alle $i = 1, \dots, n$
-    \item $a_1, a_2, \dots, a_k$ (oder einfach $a$): Die verschiedenen \emph{Merkmalsausprägungen} -- dies sind die möglichen Werte, die das Merkmal annehmen kann. Es gilt $a_i \in E$ für alle $i = 1, \dots, k$
-    \item $k$: Die Anzahl der verschiedenen Merkmalsausprägungen
-    \item $n_i$: Die absolute Häufigkeit der Merkmalsausprägung $a_i$
-    \item $n$: Die Gesamtanzahl der beobachteten Werte (Stichprobenumfang)
-\end{itemize}
-Jeder beobachtete Wert $x_i$ nimmt eine bestimmte Merkmalsausprägung $a$ an. Es gilt folglich immer $n = \sum_{i=1}^{k} n_i$.
+\begin{statbemerkung}{Univariate und multivariate Analyse}{}
+Auch für erhobene Daten spricht man von \emph{univariater} bzw.\ \emph{multivariater} Analyse -- je nachdem, ob ein einzelnes Merkmal oder mehrere Merkmale gleichzeitig analysiert werden. Die beobachteten Werte werden dabei als Realisationen einer einzelnen Zufallsvariablen bzw.\ eines Zufallsvektors aufgefasst. Beispiel: Betrachtet man für die Aktien eines Index nur die Tagesrendite $X(\omega)$, analysiert man univariat; betrachtet man zusätzlich Handelsvolumen und Marktkapitalisierung, also den Zufallsvektor $(X_1, X_2, X_3) : \Omega \to \mathbb{R}^3$, analysiert man multivariat -- etwa um zu untersuchen, ob Renditen und Handelsvolumen zusammenhängen.
 \end{statbemerkung}
+\section{Häufigkeitsverteilungen}
+Bevor wir Verteilungen betrachten, halten wir kurz fest, wie \emph{Anteile} beobachteter Werte gemessen werden.
 
-\begin{statdef}{Absolute Häufigkeit}{}
-Die \emph{absolute Häufigkeit} $n_i$ gibt an, wie oft eine bestimmte Merkmalsausprägung $a_i$ in einem Datensatz vorkommt.
-\end{statdef}
-
-\begin{statdef}{Relative Häufigkeit}{rel-haeuf}
-Seien $a_1, \dots, a_k \in E $ die möglichen Merkmalsausprägungen. Die \emph{relative Häufigkeit} $f_i$ ist der Anteil einer bestimmten Merkmalsausprägung $a_i \in E$ an der Gesamtanzahl $n$ der beobachteten Werte $x_1, \dots, x_n$:
+\begin{statdef}{Absolute und relative Häufigkeit}{rel-haeuf}
+Gegeben seien $n$ beobachtete Werte $x_1, \dots, x_n$ mit den verschiedenen Merkmalsausprägungen $a_1, \dots, a_k$. Die \emph{absolute Häufigkeit} $n_i$ gibt an, wie oft die Ausprägung $a_i$ im Datensatz vorkommt; es gilt $n = \sum_{i=1}^{k} n_i$. Die \emph{relative Häufigkeit}
 \[
 f_i = \frac{n_i}{n}
 \]
-wobei $n_i$ die Anzahl der beobachteten Werte der Ausprägung $x_i$ ist.
+ist der Anteil der Ausprägung $a_i$ an allen $n$ Beobachtungen. Die Gesamtheit der relativen Häufigkeiten $f_1, \dots, f_k$ heißt \emph{empirische Häufigkeitsverteilung} der Stichprobe.
 \end{statdef}
 
-\begin{statdef}{Häufigkeitstabelle}{haeufigkeitstabelle}
-Eine \emph{Häufigkeitstabelle} ist eine tabellarische Darstellung der Häufigkeitsverteilung einer Stichprobe. Sie enthält für jede beobachtete Merkmalsausprägung $a_i$ (mit $i = 1, 2, \dots, k$) die zugehörigen Häufigkeiten:
-\begin{itemize}
-    \item \textbf{Absolute Häufigkeit} $n_i$: Anzahl der beobachteten Werte mit Merkmalsausprägung $a_i$
-    \item \textbf{Relative Häufigkeit} $f_i = \frac{n_i}{n}$: Anteil der beobachteten Werte mit Merkmalsausprägung $a_i$
-    \item Optional: Prozentangaben, kumulative Häufigkeiten, etc.
-\end{itemize}
-\end{statdef}
-
-\begin{statbeispiel}{Häufigkeitsverteilung bei nominalen Daten via Häufigkeitstabelle}{reltel}
-Eine Umfrage unter 100 Studierenden nach ihrem Lieblingsfach ergab folgende Ergebnisse:
-
-\begin{center}
-\begin{tabular}{|l|c|c|c|}
-\hline
-\textbf{Fach } $a_i$& \textbf{Absolute Häufigkeit } $n_i$& \textbf{Relative Häufigkeit } $f_i$& \textbf{Prozent} \\ \hline
-Mathematik & 35 & 0,35 & 35\% \\ \hline
-Informatik & 28 & 0,28 & 28\% \\ \hline
-Physik & 20 & 0,20 & 20\% \\ \hline
-Chemie & 12 & 0,12 & 12\% \\ \hline
-Biologie & 5 & 0,05 & 5\% \\ \hline
-\textbf{Gesamt} & \textbf{100 } $n$ & \textbf{1,00} & \textbf{100\%} \\ \hline
-\end{tabular}
-\end{center}
-\end{statbeispiel}
-
-Mit diesem Verständnis können wir nun die empirische Häufigkeitsverteilung definieren:
-\begin{statdef}{Formale Definition der empirischen Häufigkeitsverteilung}{empirische-haeufigkeitsverteilung}
-Gegeben eine Stichprobe $x_1, x_2, \dots, x_n$ einer Zufallsvariablen $X: \Omega \to E$.
-Die \emph{empirische Häufigkeitsverteilung} ist die Abbildung
-\[
-h_n(a) = \frac{1}{n} \sum_{i=1}^n \mathbf{1}_{\{x_i = a\}}, \quad a \in E,
-\]
-wobei $E$ der Wertebereich der Zufallsvariablen $X$ ist und $\mathbf{1}_{\{x_i = a\}}$ die Indikatorfunktion (1, falls $x_i=a$, sonst 0) bezeichnet. Sie gibt einer Merkmalsausprägung $a$ ihre relative Häufigkeit.
-\end{statdef}
-
-\begin{statbeispiel}{Berechnung der empirischen Häufigkeitsverteilung}{}
-Gegeben sei die Stichprobe der Würfelergebnisse: $x_1 = 2, x_2 = 5, x_3 = 2, x_4 = 3, x_5 = 2, x_6 = 5, x_7 = 1, x_8 = 2$ (also $n=8$).
-
-Die Menge der beobachteten Merkmalsausprägungen ist $E = \{1, 2, 3, 5\}$.
-
-Berechnung von $h_8(a)$ für alle $a \in E$:
-
-\begin{center}
-\begin{tabular}{|c|l|c|}
-\hline
-$a$ & Berechnung von $h_8(a) = \frac{1}{8} \sum_{i=1}^8 \mathbf{1}_{\{x_i = a\}}$ & Wert \\ \hline
-1 & $\frac{1}{8}(0+0+0+0+0+0+1+0) = \frac{1}{8}$ & 0,125 \\ \hline
-2 & $\frac{1}{8}(1+0+1+0+1+0+0+1) = \frac{4}{8}$ & 0,500 \\ \hline
-3 & $\frac{1}{8}(0+0+0+1+0+0+0+0) = \frac{1}{8}$ & 0,125 \\ \hline
-4 & $\frac{1}{8}(0+0+0+0+0+0+0+0) = \frac{0}{8}$ & 0,000 \\ \hline
-5 & $\frac{1}{8}(0+1+0+0+0+1+0+0) = \frac{2}{8}$ & 0,250 \\ \hline
-6 & $\frac{1}{8}(0+0+0+0+0+0+0+0) = \frac{0}{8}$ & 0,000 \\ \hline
-\end{tabular}
-\end{center}
-
-\textbf{Interpretation}: Die Funktion $h_8(a)$ gibt für jede Merkmalsausprägung $a$ die relative Häufigkeit an. Zum Beispiel: $h_8(2) = 0{,}5$ bedeutet, dass 50\% der beobachteten Werte die Merkmalsausprägung 2 haben. Für Merkmalsausprägungen, die nicht beobachtet wurden (wie 4 und 6), ist $h_8(a) = 0$.
-\end{statbeispiel}
-
-Die empirische Häufigkeitsverteilung macht den Begriff \emph{Verteilung} greifbar -- letztendlich reichen die intuitive Definition \ref{statdef:rel-haeuf} und die Häufigkeitstabelle \ref{statdef:haeufigkeitstabelle} aber völlig aus.
 \subsection{Quantile}
 \label{subsec:quantile}
 
@@ -961,83 +850,8 @@ Die empirische Häufigkeitsverteilung macht den Begriff \emph{Verteilung} greifb
 \end{enumerate}
 \end{statdef}
 
-\begin{statdef}{Spezielle Quantile}{}
-\textbf{Quartile} ($Q_1, Q_2, Q_3$): Teilen die Daten in vier gleiche Teile
-\begin{itemize}
-    \item $Q_1 = q_{0,25}$ (25\%-Quantil)
-    \item $Q_2 = q_{0,5}$ (50\%-Quantil = Median)
-    \item $Q_3 = q_{0,75}$ (75\%-Quantil)
-\end{itemize}
+Die wichtigsten Spezialfälle sind die \textbf{Quartile} $Q_1 = q_{0{,}25}$, $Q_2 = q_{0{,}5}$ (der \emph{Median}) und $Q_3 = q_{0{,}75}$, die die Daten in vier gleiche Teile teilen. Analog teilen \textbf{Dezile} ($q_{0{,}1}, q_{0{,}2}, \dots$) die Daten in zehn und \textbf{Perzentile} ($q_{0{,}01}, q_{0{,}02}, \dots$) in hundert gleiche Teile.
 
-\textbf{Dezile} ($D_1, D_2, \ldots, D_9$): Teilen die Daten in zehn gleiche Teile
-\begin{itemize}
-    \item $D_k = q_{0{,}1 \cdot k}$ für $k = 1, 2, \ldots, 9$
-\end{itemize}
-
-\textbf{Perzentile} ($P_1, P_2, \ldots, P_{99}$): Teilen die Daten in hundert gleiche Teile
-\begin{itemize}
-    \item $P_k = q_{0{,}01 \cdot k}$ für $k = 1, 2, \ldots, 99$
-\end{itemize}
-\end{statdef}
-Die Familie der Quantile umfasst:
-\begin{itemize}
-    \item \textbf{Quartile} (4-Quantile): Teilen die Daten in 4 gleiche Teile
-    \item \textbf{Quintile} (5-Quantile): Teilen die Daten in 5 gleiche Teile
-    \item \textbf{Dezile} (10-Quantile): Teilen die Daten in 10 gleiche Teile
-    \item \textbf{Perzentile} (100-Quantile): Teilen die Daten in 100 gleiche Teile
-    \item \textbf{Tertile} (3-Quantile): Teilen die Daten in 3 gleiche Teile
-\end{itemize}
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[scale=0.7]
-% Data line
-\draw[thick] (0,4) -- (12,4);
-\foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12} {
-    \fill (\x,4) circle (1.5pt);
-}
-
-% Quartiles
-\node[left] at (-0.5,4) {Quartiles:};
-\draw[red, thick] (3,3.7) -- (3,4.3);
-\draw[red, thick] (6,3.7) -- (6,4.3);
-\draw[red, thick] (9,3.7) -- (9,4.3);
-\node[below, red, font=\small] at (1.5,3.5) {25\%};
-\node[below, red, font=\small] at (4.5,3.5) {25\%};
-\node[below, red, font=\small] at (7.5,3.5) {25\%};
-\node[below, red, font=\small] at (10.5,3.5) {25\%};
-
-% Quintiles
-\node[left] at (-0.5,2.5) {Quintiles:};
-\draw[blue, thick] (2.4,2.2) -- (2.4,2.8);
-\draw[blue, thick] (4.8,2.2) -- (4.8,2.8);
-\draw[blue, thick] (7.2,2.2) -- (7.2,2.8);
-\draw[blue, thick] (9.6,2.2) -- (9.6,2.8);
-\foreach \x in {1.2,3.6,6,8.4,10.8} {
-    \node[below, blue, font=\small] at (\x,2) {20\%};
-}
-
-% Deciles
-\node[left] at (-0.5,1) {Deciles:};
-\foreach \x in {1.2,2.4,3.6,4.8,6,7.2,8.4,9.6,10.8} {
-    \draw[green, thick] (\x,0.7) -- (\x,1.3);
-}
-\foreach \x in {0.6,1.8,3,4.2,5.4,6.6,7.8,9,10.2,11.4} {
-    \node[below, green, font=\tiny] at (\x,0.5) {10\%};
-}
-
-\draw[thick] (0,2.5) -- (12,2.5);
-\foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12} {
-    \fill (\x,2.5) circle (1.5pt);
-}
-
-\draw[thick] (0,1) -- (12,1);
-\foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12} {
-    \fill (\x,1) circle (1.5pt);
-}
-\end{tikzpicture}
-\caption{Verschiedene Quantile teilen denselben Datensatz in unterschiedliche Anzahlen gleicher Teile.}
-\end{figure}
 \begin{statbeispiel}{Quantile berechnen}{}
 Gegeben: Testergebnisse von 10 Studierenden: 45, 52, 67, 71, 72, 78, 82, 89, 92, 95
 
@@ -1055,40 +869,15 @@ Die Daten sind bereits geordnet: $x_1 = 45, x_2 = 52, \ldots, x_{10} = 95$
     $k$ ist nicht ganzzahlig $\Rightarrow Q_3 = x_{\lceil 7{,}5 \rceil} = x_8 = 89$
 \end{itemize}
 
-\textbf{90\%-Perzentil:} $k = 0{,}9 \times 10 = 9$ (Achtung: Wir verwenden für Perzentile später eine neue Methode.) \\
-$k$ ist ganzzahlig $\Rightarrow P_{90} = \frac{x_9 + x_{10}}{2} = \frac{92 + 95}{2} = 93{,}5$
-
-\textbf{Interpretation:} 90\% der Studierenden haben eine Punktzahl $\leq 93{,}5$ erreicht.
-
 \textbf{Beachte:} Das Beispiel demonstriert beide Fälle aus der Definition:
 \begin{itemize}
     \item $k$ nicht ganzzahlig ($Q_1$, $Q_3$): Aufrunden zur nächsten Position
-    \item $k$ ganzzahlig ($Q_2$, $P_{90}$): Mittelwert zweier benachbarter Werte
+    \item $k$ ganzzahlig ($Q_2$): Mittelwert zweier benachbarter Werte
 \end{itemize}
 \end{statbeispiel}
 
-\begin{statbemerkung}{Verschiedene Berechnungsmethoden für Quantile}{}
-\textbf{Wichtiger Hinweis:} Die oben beschriebene Methode ist besonders geeignet für \textbf{Quartile} (Vierteilung der Daten). Für \textbf{Perzentile} (Hundertstelteilung) verwenden wir im nächsten Abschnitt eine verfeinerte Methode mit linearer Interpolation, die bei feineren Unterteilungen genauere Zwischenwerte liefert.
-
-\textbf{Warum zwei Methoden?}
-\begin{itemize}
-    \item \textbf{Quartile (Q1, Q2, Q3)}: Grobe Unterteilung in 4 Teile $\Rightarrow$ Einfache Methode ausreichend
-    \item \textbf{Perzentile (P1, P2, \ldots, P99)}: Feine Unterteilung in 100 Teile $\Rightarrow$ Lineare Interpolation liefert präzisere Zwischenwerte
-\end{itemize}
-
-\textbf{Theoretischer Hintergrund:} In der statistischen Literatur existieren mindestens 9 verschiedene Berechnungsmethoden für Quantile (Hyndman \& Fan, 1996), die sich in der Art der Interpolation zwischen Datenpunkten unterscheiden. Diese Methoden können als \emph{Schätzer} für das theoretische Quantil einer Grundgesamtheit interpretiert werden (wobei $F$ die Verteilungsfunktion der Population bezeichnet, siehe Definition~\ref{probdef:verteilungsfunktion}, und $F^{-1}(p)$ deren Quantilfunktion):
-\begin{itemize}
-    \item \textbf{Deskriptiv}: Quantile beschreiben die Lage in den \emph{vorliegenden} Daten
-    \item \textbf{Inferenziell}: Quantile können als Schätzer für Populations-Quantile dienen
-\end{itemize}
-
-Unsere zwei Methoden entsprechen den am häufigsten verwendeten Varianten:
-\begin{itemize}
-    \item Quartil-Methode: $k = p \cdot n$ (etwa \emph{Typ 6}, Excel-kompatibel)
-    \item Perzentil-Methode: $k = \frac{p}{100}(n+1)$ (\emph{Typ 7}, R/Python Standard)
-\end{itemize}
-
-Beide Methoden liefern ähnliche, aber nicht immer identische Ergebnisse. Bei großen Stichproben ($n \to \infty$) konvergieren alle Methoden gegen denselben Wert.
+\begin{statbemerkung}{Viele Berechnungsmethoden}{}
+Die obige Rechenregel ist nur eine von mindestens neun in der Literatur gebräuchlichen Varianten (Hyndman \& Fan, 1996), die sich in der Interpolation zwischen den Datenpunkten unterscheiden -- auch Excel, R und Python verwenden jeweils eigene. Alle Varianten lassen sich als \emph{Schätzer} für das theoretische Quantil einer Grundgesamtheit auffassen und liefern bei großen Stichproben nahezu denselben Wert. Für den Value at Risk ist die Wahl der Methode dennoch relevant; wir vergleichen die wichtigsten Varianten in Kapitel~\ref{chap:var-histsim}.
 \end{statbemerkung}
 
 
@@ -1117,12 +906,7 @@ Die empirische Verteilungsfunktion beruht auf den \textbf{relativen} Häufigkeit
 Sie stellt somit keine absoluten Häufigkeiten dar, sondern die aufsummierten relativen Häufigkeiten bis zu $x$.
 \end{statbemerkung}
 
-Die empirische Verteilungsfunktion $\hat{F}_n(x)$ verallgemeinert die zuvor eingeführten kumulativen relativen Häufigkeiten $F_i$. 
-Für jede beobachtete Ausprägung $x_i$ gilt:
-\[
-F_i = \hat{F}_n(x_i).
-\]
-Die empirische Verteilungsfunktion $\hat{F}_n(x)$ ordnet jeder möglichen Merkmalsausprägung $x \in \mathbb{R}$ den Anteil der Beobachtungen zu, die kleiner oder gleich $x$ sind. Ihre grafische Darstellung ist eine Treppenfunktion, die wir uns in \ref{grafdar} anschauen werden.
+Ihre grafische Darstellung ist eine Treppenfunktion, die wir uns in Abschnitt~\ref{grafdar} anschauen werden.
 
 \section{Grafische Darstellungen}\label{grafdar}
 Wir fokussieren uns nun mehr auf visuelle Möglichkeiten, die Häufigkeitsverteilung  einer Stichprobe besser zu verstehen. Zunächst können wir die empirische Verteilungsfunktion  $\hat{F}_n(x)$ aus \ref{statdef:empirische-verteilungsfunktion} ausprinten. Sie ist immer eine Treppenfunktion, die genau an den beobachteten Werten $x_i$ nach oben springt.
@@ -1185,8 +969,7 @@ Da jeder Wert genau einmal auftritt, springt die empirische Verteilungsfunktion 
 \end{statbeispiel}
 \section{Grundlagen von Wahrscheinlichkeitsverteilungen}
 
-% OPTION 1 - Über Verteilungsfunktion (allgemein):
-\begin{probdef}{Wahrscheinlichkeitsverteilung (Option 1)}{}
+\begin{probdef}{Wahrscheinlichkeitsverteilung}{}
 Die \emph{Wahrscheinlichkeitsverteilung} beschreibt, wie sich die Wahrscheinlichkeiten der möglichen Ereignisse einer Zufallsvariablen $X$ verteilt. Sie ist vollständig charakterisiert durch ihre \textbf{Verteilungsfunktion}:
 \[F(x) = P(X \leq x)\]
 
@@ -1201,7 +984,7 @@ Je nach Art der Zufallsvariable unterscheidet man:
 \end{probdef}
 
 \begin{statbemerkung}{Verbindung zur deskriptiven Statistik}{}
-Wahrscheinlichkeitsverteilungen sind das theoretische Pendant zu den \textbf{empirischen Häufigkeitsverteilungen} aus \ref{statdef:empirische-haeufigkeitsverteilung}. Während empirische Verteilungen die tatsächlich beobachteten Häufigkeiten in einer Stichprobe beschreiben, geben Wahrscheinlichkeitsverteilungen an, wie sich die Wahrscheinlichkeiten in der Grundgesamtheit verteilen.
+Wahrscheinlichkeitsverteilungen sind das theoretische Pendant zu den \textbf{empirischen Häufigkeitsverteilungen} aus Definition~\ref{statdef:rel-haeuf}. Während empirische Verteilungen die tatsächlich beobachteten Häufigkeiten in einer Stichprobe beschreiben, geben Wahrscheinlichkeitsverteilungen an, wie sich die Wahrscheinlichkeiten in der Grundgesamtheit verteilen.
 \end{statbemerkung}
 
 Wir halten einmal inne und betrachten die gerade genannten mathematischen Begriffe einmal isoliert und schlagen wieder Brücken zur Statistik. 
@@ -1243,7 +1026,7 @@ P(X = x) = p(x)
 \end{tikzpicture}
 \end{center}
 
-Jede Augenzahl hat die gleiche Wahrscheinlichkeit von $\frac{1}{6} \approx 0{,}167$. Die Balken zeigen die diskreten Wahrscheinlichkeitswerte gemäß Definition \ref{probdef:wahrscheinlichkeitsfunktion}. Dies ist das theoretische Pendant zur empirischen Häufigkeitsverteilung (vgl. Definition \ref{statdef:empirische-haeufigkeitsverteilung}).
+Jede Augenzahl hat die gleiche Wahrscheinlichkeit von $\frac{1}{6} \approx 0{,}167$. Die Balken zeigen die diskreten Wahrscheinlichkeitswerte gemäß Definition \ref{probdef:wahrscheinlichkeitsfunktion}. Dies ist das theoretische Pendant zur empirischen Häufigkeitsverteilung (vgl. Definition \ref{statdef:rel-haeuf}).
 
 \begin{probdef}{Dichtefunktion (stetig)}{dichtefunktion}
 Für eine stetige Zufallsvariable $X$ heißt die Funktion $f(x)$ \emph{Dichtefunktion} (oder Wahrscheinlichkeitsdichte), wenn gilt:
@@ -1425,7 +1208,7 @@ Mit den Begriffen \emph{Wahrscheinlichkeitsraum} und \emph{Zufallsvariable} aus 
 \section{Allgemeine Definition des Value at Risk}
 
 \begin{probdef}{Value at Risk (maßtheoretisch)}{var-allgemein}
-Sei $(\Omega, \mathcal{A}, P)$ ein Wahrscheinlichkeitsraum im Sinne von Definition~\ref{probdef:wraum} und $\mathcal{L}^0(\Omega, \mathcal{A}, P)$ der Raum aller reellwertigen Zufallsvariablen auf diesem Raum. Sei $Z \in \mathcal{L}^0$ eine Zufallsvariable, die eine unsichere Wertänderung über einen festen Betrachtungszeitraum beschreibt, wobei $Z < 0$ einen Verlust darstellt.
+Sei $(\Omega, \mathcal{A}, P)$ ein Wahrscheinlichkeitsraum im Sinne von Definition~\ref{probdef:wraum} und $\mathcal{L}^0(\Omega, \mathcal{A}, P)$ der Raum aller reellwertigen Zufallsvariablen auf diesem Raum. Sei $Z \in \mathcal{L}^0$ eine beliebige reellwertige Zufallsvariable. Wir vereinbaren die \emph{Vorzeichenkonvention}, Realisationen $Z < 0$ als Verlust zu interpretieren -- typischerweise ist $Z$ eine unsichere Wertänderung (P\&L) über einen festen Betrachtungszeitraum.
 
 Für ein Konfidenzniveau $(1-\alpha) \in (0,1)$ (z.\,B.\ $99\,\%$, d.\,h.\ $\alpha = 0{,}01$) ist der \emph{Value at Risk} als Abbildung $\text{VaR}_{1-\alpha}: \mathcal{L}^0 \to \mathbb{R}$ definiert als das negative $\alpha$-Quantil von $Z$:
 \[
@@ -1438,7 +1221,7 @@ Für ein Konfidenzniveau $(1-\alpha) \in (0,1)$ (z.\,B.\ $99\,\%$, d.\,h.\ $\alp
 \end{probdef}
 
 \begin{probbemerkung}{Der VaR braucht kein Portfolio}{}
-Beachte, dass in dieser Definition nirgends ein Portfolio vorkommt: Der VaR ist ein Funktional, das \emph{jeder} Zufallsvariable $Z$ eine Zahl zuordnet -- er hängt nur von der Verteilung $F_Z$ ab. Dieselbe Definition funktioniert daher genauso für Versicherungsschäden, Kreditausfälle oder operationelle Verluste. Das Portfolio ist lediglich der für uns wichtigste \emph{Erzeuger} einer solchen Zufallsvariable -- wie das im Detail funktioniert, klären wir im nächsten Abschnitt.
+Beachte, dass in der Formel nirgends ein Portfolio vorkommt -- streng genommen nicht einmal eine „Wertänderung``. Der VaR ist ein Funktional, das \emph{jeder} Zufallsvariable $Z$ eine Zahl zuordnet und nur von deren Verteilung $F_Z$ abhängt. Das Einzige, was die Definition ökonomisch festlegt, ist die Vorzeichenkonvention: Sie bestimmt, dass uns der \emph{linke} Rand der Verteilung interessiert. Welches Objekt seinen Wert ändert, bleibt dagegen offen -- das Eigenkapital eines Versicherers ($Z = {-}$Schadensumme), ein Kreditbuch ($Z = {-}$Ausfallverlust) oder eben ein Portfolio. Letzteres ist lediglich der für uns wichtigste \emph{Erzeuger} einer solchen Zufallsvariable -- wie das im Detail funktioniert, klären wir im nächsten Abschnitt.
 \end{probbemerkung}
 
 \begin{probbemerkung}{Payoff-Sicht vs. Verlust-Sicht}{}
@@ -1537,16 +1320,24 @@ Dies ist exakt die Konstruktion $Z = V(\mathbf{r}_T) - V(\mathbf{r}_0)$ aus Defi
 \end{probdef}
 
 \begin{probbemerkung}{Heutiges Portfolio, vergangene Schocks}{}
-Zwei Punkte sind hier entscheidend:
+% TODO: Bei Reaktivierung des Sensitivitäten-Punkts unten wieder einkommentieren und die Singular-Zeile löschen:
+%Zwei Punkte sind hier entscheidend:
+Entscheidend ist hier:
 \begin{itemize}
     \item \textbf{Nur die Verschiebungen $\Delta \mathbf{r}_t$ stammen aus der Vergangenheit.} Die Portfoliozusammensetzung und das Marktniveau $\mathbf{r}_0$ sind die heutigen. $Z(\omega_t)$ ist also \emph{nicht} der damals tatsächlich realisierte Gewinn oder Verlust, sondern ein hypothetischer.
-    \item \textbf{Näherung durch Sensitivitäten}: In der Praxis wird die volle Neubewertung (\emph{Full Revaluation}) oft durch die lineare \emph{Delta-Approximation}
-    \[
-    Z(\omega_t) \approx \sum_{j} \frac{\partial V}{\partial r_j}\, \Delta r_{j,t}
-    \]
-    ersetzt. Das ist eine Taylor-Näherung erster Ordnung -- für linear reagierende Portfolios gut, für Portfolios mit Optionen (gekrümmte Auszahlungsprofile) kann sie erheblich danebenliegen.
+%    \item \textbf{Näherung durch Sensitivitäten}: In der Praxis wird die volle Neubewertung (\emph{Full Revaluation}) oft durch die lineare \emph{Delta-Approximation}
+%    \[
+%    Z(\omega_t) \approx \sum_{j} \frac{\partial V}{\partial r_j}\, \Delta r_{j,t}
+%    \]
+%    ersetzt. Das ist eine Taylor-Näherung erster Ordnung -- für linear reagierende Portfolios gut, für Portfolios mit Optionen (gekrümmte Auszahlungsprofile) kann sie erheblich danebenliegen.
 \end{itemize}
 \end{probbemerkung}
+
+\begin{statbemerkung}{Datenanforderung: Marktfaktoren, nicht Portfolio}{}
+Die historische Simulation stellt ihre Datenanforderung an die \textbf{Marktfaktoren}, nicht an das Portfolio: Für jeden der $m$ Faktoren wird eine Zeitreihe von $N+1$ Beobachtungen benötigt, um die $N$ Verschiebungen $\Delta\mathbf{r}_t$ zu bilden. Ob das Portfolio in der Vergangenheit anders zusammengesetzt war oder überhaupt nicht existierte, ist dagegen unerheblich -- die damalige Portfoliozusammensetzung geht an keiner Stelle in die Rechnung ein.
+
+Problematisch wird es erst, wenn ein \emph{Marktfaktor} selbst keine ausreichende Historie hat, etwa der Kurs einer frisch börsennotierten Aktie. In der Praxis behilft man sich dann mit \emph{Proxy-Zeitreihen}: Man verwendet die Verschiebungen eines möglichst ähnlichen Faktors mit voller Historie (z.\,B.\ eines Sektorindex oder einer vergleichbaren Aktie) als Ersatz. Das ist eine zusätzliche Modellannahme -- am Formalismus ändert sich nichts, nur die Herkunft der $\Delta r_{j,t}$.
+\end{statbemerkung}
 
 \subsection{Empirische Verteilungsfunktion der simulierten P\&L}
 
@@ -1598,6 +1389,99 @@ so gilt für alle $\alpha \in (0,1)$:
 Das Infimum über alle solchen $x$ ist also genau $Z_{(\lceil N\alpha \rceil)}$. Die Formel gilt \textbf{ohne Fallunterscheidung} -- auch wenn $N\alpha$ ganzzahlig ist, denn dann ist $\lceil N\alpha \rceil = N\alpha$.
 \end{statlemma}
 
+\begin{statbemerkung}{Das praktische Rezept}{var-rezept}
+Mit dem Lemma ist aus der abstrakten Definition eine konkrete Rechenvorschrift geworden -- kein Integral, keine Verteilungsannahme, nur Sortieren und Abzählen. Der komplette historische VaR in vier Schritten:
+\begin{enumerate}
+    \item \textbf{Daten}: Beschaffe für alle $m$ Marktfaktoren die Zeitreihen der letzten $N+1$ Handelstage und bilde daraus die $N$ Verschiebungen $\Delta\mathbf{r}_t$.
+    \item \textbf{Simulation}: Bewerte das heutige Portfolio unter jedem Szenario:
+    $Z(\omega_t) = V(\mathbf{r}_0 + \Delta\mathbf{r}_t) - V(\mathbf{r}_0)$ für $t = 1, \dots, N$.
+    \item \textbf{Sortieren}: Ordne die simulierten Wertänderungen aufsteigend, $Z_{(1)} \le \dots \le Z_{(N)}$.
+    \item \textbf{Ablesen}: Berechne $k = \lceil N\alpha \rceil$ und setze
+    $\widehat{\text{VaR}}_{1-\alpha}^{\text{hist}} = -Z_{(k)}$.
+\end{enumerate}
+Das folgende Beispiel führt alle vier Schritte an einem Miniatur-Portfolio vollständig durch; das anschließende zeigt die Schritte 3 und 4 im realistischen Maßstab von $N = 250$ Handelstagen.
+\end{statbemerkung}
+
+\begin{statbeispiel}{Historische Simulation von Hand -- alle vier Schritte}{var-minibsp}
+Wir rechnen ein Miniatur-Beispiel vollständig durch. Mit $N = 5$ Beobachtungstagen ist es statistisch natürlich unbrauchbar (in der Praxis sind $N \ge 250$ üblich), aber jede Zahl bleibt von Hand nachvollziehbar.
+
+\textbf{Das Setup -- wer ist wer?}
+\begin{itemize}
+    \item \textbf{Marktfaktoren} ($m = 2$): die Kurse zweier Aktien,
+          $\mathbf{r} = (r_1, r_2) = (\text{Kurs Aktie A}, \text{Kurs Aktie B})$.
+    \item \textbf{Portfolio}: 100 Stück Aktie A und 200 Stück Aktie B.
+    \item \textbf{Bewertungsfunktion} $V$: $V(\mathbf{r}) = 100\, r_1 + 200\, r_2$.
+          Sie übersetzt jeden Marktzustand in einen Portfoliowert und ist heute
+          bekannt und deterministisch -- hier linear, weil das Portfolio nur aus
+          Aktien besteht; mit Optionen wäre $V$ gekrümmt.
+    \item \textbf{Heutiger Marktzustand}: $\mathbf{r}_0 = (105, 50)$, also
+          $V(\mathbf{r}_0) = 100 \cdot 105 + 200 \cdot 50 = 20\,500$ EUR.
+\end{itemize}
+
+\textbf{Schritt 1 (Daten):} Wir beschaffen die Schlusskurse der letzten $N + 1 = 6$ Handelstage; der heutige Schlusskurs ist zugleich $\mathbf{r}_0$:
+
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+ & vor 5 Tagen & vor 4 & vor 3 & vor 2 & vor 1 & heute ($\mathbf{r}_0$) \\
+\midrule
+Kurs Aktie A ($r_1$) & 100 & 102 & 99  & 101 & 104 & 105 \\
+Kurs Aktie B ($r_2$) & 50  & 50  & 51  & 49  & 50  & 50  \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Daraus bilden wir die $N = 5$ Verschiebungen $\Delta\mathbf{r}_t$ (jeweils Differenz zum Vortag; $\Delta\mathbf{r}_1$ ist die älteste Tagesbewegung):
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Szenario & $\omega_1$ & $\omega_2$ & $\omega_3$ & $\omega_4$ & $\omega_5$ \\
+\midrule
+$\Delta r_{1,t}$ (Aktie A) & $+2$ & $-3$ & $+2$ & $+3$ & $+1$ \\
+$\Delta r_{2,t}$ (Aktie B) & $0$  & $+1$ & $-2$ & $+1$ & $0$  \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Damit steht der Modellraum: $\Omega = \{\omega_1, \dots, \omega_5\}$ mit $P(\{\omega_t\}) = \frac{1}{5}$. Das Ergebnis $\omega_t$ ist also ein \emph{historischer Tag}, gelesen als Szenario: $\omega_3$ steht für „die Marktbewegung des dritten Beobachtungstages ($+2$ bei A, $-2$ bei B) wiederholt sich über die kommende Haltedauer``.
+
+\textbf{Schritt 2 (Simulation):} Die Zufallsvariable $Z: \Omega \to \mathbb{R}$ ordnet jedem Szenario die hypothetische Wertänderung des \emph{heutigen} Portfolios zu. Einmal ausführlich für $\omega_3$ (Full Revaluation):
+\[
+Z(\omega_3) = V(\mathbf{r}_0 + \Delta\mathbf{r}_3) - V(\mathbf{r}_0)
+            = V(107, 48) - V(105, 50)
+            = 20\,300 - 20\,500 = -200 \text{ EUR}.
+\]
+Weil $V$ hier linear ist, gilt für alle Szenarien einfach
+$Z(\omega_t) = 100 \cdot \Delta r_{1,t} + 200 \cdot \Delta r_{2,t}$:
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Szenario & $\omega_1$ & $\omega_2$ & $\omega_3$ & $\omega_4$ & $\omega_5$ \\
+\midrule
+$Z(\omega_t)$ in EUR & $+200$ & $-100$ & $-200$ & $+500$ & $+100$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Schritt 3 (Sortieren):} Aufsteigend geordnet ergeben sich die Ordnungsstatistiken
+\[
+Z_{(1)} = -200, \quad Z_{(2)} = -100, \quad Z_{(3)} = +100, \quad
+Z_{(4)} = +200, \quad Z_{(5)} = +500.
+\]
+Der größte simulierte Verlust $Z_{(1)} = -200$ stammt aus Szenario $\omega_3$.
+
+\textbf{Schritt 4 (Ablesen):} Für das Konfidenzniveau $80\,\%$ ($\alpha = 0{,}2$) ist
+\[
+k = \lceil N\alpha \rceil = \lceil 5 \cdot 0{,}2 \rceil = 1,
+\qquad
+\widehat{\text{VaR}}_{0{,}8}^{\text{hist}} = -Z_{(1)} = 200 \text{ EUR}.
+\]
+
+\textbf{Interpretation}: Mit Wahrscheinlichkeit von mindestens $80\,\%$ verliert das heutige Portfolio über die Haltedauer nicht mehr als $200$ EUR -- und der VaR lässt sich auf einen konkreten historischen Tag zurückführen (Szenario $\omega_3$). Beachte außerdem: $N\alpha = 1$ ist hier ganzzahlig; die Mittelwert-Methode (Typ~2) würde $-\frac{Z_{(1)} + Z_{(2)}}{2} = 150$ EUR liefern -- genau der Unterschied, den die Abgrenzungs-Bemerkung weiter unten diskutiert.
+\end{statbeispiel}
+
 \begin{statbeispiel}{Historischer VaR bei 250 Handelstagen}{}
 Ein Portfolio wird über $N = 250$ historische Handelstage simuliert. Gesucht ist der VaR zum Konfidenzniveau $99\,\%$ ($\alpha = 0{,}01$).
 
@@ -1619,39 +1503,6 @@ Z_{(1)} = -4{,}1\ \text{Mio.\,EUR}, \quad Z_{(2)} = -3{,}6\ \text{Mio.\,EUR}, \q
 \textbf{Interpretation}: Der historische VaR zum Niveau $99\,\%$ ist der Verlust des \textbf{drittschlechtesten} simulierten Tages. An $2$ von $250$ Tagen ($0{,}8\,\% \le \alpha$) war der simulierte Verlust größer.
 \end{statbeispiel}
 
-\begin{statbemerkung}{Abgrenzung zur Quantilberechnung der deskriptiven Statistik}{}
-Im Statistik-Kursskript wird für Quartile eine andere Quantilmethode verwendet: Position $k = p \cdot n$; ist $k$ ganzzahlig, wird der \textbf{Mittelwert} zweier benachbarter Werte gebildet. In der Systematik von Hyndman \& Fan (1996) ist das \textbf{Typ~2} („averaged inverted cdf``); unsere VaR-Definition entspricht \textbf{Typ~1} („inverted cdf``, die verallgemeinerte Inverse ohne Mittelung). Bei ganzzahligem $N\alpha$ unterscheiden sich beide Methoden:
-
-\textbf{Beispiel}: $N = 1000$, $\alpha = 0{,}05$, also $N\alpha = 50$ ganzzahlig.
-\begin{itemize}
-    \item \textbf{Verallgemeinerte Inverse}, Typ~1 (unsere Definition): $\widehat{\text{VaR}} = -Z_{(50)}$
-    \item \textbf{Mittelwert-Methode}, Typ~2 (deskriptive Statistik): $\widehat{\text{VaR}} = -\frac{Z_{(50)} + Z_{(51)}}{2}$
-\end{itemize}
-
-Beide sind legitime Quantilschätzer -- Hyndman \& Fan unterscheiden insgesamt neun Varianten, die sich in der Interpolation unterscheiden.
-
-\textbf{Achtung, Excel}: Tabellenkalkulationen verwenden noch einmal etwas anderes. \texttt{PERCENTILE.INC} (bzw.\ \texttt{QUANTIL}) ist Typ~7, \texttt{PERCENTILE.EXC} ist Typ~6 -- beide interpolieren \emph{immer} linear und nicht nur bei ganzzahliger Position. Für die Daten $1, 2, \ldots, 10$ und $p = 0{,}2$ ergibt sich:
-
-\begin{center}
-\begin{tabular}{lc}
-\toprule
-\textbf{Methode} & \textbf{Wert} \\
-\midrule
-Typ~1 -- verallgemeinerte Inverse (VaR) & $2{,}0$ \\
-Typ~2 -- Mittelwert-Methode (Kursskript) & $2{,}5$ \\
-Typ~6 -- \texttt{PERCENTILE.EXC} & $2{,}2$ \\
-Typ~7 -- \texttt{PERCENTILE.INC} & $2{,}8$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Wer einen historischen VaR in Excel nachbaut, erhält mit der Quantil-Funktion also \emph{nicht} den Wert aus Lemma~\ref{statlem:var-ordstat}, sondern einen interpolierten Zwischenwert. Im Risikomanagement ist die \textbf{verallgemeinerte Inverse} Standard, aus zwei Gründen:
-\begin{enumerate}
-    \item Sie entspricht \textbf{exakt} der theoretischen Definition~\ref{probdef:var-allgemein} -- das Plug-in-Prinzip gilt ohne Modifikation.
-    \item Sie liefert immer einen \textbf{tatsächlich simulierten Szenarioverlust} und keinen interpolierten Kunstwert -- der VaR lässt sich stets auf einen konkreten historischen Tag zurückführen.
-\end{enumerate}
-\end{statbemerkung}
-
 \begin{statübersicht}{Historische Simulation mit Gleichgewichtung -- der komplette Weg}{}
 \begin{enumerate}
     \item \textbf{Risikomaß} (W-Theorie): $\text{VaR}_{1-\alpha}(Z) = -F_Z^{-1}(\alpha)$ -- definiert für jede Zufallsvariable $Z$, hängt nur von deren Verteilung ab.
@@ -1661,5 +1512,50 @@ Wer einen historischen VaR in Excel nachbaut, erhält mit der Quantil-Funktion a
     \item \textbf{Plug-in} (Statistik): $\widehat{\text{VaR}}_{1-\alpha}^{\text{hist}} = -\hat{F}_N^{-1}(\alpha) = -Z_{(\lceil N\alpha\rceil)}$.
 \end{enumerate}
 \end{statübersicht}
+
+\section{Stärken und Schwächen}\label{sec:var-staerken-schwaechen}
+
+Zum Abschluss ordnen wir das Gelernte kritisch ein -- und zwar auf zwei sauber getrennten Ebenen, die in Diskussionen oft vermischt werden: zuerst der \emph{VaR an sich} als Risikomaß (diese Eigenschaften gelten unabhängig davon, wie man ihn schätzt), danach die \emph{historische Simulation} als Schätzverfahren (diese Eigenschaften beträfen auch jedes andere Risikomaß, das man aus denselben Daten schätzt).
+
+\subsection{Der VaR als Risikomaß}
+
+\begin{probbemerkung}{Stärken des VaR}{}
+\begin{itemize}
+    \item \textbf{Eine Zahl in Geldeinheiten}: Der VaR verdichtet das Risiko eines beliebig komplexen Portfolios auf einen einzigen, intuitiv kommunizierbaren Betrag -- über alle Assetklassen hinweg aggregierbar und für Management, Aufsicht und Limitsysteme unmittelbar verwendbar.
+    \item \textbf{Universell}: Als verteilungsinvariantes Funktional braucht der VaR nur die Verteilung $F_Z$ -- er funktioniert für Marktrisiken ebenso wie für Versicherungs-, Kredit- oder operationelle Risiken und macht Portfolios, Handelstische und Institute vergleichbar.
+    \item \textbf{Immer wohldefiniert}: Das Quantil $F_Z^{-1}(\alpha)$ existiert für \emph{jede} Verteilung -- auch für extrem schwerrandige Verteilungen ohne endlichen Erwartungswert, bei denen der Expected Shortfall gar nicht mehr definiert ist.
+    \item \textbf{Backtestbar}: Die Aussage „an höchstens $\alpha \cdot 100\,\%$ der Tage wird der VaR gerissen`` lässt sich direkt an nachfolgenden Daten überprüfen -- darauf beruht das aufsichtliche Backtesting.
+\end{itemize}
+\end{probbemerkung}
+
+\begin{probbemerkung}{Schwächen des VaR}{}
+\begin{itemize}
+    \item \textbf{Tail-Blindheit}: Der VaR ist ein Quantil -- er sagt, \emph{wie oft} es schlimm wird, aber nicht, \emph{wie schlimm}. Ob jenseits des $99\,\%$-Quantils Verluste von $3$ oder von $300$ Mio.\,EUR lauern, ändert den VaR nicht. Das eröffnet auch Fehlanreize: Positionen, die kleine Verlustwahrscheinlichkeiten (unterhalb von $\alpha$) mit riesigen Verlusthöhen kombinieren, sind für den VaR unsichtbar. Das Komplementärmaß ist der \emph{Expected Shortfall} (ES): grob der durchschnittliche Verlust in den schlimmsten $\alpha \cdot 100\,\%$ der Fälle -- er schaut genau dorthin, wo der VaR blind ist.
+    \item \textbf{Fehlende Subadditivität}: Von einem Risikomaß $\rho$ würde man erwarten, dass Diversifikation nicht bestraft wird: $\rho(Z_1 + Z_2) \le \rho(Z_1) + \rho(Z_2)$. Der VaR verletzt diese Eigenschaft im Allgemeinen -- das Standardbeispiel sind zwei unabhängige Positionen mit jeweils kleiner Ausfallwahrscheinlichkeit knapp unterhalb von $\alpha$: Einzeln ist ihr VaR null, zusammengelegt nicht. Risikomaße, die Subadditivität (neben drei weiteren Axiomen) erfüllen, heißen \emph{kohärent} (Artzner et al., 1999); der Expected Shortfall ist kohärent, der VaR nicht. Für elliptische Verteilungen (z.\,B.\ die Normalverteilung) ist der VaR allerdings subadditiv -- das Problem zeigt sich vor allem bei schiefen Verteilungen mit Sprüngen, etwa im Kreditrisiko.
+\end{itemize}
+Beide Punkte zusammen sind der Grund, warum die Bankenaufsicht im Marktrisiko-Rahmenwerk FRTB vom $99\,\%$-VaR auf den $97{,}5\,\%$-Expected-Shortfall umgestellt hat.
+\end{probbemerkung}
+
+\subsection{Die historische Simulation als Schätzverfahren}
+
+\begin{statbemerkung}{Stärken der historischen Simulation}{}
+\begin{itemize}
+    \item \textbf{Nichtparametrisch}: Es wird keine Verteilungsfamilie unterstellt. Fette Ränder, Schiefe und alle sonstigen Eigenheiten der Marktdaten fließen automatisch ein -- was ein Normalverteilungsmodell wegglätten würde, bleibt hier erhalten.
+    \item \textbf{Korrelationen gratis}: Weil jedes Szenario $\Delta\mathbf{r}_t$ die Bewegungen \emph{aller} $m$ Marktfaktoren desselben Tages bündelt, wird deren Abhängigkeitsstruktur implizit mitgeliefert -- es muss keine Korrelations- oder Kovarianzmatrix geschätzt werden.
+    \item \textbf{Einfach und transparent}: Die Umsetzung ist das Rezept aus Bemerkung~\ref{statbem:var-rezept} -- Sortieren und Abzählen. Jeder VaR-Wert ist auf einen konkreten historischen Tag rückführbar (im Miniatur-Beispiel: Szenario $\omega_3$) und damit gegenüber Management und Aufsicht erklärbar.
+    \item \textbf{Nichtlinearität kein Hindernis}: Mit Full Revaluation werden auch Optionsportfolios korrekt bewertet -- die Bewertungsfunktion $V$ darf beliebig gekrümmt sein.
+\end{itemize}
+\end{statbemerkung}
+
+\begin{statbemerkung}{Schwächen der historischen Simulation}{}
+\begin{itemize}
+    \item \textbf{Die Vergangenheit ist die einzige Datenquelle}: Der Modellraum enthält nur, was im Beobachtungsfenster tatsächlich passiert ist. Ereignisse, die dort nicht vorkommen, haben die Modellwahrscheinlichkeit $0$ -- egal wie plausibel sie sind. Nach Strukturbrüchen (Regimewechsel, neue Marktphasen) ist das Fenster schlicht nicht mehr repräsentativ.
+    \item \textbf{Prozyklik und Geistereffekte}: Nach langen ruhigen Marktphasen ist der historische VaR niedrig -- das Risiko wird genau dann klein gerechnet, wenn es sich aufbaut. Umgekehrt springt ein Extremtag nach exakt $N$ Tagen abrupt aus dem Fenster, und der VaR fällt schlagartig, ohne dass sich am Markt irgendetwas geändert hätte (\emph{Ghost Effects}).
+    \item \textbf{Wenige Beobachtungen im Tail}: Bei $N = 250$ und $\alpha = 0{,}01$ hängt der VaR am drittschlechtesten Tag -- an einer einzigen Ordnungsstatistik tief im Rand der Verteilung. Solche Quantilschätzer haben eine hohe Varianz; zwei Fenster, die sich um wenige Tage unterscheiden, können deutlich verschiedene VaR-Werte liefern.
+    \item \textbf{Gleichgewichtung ignoriert Volatilitätscluster}: Reale Renditezeitreihen wechseln zwischen ruhigen und turbulenten Phasen. Das Laplace-Maß $P(\{\omega_t\}) = \frac{1}{N}$ behandelt einen Tag aus einer Stressphase vor einem Jahr genauso wie den gestrigen -- Auswege sind exponentiell abnehmende Gewichte oder volatilitätsskalierte Verfahren (\emph{Filtered Historical Simulation}), die, wie in der Bemerkung zur Gleichgewichtung beschrieben, nur das Wahrscheinlichkeitsmaß $P$ austauschen.
+\end{itemize}
+\end{statbemerkung}
+
+Die Trennung der beiden Ebenen zahlt sich hier ein letztes Mal aus: Tail-Blindheit und fehlende Subadditivität verschwinden nicht durch bessere Daten -- sie stecken im Funktional $-F_Z^{-1}(\alpha)$ selbst. Repräsentativität, Geistereffekte und Tail-Varianz verschwinden umgekehrt nicht durch ein besseres Risikomaß -- sie stecken im Schätzverfahren. Wer den VaR kritisiert oder verteidigt, sollte immer dazusagen, welche der beiden Ebenen gemeint ist.
 
 \end{document}
