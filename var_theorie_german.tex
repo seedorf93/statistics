@@ -246,18 +246,49 @@ Das Dokument nutzt dieselben theorem-Umgebungen wie das Hauptskript:
 \chapter{Value at Risk: Von der Praxis zur Theorie}
 
 \section{Einführung und Motivation}
+\section{Value at Risk als quantitatives Risikomaß}\label{sec:var}
 
-\begin{statbemerkung}{VaR im FRM-Kontext}{}
-Value at Risk (VaR) ist ein statistisches Risikomaß, das einen geschätzten Verlustwert bei einer gegebenen Eintrittswahrscheinlichkeit berechnet.
+Nachdem wir Zufallsvariablen als messbare Funktionen auf einem Wahrscheinlichkeitsraum $(\Omega, \mathcal{F}, P)$ definiert haben, wenden wir dieses Konzept auf Finanzrisiken an. 
 
-\textbf{Praktisches Beispiel}: Eine Finanzinstitution hat einen Ein-Tages-VaR von \$2,5 Millionen bei 95\% Konfidenzniveau. Dies bedeutet: Es besteht eine 5\%-Wahrscheinlichkeit, dass der Verlust an einem beliebigen Tag mehr als \$2,5 Millionen beträgt.
+Das zugrundeliegende \textbf{Zufallsexperiment} ist die zukünftige Marktentwicklung über einen festen Zeithorizont $T$. Die Portfolio-Verlustvariable 
+\[
+L_T : \Omega \to \mathbb{R}
+\]
+ordnet jedem möglichen Marktszenario $\omega \in \Omega$ einen realisierten Verlustbetrag $L_T(\omega)$ zu (wobei $L_T > 0$ einen Verlust und $L_T < 0$ einen Gewinn darstellt). Das Risikomaß Value at Risk fasst die gesamte Verteilung von $L_T$ in einer einzigen monetären Kennzahl zusammen:
 
-\textbf{Anwendungsbereich}:
+\begin{probdef}{Value at Risk (VaR)}{var-definition}
+Sei $(\Omega, \mathcal{F}, P)$ ein Wahrscheinlichkeitsraum und $L_T: \Omega \to \mathbb{R}$ eine Zufallsvariable, die den Verlust eines Portfolios über einen \textbf{festgelegten Zeitraum $T$} (z.\,B. 1~Tag, 10~Tage, 1~Jahr) beschreibt, mit der Verteilungsfunktion $F_{L_T}(x) = P(L_T \le x)$.
+
+Der \textbf{Value at Risk} zum Konfidenzniveau $(1-\alpha)$ mit Irrtumswahrscheinlichkeit $\alpha \in (0,1)$ ist definiert als das $(1-\alpha)$-Quantil der Verlustverteilung:
+\[
+\text{VaR}_{\alpha,T}(L_T) = \inf \left\{ l \in \mathbb{R} \;\middle|\; P(L_T \le l) \ge 1 - \alpha \right\} = \inf \left\{ l \in \mathbb{R} \;\middle|\; P(L_T > l) \le \alpha \right\}
+\]
+
+Ist die Verteilungsfunktion $F_{L_T}$ stetig und streng monoton steigend, vereinfacht sich dies über die inverse Verteilungsfunktion (Quantilfunktion) zu:
+\[
+\text{VaR}_{\alpha,T}(L_T) = F_{L_T}^{-1}(1-\alpha)
+\]
+
+\textbf{Die zwei konstituierenden Parameter des VaR}:
+\begin{enumerate}
+    \item \textbf{Zeithorizont / Haltedauer $T$}: Zeitraum, über den die Wertänderung betrachtet wird (z.\,B. $T = 1\text{d}$, $T = 10\text{d}$).
+    \item \textbf{Konfidenzniveau $(1-\alpha)$ bzw. Tail-Wahrscheinlichkeit $\alpha$}: Vorgegebene Wahrscheinlichkeit, mit der der Verlust den VaR-Schwellenwert nicht überschreitet (typisch: $1-\alpha = 95\,\%$ bzw. $99\,\%$, also $\alpha = 0{,}05$ bzw. $0{,}01$).
+\end{enumerate}
+
+\textbf{Interpretation}:
 \begin{itemize}
-    \item Geeignet für: liquide Positionen, normale Marktbedingungen, kurze Zeiträume
-    \item Problematisch bei: nicht-normalen Bedingungen, illiquiden Positionen, langen Zeiträumen
+    \item Der VaR ist ein \textbf{Schwellenwert} (Quantil), kein Erwartungswert: Er beziffert den Verlust, der mit einer Wahrscheinlichkeit von höchstens $\alpha$ überschritten wird.
+    \item Bei $\alpha = 0{,}05$ und $T = 1\text{d}$ gilt bei stetiger Verteilung: $P(L_1 \le \text{VaR}_{0{,}05, 1\text{d}}) = 0{,}95$.
+    \item Bei diskreten Verteilungen (z.\,B. Historische Simulation) stellt das Infimum sicher, dass das Quantil auch bei Sprungstellen wohldefiniert ist (es gilt $P(L_T \le \text{VaR}) \ge 1-\alpha$).
 \end{itemize}
-\end{statbemerkung}
+
+\textbf{Notations- und Indexkonvention}:
+\begin{itemize}
+    \item In diesem Skript steht im Index stets die \textbf{Tail-Wahrscheinlichkeit} $\alpha$ (z.\,B. $\text{VaR}_{0{,}01}$ für das $99\,\%$-Niveau). 
+    \item Ist der Zeithorizont $T$ aus dem Kontext eindeutig, wird er weggelassen ($\text{VaR}_\alpha$).
+    \item \emph{Vorsicht bei externer Literatur}: Häufig wird stattdessen das Konfidenzniveau indiziert ($\text{VaR}_{99\%} \equiv \text{VaR}_{0{,}01}$).
+\end{itemize}
+\end{probdef}
 
 \section{Mathematische Definition des VaR}
 
@@ -287,10 +318,12 @@ wobei $F_{L_T}^{-1}$ die Inverse der Verteilungsfunktion (Quantilfunktion) ist.
 \begin{itemize}
     \item VaR ist das $(1-\alpha)$-Quantil der $T$-Perioden-Verlustverteilung
     \item Bei 95\% Konfidenzniveau und 1-Tages-Horizont: $\text{VaR}_{0.05, 1\text{d}} = F_{L_1}^{-1}(0.95)$
-    \item Es gilt: $P(L_T \leq \text{VaR}_{\alpha,T}) = 1-\alpha$
+    \item Ist $F_{L_T}$ stetig, so gilt $P(L_T \leq \text{VaR}_{\alpha,T}) = 1-\alpha$; allgemein gilt nur „$\geq$`` (siehe Bemerkung zu den äquivalenten Definitionen)
 \end{itemize}
 
 \textbf{Notation}: Häufig wird zur Vereinfachung $\text{VaR}_\alpha$ geschrieben, wenn der Zeithorizont $T$ aus dem Kontext klar ist.
+
+\textbf{Konvention}: Im Index steht durchgängig die \textbf{Tail-Wahrscheinlichkeit} $\alpha$, nicht das Konfidenzniveau. Der 95\,\%-VaR heißt hier also $\text{VaR}_{0{,}05}$, der 99\,\%-VaR heißt $\text{VaR}_{0{,}01}$. In der Praxis wird oft umgekehrt das Konfidenzniveau in den Index geschrieben („VaR$_{95\%}$``) -- beim Vergleich mit anderer Literatur lohnt ein Blick, welche der beiden Zahlen gemeint ist.
 \end{probdef}
 
 \begin{probbemerkung}{Äquivalente Definitionen des VaR}{}
@@ -322,9 +355,11 @@ P(L_T > \text{VaR}_{\alpha,T}) = \alpha
 
 \textbf{5. Als Konfidenzschwelle}:
 \[
-\text{VaR}_{\alpha,T} = \sup\{l \in \mathbb{R} : P(L_T \leq l) \leq 1-\alpha\}
+\text{VaR}_{\alpha,T} = \sup\{l \in \mathbb{R} : P(L_T \leq l) < 1-\alpha\}
 \]
-\textit{Sprechend}: "Der VaR ist die obere Grenze der Verluste mit kumulierter Wahrscheinlichkeit $(1-\alpha)$ über den Zeitraum $T$."
+\textit{Sprechend}: "Der VaR ist die kleinste Schranke, ab der die kumulierte Wahrscheinlichkeit $(1-\alpha)$ erreicht wird."
+
+\textbf{Achtung}: Das Zeichen „$<$`` ist hier wesentlich. Mit „$\leq$`` wäre die Aussage falsch, sobald $F_{L_T}$ auf Höhe $1-\alpha$ ein waagerechtes Stück besitzt -- und genau das ist bei der \emph{empirischen} Verteilung der Regelfall.
 
 \textbf{Praktisches Beispiel - 1-Tages-VaR$_{0.05, 1\text{d}}$ = \$100.000}:
 \begin{itemize}
@@ -336,7 +371,7 @@ P(L_T > \text{VaR}_{\alpha,T}) = \alpha
 
 \textbf{Wichtig}:
 \begin{itemize}
-    \item Alle fünf Definitionen sind mathematisch äquivalent, betonen aber unterschiedliche konzeptionelle Aspekte
+    \item Die Definitionen 1, 2 und 5 sind für \emph{jede} Verlustverteilung äquivalent. Die Gleichungen 3 und 4 sind dagegen keine Definitionen, sondern \emph{Eigenschaften}: Sie gelten mit Gleichheit nur, wenn $F_{L_T}$ stetig ist. Bei diskreten oder empirischen Verteilungen gilt allgemein $P(L_T \leq \text{VaR}_{\alpha,T}) \geq 1-\alpha$. Genau deshalb wird der VaR über ein Infimum definiert und nicht über eine Gleichung
     \item Der VaR ist IMMER an einen Zeithorizont gebunden: 1-Tages-VaR $\neq$ 10-Tages-VaR $\neq$ 1-Monats-VaR
     \item Ohne Angabe des Zeithorizonts ist ein VaR nicht vollständig spezifiziert
 \end{itemize}
@@ -354,7 +389,7 @@ wobei $Q_\alpha(R)$ das $\alpha$-Quantil der Renditeverteilung ist. Das Minuszei
 \textbf{Beispiel}: Bei 1000 monatlichen Renditen und 95\% Konfidenzniveau:
 \begin{itemize}
     \item Das 5\%-Quantil der Renditeverteilung ist $-15,5\%$
-    \item Der VaR beträgt: $\text{VaR}_{0.95} = -(-15,5\%) = 15,5\%$
+    \item Der VaR beträgt: $\text{VaR}_{0.05} = -(-15,5\%) = 15,5\%$
     \item Bei \$1.000.000 Investment: VaR = \$155.000
 \end{itemize}
 \end{probbemerkung}
@@ -401,8 +436,8 @@ F_{L_T}^{-1}(p) = \inf\{x \in \mathbb{R} : F_{L_T}(x) \geq p\}
 % VaR bei 95% markieren - x-Wert korrigiert auf 5.65 damit F_L(5.65) ≈ 0.95
 \addplot[red, thick, dashed] coordinates {(5.65, 0) (5.65, 0.95)};
 \addplot[red, thick, dashed] coordinates {(-5, 0.95) (5.65, 0.95)};
-\node[red] at (axis cs:5.65,-0.5) {$\text{VaR}_{0.95}$};
-\node[red] at (axis cs:-3,0.95) [above] {$1-\alpha = 0.95$};
+\node[red, anchor=west, font=\small] at (axis cs:5.9,0.08) {$\text{VaR}_{0.05}$};
+\node[red, anchor=west, font=\small] at (axis cs:-4.6,0.85) {$1-\alpha = 0{,}95$};
 
 % Punkt markieren - liegt jetzt exakt auf der blauen Kurve
 \addplot[red, mark=*, mark size=3pt, only marks] coordinates {(5.65, 0.95)};
@@ -412,50 +447,89 @@ F_{L_T}^{-1}(p) = \inf\{x \in \mathbb{R} : F_{L_T}(x) \geq p\}
 
 \subsection{Empirische Schätzung}
 
-\begin{statdef}{Empirischer VaR (Historische Simulation)}{}
-Gegeben seien $n$ historische Beobachtungen von Verlusten: $l_1, l_2, \ldots, l_n$. Der empirische VaR wird geschätzt durch das empirische $(1-\alpha)$-Quantil:
+\begin{statdef}{Empirischer VaR (Historische Simulation, Gleichgewichtung)}{empirischer-var}
+Seien $L_1, \ldots, L_n$ unabhängige, identisch verteilte Zufallsvariablen auf einem Wahrscheinlichkeitsraum $(\Omega, \mathcal{A}, P)$, jeweils mit derselben Verteilung wie der künftige Verlust $L_T$. Die $n$ historischen Verluste $l_1, \ldots, l_n$ sind die beobachteten \emph{Realisationen} $l_i = L_i(\omega)$.
 
-\textbf{Vorgehen}:
-\begin{enumerate}
-    \item Ordne die Verluste aufsteigend: $l_{(1)} \leq l_{(2)} \leq \cdots \leq l_{(n)}$
-    \item Berechne die Position: $k = \lceil n \cdot (1-\alpha) \rceil$
-    \item Der empirische VaR ist: $\widehat{\text{VaR}}_\alpha = l_{(k)}$
-\end{enumerate}
-
-\textbf{Alternative Formel mit Interpolation}:
+\medskip
+\textbf{Schritt 1 -- Empirische Verteilungsfunktion.} Jede Beobachtung erhält dasselbe Gewicht $w_i = 1/n$:
 \[
-\widehat{\text{VaR}}_\alpha = \begin{cases}
-l_{(k)} & \text{falls } n(1-\alpha) \text{ ganzzahlig} \\
-l_{(\lfloor k \rfloor)} + (k - \lfloor k \rfloor) \cdot (l_{(\lfloor k \rfloor + 1)} - l_{(\lfloor k \rfloor)}) & \text{sonst}
+\hat F_n(x) \;=\; \frac{1}{n}\sum_{i=1}^{n} \mathbf{1}\{L_i \leq x\}
+\;=\; \sum_{i=1}^{n} w_i\, \mathbf{1}\{L_i \leq x\},
+\qquad w_i = \frac{1}{n}.
+\]
+Hier -- und nur hier -- steckt die \textbf{Gleichgewichtung} der Beobachtungen: Ein Verlusttag von vor drei Jahren geht mit demselben Gewicht in die Schätzung ein wie der von gestern.
+
+\medskip
+\textbf{Schritt 2 -- Empirisches Quantil.} Der empirische VaR ist der VaR der empirischen Verteilung, also die Definition des VaR angewandt auf $\hat F_n$ statt auf $F_{L_T}$:
+\[
+\widehat{\text{VaR}}_{\alpha}
+\;=\; \hat F_n^{-1}(1-\alpha)
+\;=\; \inf\{x \in \mathbb{R} : \hat F_n(x) \geq 1-\alpha\}.
+\]
+
+\medskip
+\textbf{Schritt 3 -- Ablesen über Ordnungsstatistiken.} Da $\hat F_n$ eine Treppenfunktion mit Sprüngen der Höhe $1/n$ an den Beobachtungen ist, lässt sich dieses Infimum direkt ablesen. Mit den aufsteigend sortierten Verlusten (den \emph{Ordnungsstatistiken})
+\[
+l_{(1)} \leq l_{(2)} \leq \cdots \leq l_{(n)}
+\]
+gilt
+\[
+\boxed{\;\widehat{\text{VaR}}_{\alpha} = l_{(k)}, \qquad k = \lceil n(1-\alpha)\rceil.\;}
+\]
+
+\medskip
+\textbf{Interpolierte Variante.} Da $\hat F_n$ springt, ist das empirische Quantil unstetig in $\alpha$. Um das zu glätten, interpoliert man zwischen benachbarten Ordnungsstatistiken. Mit der \emph{nicht} gerundeten Position $h = n(1-\alpha)$ und $j = \lfloor h \rfloor$:
+\[
+\widehat{\text{VaR}}_{\alpha} =
+\begin{cases}
+l_{(h)} & \text{falls } h \in \mathbb{N},\\[4pt]
+l_{(j)} + (h - j)\bigl(l_{(j+1)} - l_{(j)}\bigr) & \text{sonst.}
 \end{cases}
 \]
 
+\medskip
 \textbf{Hinweis}: Dies ist nur der letzte Schritt der historischen Simulation. Das vollständige Verfahren -- Szenariokonstruktion, Gewichtungsvarianten und die statistischen Eigenschaften des Quantilschätzers -- wird in Abschnitt~\ref{sec:histsim-detail} vertieft.
 \end{statdef}
+
+\begin{statbemerkung}{Verluste oder Renditen? Zwei Zählweisen}{zaehlweisen}
+In der Praxis liegen meist \emph{Renditen} $r_1, \ldots, r_n$ vor, nicht Verluste. Wegen $l_i = -r_i$ dreht das Sortieren die Reihenfolge um, und man liest von der anderen Seite ab:
+\[
+\text{aufsteigende Verluste } l_{(1)} \le \cdots \le l_{(n)}
+\qquad\Longleftrightarrow\qquad
+l_{(j)} = -\,r_{(n+1-j)} .
+\]
+Daraus ergeben sich zwei gebräuchliche, aber \emph{nicht} identische Zählweisen:
+\begin{itemize}
+    \item \textbf{Quantil-Zählweise} (die obige Definition): $k = \lceil n(1-\alpha)\rceil$, also bei $n = 1000$ und $\alpha = 0{,}05$ die Position $k = 950$.
+    \item \textbf{Tail-Zählweise} (in der Praxisliteratur verbreitet): „die $\lceil n\alpha\rceil$-schlechteste Beobachtung``, also die $50$.\ schlechteste Rendite -- das entspricht der Position $k' = n - \lceil n\alpha\rceil + 1 = 951$.
+\end{itemize}
+Beide unterscheiden sich um höchstens eine Ordnungsstatistik. Bei $n = 1000$ ist das numerisch belanglos, bei $n = 250$ und $\alpha = 0{,}01$ dagegen ein spürbarer Unterschied. Wichtig ist nur, eine Zählweise zu wählen und sie im Backtesting beizubehalten.
+\end{statbemerkung}
 
 \begin{statbeispiel}{Berechnung des empirischen VaR}{}
 Gegeben: 1000 monatliche Renditen, sortiert in aufsteigender Reihenfolge.
 
 \textbf{Ziel}: VaR bei 95\% Konfidenzniveau berechnen
 
-\textbf{Schritt 1}: Position bestimmen
+\textbf{Schritt 1}: Position bestimmen. Mit $\alpha = 0{,}05$ (Konfidenzniveau $1-\alpha = 95\,\%$):
 \[
-k = 1000 \times (1 - 0.95) = 1000 \times 0.05 = 50
+k = \lceil n(1-\alpha)\rceil = \lceil 1000 \times 0{,}95 \rceil = 950
 \]
+Das ist der $950$.\ Wert der aufsteigend sortierten \emph{Verluste} -- gleichbedeutend mit der $51$.\ schlechtesten \emph{Rendite} (vgl.\ Bemerkung~\ref{statbem:zaehlweisen}). Die Praxisliteratur liest an dieser Stelle die $\lceil n\alpha\rceil = 50$.\ schlechteste Rendite ab; der Unterschied beträgt eine einzige Beobachtung.
 
-\textbf{Schritt 2}: Die 50. schlechteste Rendite ablesen (unterer Tail)
+\textbf{Schritt 2}: Die entsprechende Rendite ablesen (unterer Tail)
 \[
 r_{(50)} = -15{,}5\%
 \]
 
 \textbf{Schritt 3}: VaR als positiven Verlustwert ausdrücken
 \[
-\text{VaR}_{0.95} = 15{,}5\%
+\text{VaR}_{0.05} = 15{,}5\%
 \]
 
 \textbf{Schritt 4}: Absoluter Verlust bei \$1.000.000 Investment
 \[
-\text{VaR}_{0.95} = 15{,}5\% \times \$1.000.000 = \$155.000
+\text{VaR}_{0.05} = 15{,}5\% \times \$1.000.000 = \$155.000
 \]
 
 \textbf{Interpretation}: In 5\% der Monate (50 von 1000) war der Verlust größer als \$155.000.
@@ -466,7 +540,7 @@ r_{(50)} = -15{,}5\%
 \subsection{Lower Tail der Verteilung}
 
 \begin{probdef}{Tail-Wahrscheinlichkeit}{}
-Die \textbf{Tail-Wahrscheinlichkeit} (Überschreitungswahrscheinlichkeit) zum VaR-Niveau über den Zeitraum $T$ ist:
+Die \textbf{Tail-Wahrscheinlichkeit} (Überschreitungswahrscheinlichkeit) zum VaR-Niveau über den Zeitraum $T$ ist für stetiges $F_{L_T}$:
 
 \[
 P(L_T > \text{VaR}_{\alpha,T}) = \alpha
@@ -505,7 +579,7 @@ P(R_T < -\text{VaR}_{\alpha,T}) = \int_{-\infty}^{-\text{VaR}_{\alpha,T}} f_{R_T
 
 % VaR-Linie
 \addplot[red, thick, dashed] coordinates {(-11.5, 0) (-11.5, 0.025)};
-\node[red] at (axis cs:-11.5,-0.003) [below] {$-15{,}5\%$};
+\node[red] at (axis cs:-11.5,-0.003) [below] {$-11{,}5\%$};
 \node[red] at (axis cs:-20,0.015) {Lower 5\%};
 \node[blue] at (axis cs:10,0.035) {$f_R(r)$};
 
@@ -516,6 +590,8 @@ P(R_T < -\text{VaR}_{\alpha,T}) = \int_{-\infty}^{-\text{VaR}_{\alpha,T}} f_{R_T
 \end{center}
 
 \begin{probbemerkung}{Histogramm als empirische Dichte}{}
+Die Grafik zeigt die \emph{angenommene} Normalverteilung $\mathcal{N}(5\%, (10\%)^2)$; ihr $5\%$-Quantil liegt bei $-11{,}5\%$. Die 1000 tatsächlichen Renditen liefern dagegen $-15{,}5\%$ -- die Differenz ist genau der Fat-Tail-Effekt, der weiter unten diskutiert wird.
+
 Das Histogramm der 1000 monatlichen Renditen ist eine \textbf{empirische Approximation der Dichtefunktion} $f_R(r)$. Die unteren 5\% (50 von 1000 Beobachtungen) repräsentieren den schraffierten Bereich (lower tail) in der theoretischen Dichte.
 
 Nach dem \textbf{Gesetz der großen Zahlen} konvergiert die empirische Verteilung für $n \to \infty$ gegen die wahre Verteilung.
@@ -540,8 +616,8 @@ wobei $z_\alpha$ das $\alpha$-Quantil der Standardnormalverteilung ist.
 
 \textbf{Wichtige Quantile}:
 \begin{itemize}
-    \item 95\% Konfidenzniveau: $z_{0.05} \approx -1{,}645$ $\Rightarrow$ $\text{VaR}_{0.95} = -\mu + 1{,}645\sigma$
-    \item 99\% Konfidenzniveau: $z_{0.01} \approx -2{,}326$ $\Rightarrow$ $\text{VaR}_{0.99} = -\mu + 2{,}326\sigma$
+    \item 95\% Konfidenzniveau: $z_{0.05} \approx -1{,}645$ $\Rightarrow$ $\text{VaR}_{0.05} = -\mu + 1{,}645\sigma$
+    \item 99\% Konfidenzniveau: $z_{0.01} \approx -2{,}326$ $\Rightarrow$ $\text{VaR}_{0.01} = -\mu + 2{,}326\sigma$
 \end{itemize}
 \end{probdef}
 
@@ -550,13 +626,13 @@ Portfolio mit monatlichen Renditen: $\mu = 1\%$, $\sigma = 8\%$, Investment = \$
 
 \textbf{95\% VaR}:
 \[
-\text{VaR}_{0.95} = -(1\% - 1{,}645 \times 8\%) = 12{,}16\%
+\text{VaR}_{0.05} = -(1\% - 1{,}645 \times 8\%) = 12{,}16\%
 \]
 Absoluter VaR: $\$121.600$
 
 \textbf{99\% VaR}:
 \[
-\text{VaR}_{0.99} = -(1\% - 2{,}326 \times 8\%) = 17{,}61\%
+\text{VaR}_{0.01} = -(1\% - 2{,}326 \times 8\%) = 17{,}61\%
 \]
 Absoluter VaR: $\$176.100$
 
@@ -602,7 +678,7 @@ Keine Verteilungsannahme, einfach &
 Vergangenheit $\neq$ Zukunft, braucht viele Daten \\
 \midrule
 \textbf{Parametrisch (Varianz-Kovarianz)} &
-Annahme: $R \sim \mathcal{N}(\mu, \sigma^2)$, dann $\text{VaR} = -\mu + z_\alpha\sigma$ &
+Annahme: $R \sim \mathcal{N}(\mu, \sigma^2)$, dann $\text{VaR} = -(\mu + z_\alpha\sigma)$ &
 Schnell, analytisch geschlossen &
 Nur für Normalverteilung, unterschätzt Fat Tails \\
 \midrule
@@ -660,7 +736,11 @@ Für ein einzelnes, unverändertes Asset (wie im FRM-Beispiel mit 1000 Monatsren
 
 \subsection{Gewichtungsvarianten}
 
-Die Standardvariante gewichtet alle $n$ Beobachtungen gleich ($w_i = 1/n$). Das impliziert: Eine Marktbewegung von vor einem Jahr ist genauso repräsentativ für morgen wie die von gestern. Zwei klassische Erweiterungen lockern diese Annahme.
+Die Standardvariante gewichtet alle $n$ Beobachtungen gleich ($w_i = 1/n$, siehe Schritt~1 der Definition des empirischen VaR). Das impliziert: Eine Marktbewegung von vor einem Jahr ist genauso repräsentativ für morgen wie die von gestern. Die Erweiterungen setzen alle an derselben Stelle an -- sie ersetzen in
+\[
+\hat F_n(x) = \sum_{i=1}^{n} w_i\, \mathbf{1}\{L_i \leq x\}
+\]
+das konstante Gewicht $w_i = 1/n$ durch etwas anderes; das Quantil wird danach unverändert als $\hat F_n^{-1}(1-\alpha)$ gezogen. Zwei klassische Varianten:
 
 \begin{statübersicht}{Gewichtungsvarianten der historischen Simulation}{}
 \begin{center}
@@ -735,7 +815,7 @@ k \in [50 - 1{,}96 \times 6{,}89;\ 50 + 1{,}96 \times 6{,}89] \approx [36{,}5;\ 
 
 \textbf{Schritt 3}: Konfidenzintervall für den VaR über die Ordnungsstatistiken
 \[
-\text{VaR}_{0.95} \in \left[l_{(36)};\ l_{(64)}\right] \quad \text{mit ca. 95\% Konfidenz}
+\text{VaR}_{0.05} \in \left[-r_{(64)};\ -r_{(36)}\right] \quad \text{mit ca. 95\% Konfidenz}
 \]
 
 \textbf{Interpretation}: Obwohl 1000 Beobachtungen vorliegen, stützt sich der VaR effektiv nur auf die $\sim 50$ Beobachtungen im Tail. Das Konfidenzintervall umfasst 28 Ordnungsstatistiken -- der Punktschätzer $l_{(50)} = -15{,}5\%$ ist deutlich unsicherer, als die einzelne Zahl suggeriert. Bei einem 99\%-VaR ($\E[K] = 10$) wäre die relative Unsicherheit noch dramatisch größer.
@@ -783,12 +863,12 @@ Portfolio mit täglicher Standardabweichung $\sigma_{\text{täglich}} = 2\%$
 
 \textbf{1-Tages-VaR} (95\%):
 \[
-\text{VaR}_{1\text{d}, 0.95} = 1{,}645 \times 2\% = 3{,}29\%
+\text{VaR}_{0.05, 1\text{d}} = 1{,}645 \times 2\% = 3{,}29\%
 \]
 
 \textbf{10-Tages-VaR} (95\%, unter Unabhängigkeitsannahme):
 \[
-\text{VaR}_{10\text{d}, 0.95} = \sqrt{10} \times \text{VaR}_{1\text{d}, 0.95} = \sqrt{10} \times 3{,}29\% = 10{,}4\%
+\text{VaR}_{0.05, 10\text{d}} = \sqrt{10} \times \text{VaR}_{0.05, 1\text{d}} = \sqrt{10} \times 3{,}29\% = 10{,}4\%
 \]
 
 \textbf{Square-Root-of-Time Rule}:
@@ -812,14 +892,14 @@ Der VaR hat mehrere fundamentale Limitationen:
 \textbf{1. Keine Information über Tail-Verluste}
 \begin{itemize}
     \item VaR sagt nichts über die \textbf{Höhe} der Verluste jenseits des VaR aus
-    \item Beispiel: VaR$_{0.95}$ = \$100.000, aber durchschnittlicher Verlust im 5\%-Tail könnte \$500.000 sein
+    \item Beispiel: VaR$_{0.05}$ = \$100.000, aber durchschnittlicher Verlust im 5\%-Tail könnte \$500.000 sein
     \item $\Rightarrow$ \textbf{Expected Shortfall} (ES) als besseres Maß
 \end{itemize}
 
 \textbf{2. Nicht subadditiv}
 \begin{itemize}
     \item Diversifikation kann VaR \textbf{erhöhen} (Paradoxon!)
-    \item Formal: $\text{VaR}(X + Y) \not\leq \text{VaR}(X) + \text{VaR}(Y)$ im Allgemeinen
+    \item Formal: Es gibt Verteilungen mit $\text{VaR}(X + Y) > \text{VaR}(X) + \text{VaR}(Y)$; die Subadditivität gilt also nicht allgemein
     \item Verstößt gegen Kohärenzaxiome nach Artzner et al. (1999)
 \end{itemize}
 
@@ -860,7 +940,7 @@ Für stetige Verteilungen:
 \end{probdef}
 
 \begin{statbeispiel}{ES vs. VaR bei den 1000 Renditen}{}
-Gegeben: 1000 monatliche Renditen, VaR$_{0.95}$ = 15,5\%
+Gegeben: 1000 monatliche Renditen, VaR$_{0.05}$ = 15,5\%
 
 \textbf{Expected Shortfall berechnen}:
 \begin{enumerate}
@@ -870,7 +950,7 @@ Gegeben: 1000 monatliche Renditen, VaR$_{0.95}$ = 15,5\%
 
 Angenommen, die 50 schlechtesten Renditen haben Durchschnitt $-22{,}3\%$:
 \[
-\text{ES}_{0.95} = 22{,}3\%
+\text{ES}_{0.05} = 22{,}3\%
 \]
 
 Bei \$1.000.000 Investment:
@@ -887,17 +967,18 @@ Bei \$1.000.000 Investment:
 \subsection{Gesetz der großen Zahlen}
 
 \begin{probtheorem}{Relevanz für VaR-Schätzung}{}
-Das \textbf{starke Gesetz der großen Zahlen} besagt:
+Für jedes feste $x$ ist $\hat F_n(x) = \frac{1}{n}\sum_i \mathbf{1}\{L_i \leq x\}$ ein arithmetisches Mittel von i.i.d.\ Indikatorvariablen mit Erwartungswert $F(x)$. Das \textbf{starke Gesetz der großen Zahlen} liefert daher punktweise
 \[
-\hat{F}_n(x) \xrightarrow{n \to \infty} F(x) \quad \text{fast sicher}
+\hat{F}_n(x) \xrightarrow{n \to \infty} F(x) \quad \text{fast sicher.}
 \]
+Der \textbf{Satz von Glivenko-Cantelli} verschärft dies zu gleichmäßiger Konvergenz:
+$\sup_{x \in \mathbb{R}} |\hat F_n(x) - F(x)| \to 0$ fast sicher.
 
-wobei $\hat{F}_n$ die empirische Verteilungsfunktion ist.
-
-\textbf{Konsequenz für VaR}:
+\textbf{Konsequenz für VaR}: Ist $F$ im Punkt $\text{VaR}_\alpha$ stetig und dort streng wachsend, so überträgt sich die Konvergenz auf das Quantil:
 \[
 \widehat{\text{VaR}}_\alpha = \hat{F}_n^{-1}(1-\alpha) \xrightarrow{n \to \infty} F^{-1}(1-\alpha) = \text{VaR}_\alpha
 \]
+Die Zusatzbedingung ist keine Formalie: Ist die Verteilung im Tail flach (z.\,B.\ eine Lücke zwischen zwei Verlustclustern), springt das empirische Quantil zwischen den Rändern der Lücke hin und her.
 
 \textbf{Praktische Bedeutung}:
 \begin{itemize}
@@ -935,7 +1016,7 @@ mit $\mu_P = \sum w_i \mu_i$ und $\sigma_P^2 = \mathbf{w}^T \boldsymbol{\Sigma} 
 \toprule
 \textbf{VaR-Aspekt} & \textbf{Statistisches Konzept} & \textbf{Skript-Referenz} \\
 \midrule
-95\% VaR = 5\%-Quantil &
+95\,\%-VaR $=$ $5\%$-Quantil der \emph{Rendite}verteilung $=$ $95\%$-Quantil der \emph{Verlust}verteilung &
 Quantile und Perzentile &
 Kapitel 3 (Quantile) \\
 \midrule
@@ -1005,7 +1086,7 @@ Dieses Dokument verbindet beide Welten.
     wobei $x$ = beobachtete Anzahl Überschreitungen, $\hat{p} = x/n$
 \end{itemize}
 
-\textbf{Beispiel}: 250 Handelstage, VaR$_{0.95}$, erwarten 12-13 Überschreitungen (5\%). Wenn 25 Überschreitungen $\Rightarrow$ Modell unterschätzt Risiko!
+\textbf{Beispiel}: 250 Handelstage, VaR$_{0.05}$, erwarten 12-13 Überschreitungen (5\%). Wenn 25 Überschreitungen $\Rightarrow$ Modell unterschätzt Risiko!
 \end{statdef}
 
 \section{Stress Testing und Scenario Analysis}

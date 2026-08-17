@@ -288,14 +288,14 @@ einige fundamentale Begriffe, die in der gesamten Statistik verwendet werden:
 \end{statdef}
 
 \begin{statbeispiel}{Daten}{}
-Wenn Sie die Körpergröße von 100 Menschen messen, sind diese 100 Messwerte Ihre Daten (z.B. 175\,cm, 182\,cm, 168\,cm, \ldots).
+Wenn Sie für eine Aktie die Tagesschlusskurse von 250 Handelstagen beobachten, sind diese 250 Kurswerte Ihre Daten (z.B. 102{,}40\,EUR, 101{,}85\,EUR, 103{,}10\,EUR, \ldots). Aus ihnen lassen sich weitere Daten ableiten, etwa die 249 täglichen Kursänderungen -- genau diese werden später die Datengrundlage der historischen Simulation in Kapitel~\ref{chap:var-histsim} bilden.
 \end{statbeispiel}
 
 \subsection{Merkmale und das präzise Messrahmenwerk}\label{subsec:merkmale}
 
-\textbf{Merkmale} (auch Variablen oder Attribute genannt) sind die spezifischen 
-Eigenschaften, die gemessen oder beobachtet werden. Bei der Untersuchung von Studierenden 
-könnten Merkmale sein: Alter, Testergebnis, Lernstunden, Studiengang.
+\textbf{Merkmale} (auch Variablen oder Attribute genannt) sind die spezifischen
+Eigenschaften, die gemessen oder beobachtet werden. Bei der Untersuchung von Aktien
+könnten Merkmale sein: Schlusskurs, Tagesrendite, Handelsvolumen, Branche.
 
 \begin{statdef}{Statistisches Merkmal}{}
 Ein \emph{statistisches Merkmal} (das Merkmal selbst) ist jede messbare oder beobachtbare 
@@ -320,12 +320,12 @@ bei einem bestimmten Merkmalsträger. Es ist das konkrete Ergebnis der Messung.
 \end{statdef}
 
 \begin{statbeispiel}{Präzise Terminologie in Aktion}{prezterminmerk}
-Betrachten Sie eine Studie über Testergebnisse von Studierenden:
+Betrachten Sie eine Analyse der Tagesrenditen von Aktien:
 \begin{itemize}
-    \item \textbf{Statistisches Merkmal}: Testergebnis (was wir messen)
-    \item \textbf{Merkmalsausprägungen}: Alle möglichen Punktzahlen 0-100 (mögliche Werte)
-    \item \textbf{Merkmalsträger}: John Smith (die spezifische Person)
-    \item \textbf{Beobachteter Wert}: 87 (Johns tatsächliche Punktzahl)
+    \item \textbf{Statistisches Merkmal}: Tagesrendite (was wir messen)
+    \item \textbf{Merkmalsausprägungen}: Alle möglichen Renditewerte in Prozent, z.B. im Bereich $-100\,\%$ bis $+\infty$ (mögliche Werte)
+    \item \textbf{Merkmalsträger}: die BASF-Aktie (das spezifische Wertpapier)
+    \item \textbf{Beobachteter Wert}: $-1{,}3\,\%$ (die tatsächliche Tagesrendite der BASF-Aktie an einem bestimmten Handelstag)
 \end{itemize}
 \end{statbeispiel}
 Bitte beachte, dass folgende Synonyme für die oben genannten Begriffe oft verwendet werden:
@@ -367,305 +367,458 @@ Eine gute Stichprobe sollte folgende Eigenschaften erfüllen:
 \end{itemize}
 \end{statbemerkung}
 
+
 \section{Was ist ein Zufallsexperiment?}\label{sec:zufallsexperiment}
 
-Bevor wir Statistik verstehen können, müssen wir ein grundlegendes Verständnis der Wahrscheinlichkeitstheorie entwickeln. Der Ausgangspunkt ist das Konzept des Zufallsexperiments. In diesem Abschnitt definieren wir die fundamentalen Begriffe \emph{Zufallsexperiment} und \emph{Zufallsvariable}, die als Grundlage für alle weiteren wahrscheinlichkeitstheoretischen Überlegungen dienen.
+Bevor wir Statistik verstehen können, müssen wir ein grundlegendes
+Verständnis der Wahrscheinlichkeitstheorie entwickeln. Der Ausgangspunkt
+ist das Konzept des Zufallsexperiments. In diesem Abschnitt definieren wir
+die fundamentalen Begriffe \emph{Zufallsexperiment} und
+\emph{Zufallsvariable}, die als Grundlage für alle weiteren
+wahrscheinlichkeitstheoretischen Überlegungen dienen.
 
 \begin{probdef}{Zufallsexperiment}{}
-Ein \emph{Zufallsexperiment} (oder Zufallsversuch) ist ein Vorgang, der mehrere mögliche Ergebnisse (sogenannte Realisationen) haben kann, dessen genaues Ergebnis aber nicht vorhersagbar ist.
+Ein \emph{Zufallsexperiment} (oder Zufallsversuch) ist ein Vorgang mit
+mehreren möglichen \emph{Ergebnissen}, dessen tatsächlich eintretendes
+Ergebnis nicht mit Sicherheit vorhersagbar ist. Das bei einer
+Durchführung eingetretene Ergebnis heißt \emph{Realisation}.
 \end{probdef}
-
-\begin{probbeispiel}{Zufallsexperiment}{}
-Ein einmaliges Werfen eines fairen Würfels.
-\end{probbeispiel}
 
 \begin{probdef}{Ergebnisraum}{}
-Die Menge aller möglichen Ergebnisse eines Zufallsexperiments wird als \emph{Ergebnisraum} $\Omega$ bezeichnet.
+Die Menge aller möglichen Ergebnisse eines Zufallsexperiments heißt
+\emph{Ergebnisraum} (auch \emph{Grundraum} oder \emph{Stichprobenraum})
+und wird mit $\Omega$ bezeichnet.
 \end{probdef}
 
-\begin{probdef}{Ergebnis, Elementarereignis und Ereignis}{}
+\begin{probdef}{Ergebnis, Elementarereignis und Ereignis}{ergebnisereignis}
+Sei $\Omega$ der Ergebnisraum eines Zufallsexperiments.
 \begin{itemize}
-    \item Jedes Element $\omega \in \Omega$ heißt \emph{Ergebnis} (oder \emph{Elementarergebnis}).
-    \item Eine einelementige Teilmenge $\{\omega\} \subseteq \Omega$ heißt \emph{Elementarereignis}.
-    \item Eine beliebige Teilmenge $A \subseteq \Omega$ heißt \emph{Ereignis}.
+    \item Die Elemente $\omega \in \Omega$ heißen \emph{Ergebnisse}
+          (oder \emph{Elementarergebnisse}).
+    \item Eine einelementige Teilmenge $\{\omega\} \subseteq \Omega$ heißt
+          \emph{Elementarereignis}.
+    \item Eine Teilmenge $A \subseteq \Omega$ heißt \emph{Ereignis}.
+          Ein Ereignis $A$ \emph{tritt ein}, wenn das realisierte Ergebnis
+          $\omega$ in $A$ liegt.
 \end{itemize}
+Insbesondere heißt $\Omega$ das \emph{sichere} und $\emptyset$ das
+\emph{unmögliche} Ereignis.
+
+\medskip
+\footnotesize
+\emph{Hinweise.} (i)~Die Bezeichnungen sind in der Literatur nicht
+einheitlich: Vielfach wird bereits $\omega$ selbst „Elementarereignis``
+genannt. (ii)~Dass \emph{jede} Teilmenge von $\Omega$ ein Ereignis ist,
+lässt sich nur für höchstens abzählbares $\Omega$ widerspruchsfrei
+fordern. Im allgemeinen Fall betrachtet man als Ereignisse nur die
+Elemente einer $\sigma$-Algebra
+$\mathcal{A} \subseteq \mathcal{P}(\Omega)$; siehe
+Definition~\ref{probdef:sigmaalgebra}.
 \end{probdef}
 
-\begin{probbemerkung}{Ergebnisse vs. Ereignisse}{}
+\begin{probbemerkung}{Ergebnisse vs.\ Ereignisse}{}
 \textbf{Wichtige Unterscheidung:}
 \begin{itemize}
-    \item \textbf{Ergebnisse} sind Elemente der Menge $\Omega$ und können \emph{keine} Wahrscheinlichkeit erhalten. Beim Würfeln ist $6$ ein Ergebnis.
-    \item \textbf{Ereignisse} sind Teilmengen von $\Omega$ und enthalten Ergebnisse als Elemente. Beim Würfeln ist $\{6\}$ ein Ereignis (Elementarereignis), aber kein Ergebnis.
-    \item Wahrscheinlichkeiten werden nur Ereignissen zugeordnet, d.h. $P: \mathcal{F} \to [0,1]$, wobei $\mathcal{F}$ die Menge aller Ereignisse ist.
-    \item In der Praxis schreibt man oft $P(6)$ statt $P(\{6\})$ als Kurzschreibweise.
+    \item \textbf{Ergebnisse} sind \emph{Elemente} von $\Omega$. Beim
+          Würfeln ist $6$ ein Ergebnis.
+    \item \textbf{Ereignisse} sind \emph{Teilmengen} von $\Omega$ und
+          enthalten Ergebnisse als Elemente. Beim Würfeln ist $\{6\}$ ein
+          Ereignis (genauer: ein Elementarereignis), aber kein Ergebnis.
+    \item Wahrscheinlichkeiten werden ausschließlich \emph{Ereignissen}
+          zugeordnet, nicht Ergebnissen -- das Wahrscheinlichkeitsmaß $P$
+          ist auf Teilmengen von $\Omega$ definiert, nicht auf deren
+          Elementen (siehe Definition~\ref{probdef:wraum}).
+    \item In der Praxis schreibt man dennoch oft $P(6)$ statt $P(\{6\})$
+          als Kurzschreibweise.
 \end{itemize}
 \end{probbemerkung}
 
-\begin{probbeispiel}{Drehrad mit drei Farben}{}
-Betrachten wir das zweimalige Drehen eines Kinderdrehrades mit drei verschiedenen Farben (Rot, Gelb, Blau).
-Der Ergebnisraum ist dann
-\[
-\Omega = \{BB, RG, RB, GR, GG, RR, GB, BR, BG\}
-\]
-mit neun möglichen Ausgängen (Elementarereignissen) $\{\omega_1\}, \ldots, \{\omega_9\}$.
-Das Ereignis $A$ könnte beispielsweise „beim ersten Dreh Rot" sein und würde dann die Elemente $\omega_2$, $\omega_3$ und $\omega_6$ umfassen.
+\begin{probbeispiel}{Einmaliges Würfeln}{}
+Ein fairer Würfel wird einmal geworfen.
+\begin{itemize}
+    \item Ergebnisraum: $\Omega = \{1,2,3,4,5,6\}$.
+    \item $\omega = 3$ ist ein Ergebnis, $\{3\}$ das zugehörige
+          Elementarereignis.
+    \item $A = \{2,4,6\} \subseteq \Omega$ ist das Ereignis
+          „gerade Augenzahl``.
+    \item Zeigt der Würfel bei der Durchführung eine $4$, so ist $\omega = 4$
+          die Realisation; das Ereignis $A$ ist eingetreten, das Ereignis
+          $B = \{1\}$ dagegen nicht.
+\end{itemize}
+\end{probbeispiel}
 
+\begin{probbeispiel}{Aktienkurs an zwei Handelstagen}{}
+Wir betrachten die Kursbewegung einer Aktie an zwei aufeinanderfolgenden
+Handelstagen, wobei der Kurs an jedem Tag entweder steigt ($S$), fällt
+($F$) oder konstant bleibt ($K$). Ein Ergebnis ist das geordnete Paar
+beider Tagesbewegungen, der Ergebnisraum also
+\[
+\Omega = \{\underbrace{SS}_{\omega_1}, \underbrace{SF}_{\omega_2},
+          \underbrace{SK}_{\omega_3}, \underbrace{FS}_{\omega_4},
+          \underbrace{FF}_{\omega_5}, \underbrace{FK}_{\omega_6},
+          \underbrace{KS}_{\omega_7}, \underbrace{KF}_{\omega_8},
+          \underbrace{KK}_{\omega_9}\}
+\]
+mit neun Ergebnissen $\omega_1, \dots, \omega_9$; die zugehörigen
+Elementarereignisse sind $\{\omega_1\}, \dots, \{\omega_9\}$.
+Das Ereignis „am ersten Handelstag steigt der Kurs`` ist die Teilmenge
+\[
+A = \{SS, SF, SK\} = \{\omega_1, \omega_2, \omega_3\} \subseteq \Omega .
+\]
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-    scale=1,
-    node distance=1.2cm,
     every node/.style={font=\small},
     set/.style={circle, draw, minimum size=3.5cm, thick, line width=1pt},
-    element/.style={circle, fill=black, inner sep=2pt},
-    arrow/.style={->, thick, >=stealth, line width=0.8pt}
+    element/.style={circle, fill=black, inner sep=2pt}
 ]
-    % Stichprobenraum (links)
-    \node[set, label={[font=\normalsize]above:{\textbf{Ergebnisraum} $\Omega$}}] (omega) at (0,0) {};
-    
-    % Elemente im Stichprobenraum - positioniert innerhalb des Kreises (Radius ~1.75cm)
-    \node[element] (e1) at (-0.8, 0.8) {};
-    \node[element] (e2) at (0, 1.2) {};
-    \node[element] (e3) at (0.8, 0.8) {};
-    \node[element] (e4) at (-1, 0) {};
-    \node[element] (e5) at (0, 0) {};
-    \node[element] (e6) at (1, 0) {};
-    \node[element] (e7) at (-0.8, -0.8) {};
-    \node[element] (e8) at (0, -1.2) {};
-    \node[element] (e9) at (0.8, -0.8) {};
-    
-    % Labels für Elemente
-    \node[font=\tiny] at (-0.6, 1) {$\omega_1$};
-    \node[font=\tiny] at (0.2, 1.4) {$\omega_2$};
-    \node[font=\tiny] at (1, 1) {$\omega_3$};
-    \node[font=\tiny] at (-0.8, 0.2) {$\omega_4$};
-    \node[font=\tiny] at (0.2, 0.2) {$\omega_5$};
-    \node[font=\tiny] at (1.2, 0.2) {$\omega_6$};
-    \node[font=\tiny] at (-0.6, -0.6) {$\omega_7$};
-    \node[font=\tiny] at (0.2, -1) {$\omega_8$};
-    \node[font=\tiny] at (1, -0.6) {$\omega_9$};
-    
-    % Ergebnisraum (rechts)
-    \node[set, color=black, label={[font=\normalsize]above:{\textbf{Ergebnisraum} $\Omega$ mit \textbf{Ereignis} $A$}}] (eventA) at (6,0) {};
-    
-    % Alle Elemente im rechten Ergebnisraum - gleiche Positionen wie links, nur verschoben um 6 nach rechts
-    \node[element] (r1) at (5.2, 0.8) {};
-    \node[element, color=blue] (r2) at (6, 1.2) {};  % Element von A
-    \node[element, color=blue] (r3) at (6.8, 0.8) {};  % Element von A
-    \node[element] (r4) at (5, 0) {};
-    \node[element] (r5) at (6, 0) {};
-    \node[element, color=blue] (r6) at (7, 0) {};
-    \node[element] (r7) at (5.2, -0.8) {};
-    \node[element] (r8) at (6, -1.2) {};
-    \node[element] (r9) at (6.8, -0.8) {};
-    
-    % Labels für alle Elemente im rechten Ergebnisraum
-    \node[font=\tiny] at (5.4, 1) {$\omega_1$};
-    \node[font=\tiny, color=blue] at (6.2, 1.4) {$\omega_2$};
-    \node[font=\tiny, color=blue] at (7, 1) {$\omega_3$};
-    \node[font=\tiny] at (4.8, 0.2) {$\omega_4$};
-    \node[font=\tiny] at (6.2, 0.2) {$\omega_5$};
-    \node[font=\tiny, color=blue] at (7.2, 0.2) {$\omega_6$};
-    \node[font=\tiny] at (5.4, -0.6) {$\omega_7$};
-    \node[font=\tiny] at (6.2, -1) {$\omega_8$};
-    \node[font=\tiny] at (7, -0.6) {$\omega_9$};
-    
-    % Kreis um Ereignis A (umschließt nur ω₂ und ω₃)
-    \draw[blue, thick, rotate around={-52:(6.4, 0.3)}] (6.4, 0.7) ellipse (1.4cm and 0.5cm);
-    
-\end{tikzpicture}
-\end{figure}
+    % ---------- links: Ergebnisraum ----------
+    \node[set, label={[font=\normalsize]above:{\textbf{Ergebnisraum} $\Omega$}}] at (0,0) {};
+    \foreach \x/\y/\n in {-0.8/0.8/1, 0/1.2/2, 0.8/0.8/3,
+                          -1/0/4, 0/0/5, 1/0/6,
+                          -0.8/-0.8/7, 0/-1.2/8, 0.8/-0.8/9}{
+        \node[element] at (\x,\y) {};
+    }
+    \node[font=\tiny] at (-1.05,0.95) {$\omega_1$};
+    \node[font=\tiny] at (-0.3,1.35)  {$\omega_2$};
+    \node[font=\tiny] at (1.05,0.95)  {$\omega_3$};
+    \node[font=\tiny] at (-1.3,0.15)  {$\omega_4$};
+    \node[font=\tiny] at (-0.3,0.15)  {$\omega_5$};
+    \node[font=\tiny] at (1.3,0.15)   {$\omega_6$};
+    \node[font=\tiny] at (-1.05,-0.6) {$\omega_7$};
+    \node[font=\tiny] at (-0.3,-1.0)  {$\omega_8$};
+    \node[font=\tiny] at (1.05,-0.6)  {$\omega_9$};
 
+    % ---------- rechts: Ereignis A ----------
+    \node[set, label={[font=\normalsize]above:{\textbf{Ereignis} $A \subseteq \Omega$}}] at (6,0) {};
+    % Ereignis-Ellipse zuerst, damit die Punkte darüber liegen
+    \draw[blue, thick, fill=blue!8] (6,0.95) ellipse (1.32cm and 0.62cm);
+    \node[blue, font=\small] at (6,0.52) {$A$};
+    \foreach \x/\y in {5.2/0.8, 6/1.2, 6.8/0.8}{\node[element, blue] at (\x,\y) {};}
+    \foreach \x/\y in {5/0, 6/0, 7/0, 5.2/-0.8, 6/-1.2, 6.8/-0.8}{\node[element] at (\x,\y) {};}
+    \node[font=\tiny, blue] at (4.95,0.95) {$\omega_1$};
+    \node[font=\tiny, blue] at (5.7,1.35)  {$\omega_2$};
+    \node[font=\tiny, blue] at (7.05,0.95) {$\omega_3$};
+    \node[font=\tiny] at (4.7,0.15)   {$\omega_4$};
+    \node[font=\tiny] at (5.7,0.15)   {$\omega_5$};
+    \node[font=\tiny] at (7.3,0.15)   {$\omega_6$};
+    \node[font=\tiny] at (4.95,-0.6)  {$\omega_7$};
+    \node[font=\tiny] at (5.7,-1.0)   {$\omega_8$};
+    \node[font=\tiny] at (7.05,-0.6)  {$\omega_9$};
+\end{tikzpicture}
+\caption{Ergebnisse sind die Punkte, ein Ereignis ist eine Teilmenge davon.}
+\end{figure}
 \end{probbeispiel}
 
-\subsection{Zufallsexperimente mathemisch analysierbar machen -- mit Zufallsvariablen}
+\subsection{Zufallsexperimente mathematisch analysierbar machen -- mit Zufallsvariablen}
 
-\begin{probdef}{Zufallsvariable}{}
-Eine \emph{Zufallsvariable} ist eine (messbare) Funktion
-\[
-X : \Omega \to E,
-\]
-die jedem Ergebnis $\omega \in \Omega$ einen Wert aus einem messbaren Raum $E$ zuordnet. Häufig ist $E = \mathbb{R}$ (reellwertige Zufallsvariable), aber $E$ kann auch andere Räume wie $\mathbb{N}$, $\{0,1\}$ oder diskrete Mengen sein.
+\begin{probdef}{$\sigma$-Algebra und Messraum}{sigmaalgebra}
+Sei $\Omega$ eine nichtleere Menge. Ein Mengensystem
+$\mathcal{A} \subseteq \mathcal{P}(\Omega)$ heißt \emph{$\sigma$-Algebra}
+(in der Wahrscheinlichkeitstheorie auch \emph{Ereignisalgebra}) über
+$\Omega$, falls gilt:
+\begin{enumerate}
+    \item $\Omega \in \mathcal{A}$,
+    \item $A \in \mathcal{A} \;\Longrightarrow\;
+          A^{c} = \Omega \setminus A \in \mathcal{A}$,
+    \item $A_1, A_2, \dots \in \mathcal{A} \;\Longrightarrow\;
+          \bigcup_{n=1}^{\infty} A_n \in \mathcal{A}$.
+\end{enumerate}
+Das Paar $(\Omega, \mathcal{A})$ heißt \emph{Messraum}; die Elemente von
+$\mathcal{A}$ heißen \emph{messbare Mengen}. Sie treten ab hier an die
+Stelle der Ereignisse aus Definition~\ref{probdef:ergebnisereignis}: Als
+\emph{Ereignis} bezeichnen wir fortan genau die Mengen
+$A \in \mathcal{A}$.
+
+Die drei Eigenschaften garantieren, dass die natürlichen Rechen\-operationen
+mit Ereignissen -- Komplement, abzählbare Vereinigung und (daraus folgend)
+abzählbarer Durchschnitt -- nicht aus $\mathcal{A}$ herausführen.
 \end{probdef}
+
+\begin{probbemerkung}{Wie sieht $\mathcal{A}$ in der Praxis aus?}{}
+\begin{itemize}
+    \item Bei \textbf{endlichem} oder \textbf{abzählbarem} $\Omega$ (Würfel-,
+          Münzwurf) wählt man in der Regel $\mathcal{A} =
+          \mathcal{P}(\Omega)$: \emph{Alle} Teilmengen sind Ereignisse, und
+          die vorläufige Fassung aus
+          Definition~\ref{probdef:ergebnisereignis} bleibt unverändert
+          gültig. Beim Würfel ist $\mathcal{A}$ also die Menge aller
+          $2^6 = 64$ Teilmengen von $\{1,\dots,6\}$.
+    \item Bei $\Omega = \mathbb{R}$ oder $\mathbb{R}^n$ (stetige
+          Verteilungen, etwa die Normalverteilung) ist diese Wahl nicht mehr
+          möglich, ohne dass die Wahrscheinlichkeitszuweisung
+          widersprüchlich wird: Es existieren pathologische Teilmengen von
+          $\mathbb{R}$ (etwa Vitali-Mengen), denen sich keine konsistente
+          Wahrscheinlichkeit zuordnen lässt. Man verwendet dort die
+          \emph{Borel-$\sigma$-Algebra} $\mathcal{B}(\mathbb{R})$ -- die
+          kleinste $\sigma$-Algebra, die alle Intervalle enthält. Sie
+          umfasst alle praktisch relevanten Mengen und schließt nur die
+          pathologischen Fälle aus.
+\end{itemize}
+\end{probbemerkung}
+
+\begin{probdef}{Zufallsvariable}{zufallsvariable}
+Seien $(\Omega,\mathcal{A})$ und $(E,\mathcal{E})$ Messräume. Eine
+\emph{Zufallsvariable} ist eine messbare Abbildung
+\[
+X \colon \Omega \to E,
+\qquad\text{d.\,h.}\qquad
+X^{-1}(B) := \{\omega \in \Omega : X(\omega) \in B\} \in \mathcal{A}
+\quad \text{für alle } B \in \mathcal{E},
+\]
+die also jedem Ergebnis $\omega$ einen Wert $X(\omega) \in E$ zuordnet.
+Der Wert $x = X(\omega)$ zum eingetretenen Ergebnis $\omega$ heißt
+\emph{Realisation} von $X$. Konvention: Großbuchstabe $X$ für die
+Zufallsvariable, Kleinbuchstabe $x$ für ihre Realisation.
+
+Häufig ist $E = \mathbb{R}$ mit der Borel-$\sigma$-Algebra
+(\emph{reellwertige} Zufallsvariable); ebenso gebräuchlich sind abzählbare
+Zielmengen wie $\{0,1\}$, $\mathbb{N}$ oder kategoriale Mengen
+(\emph{diskrete} Zufallsvariablen) sowie $E = \mathbb{R}^d$
+(\emph{Zufallsvektoren}).
+
+\medskip
+\footnotesize
+\emph{Zur Messbarkeit.} Die Bedingung stellt sicher, dass $\{X \in B\}$
+ein Ereignis ist und ihm daher überhaupt eine Wahrscheinlichkeit
+$P(X \in B)$ zugeordnet werden kann. Ist $\Omega$ höchstens abzählbar und
+$\mathcal{A} = \mathcal{P}(\Omega)$, so ist sie automatisch erfüllt und
+darf beim ersten Lesen ignoriert werden. Wir werden den Begriff
+„messbar`` im weiteren Verlauf nicht mehr aktiv verwenden; er steht hier
+nur der mathematischen Korrektheit halber.
+\end{probdef}
+
 \begin{statbemerkung}{}{}
-Die Zielmenge $E$ ist der Raum der Merkmalsausprägungen, siehe \ref{statbsp:prezterminmerk}. $\Omega$ enthält beispielsweise Personen, $E$ aber ihre Eigenschaften wie ihr Alter.
+In der Statistik heißt eine solche Abbildung $X$ ein \emph{Merkmal}:
+$\Omega$ ist dann die Menge der statistischen Einheiten (etwa Personen),
+und die Zielmenge $E$ ist der Raum der \emph{Merkmalsausprägungen} --
+also nicht die Personen selbst, sondern ihre Eigenschaften, etwa das Alter
+in Jahren. Vgl.\ Beispiel~\ref{statbsp:prezterminmerk}.
+
+Ein Ergebnis $\omega \in \Omega$ kann dabei sehr reichhaltig sein, etwa ein
+Tupel
+$\omega = (\text{1{,}85\,m},\ \text{blau},\ 2000\,\text{EUR},\
+\text{angestellt})$.
+Die Zufallsvariable $X$ isoliert daraus genau die eine Eigenschaft, die
+wir untersuchen möchten -- $\Omega$ trägt die volle Information, $E$ nur
+den betrachteten Aspekt.
 \end{statbemerkung}
-Der Ergebnisraum $\Omega$ kann beispielsweise ein Tupel von menschlichen Eigenschaften haben, also (groß, blaue Augenfarbe, 2000EUR Nettogehalt pro Monat, angestellt), aber $E$ isoliert genau die Eigenschaft, die wir aus diesen möglichen Eigenschaften. untersuchen möchten.\\
-\textbf{Notiz}: Wir werden das Wort "messbar" im weiteren Verlauf nicht mehr verwenden. Es ist nur für die mathematische Korrektheit hier.
+
 \begin{probbeispiel}{Zufallsvariablen beim Würfelwurf}{}
-Wir betrachten den Würfelwurf mit $\Omega = \{1,2,3,4,5,6\}$ und bilden unsere gewünschten Zufallsvariablen mit Zielraum $E$.
-    \begin{enumerate}
-    \item Die Identität: $X(\omega) = \omega$ liefert direkt die Augenzahl.
-    \item Indikatorvariable: 
+Wir betrachten den Würfelwurf mit $\Omega = \{1,2,3,4,5,6\}$ und bilden
+verschiedene Zufallsvariablen mit jeweils eigenem Zielraum $E$.
+\begin{enumerate}
+    \item \textbf{Identität:} $X(\omega) = \omega$ liefert direkt die
+          Augenzahl; $E_X = \{1,\dots,6\}$.
+    \item \textbf{Indikatorvariable:}
     \[
-    Y(\omega) = 
+    Y(\omega) =
     \begin{cases}
-        1, & \omega \in \{2,4,6\} \\
-        0, & \omega \in \{1,3,5\}
+        1, & \omega \in \{2,4,6\},\\
+        0, & \omega \in \{1,3,5\},
     \end{cases}
+    \qquad E_Y = \{0,1\}.
     \]
     $Y$ zeigt an, ob eine gerade Zahl geworfen wurde.
-    \item Weitere Zufallsvariable:
+    \item \textbf{Weitere Zufallsvariable:}
     \[
-    Z(\omega) = 
+    Z(\omega) =
     \begin{cases}
-        1, & \omega>3 \\
-        0, & \omega \leq 3
+        1, & \omega > 3,\\
+        0, & \omega \leq 3,
     \end{cases}
+    \qquad E_Z = \{0,1\}.
     \]
-    $Z$ zeigt an, ob die Augenzahl größer als 3 ist.
+    $Z$ zeigt an, ob die Augenzahl größer als $3$ ist.
 \end{enumerate}
-
-\textbf{Wichtige Bemerkung:} Zu einem Zufallsexperiment können mehrere Zufallsvariablen existieren. Alle drei Zufallsvariablen $X$, $Y$ und $Z$ beziehen sich auf dasselbe Zufallsexperiment (den Würfelwurf), messen aber unterschiedliche Aspekte des Ergebnisses.
+\textbf{Wichtige Bemerkung:} Zu einem Zufallsexperiment können mehrere
+Zufallsvariablen existieren. Alle drei beziehen sich auf dasselbe
+Zufallsexperiment (den Würfelwurf), erfassen aber unterschiedliche
+Aspekte des Ergebnisses. $Y$ und $Z$ haben denselben Zielraum $\{0,1\}$
+und sind dennoch verschiedene Zufallsvariablen -- etwa gilt $Y(4) = 1 = Z(4)$,
+aber $Y(2) = 1 \neq 0 = Z(2)$.
 \end{probbeispiel}
 
-\begin{probbeispiel}{Zufallsvariable bei einer Wahl}{}
-Wir betrachten eine Wahl mit drei Parteien bei 100 Wählern.
-
-\textbf{Situation 1: Extraktion eines Merkmals}
-
-Wir wählen zufällig einen Wähler aus. Jeder Wähler wird durch ein Tupel $(\textit{Person}_i, \text{Wahlentscheidung})$ beschrieben. Der Ergebnisraum ist
+\begin{probbeispiel}{Zufallsvariablen am Aktienmarkt}{}
+\textbf{Situation 1: Ein Merkmal extrahieren.}
+Aus einem Universum von 100 Aktien wird zufällig eine Aktie
+ausgewählt. Jede Aktie $i$ trägt eine Tagesrendite $r_i$ und eine
+Branche $b_i$; ein Ergebnis ist die ausgewählte Aktie, also
 \[
-\Omega = \{\textit{Person}_i \mid i = 1, \dots, 100\} \times \{\text{Partei A}, \text{Partei B}, \text{Partei C}\}.
+\Omega = \{\textit{Aktie}_1, \dots, \textit{Aktie}_{100}\}.
 \]
-Wir definieren verschiedene Zufallsvariablen:
+Wir definieren verschiedene Zufallsvariablen auf diesem $\Omega$:
 \begin{itemize}
-    \item $X(\omega) =$ Alter des Wählers (erste Komponente von $\omega$), mit Wertebereich $E_X = \{18, 19, \ldots, 99\}$.
-    \item $Y(\omega) =$ Wahlentscheidung (zweite Komponente von $\omega$), mit Wertebereich $E_Y = \{\text{Partei A}, \text{Partei B}, \text{Partei C}\}$.
-    \item $Z(\omega) = 1$, falls das Alter $\geq 60$ ist und Partei~A gewählt wurde, sonst $0$; Wertebereich $E_Z = \{0,1\}$.
+    \item $X(\textit{Aktie}_i) = r_i$ (Tagesrendite), mit
+          $E_X \subseteq \mathbb{R}$ (Renditen in Prozent).
+    \item $Y(\textit{Aktie}_i) = b_i$ (Branche), mit
+          $E_Y = \{\text{Industrie}, \text{Finanzen}, \text{Technologie}\}$.
+    \item $Z(\textit{Aktie}_i) = 1$, falls $r_i \geq 2\,\%$ \emph{und}
+          $b_i = \text{Technologie}$, sonst $0$; $E_Z = \{0,1\}$.
 \end{itemize}
+Dies zeigt: Der Ergebnisraum $\Omega$ trägt die volle Information über die
+ausgewählte Einheit, während Zufallsvariablen gezielt einzelne Aspekte
+extrahieren oder daraus neue Größen berechnen ($Z$ kombiniert zwei
+Merkmale).
 
-Dies zeigt: Der Ergebnisraum~$\Omega$ kann komplex sein (er enthält alle Informationen), 
-während Zufallsvariablen gezielt einzelne Aspekte extrahieren oder transformieren.
-
-\textbf{Situation 2: Gesamtzahl der Stimmen}
-
-Wir zählen, wie viele der 100 Wähler Partei A wählen. Der Ergebnisraum $\Omega$ besteht aus allen möglichen Kombinationen von 100 Wahlentscheidungen (ein sehr großer Raum!). Die Zufallsvariable
+\medskip
+\textbf{Situation 2: Anzahl der Kursgewinner.}
+Nun ist nicht die Auswahl einer Aktie das Zufallsexperiment, sondern der
+Handelstag selbst. Ein Ergebnis ist die vollständige Liste aller 100
+Tagesbewegungen (steigt $S$, fällt $F$, konstant $K$):
 \[
-Y: \Omega \to \{0, 1, 2, \ldots, 100\}
+\Omega' = \{S, F, K\}^{100},
+\qquad |\Omega'| = 3^{100}
 \]
-zählt für jede Kombination $\omega \in \Omega$, wie viele Stimmen Partei A erhält. Hier ist $E = \{0, 1, 2, \ldots, 100\}$ der Raum der Merkmalsausprägungen (mögliche Stimmenzahlen).
+-- ein sehr großer Raum. Die Zufallsvariable
+\[
+G \colon \Omega' \to \{0, 1, \dots, 100\},
+\qquad
+G(\omega) = \#\{i : \omega_i = S\},
+\]
+zählt die Kursgewinner des Tages (in der Finanzpraxis als
+\emph{Marktbreite} bzw.\ Advance/Decline-Statistik bekannt). Hier ist
+$E_G = \{0,1,\dots,100\}$ der Raum der Merkmalsausprägungen (mögliche
+Anzahlen von Kursgewinnern).
 
+\medskip
 \textbf{Wichtig:}
 \begin{itemize}
-    \item $\Omega$ enthält die elementaren Ergebnisse des Zufallsexperiments (Wahlentscheidungen)
-    \item $E$ enthält die Werte, die die Zufallsvariable annehmen kann (Codes oder Anzahlen)
-    \item Die Merkmalsausprägungen (z.B. "57 Stimmen") liegen in $E$, nicht in $\Omega$
+    \item $\Omega$ enthält die Ergebnisse des Zufallsexperiments; welcher
+          Raum das ist, hängt davon ab, \emph{was} als zufällig modelliert
+          wird -- in Situation 1 die Aktienauswahl, in Situation 2 der
+          gesamte Handelstag.
+    \item $E$ enthält die Werte, die die Zufallsvariable annehmen kann.
+    \item Die Merkmalsausprägungen (z.\,B.\ „57 Kursgewinner``) liegen in
+          $E$, nicht in $\Omega$.
 \end{itemize}
 \end{probbeispiel}
-
 
 \subsection{Wahrscheinlichkeitsraum}
 
-\begin{probdef}{Wahrscheinlichkeitsraum}{}
-Formal beschreibt man ein Zufallsexperiment durch einen \emph{Wahrscheinlichkeitsraum}
+\begin{probdef}{Wahrscheinlichkeitsraum}{wraum}
+Formal beschreibt man ein Zufallsexperiment durch ein Tripel
 \[
-(\Omega, \mathcal{F}, P),
+(\Omega, \mathcal{A}, P),
 \]
-wobei gilt:
+den \emph{Wahrscheinlichkeitsraum}, wobei
 \begin{itemize}
-    \item $\Omega$ = Ergebnisraum
-    \item $\mathcal{F}$ = Ereignisalgebra (zulässige Teilmengen von $\Omega$)
-    \item $P$ = Wahrscheinlichkeitsmaß mit $P(\Omega) = 1$
+    \item $\Omega$ der Ergebnisraum ist,
+    \item $\mathcal{A}$ eine $\sigma$-Algebra über $\Omega$ ist
+          (Definition~\ref{probdef:sigmaalgebra}), also das System der
+          zulässigen Ereignisse, und
+    \item $P \colon \mathcal{A} \to [0,1]$ ein
+          \emph{Wahrscheinlichkeitsmaß} ist, d.\,h.\ es gilt
+          $P(\Omega) = 1$ sowie die \emph{$\sigma$-Additivität}
+          \[
+          P\Big(\bigcup_{n=1}^{\infty} A_n\Big)
+          = \sum_{n=1}^{\infty} P(A_n)
+          \quad\text{für paarweise disjunkte } A_1, A_2, \dots \in \mathcal{A}.
+          \]
 \end{itemize}
-Eine Zufallsvariable $X$ ist dann eine messbare Abbildung $X : \Omega \to \mathbb{R}$.
 \end{probdef}
 
-\begin{probbemerkung}{Die Rolle der Ereignisalgebra $\mathcal{F}$}{}
-\textbf{Der zentrale Zweck von $\mathcal{F}$:}
-
-Die Ereignisalgebra $\mathcal{F}$ existiert genau dazu, um festzulegen, \emph{welchen} Teilmengen von $\Omega$ das Wahrscheinlichkeitsmaß $P$ überhaupt eine Wahrscheinlichkeit zuordnen kann.
+\begin{probbemerkung}{Die Rolle von $\mathcal{A}$}{}
+$\mathcal{A}$ existiert genau zu einem Zweck: festzulegen, \emph{welchen}
+Teilmengen von $\Omega$ das Wahrscheinlichkeitsmaß $P$ überhaupt eine
+Wahrscheinlichkeit zuordnen kann.
 
 \begin{center}
-\fbox{
-\begin{minipage}{0.9\textwidth}
-\textbf{Kernaussage}: Nur Mengen $A \in \mathcal{F}$ sind "messbar" und haben eine definierte Wahrscheinlichkeit $P(A)$. Die Ereignisalgebra ist die "Domäne" (der Definitionsbereich) von $P$.
-\end{minipage}
-}
+\fbox{\begin{minipage}{0.9\textwidth}
+\textbf{Kernaussage:} $\mathcal{A}$ ist der \emph{Definitionsbereich} von
+$P$. Nur Mengen $A \in \mathcal{A}$ haben eine definierte
+Wahrscheinlichkeit $P(A)$.
+\end{minipage}}
 \end{center}
 
-Ohne $\mathcal{F}$ könnten wir nicht präzise sagen, welche Ereignisse eine Wahrscheinlichkeit haben. $\mathcal{F}$ ist also die technische Voraussetzung dafür, dass $P$ als mathematische Funktion wohldefiniert ist.
+Beim Würfelwurf ordnet $P$ dem Ereignis $\{6\}$ die Wahrscheinlichkeit
+$\tfrac{1}{6}$ zu -- aber eben nur, weil $\{6\} \in \mathcal{A}$ gilt.
+Man kann sich $P$ als die „wahre``, in der Realität wirksame
+Wahrscheinlichkeitsverteilung des Experiments vorstellen; die Statistik
+versucht später, aus Daten Rückschlüsse auf dieses unbekannte $P$ zu
+ziehen.
 
-\textbf{In der Praxis -- wann ist $\mathcal{F}$ welche Menge?}
-\begin{itemize}
-    \item Bei \textbf{endlichem} oder \textbf{abzählbarem} $\Omega$ (z.B. Würfelwurf, Münzwurf):
-
-    Meist $\mathcal{F} = \mathcal{P}(\Omega)$ (die Potenzmenge). Das bedeutet: \emph{Alle} Teilmengen von $\Omega$ sind zulässig und bekommen eine Wahrscheinlichkeit.
-
-    \textbf{Beispiel Würfel}: $\Omega = \{1,2,3,4,5,6\}$, dann ist $\mathcal{F}$ die Menge aller $2^6 = 64$ möglichen Teilmengen (inklusive $\emptyset$, $\{1\}$, $\{1,2\}$, $\{2,4,6\}$, $\Omega$, etc.).
-
-    \item Bei \textbf{$\Omega = \mathbb{R}$ oder $\mathbb{R}^n$} (z.B. stetige Verteilungen wie Normalverteilung):
-
-    $\mathcal{F} = \mathcal{B}(\mathbb{R})$ bzw. $\mathcal{B}(\mathbb{R}^n)$ (die Borel-$\sigma$-Algebra).
-
-    \textbf{Warum nicht die Potenzmenge?} Es gibt mathematisch pathologische Teilmengen von $\mathbb{R}$ (sogenannte nicht-messbare Mengen, z.B. Vitali-Mengen), denen man keine sinnvolle/konsistente Wahrscheinlichkeit zuordnen kann. Die Borel-$\sigma$-Algebra enthält alle "vernünftigen" Mengen (alle Intervalle, abzählbare Vereinigungen, Durchschnitte, Komplemente davon, etc.) und schließt nur diese pathologischen Fälle aus.
-\end{itemize}
-
-\textbf{Technische Anforderung an $\mathcal{F}$:}
-
-$\mathcal{F}$ muss eine $\sigma$-Algebra sein, d.h.:
-\begin{enumerate}
-    \item $\Omega \in \mathcal{F}$ (der gesamte Ergebnisraum ist ein Ereignis)
-    \item Wenn $A \in \mathcal{F}$, dann auch $A^c \in \mathcal{F}$ (abgeschlossen unter Komplementbildung)
-    \item Wenn $A_1, A_2, A_3, \ldots \in \mathcal{F}$, dann auch $\bigcup_{i=1}^\infty A_i \in \mathcal{F}$ (abgeschlossen unter abzählbaren Vereinigungen)
-\end{enumerate}
-
-Diese Struktur garantiert, dass $P$ konsistent definiert werden kann und dass alle "natürlichen" Rechenoperationen mit Ereignissen (Vereinigung, Durchschnitt, Komplement) innerhalb von $\mathcal{F}$ bleiben.
-
-\textbf{In diesem Kurs:}
-
-Wir arbeiten meist mit diskreten oder stetigen Standardverteilungen, bei denen die technischen Details von $\mathcal{F}$ im Hintergrund bleiben. Die Ereignisalgebra wird im weiteren Verlauf nicht mehr explizit erwähnt -- sie ist aber implizit immer da, um sicherzustellen, dass $P$ wohldefiniert ist.
-
-\textbf{Zusammenfassung}: Das Wahrscheinlichkeitsmaß $P$ kann man sich als die "echte" oder "wahre" Wahrscheinlichkeit in einem Zufallsexperiment vorstellen. Beim Würfelwurf würde $P$ dem Ereignis $\{6\} \in \mathcal{F}$ die Wahrscheinlichkeit $\frac{1}{6}$ zuordnen -- aber nur, weil $\{6\}$ ein Element der Ereignisalgebra $\mathcal{F}$ ist.
+\medskip
+\textbf{In diesem Kurs:} Wir arbeiten mit diskreten oder stetigen
+Standardverteilungen, bei denen die technischen Details von $\mathcal{A}$
+im Hintergrund bleiben. Die $\sigma$-Algebra wird im weiteren Verlauf
+nicht mehr explizit erwähnt -- sie ist aber implizit immer vorhanden,
+damit $P$ wohldefiniert ist.
 \end{probbemerkung}
 
 \begin{probbemerkung}{Takeaways -- Zufallsvariablen und Statistik}{}
-Mithilfe von Zufallsexperimenten und Zufallsvariablen (ZV) lassen sich erhobene Daten als Realisierungen von Zufallsvariablen auffassen. Da Zufallsvariablen mathematisch gesehen Funktionen sind, lassen diese sich nach Gesetzmäßigkeiten analysieren. Dies ist die Hauptaufgabe der Wahrscheinlichkeitstheorie. Wenn nach dieser letztendlich bestimmte Arten von Zufallsvariablen bestimmten Wahrscheinlichkeitsgesetzen folgen, können wir Methoden der Wahrscheinlichkeitstheorie nutzen, um zusätzliche Schlussfolgerungen aus unserer Datenanalyse zu ziehen. Die wichtigsten Gesetze, die wir uns zu Nutze machen werden, sind das Gesetz der großen Zahlen \ref{probdef:sggz} und der zentrale Grenzwertsatz \ref{sec:zentraler-grenzwertsatz}. Diese gelten sogar für eine sehr breite Klasse an Zufallsvariablen und sind somit universelle Werkzeuge. Später dazu mehr.
-\end{probbemerkung} 
+Mithilfe von Zufallsexperimenten und Zufallsvariablen lassen sich erhobene
+Daten als \emph{Realisationen} von Zufallsvariablen auffassen. 
+\end{probbemerkung}
 
 \subsection{Univariate und multivariate Zufallsvariablen}
-Zunächst möchten wir die Terminologie dafür einleiten, wenn man genau eine oder mehrere Zufallsvariablen einem zugehörigen Zufallsexperimentes analysiert.
-\begin{probdef}{Univariate Zufallsvariable}{}
-Eine univariate Zufallsvariable ist eine Abbildung
-\[
-X : \Omega \to E,
-\]
-die ein einzelnes statistisches Merkmal modelliert. Dabei ist $E$ der Raum der Merkmalsausprägungen und ist \emph{kein} Produktraum. $E$ ist also eindimensional. Häufig ist $E = \mathbb{R}$, aber $E$ kann auch andere Räume wie $\mathbb{N}$, $\{0,1\}$ oder diskrete/kategoriale Mengen sein.
+
+Zunächst führen wir die Terminologie dafür ein, ob man genau ein oder
+mehrere Merkmale desselben Zufallsexperiments gleichzeitig analysiert.
+
+\begin{probdef}{Univariate Zufallsvariable}{univariat}
+Eine Zufallsvariable $X \colon \Omega \to E$ heißt \emph{univariat}, wenn
+sie ein einzelnes statistisches Merkmal modelliert. $E$ ist dann der Raum
+der Ausprägungen dieses einen Merkmals -- häufig $E = \mathbb{R}$, aber
+ebenso $\mathbb{N}$, $\{0,1\}$ oder eine kategoriale Menge.
+
+\medskip
+\footnotesize
+Ob eine Zufallsvariable als univariat oder multivariat gilt, ist eine
+Frage der Modellierung, nicht der Mengenlehre: Ein Zufallsvektor
+$(X_1,\dots,X_n)$ ist formal selbst wieder \emph{eine} Zufallsvariable mit
+Zielraum $E_1 \times \cdots \times E_n$. „Univariat`` heißt also: Der
+Zielraum wird nicht als Produkt mehrerer Merkmalsräume gelesen.
 \end{probdef}
 
 \begin{probbeispiel}{Univariat}{}
-Beim Würfelwurf mit $\Omega = \{1,2,3,4,5,6\}$ sei $X(\omega) = \omega$. 
+Beim Würfelwurf mit $\Omega = \{1,2,3,4,5,6\}$ sei $X(\omega) = \omega$
+die geworfene Augenzahl.
 \end{probbeispiel}
 
-\begin{probdef}{Multivariate Zufallsvariablen}{}
-Werden mehrere Merkmale gleichzeitig betrachtet, so definiert man mehrere Zufallsvariablen
+\begin{probdef}{Multivariate Zufallsvariablen}{multivariat}
+Werden mehrere Merkmale gleichzeitig betrachtet, so definiert man auf
+\emph{demselben} Ergebnisraum $\Omega$ mehrere Zufallsvariablen
 \[
-X_1 : \Omega \to E_1, \quad X_2 : \Omega \to E_2, \quad \dots, \quad X_n : \Omega \to E_n,
+X_1 \colon \Omega \to E_1, \quad
+X_2 \colon \Omega \to E_2, \quad \dots, \quad
+X_n \colon \Omega \to E_n,
 \]
-die gemeinsam als \emph{Zufallsvektor}
+die man zum \emph{Zufallsvektor}
 \[
-(X_1, X_2, \dots, X_n) : \Omega \to E_1 \times E_2 \times \cdots \times E_n
+(X_1, X_2, \dots, X_n) \colon \Omega \to E_1 \times E_2 \times \cdots \times E_n
 \]
-bezeichnet werden. Häufig ist $E_i = \mathbb{R}$ für alle $i$, sodass $(X_1, \ldots, X_n) : \Omega \to \mathbb{R}^n$.
+zusammenfasst. Häufig ist $E_i = \mathbb{R}$ für alle $i$, sodass
+$(X_1, \dots, X_n) \colon \Omega \to \mathbb{R}^n$.
 \end{probdef}
 
-\begin{probbeispiel}{Multivariat: Würfelwurf}{}
-Beim gleichzeitigen Werfen zweier Würfel sei $X_1(\omega) = $ Augenzahl des ersten Würfels und $X_2(\omega) = $ Augenzahl des zweiten Würfels. Dann ist $(X_1, X_2) : \Omega \to \{1,2,3,4,5,6\} \times \{1,2,3,4,5,6\}$ eine zweidimensionale Zufallsvariable (ein Zufallsvektor).
+\begin{probbeispiel}{Multivariat: zwei Würfel}{}
+Beim gleichzeitigen Werfen zweier Würfel ist
+$\Omega = \{1,\dots,6\}^2$; es sei $X_1(\omega)$ die Augenzahl des ersten
+und $X_2(\omega)$ die des zweiten Würfels. Dann ist
+$(X_1, X_2) \colon \Omega \to \{1,\dots,6\} \times \{1,\dots,6\}$ ein
+zweidimensionaler Zufallsvektor.
 \end{probbeispiel}
 
-\begin{probbeispiel}{Multivariat: Wahlanalyse}{}
-Bei einer Wahl mit 100 Wählern betrachten wir drei Merkmale gleichzeitig:
+\begin{probbeispiel}{Multivariat: Marktbreite eines Handelstages}{}
+Wir greifen Situation~2 des Aktienmarkt-Beispiels auf: Ein Ergebnis
+$\omega \in \Omega' = \{S, F, K\}^{100}$ ist der vollständige
+Handelstag über alle 100 Aktien. Auf diesem $\Omega'$ betrachten wir drei
+Merkmale gleichzeitig:
 \begin{itemize}
-    \item $X_1$: Anzahl der Stimmen für Partei A im ersten Wahlgang
-    \item $X_2$: Anzahl der Stimmen für Partei A im zweiten Wahlgang
-    \item $X_3$: Prozentsatz für Partei A in der letzten Sonntagsumfrage
+    \item $X_1(\omega) = $ Anzahl der Kursgewinner ($S$),
+    \item $X_2(\omega) = $ Anzahl der Kursverlierer ($F$),
+    \item $X_3(\omega) = $ Anteil der Kursgewinner in Prozent.
 \end{itemize}
 Der Zufallsvektor ist
 \[
-(X_1, X_2, X_3) : \Omega \to E_1 \times E_2 \times E_3
+(X_1, X_2, X_3) \colon \Omega' \to E_1 \times E_2 \times E_3
 \]
-mit $E_1 = \{0, 1, \ldots, 100\}$, $E_2 = \{0, 1, \ldots, 100\}$ und $E_3 = [0, 100]$. Dies ist eine dreidimensionale multivariate Zufallsvariable, da wir drei Merkmale gleichzeitig analysieren.
+mit $E_1 = E_2 = \{0, 1, \dots, 100\}$ und $E_3 = [0, 100]$. Man beachte,
+dass alle drei auf demselben $\Omega'$ definiert sein müssen -- nur dann
+lässt sich ihr Zusammenhang (etwa die Korrelation von $X_1$ und $X_2$)
+überhaupt untersuchen.
 \end{probbeispiel}
 
 \subsection{Univariate und Multivariate Analyse in der Statistik}
@@ -681,25 +834,832 @@ Vorliegende erhobene Daten können nun bezüglich auf ihre Merkmale ebenfalls al
 Zwischen uni- oder multivariater Analyse und uni- oder multivariater Zufallsvariablen aus der Wahrscheinlichkeit gibt es also eine Verbindung -- nämlich mit dem Verständnis, Observationen als Ergebnisse von Zufallsexperimenten mit dazugehörigen Zufallsvariablen zu verstehen.
 
 \begin{statbeispiel}{Univariate Analyse}{}
-Sei $\Omega$ die Menge aller betrachteten Individuen, z.\,B.\ alle Studierenden in einem Kurs. Eine Zufallsvariable
+Sei $\Omega$ die Menge aller betrachteten Aktien, z.\,B.\ alle Aktien eines Aktienindex. Eine Zufallsvariable
 \[
-X : \Omega \to \mathbb{R}, \quad X(\omega) = \text{Körpergröße der Person } \omega,
+X : \Omega \to \mathbb{R}, \quad X(\omega) = \text{Tagesrendite der Aktie } \omega,
 \]
-ordnet jeder Person genau ein Merkmal (die Körpergröße) zu. In der Statistik entspricht dies der univariaten Analyse eines einzelnen Merkmals (der Körpergröße) von Proband*innen.
+ordnet jeder Aktie genau ein Merkmal (die Tagesrendite) zu. In der Statistik entspricht dies der univariaten Analyse eines einzelnen Merkmals (der Tagesrendite) von Aktien.
 \end{statbeispiel}
 
 \begin{statbeispiel}{Multivariate Analyse}{}
-Sei wieder $\Omega$ die Menge aller betrachteten Individuen. Mehrere Zufallsvariablen
+Sei wieder $\Omega$ die Menge aller betrachteten Aktien. Mehrere Zufallsvariablen
 \[
-X_1(\omega) = \text{Körpergröße}, \quad
-X_2(\omega) = \text{Gewicht}, \quad
-X_3(\omega) = \text{Alter der Person } \omega
+X_1(\omega) = \text{Tagesrendite}, \quad
+X_2(\omega) = \text{Handelsvolumen}, \quad
+X_3(\omega) = \text{Marktkapitalisierung der Aktie } \omega
 \]
 beschreiben gemeinsam einen Zufallsvektor
 \[
 (X_1, X_2, X_3) : \Omega \to \mathbb{R}^3.
 \]
-In der Statistik entspricht dies der multivariaten Analyse mehrerer Merkmale (Körpergröße, Gewicht, Alter) von Proband*innen gleichzeitig.
+In der Statistik entspricht dies der multivariaten Analyse mehrerer Merkmale (Tagesrendite, Handelsvolumen, Marktkapitalisierung) von Aktien gleichzeitig -- etwa um zu untersuchen, ob Renditen und Handelsvolumen zusammenhängen.
 \end{statbeispiel}
+\section{Häufigkeitsverteilungen}
+Zunächst möchten wir \emph{Anteile} von beobachteten Werten bilden und verstehen, wie diese sich je nach Wert unterscheiden. Dafür ist 
+eine \emph{Häufigkeitsverteilung} da. Diese beschreibt die empirisch beobachteten absoluten und relativen Häufigkeiten in einer Stichprobe. 
+
+
+\subsection{Absolute und relative Häufigkeiten}
+
+\begin{statbemerkung}{Notation}{wichtigeterms}
+In den folgenden Definitionen verwenden wir folgende Notation:
+\begin{itemize}
+    \item $E$: Der \emph{Wertebereich} -- die Menge aller möglichen Merkmalsausprägungen
+    \item $x_1, x_2, \dots, x_n$: Die \emph{beobachteten Werte} in unserer Stichprobe -- dies sind die konkreten Messungen oder Beobachtungen bei den einzelnen Merkmalsträgern. Es gilt $x_i \in E$ für alle $i = 1, \dots, n$
+    \item $a_1, a_2, \dots, a_k$ (oder einfach $a$): Die verschiedenen \emph{Merkmalsausprägungen} -- dies sind die möglichen Werte, die das Merkmal annehmen kann. Es gilt $a_i \in E$ für alle $i = 1, \dots, k$
+    \item $k$: Die Anzahl der verschiedenen Merkmalsausprägungen
+    \item $n_i$: Die absolute Häufigkeit der Merkmalsausprägung $a_i$
+    \item $n$: Die Gesamtanzahl der beobachteten Werte (Stichprobenumfang)
+\end{itemize}
+Jeder beobachtete Wert $x_i$ nimmt eine bestimmte Merkmalsausprägung $a$ an. Es gilt folglich immer $n = \sum_{i=1}^{k} n_i$.
+\end{statbemerkung}
+
+\begin{statdef}{Absolute Häufigkeit}{}
+Die \emph{absolute Häufigkeit} $n_i$ gibt an, wie oft eine bestimmte Merkmalsausprägung $a_i$ in einem Datensatz vorkommt.
+\end{statdef}
+
+\begin{statdef}{Relative Häufigkeit}{rel-haeuf}
+Seien $a_1, \dots, a_k \in E $ die möglichen Merkmalsausprägungen. Die \emph{relative Häufigkeit} $f_i$ ist der Anteil einer bestimmten Merkmalsausprägung $a_i \in E$ an der Gesamtanzahl $n$ der beobachteten Werte $x_1, \dots, x_n$:
+\[
+f_i = \frac{n_i}{n}
+\]
+wobei $n_i$ die Anzahl der beobachteten Werte der Ausprägung $x_i$ ist.
+\end{statdef}
+
+\begin{statdef}{Häufigkeitstabelle}{haeufigkeitstabelle}
+Eine \emph{Häufigkeitstabelle} ist eine tabellarische Darstellung der Häufigkeitsverteilung einer Stichprobe. Sie enthält für jede beobachtete Merkmalsausprägung $a_i$ (mit $i = 1, 2, \dots, k$) die zugehörigen Häufigkeiten:
+\begin{itemize}
+    \item \textbf{Absolute Häufigkeit} $n_i$: Anzahl der beobachteten Werte mit Merkmalsausprägung $a_i$
+    \item \textbf{Relative Häufigkeit} $f_i = \frac{n_i}{n}$: Anteil der beobachteten Werte mit Merkmalsausprägung $a_i$
+    \item Optional: Prozentangaben, kumulative Häufigkeiten, etc.
+\end{itemize}
+\end{statdef}
+
+\begin{statbeispiel}{Häufigkeitsverteilung bei nominalen Daten via Häufigkeitstabelle}{reltel}
+Eine Umfrage unter 100 Studierenden nach ihrem Lieblingsfach ergab folgende Ergebnisse:
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Fach } $a_i$& \textbf{Absolute Häufigkeit } $n_i$& \textbf{Relative Häufigkeit } $f_i$& \textbf{Prozent} \\ \hline
+Mathematik & 35 & 0,35 & 35\% \\ \hline
+Informatik & 28 & 0,28 & 28\% \\ \hline
+Physik & 20 & 0,20 & 20\% \\ \hline
+Chemie & 12 & 0,12 & 12\% \\ \hline
+Biologie & 5 & 0,05 & 5\% \\ \hline
+\textbf{Gesamt} & \textbf{100 } $n$ & \textbf{1,00} & \textbf{100\%} \\ \hline
+\end{tabular}
+\end{center}
+\end{statbeispiel}
+
+Mit diesem Verständnis können wir nun die empirische Häufigkeitsverteilung definieren:
+\begin{statdef}{Formale Definition der empirischen Häufigkeitsverteilung}{empirische-haeufigkeitsverteilung}
+Gegeben eine Stichprobe $x_1, x_2, \dots, x_n$ einer Zufallsvariablen $X: \Omega \to E$.
+Die \emph{empirische Häufigkeitsverteilung} ist die Abbildung
+\[
+h_n(a) = \frac{1}{n} \sum_{i=1}^n \mathbf{1}_{\{x_i = a\}}, \quad a \in E,
+\]
+wobei $E$ der Wertebereich der Zufallsvariablen $X$ ist und $\mathbf{1}_{\{x_i = a\}}$ die Indikatorfunktion (1, falls $x_i=a$, sonst 0) bezeichnet. Sie gibt einer Merkmalsausprägung $a$ ihre relative Häufigkeit.
+\end{statdef}
+
+\begin{statbeispiel}{Berechnung der empirischen Häufigkeitsverteilung}{}
+Gegeben sei die Stichprobe der Würfelergebnisse: $x_1 = 2, x_2 = 5, x_3 = 2, x_4 = 3, x_5 = 2, x_6 = 5, x_7 = 1, x_8 = 2$ (also $n=8$).
+
+Die Menge der beobachteten Merkmalsausprägungen ist $E = \{1, 2, 3, 5\}$.
+
+Berechnung von $h_8(a)$ für alle $a \in E$:
+
+\begin{center}
+\begin{tabular}{|c|l|c|}
+\hline
+$a$ & Berechnung von $h_8(a) = \frac{1}{8} \sum_{i=1}^8 \mathbf{1}_{\{x_i = a\}}$ & Wert \\ \hline
+1 & $\frac{1}{8}(0+0+0+0+0+0+1+0) = \frac{1}{8}$ & 0,125 \\ \hline
+2 & $\frac{1}{8}(1+0+1+0+1+0+0+1) = \frac{4}{8}$ & 0,500 \\ \hline
+3 & $\frac{1}{8}(0+0+0+1+0+0+0+0) = \frac{1}{8}$ & 0,125 \\ \hline
+4 & $\frac{1}{8}(0+0+0+0+0+0+0+0) = \frac{0}{8}$ & 0,000 \\ \hline
+5 & $\frac{1}{8}(0+1+0+0+0+1+0+0) = \frac{2}{8}$ & 0,250 \\ \hline
+6 & $\frac{1}{8}(0+0+0+0+0+0+0+0) = \frac{0}{8}$ & 0,000 \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Interpretation}: Die Funktion $h_8(a)$ gibt für jede Merkmalsausprägung $a$ die relative Häufigkeit an. Zum Beispiel: $h_8(2) = 0{,}5$ bedeutet, dass 50\% der beobachteten Werte die Merkmalsausprägung 2 haben. Für Merkmalsausprägungen, die nicht beobachtet wurden (wie 4 und 6), ist $h_8(a) = 0$.
+\end{statbeispiel}
+
+Die empirische Häufigkeitsverteilung macht den Begriff \emph{Verteilung} greifbar -- letztendlich reichen die intuitive Definition \ref{statdef:rel-haeuf} und die Häufigkeitstabelle \ref{statdef:haeufigkeitstabelle} aber völlig aus.
+\subsection{Quantile}
+\label{subsec:quantile}
+
+\begin{statdef}{Quantile}{}
+\emph{Quantile} sind Werte, die eine geordnete Datenreihe mit Länge $n$ in bestimmte Anteile unterteilen. Das $p$-Quantil $q_p$ (mit $0 < p < 1$) ist der Wert, unter dem $p \cdot 100\%$ der Beobachtungen liegen.
+
+\textbf{Berechnung für $p$-Quantil:}
+\begin{enumerate}
+    \item Daten aufsteigend ordnen: $x_{1} \leq x_{2} \leq \ldots \leq x_{n}$
+    \item Position berechnen: $k = p \cdot n$
+    \item Falls $k$ ganzzahlig: $q_p = \frac{x_{k} + x_{k+1}}{2}$
+    \item Falls $k$ nicht ganzzahlig: $q_p = x_{\lceil k \rceil}$ (aufrunden)
+\end{enumerate}
+\end{statdef}
+
+\begin{statdef}{Spezielle Quantile}{}
+\textbf{Quartile} ($Q_1, Q_2, Q_3$): Teilen die Daten in vier gleiche Teile
+\begin{itemize}
+    \item $Q_1 = q_{0,25}$ (25\%-Quantil)
+    \item $Q_2 = q_{0,5}$ (50\%-Quantil = Median)
+    \item $Q_3 = q_{0,75}$ (75\%-Quantil)
+\end{itemize}
+
+\textbf{Dezile} ($D_1, D_2, \ldots, D_9$): Teilen die Daten in zehn gleiche Teile
+\begin{itemize}
+    \item $D_k = q_{0{,}1 \cdot k}$ für $k = 1, 2, \ldots, 9$
+\end{itemize}
+
+\textbf{Perzentile} ($P_1, P_2, \ldots, P_{99}$): Teilen die Daten in hundert gleiche Teile
+\begin{itemize}
+    \item $P_k = q_{0{,}01 \cdot k}$ für $k = 1, 2, \ldots, 99$
+\end{itemize}
+\end{statdef}
+Die Familie der Quantile umfasst:
+\begin{itemize}
+    \item \textbf{Quartile} (4-Quantile): Teilen die Daten in 4 gleiche Teile
+    \item \textbf{Quintile} (5-Quantile): Teilen die Daten in 5 gleiche Teile
+    \item \textbf{Dezile} (10-Quantile): Teilen die Daten in 10 gleiche Teile
+    \item \textbf{Perzentile} (100-Quantile): Teilen die Daten in 100 gleiche Teile
+    \item \textbf{Tertile} (3-Quantile): Teilen die Daten in 3 gleiche Teile
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.7]
+% Data line
+\draw[thick] (0,4) -- (12,4);
+\foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12} {
+    \fill (\x,4) circle (1.5pt);
+}
+
+% Quartiles
+\node[left] at (-0.5,4) {Quartiles:};
+\draw[red, thick] (3,3.7) -- (3,4.3);
+\draw[red, thick] (6,3.7) -- (6,4.3);
+\draw[red, thick] (9,3.7) -- (9,4.3);
+\node[below, red, font=\small] at (1.5,3.5) {25\%};
+\node[below, red, font=\small] at (4.5,3.5) {25\%};
+\node[below, red, font=\small] at (7.5,3.5) {25\%};
+\node[below, red, font=\small] at (10.5,3.5) {25\%};
+
+% Quintiles
+\node[left] at (-0.5,2.5) {Quintiles:};
+\draw[blue, thick] (2.4,2.2) -- (2.4,2.8);
+\draw[blue, thick] (4.8,2.2) -- (4.8,2.8);
+\draw[blue, thick] (7.2,2.2) -- (7.2,2.8);
+\draw[blue, thick] (9.6,2.2) -- (9.6,2.8);
+\foreach \x in {1.2,3.6,6,8.4,10.8} {
+    \node[below, blue, font=\small] at (\x,2) {20\%};
+}
+
+% Deciles
+\node[left] at (-0.5,1) {Deciles:};
+\foreach \x in {1.2,2.4,3.6,4.8,6,7.2,8.4,9.6,10.8} {
+    \draw[green, thick] (\x,0.7) -- (\x,1.3);
+}
+\foreach \x in {0.6,1.8,3,4.2,5.4,6.6,7.8,9,10.2,11.4} {
+    \node[below, green, font=\tiny] at (\x,0.5) {10\%};
+}
+
+\draw[thick] (0,2.5) -- (12,2.5);
+\foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12} {
+    \fill (\x,2.5) circle (1.5pt);
+}
+
+\draw[thick] (0,1) -- (12,1);
+\foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12} {
+    \fill (\x,1) circle (1.5pt);
+}
+\end{tikzpicture}
+\caption{Verschiedene Quantile teilen denselben Datensatz in unterschiedliche Anzahlen gleicher Teile.}
+\end{figure}
+\begin{statbeispiel}{Quantile berechnen}{}
+Gegeben: Testergebnisse von 10 Studierenden: 45, 52, 67, 71, 72, 78, 82, 89, 92, 95
+
+Die Daten sind bereits geordnet: $x_1 = 45, x_2 = 52, \ldots, x_{10} = 95$
+
+\textbf{Quartile berechnen:}
+\begin{itemize}
+    \item $Q_1$ (25\%-Quantil): $k = 0{,}25 \times 10 = 2{,}5$ \\
+    $k$ ist nicht ganzzahlig $\Rightarrow Q_1 = x_{\lceil 2{,}5 \rceil} = x_3 = 67$
+
+    \item $Q_2$ (Median): $k = 0{,}5 \times 10 = 5$ \\
+    $k$ ist ganzzahlig $\Rightarrow Q_2 = \frac{x_5 + x_6}{2} = \frac{72 + 78}{2} = 75$
+
+    \item $Q_3$ (75\%-Quantil): $k = 0{,}75 \times 10 = 7{,}5$ \\
+    $k$ ist nicht ganzzahlig $\Rightarrow Q_3 = x_{\lceil 7{,}5 \rceil} = x_8 = 89$
+\end{itemize}
+
+\textbf{90\%-Perzentil:} $k = 0{,}9 \times 10 = 9$ (Achtung: Wir verwenden für Perzentile später eine neue Methode.) \\
+$k$ ist ganzzahlig $\Rightarrow P_{90} = \frac{x_9 + x_{10}}{2} = \frac{92 + 95}{2} = 93{,}5$
+
+\textbf{Interpretation:} 90\% der Studierenden haben eine Punktzahl $\leq 93{,}5$ erreicht.
+
+\textbf{Beachte:} Das Beispiel demonstriert beide Fälle aus der Definition:
+\begin{itemize}
+    \item $k$ nicht ganzzahlig ($Q_1$, $Q_3$): Aufrunden zur nächsten Position
+    \item $k$ ganzzahlig ($Q_2$, $P_{90}$): Mittelwert zweier benachbarter Werte
+\end{itemize}
+\end{statbeispiel}
+
+\begin{statbemerkung}{Verschiedene Berechnungsmethoden für Quantile}{}
+\textbf{Wichtiger Hinweis:} Die oben beschriebene Methode ist besonders geeignet für \textbf{Quartile} (Vierteilung der Daten). Für \textbf{Perzentile} (Hundertstelteilung) verwenden wir im nächsten Abschnitt eine verfeinerte Methode mit linearer Interpolation, die bei feineren Unterteilungen genauere Zwischenwerte liefert.
+
+\textbf{Warum zwei Methoden?}
+\begin{itemize}
+    \item \textbf{Quartile (Q1, Q2, Q3)}: Grobe Unterteilung in 4 Teile $\Rightarrow$ Einfache Methode ausreichend
+    \item \textbf{Perzentile (P1, P2, \ldots, P99)}: Feine Unterteilung in 100 Teile $\Rightarrow$ Lineare Interpolation liefert präzisere Zwischenwerte
+\end{itemize}
+
+\textbf{Theoretischer Hintergrund:} In der statistischen Literatur existieren mindestens 9 verschiedene Berechnungsmethoden für Quantile (Hyndman \& Fan, 1996), die sich in der Art der Interpolation zwischen Datenpunkten unterscheiden. Diese Methoden können als \emph{Schätzer} für das theoretische Quantil einer Grundgesamtheit interpretiert werden (wobei $F$ die Verteilungsfunktion der Population bezeichnet, siehe Definition~\ref{probdef:verteilungsfunktion}, und $F^{-1}(p)$ deren Quantilfunktion):
+\begin{itemize}
+    \item \textbf{Deskriptiv}: Quantile beschreiben die Lage in den \emph{vorliegenden} Daten
+    \item \textbf{Inferenziell}: Quantile können als Schätzer für Populations-Quantile dienen
+\end{itemize}
+
+Unsere zwei Methoden entsprechen den am häufigsten verwendeten Varianten:
+\begin{itemize}
+    \item Quartil-Methode: $k = p \cdot n$ (etwa \emph{Typ 6}, Excel-kompatibel)
+    \item Perzentil-Methode: $k = \frac{p}{100}(n+1)$ (\emph{Typ 7}, R/Python Standard)
+\end{itemize}
+
+Beide Methoden liefern ähnliche, aber nicht immer identische Ergebnisse. Bei großen Stichproben ($n \to \infty$) konvergieren alle Methoden gegen denselben Wert.
+\end{statbemerkung}
+
+
+
+\section{Verteilungsfunktion und Quantilfunktion}
+\subsection{Empirische Verteilungsfunktion}
+Die empirische Verteilungsfunktion ordnet jedem Wert $x$ auf einem ordinalen oder metrischen Skalenniveau  die kumulative relative Häufigkeit zu. 
+
+\begin{statdef}{Empirische Verteilungsfunktion}{empirische-verteilungsfunktion}
+Die \emph{empirische Verteilungsfunktion} $\hat{F}_n(x)$ einer unklassierten Stichprobe $x_1, x_2, \ldots, x_n$ ist definiert als:
+\[
+\hat{F}_n(x) = \frac{1}{n} \sum_{i=1}^{n} \mathbf{1}_{\{x_i \leq x\}}
+\]
+wobei $\mathbf{1}_{\{x_i \leq x\}}$ die Indikatorfunktion ist, die den Wert 1 annimmt, wenn $x_i \leq x$, und 0 sonst.
+
+\textbf{Eigenschaften}:
+\begin{itemize}
+    \item $\hat{F}_n(x)$ ist eine Treppenfunktion
+    \item $0 \leq \hat{F}_n(x) \leq 1$ für alle $x$
+    \item $\hat{F}_n(x)$ ist monoton steigend
+    \item $\lim_{x \to -\infty} \hat{F}_n(x) = 0$ und $\lim_{x \to +\infty} \hat{F}_n(x) = 1$
+\end{itemize}
+\end{statdef}
+\begin{statbemerkung}{Empirische Verteilungsfunktion und Häufigkeiten}{}
+Die empirische Verteilungsfunktion beruht auf den \textbf{relativen} Häufigkeiten und zeigt den \textbf{kumulierten Anteil} der Beobachtungen, die kleiner oder gleich einem bestimmten Wert $x$ sind. 
+Sie stellt somit keine absoluten Häufigkeiten dar, sondern die aufsummierten relativen Häufigkeiten bis zu $x$.
+\end{statbemerkung}
+
+Die empirische Verteilungsfunktion $\hat{F}_n(x)$ verallgemeinert die zuvor eingeführten kumulativen relativen Häufigkeiten $F_i$. 
+Für jede beobachtete Ausprägung $x_i$ gilt:
+\[
+F_i = \hat{F}_n(x_i).
+\]
+Die empirische Verteilungsfunktion $\hat{F}_n(x)$ ordnet jeder möglichen Merkmalsausprägung $x \in \mathbb{R}$ den Anteil der Beobachtungen zu, die kleiner oder gleich $x$ sind. Ihre grafische Darstellung ist eine Treppenfunktion, die wir uns in \ref{grafdar} anschauen werden.
+
+\section{Grafische Darstellungen}\label{grafdar}
+Wir fokussieren uns nun mehr auf visuelle Möglichkeiten, die Häufigkeitsverteilung  einer Stichprobe besser zu verstehen. Zunächst können wir die empirische Verteilungsfunktion  $\hat{F}_n(x)$ aus \ref{statdef:empirische-verteilungsfunktion} ausprinten. Sie ist immer eine Treppenfunktion, die genau an den beobachteten Werten $x_i$ nach oben springt.
+\begin{statbeispiel}{Empirische Verteilungsfunktion simulierter Tages-P\&L}{evf-pnl}
+Ein kleines Portfolio wird über $n = 10$ Handelstage beobachtet. Die täglichen Wertänderungen (P\&L, in Tsd.\,EUR) lauten aufsteigend sortiert:
+\[
+-3{,}2;\quad -1{,}8;\quad -0{,}6;\quad -0{,}2;\quad 0{,}3;\quad 0{,}7;\quad 1{,}1;\quad 1{,}4;\quad 2{,}0;\quad 2{,}6.
+\]
+Da jeder Wert genau einmal auftritt, springt die empirische Verteilungsfunktion an jedem beobachteten P\&L-Wert um $\frac{1}{n} = 0{,}1$ nach oben.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.2]
+    \begin{axis}[
+        width=10cm,
+        height=6cm,
+        xlabel={Tages-P\&L $x$ (Tsd.\,EUR)},
+        ylabel={$\hat{F}_n(x)$},
+        xmin=-4, xmax=3.5,
+        ymin=0, ymax=1.1,
+        xtick={-3.2,-1.8,-0.6,0.3,1.1,2,2.6},
+        xticklabels={$-3{,}2$, $-1{,}8$, $-0{,}6$, $0{,}3$, $1{,}1$, $2{,}0$, $2{,}6$},
+        x tick label style={font=\small},
+        ytick={0,0.1,0.2,0.4,0.6,0.8,1.0},
+        yticklabels={0, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0},
+        grid=both,
+        grid style={line width=.1pt, draw=gray!30},
+        major grid style={line width=.2pt,draw=gray!50}
+    ]
+    % Treppenfunktion
+    \addplot[thick, blue, const plot mark right] coordinates {
+        (-4,0) (-3.2,0.1) (-1.8,0.2) (-0.6,0.3) (-0.2,0.4) (0.3,0.5)
+        (0.7,0.6) (1.1,0.7) (1.4,0.8) (2,0.9) (2.6,1.0) (3.5,1.0)
+    };
+    % Sprungstellen markieren
+    \addplot[only marks, mark=*, mark size=2pt, blue] coordinates {
+        (-3.2,0.1) (-1.8,0.2) (-0.6,0.3) (-0.2,0.4) (0.3,0.5)
+        (0.7,0.6) (1.1,0.7) (1.4,0.8) (2,0.9) (2.6,1.0)
+    };
+    % Offene Punkte für Unstetigkeiten
+    \addplot[only marks, mark=o, mark size=2pt, blue] coordinates {
+        (-3.2,0) (-1.8,0.1) (-0.6,0.2) (-0.2,0.3) (0.3,0.4)
+        (0.7,0.5) (1.1,0.6) (1.4,0.7) (2,0.8) (2.6,0.9)
+    };
+    % Quantil-Ablesung für alpha = 0,1 (Vorgriff auf den historischen VaR)
+    \addplot[red, dashed, thick] coordinates {(-4,0.1) (-3.2,0.1)};
+    \addplot[red, dashed, thick, ->] coordinates {(-3.2,0.1) (-3.2,0.02)};
+    \node[red, font=\small, anchor=south west] at (axis cs:-3.9,0.11) {$\alpha = 0{,}1$};
+    \end{axis}
+\end{tikzpicture}
+\caption{Empirische Verteilungsfunktion der Tages-P\&L. Gefüllte Punkte zeigen die Funktionswerte an den Sprungstellen, ungefüllte Punkte die linksseitigen Grenzwerte. Rot gestrichelt: Ablesen des $0{,}1$-Quantils im linken Rand der Verteilung.}
+\end{figure}
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item $\hat{F}_n(-1{,}8) = 0{,}2$: An 20\% der Tage (den zwei schlechtesten von zehn) war die Wertänderung höchstens $-1{,}8$ Tsd.\,EUR
+    \item $\hat{F}_n(0) = 0{,}4$: An 40\% der Tage hat das Portfolio Geld verloren
+    \item \textbf{Vorgriff}: Liest man die Treppenfunktion umgekehrt -- \glqq bei welchem $x$ erreicht $\hat{F}_n$ erstmals das Niveau $\alpha = 0{,}1$?\grqq -- erhält man $x = -3{,}2$. Genau dieses Ablesen eines unteren Quantils am linken Rand ist der Kern des historischen VaR in Kapitel~\ref{chap:var-histsim}: Hier wäre $\widehat{\text{VaR}}_{0{,}9} = 3{,}2$ Tsd.\,EUR
+\end{itemize}
+\end{statbeispiel}
+\section{Grundlagen von Wahrscheinlichkeitsverteilungen}
+
+% OPTION 1 - Über Verteilungsfunktion (allgemein):
+\begin{probdef}{Wahrscheinlichkeitsverteilung (Option 1)}{}
+Die \emph{Wahrscheinlichkeitsverteilung} beschreibt, wie sich die Wahrscheinlichkeiten der möglichen Ereignisse einer Zufallsvariablen $X$ verteilt. Sie ist vollständig charakterisiert durch ihre \textbf{Verteilungsfunktion}:
+\[F(x) = P(X \leq x)\]
+
+Je nach Art der Zufallsvariable unterscheidet man:
+\begin{itemize}
+    \item \textbf{Diskrete Verteilung}: Durch \textbf{Wahrscheinlichkeitsfunktion} $p(x) = P(X = x)$ mit $\sum_x p(x) = 1$\\
+    Verteilungsfunktion: $F(x) = P(X \leq x) = \sum_{t \leq x} p(t)$
+
+    \item \textbf{Stetige Verteilung}: Durch \textbf{Dichtefunktion} $f(x)$ mit $\int_{-\infty}^{\infty} f(x) \, dx = 1$\\
+    Verteilungsfunktion: $F(x) = P(X \leq x) = \int_{-\infty}^x f(t) \, dt$
+\end{itemize}
+\end{probdef}
+
+\begin{statbemerkung}{Verbindung zur deskriptiven Statistik}{}
+Wahrscheinlichkeitsverteilungen sind das theoretische Pendant zu den \textbf{empirischen Häufigkeitsverteilungen} aus \ref{statdef:empirische-haeufigkeitsverteilung}. Während empirische Verteilungen die tatsächlich beobachteten Häufigkeiten in einer Stichprobe beschreiben, geben Wahrscheinlichkeitsverteilungen an, wie sich die Wahrscheinlichkeiten in der Grundgesamtheit verteilen.
+\end{statbemerkung}
+
+Wir halten einmal inne und betrachten die gerade genannten mathematischen Begriffe einmal isoliert und schlagen wieder Brücken zur Statistik. 
+\subsection{Wahrscheinlichkeitsfunktion vs. Dichtefunktion}
+
+\begin{probdef}{Wahrscheinlichkeitsfunktion (diskret)}{wahrscheinlichkeitsfunktion}
+Für eine diskrete Zufallsvariable $X$ heißt die Funktion
+\[
+P(X = x) = p(x)
+\]
+\emph{Wahrscheinlichkeitsfunktion}. Es gilt:
+\begin{itemize}
+    \item $p(x) \geq 0$ für alle $x$\\
+    \item $\sum_{\text{alle } x} p(x) = 1$\\
+\end{itemize}
+\end{probdef}
+
+\textbf{Beispiel: Würfelwurf}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{axis}[
+    xlabel={$x$},
+    ylabel={$p(x)$},
+    title={Wahrscheinlichkeitsfunktion (diskret)},
+    grid=major,
+    xmin=0, xmax=7,
+    ymin=0, ymax=0.25,
+    xtick={1,2,3,4,5,6},
+    ytick={0, 0.05, 0.1, 0.15, 0.2},
+    axis lines=center,
+    width=8cm,
+    height=6cm
+]
+% Würfel-Beispiel: jede Augenzahl hat Wahrscheinlichkeit 1/6
+\addplot[ycomb, blue, thick, mark=*, mark size=3pt] coordinates {
+    (1, 0.167) (2, 0.167) (3, 0.167) (4, 0.167) (5, 0.167) (6, 0.167)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Jede Augenzahl hat die gleiche Wahrscheinlichkeit von $\frac{1}{6} \approx 0{,}167$. Die Balken zeigen die diskreten Wahrscheinlichkeitswerte gemäß Definition \ref{probdef:wahrscheinlichkeitsfunktion}. Dies ist das theoretische Pendant zur empirischen Häufigkeitsverteilung (vgl. Definition \ref{statdef:empirische-haeufigkeitsverteilung}).
+
+\begin{probdef}{Dichtefunktion (stetig)}{dichtefunktion}
+Für eine stetige Zufallsvariable $X$ heißt die Funktion $f(x)$ \emph{Dichtefunktion} (oder Wahrscheinlichkeitsdichte), wenn gilt:
+\begin{itemize}
+    \item $f(x) \geq 0$ für alle $x$\\
+    \item $\int_{-\infty}^{\infty} f(x) \, dx = 1$\\
+    \item $P(a \leq X \leq b) = \int_a^b f(x) \, dx$\\
+\end{itemize}
+\end{probdef}
+
+\textbf{Beispiel: Standardnormalverteilung}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{axis}[
+    xlabel={$x$},
+    ylabel={$f(x)$},
+    title={Dichtefunktion (stetig)},
+    grid=major,
+    xmin=-3, xmax=3,
+    ymin=0, ymax=0.45,
+    axis lines=center,
+    width=8cm,
+    height=6cm,
+    samples=100
+]
+% Standardnormalverteilung als Beispiel
+\addplot[blue, thick, smooth] {exp(-x^2/2)/sqrt(2*pi)};
+% Fläche unter der Kurve hervorheben (Beispiel-Intervall)
+\addplot[fill=blue!20, opacity=0.5] coordinates {(-1,0)} \closedcycle;
+\addplot[fill=blue!20, opacity=0.5, domain=-1:1, samples=50] {exp(-x^2/2)/sqrt(2*pi)} \closedcycle;
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Die Glockenform zeigt die charakteristische Normalverteilung. Die schraffierte Fläche zwischen $-1$ und $1$ repräsentiert $P(-1 \leq X \leq 1) \approx 0{,}68$ gemäß Definition \ref{probdef:dichtefunktion}.
+
+\begin{statbemerkung}{Wichtiger Unterschied zum diskreten Fall}{}
+Bei stetigen Zufallsvariablen ist $P(X = x) = 0$ für jeden einzelnen Wert $x$. Nur Wahrscheinlichkeiten für Intervalle sind sinnvoll definiert: $P(a \leq X \leq b)>0$.
+\end{statbemerkung}
+
+\begin{statbemerkung}{Verbindung zu Histogrammen}{}
+Wenn man das \emph{Histogramm} als stückweise konstante Funktion interpretiert, kann man Dichtefunktionen als sein theoretische Pendant verstehen. Während ein Histogramm die empirische Häufigkeitsdichte von Stichprobendaten zeigt, beschreibt die Dichtefunktion die theoretische Wahrscheinlichkeitsdichte der Grundgesamtheit. Bei großen Stichproben nähert sich die Form des Histogramms der zugrunde liegenden Dichtefunktion an.
+\end{statbemerkung}
+
+\subsection{Verteilungsfunktion}\label{theovertfunktion}
+
+Nachdem wir Wahrscheinlichkeitsfunktionen (für diskrete Zufallsvariablen) und Dichtefunktionen (für stetige Zufallsvariablen) kennengelernt haben, wenden wir uns nun einem universellen Konzept zu, das Wahrscheinlichkeiten aufsummiert und für beide Fälle gleichermaßen funktioniert, da es auf der Wahrscheinlichkeits- und der Dichtefunktion aufbaut: der Verteilungsfunktion.
+
+\begin{probdef}{Verteilungsfunktion}{verteilungsfunktion}
+Die \emph{Verteilungsfunktion} (kumulative Verteilungsfunktion, CDF) einer Zufallsvariable $X$ ist definiert als:
+\[
+F(x) = P(X \leq x)
+\]
+
+Für diskrete Verteilungen: $F(x) = \sum_{t \leq x} p(t)$\\
+\
+Für stetige Verteilungen: $F(x) = \int_{-\infty}^x f(t) \, dt$\\
+\end{probdef}
+
+\textbf{Beispiel: Würfelwurf (diskrete Verteilungsfunktion)}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{axis}[
+    xlabel={$x$},
+    ylabel={$F(x)$},
+    title={Verteilungsfunktion (diskret)},
+    grid=major,
+    xmin=0, xmax=7,
+    ymin=0, ymax=1.1,
+    xtick={1,2,3,4,5,6},
+    ytick={0, 0.167, 0.333, 0.5, 0.667, 0.833, 1},
+    axis lines=center,
+    width=8cm,
+    height=6cm
+]
+% Würfel-Beispiel: Treppenfunktion
+\addplot[blue, thick, const plot] coordinates {
+    (0, 0) (1, 0.167) (2, 0.333) (3, 0.5) (4, 0.667) (5, 0.833) (6, 1) (7, 1)
+};
+% Sprungstellen markieren
+\addplot[blue, thick, mark=*, mark size=2pt, only marks] coordinates {
+    (1, 0.167) (2, 0.333) (3, 0.5) (4, 0.667) (5, 0.833) (6, 1)
+};
+\addplot[blue, thick, mark=o, mark size=2pt, only marks] coordinates {
+    (1, 0) (2, 0.167) (3, 0.333) (4, 0.5) (5, 0.667) (6, 0.833)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Die Treppenfunktion zeigt kumulative Wahrscheinlichkeiten gemäß Definition \ref{probdef:verteilungsfunktion}: $F(3) = P(X \leq 3) = 0{,}5$ bedeutet, dass die Wahrscheinlichkeit für eine Augenzahl $\leq 3$ genau $50\%$ beträgt.
+
+\textbf{Beispiel: Standardnormalverteilung (stetige Verteilungsfunktion)}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{axis}[
+    xlabel={$x$},
+    ylabel={$F(x)$},
+    title={Verteilungsfunktion (stetig)},
+    grid=major,
+    xmin=-3, xmax=3,
+    ymin=0, ymax=1.1,
+    axis lines=center,
+    width=8cm,
+    height=6cm,
+    samples=100
+]
+% Standardnormalverteilung CDF (Approximation)
+\addplot[blue, thick, smooth, domain=-3:3] {1/(1+exp(-1.702*x))};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Die S-förmige Kurve ist monoton steigend gemäß Definition \ref{probdef:verteilungsfunktion}. Bei $x=0$ beträgt $F(0) = 0{,}5$, da $50\%$ der Werte unter dem Mittelwert liegen.
+
+\begin{statbemerkung}{Empirische vs. theoretische Verteilungsfunktion}{}
+Die empirische Verteilungsfunktion $\hat{F}_n(x)$ (vgl. Definition \ref{statdef:empirische-verteilungsfunktion}) basiert auf beobachteten Daten und approximiert die unbekannte theoretische Verteilungsfunktion $F(x)$. Nach dem \emph{Satz von Glivenko-Cantelli} konvergiert $\hat{F}_n(x)$ für $n \to \infty$ (gleichmäßig) gegen $F(x)$.
+
+\textbf{Praktische Bedeutung}:
+\begin{itemize}
+    \item Visualisierung der Datenverteilung
+    \item Basis für statistische Tests (z.B. Kolmogorov-Smirnov-Test)
+    \item Schätzung von Quantilen und Wahrscheinlichkeiten
+    \item Vergleich verschiedener Stichproben
+\end{itemize}
+\end{statbemerkung}
+
+\subsection{Quantilfunktion}
+
+Die Quantilfunktion ist die Umkehrfunktion der Verteilungsfunktion und spielt eine zentrale Rolle in der Statistik, insbesondere bei der Berechnung von Konfidenzintervallen, Hypothesentests und Risikomaßen.
+
+\begin{probdef}{Quantilfunktion (inverse Verteilungsfunktion)}{quantilfunktion}
+Die \emph{Quantilfunktion} $F^{-1}(p)$ einer Zufallsvariable $X$ mit Verteilungsfunktion $F$ ist definiert als:
+\[
+F^{-1}(p) = \inf\{x \in \mathbb{R} : F(x) \geq p\}
+\]
+wobei $p \in (0,1)$ eine Wahrscheinlichkeit ist.
+
+\textbf{Interpretation}: $F^{-1}(p)$ ist der kleinste Wert $x$, für den $X$ mit Wahrscheinlichkeit von \emph{mindestens} $p$ \emph{höchstens} $x$ ist, also $P(X \le x) \ge p$.
+
+Beide Abschwächungen sind nötig, sobald $F$ Sprünge hat: Bei einer diskreten Verteilung -- etwa der empirischen Verteilung in Kapitel~\ref{chap:var-histsim} -- gibt es in der Regel \emph{kein} $x$ mit $P(X \le x)$ exakt gleich $p$. Ist $F$ dagegen stetig und streng monoton wachsend, so ist $F^{-1}$ die gewöhnliche Umkehrfunktion und es gilt $P(X \le F^{-1}(p)) = p$.
+
+\textbf{Spezielle Quantile}:
+\begin{itemize}
+    \item $F^{-1}(0{,}25)$ = 25\%-Quantil (1. Quartil $Q_1$)
+    \item $F^{-1}(0{,}5)$ = 50\%-Quantil (Median $Q_2$)
+    \item $F^{-1}(0{,}75)$ = 75\%-Quantil (3. Quartil $Q_3$)
+    \item $F^{-1}(0{,}95)$ = 95\%-Quantil (für Konfidenzintervalle und Tests)
+    \item $F^{-1}(0{,}99)$ = 99\%-Quantil (für Value-at-Risk in der Finanzwelt)
+\end{itemize}
+\end{probdef}
+
+\begin{statbemerkung}{Quantilfunktion vs. Quantilberechnung für Stichproben}{}
+Die \textbf{Quantilfunktion} $F^{-1}(p)$ ist ein theoretisches Konzept für Verteilungen in der Grundgesamtheit.
+
+Im Gegensatz dazu haben wir in Kapitel \ref{subsec:quantile} die \textbf{empirische Quantilberechnung} für Stichproben kennengelernt:
+\begin{itemize}
+    \item Empirische Quantile: Sortiere Daten, berechne Position $k = p \cdot n$, interpoliere falls nötig
+    \item Theoretische Quantile: Nutze die inverse Verteilungsfunktion $F^{-1}(p)$
+\end{itemize}
+
+\textbf{Beispiel}: Für die Standardnormalverteilung $N(0,1)$ ist:
+\begin{itemize}
+    \item $F^{-1}(0{,}5) = 0$ (Median liegt bei 0)
+    \item $F^{-1}(0{,}975) \approx 1{,}96$ (95\%-Konfidenzintervall: $\pm 1{,}96$)
+    \item $F^{-1}(0{,}025) \approx -1{,}96$
+\end{itemize}
+
+Diese theoretischen Quantile werden in der Praxis für statistische Tests und Konfidenzintervalle verwendet.
+\end{statbemerkung}
+
+\begin{probbemerkung}{Warum die verallgemeinerte Inverse?}{}
+Ist $F$ stetig und strikt wachsend, so ist $F^{-1}$ die gewöhnliche Umkehrfunktion. Die $\inf$-Definition funktioniert aber auch dann, wenn $F$ eine \textbf{Treppenfunktion} ist (Sprünge, flache Stücke) -- und genau das wird in der historischen Simulation der Fall sein: Die empirische Verteilungsfunktion ist immer eine Treppenfunktion. Die verallgemeinerte Inverse ist also keine technische Spitzfindigkeit, sondern die Voraussetzung dafür, dass dieselbe Definition für Theorie \emph{und} Daten gilt.
+\end{probbemerkung}
+\chapter{Value at Risk und Historische Simulation}\label{chap:var-histsim}
+
+Mit den Begriffen \emph{Wahrscheinlichkeitsraum} und \emph{Zufallsvariable} aus Kapitel~\ref{chap:einfuehrung} können wir nun ein zentrales Risikomaß der Finanzpraxis präzise definieren: den \textbf{Value at Risk (VaR)}. Wir gehen dabei in vier Schritten vor: Zuerst definieren wir den VaR ganz allgemein über die Quantilfunktion einer beliebigen Zufallsvariable. Dann zeigen wir, wie ein \emph{Portfolio} eine solche Zufallsvariable erzeugt -- hier kommen die Zufallsvektoren aus Kapitel~\ref{chap:einfuehrung} ins Spiel. Anschließend konstruieren wir für die \emph{historische Simulation} einen konkreten, diskreten Wahrscheinlichkeitsraum, und schließlich erhalten wir den historischen VaR als \emph{Plug-in-Schätzer} -- dieselbe Formel, nur mit der empirischen statt der wahren Verteilungsfunktion.
+
+\section{Allgemeine Definition des Value at Risk}
+
+\begin{probdef}{Value at Risk (maßtheoretisch)}{var-allgemein}
+Sei $(\Omega, \mathcal{A}, P)$ ein Wahrscheinlichkeitsraum im Sinne von Definition~\ref{probdef:wraum} und $\mathcal{L}^0(\Omega, \mathcal{A}, P)$ der Raum aller reellwertigen Zufallsvariablen auf diesem Raum. Sei $Z \in \mathcal{L}^0$ eine Zufallsvariable, die eine unsichere Wertänderung über einen festen Betrachtungszeitraum beschreibt, wobei $Z < 0$ einen Verlust darstellt.
+
+Für ein Konfidenzniveau $(1-\alpha) \in (0,1)$ (z.\,B.\ $99\,\%$, d.\,h.\ $\alpha = 0{,}01$) ist der \emph{Value at Risk} als Abbildung $\text{VaR}_{1-\alpha}: \mathcal{L}^0 \to \mathbb{R}$ definiert als das negative $\alpha$-Quantil von $Z$:
+\[
+\text{VaR}_{1-\alpha}(Z) = -F_Z^{-1}(\alpha) = -\inf\{x \in \mathbb{R} \mid F_Z(x) \ge \alpha\}.
+\]
+
+\textbf{Interpretation}: Mit Wahrscheinlichkeit von mindestens $1-\alpha$ übersteigt der Verlust über den Betrachtungszeitraum den Wert $\text{VaR}_{1-\alpha}(Z)$ nicht.
+
+\textbf{Konvention}: Im Index steht bei uns durchgehend das \textbf{Konfidenzniveau} $1-\alpha$, nicht die Tail-Wahrscheinlichkeit: Der $99\,\%$-VaR heißt $\text{VaR}_{0{,}99}$. Ein Teil der Literatur indiziert umgekehrt mit $\alpha$ und schreibt für dieselbe Größe $\text{VaR}_{0{,}01}$ -- beim Quervergleich lohnt der Blick, welche der beiden Zahlen gemeint ist.
+\end{probdef}
+
+\begin{probbemerkung}{Der VaR braucht kein Portfolio}{}
+Beachte, dass in dieser Definition nirgends ein Portfolio vorkommt: Der VaR ist ein Funktional, das \emph{jeder} Zufallsvariable $Z$ eine Zahl zuordnet -- er hängt nur von der Verteilung $F_Z$ ab. Dieselbe Definition funktioniert daher genauso für Versicherungsschäden, Kreditausfälle oder operationelle Verluste. Das Portfolio ist lediglich der für uns wichtigste \emph{Erzeuger} einer solchen Zufallsvariable -- wie das im Detail funktioniert, klären wir im nächsten Abschnitt.
+\end{probbemerkung}
+
+\begin{probbemerkung}{Payoff-Sicht vs. Verlust-Sicht}{}
+In der Literatur wird der VaR oft über die \textbf{Verlustvariable} $L = -Z$ definiert:
+\[
+\text{VaR}_{1-\alpha}(L) = \inf\{l \in \mathbb{R} \mid P(L \le l) \ge 1-\alpha\} = F_L^{-1}(1-\alpha).
+\]
+Ist $F_Z$ \textbf{stetig und strikt wachsend}, stimmen beide Fassungen überein. Bei Verteilungen mit \textbf{Atomen} -- insbesondere bei den diskreten empirischen Verteilungen der historischen Simulation -- können sich beide Fassungen auf flachen Stücken der Verteilungsfunktion unterscheiden, wenn $N\alpha$ ganzzahlig ist. Wir verwenden in diesem Skript durchgehend die \textbf{Payoff-Fassung} $-F_Z^{-1}(\alpha)$.
+\end{probbemerkung}
+
+\section{Das Portfolio als Zufallsvariable}
+
+Die allgemeine VaR-Definition nimmt eine Zufallsvariable $Z$ als gegeben an. In der Finanzpraxis entsteht dieses $Z$ aus einem Portfolio -- und die Konstruktion lässt sich mit den Werkzeugen aus Kapitel~\ref{chap:einfuehrung} präzise beschreiben.
+
+\begin{probdef}{Portfolio, Marktfaktoren und Bewertungsfunktion}{var-portfolio}
+Ein Portfolio hänge von $m$ \emph{Marktfaktoren} ab (z.\,B.\ Aktienkurse, Zinssätze, Wechselkurse), zusammengefasst im Vektor
+\[
+\mathbf{r} = (r_1, r_2, \ldots, r_m) \in \mathbb{R}^m.
+\]
+Die \emph{Bewertungsfunktion} $V: \mathbb{R}^m \to \mathbb{R}$ ordnet jedem Marktzustand $\mathbf{r}$ den Wert des Portfolios zu. Zum heutigen Bewertungszeitpunkt $t_0$ sind der Marktzustand $\mathbf{r}_0$ und damit der Portfoliowert $V(\mathbf{r}_0)$ \textbf{bekannt und deterministisch}.
+
+Unsicher ist allein der Marktzustand am Ende der Haltedauer $T$. Wir modellieren ihn als \textbf{Zufallsvektor}
+\[
+\mathbf{r}_T : \Omega \to \mathbb{R}^m.
+\]
+Die \emph{Wertänderung} (P\&L) des Portfolios über die Haltedauer ist dann die Zufallsvariable
+\[
+Z = V(\mathbf{r}_T) - V(\mathbf{r}_0), \qquad Z: \Omega \to \mathbb{R}.
+\]
+\end{probdef}
+
+\begin{probbemerkung}{Wo sitzt der Zufall?}{}
+Diese Konstruktion sortiert sauber, was zufällig ist und was nicht:
+\begin{itemize}
+    \item \textbf{Deterministisch}: die Portfoliozusammensetzung, die Bewertungsfunktion $V$ und der heutige Marktzustand $\mathbf{r}_0$. Sie sind zum Zeitpunkt $t_0$ bekannt.
+    \item \textbf{Zufällig}: allein der zukünftige Marktzustand $\mathbf{r}_T$. Er ist eine \textbf{multivariate Zufallsvariable} (ein Zufallsvektor) im Sinne von Kapitel~\ref{chap:einfuehrung} -- jede Komponente $r_{T,j}$ ist eine univariate Zufallsvariable, und gemeinsam bilden sie $\mathbf{r}_T : \Omega \to \mathbb{R}^m$.
+\end{itemize}
+Die P\&L entsteht als \textbf{Verkettung}: Der Zufallsvektor $\mathbf{r}_T$ (multivariat) wird durch die deterministische Funktion $V$ geschleust, heraus kommt die univariate Zufallsvariable $Z = V(\mathbf{r}_T) - V(\mathbf{r}_0)$. Auf diese eine Zahl pro Szenario wendet der VaR aus Definition~\ref{probdef:var-allgemein} dann sein Quantil an.
+
+Damit ist auch klar, was ein VaR-Modell leisten muss: Es muss die \textbf{Verteilung des Zufallsvektors $\mathbf{r}_T$} festlegen. Genau an dieser Stelle unterscheiden sich die Schätzmethoden -- die historische Simulation, die wir als Nächstes behandeln, wählt dafür die beobachteten Marktbewegungen der Vergangenheit.
+\end{probbemerkung}
+
+\section{Historische Simulation mit Gleichgewichtung}
+
+Die allgemeine Definition setzt die Kenntnis der wahren Verteilungsfunktion $F_Z$ -- also letztlich der Verteilung des Zufallsvektors $\mathbf{r}_T$ -- voraus, die wir in der Praxis nie haben. Die \emph{historische Simulation} löst dieses Problem, indem sie die kontinuierliche Realität durch einen \textbf{diskreten, endlichen Wahrscheinlichkeitsraum} approximiert, der auf $N$ historischen Beobachtungstagen basiert.
+
+\begin{probbemerkung}{Zwei Wahrscheinlichkeitsräume -- der Modellierungsschritt}{}
+An dieser Stelle passiert etwas, das man leicht übersieht: Wir \textbf{wechseln den Wahrscheinlichkeitsraum}. Das abstrakte $(\Omega, \mathcal{A}, P)$ aus der Portfolio-Konstruktion (Definition~\ref{probdef:var-portfolio}) beschreibt die „wahre Welt" -- seine Struktur und die Verteilung von $\mathbf{r}_T$ darauf sind uns unbekannt. Die historische Simulation \emph{ersetzt} diesen unbekannten Raum durch einen selbst konstruierten \textbf{Modellraum}, dessen Ergebnisse die $N$ historischen Tage sind. Das im Folgenden definierte $\Omega$ ist also \emph{nicht} dieselbe Menge wie zuvor, sondern ihr Ersatz.
+
+\textbf{Warum ist das zulässig?} Weil der VaR \textbf{verteilungsinvariant} ist: $\text{VaR}_{1-\alpha}(Z) = -F_Z^{-1}(\alpha)$ hängt nur von der Verteilungsfunktion $F_Z$ ab, nicht davon, auf welchem Raum $Z$ definiert ist. Es ist daher erlaubt, den wahren Raum durch \emph{irgendeinen} Modellraum zu ersetzen, solange die dort induzierte Verteilung von $\mathbf{r}_T$ (und damit von $Z$) die wahre Verteilung gut approximiert. Genau dieser Ersatz -- unbekannte Verteilung durch Gleichverteilung über die beobachteten Marktbewegungen -- \emph{ist} der Modellierungsschritt der historischen Simulation. Ob er gut ist, hängt davon ab, wie repräsentativ die Vergangenheit für die kommende Periode ist.
+\end{probbemerkung}
+
+\subsection{Der diskrete Wahrscheinlichkeitsraum}
+
+\begin{probdef}{Wahrscheinlichkeitsraum der historischen Simulation}{var-histraum}
+Gegeben seien $N$ historische Beobachtungstage. Wir konstruieren einen neuen, diskreten Wahrscheinlichkeitsraum $(\Omega, \mathcal{A}, P)$, der den unbekannten wahren Raum ersetzt:
+
+\textbf{Ergebnisraum}:
+\[
+\Omega = \{\omega_1, \omega_2, \dots, \omega_N\}.
+\]
+Jedes Ergebnis $\omega_t$ entspricht dem historischen Beobachtungstag $t$ und trägt den Vektor der an diesem Tag beobachteten Marktfaktor-Verschiebungen:
+\[
+\Delta \mathbf{r}_t = \mathbf{r}_t - \mathbf{r}_{t-1}.
+\]
+
+\textbf{Zur Art der Verschiebung}: $\Delta\mathbf{r}_t$ ist hier als \emph{absolute} Differenz angesetzt. Das ist für Zinssätze und Credit Spreads die übliche Wahl. Für Aktienkurse und Wechselkurse verwendet man dagegen meist \emph{relative} oder logarithmische Änderungen,
+\[
+\Delta^{\text{rel}} r_{j,t} = \frac{r_{j,t}}{r_{j,t-1}} - 1
+\qquad\text{mit Szenario}\qquad
+r_{j}^{(t)} = r_{j,0}\bigl(1 + \Delta^{\text{rel}} r_{j,t}\bigr),
+\]
+damit ein Kurssprung von $2\,\%$ auch bei heute deutlich anderem Kursniveau $2\,\%$ bleibt. Am Formalismus ändert sich dadurch nichts -- nur die Abbildung $\omega_t \mapsto \mathbf{r}_T(\omega_t)$ wird anders gewählt.
+
+\textbf{$\sigma$-Algebra}: $\mathcal{A} = \mathcal{P}(\Omega)$ (die Potenzmenge von $\Omega$ -- bei endlichem $\Omega$ sind alle Teilmengen zulässige Ereignisse, vgl.\ Definition~\ref{probdef:sigmaalgebra}).
+
+\textbf{Wahrscheinlichkeitsmaß (Gleichgewichtung)}:
+\[
+P(\{\omega_t\}) = \frac{1}{N} \qquad \forall\, t \in \{1, \dots, N\}.
+\]
+\end{probdef}
+
+\begin{probbemerkung}{Was bedeutet die Gleichgewichtung?}{}
+Die Wahl $P(\{\omega_t\}) = \frac{1}{N}$ macht $(\Omega, \mathcal{A}, P)$ zu einem \textbf{Laplace-Raum}: Jeder historische Tag ist gleich wahrscheinlich. Das ist eine \textbf{Modellannahme}, keine mathematische Notwendigkeit -- sie besagt, dass jede vergangene Marktbewegung als gleich repräsentativ für die kommende Periode betrachtet wird, unabhängig davon, ob sie gestern oder vor einem Jahr stattfand. Alternative Gewichtungen (z.\,B.\ exponentiell abnehmende Gewichte für ältere Beobachtungen) ersetzen lediglich dieses Wahrscheinlichkeitsmaß $P$ durch ein anderes -- der übrige Formalismus bleibt identisch.
+\end{probbemerkung}
+
+\subsection{Die Portfolio-Zufallsvariable}
+
+\begin{probdef}{Simulierte Wertänderung als Zufallsvariable}{var-histzv}
+Die Zufallsvariable $Z: \Omega \to \mathbb{R}$ ordnet jedem historischen Tag $\omega_t$ die hypothetische Wertänderung (P\&L) zu, die das \textbf{heutige} Portfolio (mit aktuellen Marktfaktoren $\mathbf{r}_0$ und Bewertungsfunktion $V$) unter den Verschiebungen von Tag $t$ erfahren würde:
+\[
+Z(\omega_t) = V(\mathbf{r}_0 + \Delta \mathbf{r}_t) - V(\mathbf{r}_0).
+\]
+
+Dies ist exakt die Konstruktion $Z = V(\mathbf{r}_T) - V(\mathbf{r}_0)$ aus Definition~\ref{probdef:var-portfolio}: Der Zufallsvektor der zukünftigen Marktfaktoren wird als $\mathbf{r}_T(\omega_t) = \mathbf{r}_0 + \Delta\mathbf{r}_t$ modelliert -- seine Verteilung ist die Gleichverteilung über die $N$ historischen Verschiebungen.
+\end{probdef}
+
+\begin{probbemerkung}{Heutiges Portfolio, vergangene Schocks}{}
+Zwei Punkte sind hier entscheidend:
+\begin{itemize}
+    \item \textbf{Nur die Verschiebungen $\Delta \mathbf{r}_t$ stammen aus der Vergangenheit.} Die Portfoliozusammensetzung und das Marktniveau $\mathbf{r}_0$ sind die heutigen. $Z(\omega_t)$ ist also \emph{nicht} der damals tatsächlich realisierte Gewinn oder Verlust, sondern ein hypothetischer.
+    \item \textbf{Näherung durch Sensitivitäten}: In der Praxis wird die volle Neubewertung (\emph{Full Revaluation}) oft durch die lineare \emph{Delta-Approximation}
+    \[
+    Z(\omega_t) \approx \sum_{j} \frac{\partial V}{\partial r_j}\, \Delta r_{j,t}
+    \]
+    ersetzt. Das ist eine Taylor-Näherung erster Ordnung -- für linear reagierende Portfolios gut, für Portfolios mit Optionen (gekrümmte Auszahlungsprofile) kann sie erheblich danebenliegen.
+\end{itemize}
+\end{probbemerkung}
+
+\subsection{Empirische Verteilungsfunktion der simulierten P\&L}
+
+Nun wechseln wir von der grünen in die blaue Welt: Die $N$ simulierten Werte $Z(\omega_1), \ldots, Z(\omega_N)$ behandeln wir als Datensatz und bilden seine empirische Verteilungsfunktion.
+
+\begin{statdef}{Empirische Verteilungsfunktion der simulierten P\&L}{var-empvf}
+Die \emph{empirische Verteilungsfunktion} der simulierten Wertänderungen ist:
+\[
+\hat{F}_N(x) = \frac{1}{N} \sum_{t=1}^{N} \mathbf{1}_{\{Z(\omega_t) \le x\}},
+\]
+wobei $\mathbf{1}_{\{Z(\omega_t) \le x\}}$ die Indikatorfunktion ist (Wert 1, falls $Z(\omega_t) \le x$, sonst 0).
+
+$\hat{F}_N$ ist eine Treppenfunktion, die an jedem simulierten P\&L-Wert um $\frac{1}{N}$ nach oben springt.
+\end{statdef}
+
+\begin{statbemerkung}{Gleichgewichtung, zweite Lesart}{}
+Das Gewicht $\frac{1}{N}$, das jede Beobachtung in $\hat{F}_N$ erhält, ist exakt das Wahrscheinlichkeitsmaß $P(\{\omega_t\}) = \frac{1}{N}$ aus Definition~\ref{probdef:var-histraum}. Es gilt sogar:
+\[
+\hat{F}_N(x) = P(Z \le x) = F_Z(x)
+\]
+auf unserem diskreten Wahrscheinlichkeitsraum. Die empirische Verteilungsfunktion der Statistik und die Verteilungsfunktion der Wahrscheinlichkeitstheorie sind hier \textbf{dieselbe Funktion} -- die Gleichgewichtung der Beobachtungen ist nur eine andere Sprechweise für das Laplace-Maß auf den historischen Tagen.
+\end{statbemerkung}
+
+\subsection{Der historische VaR als Plug-in-Schätzer}
+
+\begin{statdef}{Historischer VaR (gleichgewichtet)}{var-hist}
+Der \emph{historische Value at Risk} zum Konfidenzniveau $(1-\alpha)$ ist die allgemeine VaR-Definition~\ref{probdef:var-allgemein}, angewendet auf die empirische Verteilungsfunktion:
+\[
+\widehat{\text{VaR}}_{1-\alpha}^{\text{hist}}(Z) = -\hat{F}_N^{-1}(\alpha) = -\inf\{x \in \mathbb{R} \mid \hat{F}_N(x) \ge \alpha\}.
+\]
+
+Dies ist das \textbf{Plug-in-Prinzip} der Statistik: Man ersetzt in der theoretischen Formel $\text{VaR}_{1-\alpha} = -F_Z^{-1}(\alpha)$ die unbekannte Verteilungsfunktion $F_Z$ durch ihre Schätzung $\hat{F}_N$ -- das Funktional selbst bleibt unverändert.
+\end{statdef}
+
+\begin{statlemma}{Darstellung über Ordnungsstatistiken}{var-ordstat}
+Sortiert man die simulierten Wertänderungen aufsteigend,
+\[
+Z_{(1)} \le Z_{(2)} \le \dots \le Z_{(N)} \qquad (Z_{(1)} \text{ ist der größte Verlust}),
+\]
+so gilt für alle $\alpha \in (0,1)$:
+\[
+\widehat{\text{VaR}}_{1-\alpha}^{\text{hist}}(Z) = -Z_{(k)} \qquad \text{mit } k = \lceil N\alpha \rceil.
+\]
+
+\textbf{Begründung}: Die Anzahl der Beobachtungen $\le x$ ist ganzzahlig. Daher gilt:
+\[
+\hat{F}_N(x) \ge \alpha \iff \#\{t : Z(\omega_t) \le x\} \ge N\alpha \iff \#\{t : Z(\omega_t) \le x\} \ge \lceil N\alpha \rceil \iff x \ge Z_{(\lceil N\alpha \rceil)}.
+\]
+Das Infimum über alle solchen $x$ ist also genau $Z_{(\lceil N\alpha \rceil)}$. Die Formel gilt \textbf{ohne Fallunterscheidung} -- auch wenn $N\alpha$ ganzzahlig ist, denn dann ist $\lceil N\alpha \rceil = N\alpha$.
+\end{statlemma}
+
+\begin{statbeispiel}{Historischer VaR bei 250 Handelstagen}{}
+Ein Portfolio wird über $N = 250$ historische Handelstage simuliert. Gesucht ist der VaR zum Konfidenzniveau $99\,\%$ ($\alpha = 0{,}01$).
+
+\textbf{Schritt 1}: Position der Ordnungsstatistik bestimmen
+\[
+k = \lceil N\alpha \rceil = \lceil 250 \times 0{,}01 \rceil = \lceil 2{,}5 \rceil = 3.
+\]
+
+\textbf{Schritt 2}: Die drei schlechtesten simulierten Tages-P\&L ablesen. Angenommen:
+\[
+Z_{(1)} = -4{,}1\ \text{Mio.\,EUR}, \quad Z_{(2)} = -3{,}6\ \text{Mio.\,EUR}, \quad Z_{(3)} = -2{,}9\ \text{Mio.\,EUR}.
+\]
+
+\textbf{Schritt 3}: VaR ablesen
+\[
+\widehat{\text{VaR}}_{0{,}99}^{\text{hist}} = -Z_{(3)} = 2{,}9\ \text{Mio.\,EUR}.
+\]
+
+\textbf{Interpretation}: Der historische VaR zum Niveau $99\,\%$ ist der Verlust des \textbf{drittschlechtesten} simulierten Tages. An $2$ von $250$ Tagen ($0{,}8\,\% \le \alpha$) war der simulierte Verlust größer.
+\end{statbeispiel}
+
+\begin{statbemerkung}{Abgrenzung zur Quantilberechnung der deskriptiven Statistik}{}
+Im Statistik-Kursskript wird für Quartile eine andere Quantilmethode verwendet: Position $k = p \cdot n$; ist $k$ ganzzahlig, wird der \textbf{Mittelwert} zweier benachbarter Werte gebildet. In der Systematik von Hyndman \& Fan (1996) ist das \textbf{Typ~2} („averaged inverted cdf``); unsere VaR-Definition entspricht \textbf{Typ~1} („inverted cdf``, die verallgemeinerte Inverse ohne Mittelung). Bei ganzzahligem $N\alpha$ unterscheiden sich beide Methoden:
+
+\textbf{Beispiel}: $N = 1000$, $\alpha = 0{,}05$, also $N\alpha = 50$ ganzzahlig.
+\begin{itemize}
+    \item \textbf{Verallgemeinerte Inverse}, Typ~1 (unsere Definition): $\widehat{\text{VaR}} = -Z_{(50)}$
+    \item \textbf{Mittelwert-Methode}, Typ~2 (deskriptive Statistik): $\widehat{\text{VaR}} = -\frac{Z_{(50)} + Z_{(51)}}{2}$
+\end{itemize}
+
+Beide sind legitime Quantilschätzer -- Hyndman \& Fan unterscheiden insgesamt neun Varianten, die sich in der Interpolation unterscheiden.
+
+\textbf{Achtung, Excel}: Tabellenkalkulationen verwenden noch einmal etwas anderes. \texttt{PERCENTILE.INC} (bzw.\ \texttt{QUANTIL}) ist Typ~7, \texttt{PERCENTILE.EXC} ist Typ~6 -- beide interpolieren \emph{immer} linear und nicht nur bei ganzzahliger Position. Für die Daten $1, 2, \ldots, 10$ und $p = 0{,}2$ ergibt sich:
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+\textbf{Methode} & \textbf{Wert} \\
+\midrule
+Typ~1 -- verallgemeinerte Inverse (VaR) & $2{,}0$ \\
+Typ~2 -- Mittelwert-Methode (Kursskript) & $2{,}5$ \\
+Typ~6 -- \texttt{PERCENTILE.EXC} & $2{,}2$ \\
+Typ~7 -- \texttt{PERCENTILE.INC} & $2{,}8$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Wer einen historischen VaR in Excel nachbaut, erhält mit der Quantil-Funktion also \emph{nicht} den Wert aus Lemma~\ref{statlem:var-ordstat}, sondern einen interpolierten Zwischenwert. Im Risikomanagement ist die \textbf{verallgemeinerte Inverse} Standard, aus zwei Gründen:
+\begin{enumerate}
+    \item Sie entspricht \textbf{exakt} der theoretischen Definition~\ref{probdef:var-allgemein} -- das Plug-in-Prinzip gilt ohne Modifikation.
+    \item Sie liefert immer einen \textbf{tatsächlich simulierten Szenarioverlust} und keinen interpolierten Kunstwert -- der VaR lässt sich stets auf einen konkreten historischen Tag zurückführen.
+\end{enumerate}
+\end{statbemerkung}
+
+\begin{statübersicht}{Historische Simulation mit Gleichgewichtung -- der komplette Weg}{}
+\begin{enumerate}
+    \item \textbf{Risikomaß} (W-Theorie): $\text{VaR}_{1-\alpha}(Z) = -F_Z^{-1}(\alpha)$ -- definiert für jede Zufallsvariable $Z$, hängt nur von deren Verteilung ab.
+    \item \textbf{Portfolio erzeugt $Z$} (W-Theorie): Zufallsvektor $\mathbf{r}_T : \Omega \to \mathbb{R}^m$ der zukünftigen Marktfaktoren, deterministische Bewertungsfunktion $V$, daraus $Z = V(\mathbf{r}_T) - V(\mathbf{r}_0)$.
+    \item \textbf{Modellraum} (W-Theorie): Der unbekannte wahre Raum wird ersetzt durch $\Omega = \{\omega_1, \ldots, \omega_N\}$ historische Tage, $\mathcal{A} = \mathcal{P}(\Omega)$, Gleichgewichtung $P(\{\omega_t\}) = \frac{1}{N}$; darauf $\mathbf{r}_T(\omega_t) = \mathbf{r}_0 + \Delta\mathbf{r}_t$, also $Z(\omega_t) = V(\mathbf{r}_0 + \Delta\mathbf{r}_t) - V(\mathbf{r}_0)$ -- heutiges Portfolio, vergangene Schocks.
+    \item \textbf{Empirische Verteilungsfunktion} (Statistik): $\hat{F}_N(x) = \frac{1}{N}\sum_t \mathbf{1}_{\{Z(\omega_t) \le x\}}$.
+    \item \textbf{Plug-in} (Statistik): $\widehat{\text{VaR}}_{1-\alpha}^{\text{hist}} = -\hat{F}_N^{-1}(\alpha) = -Z_{(\lceil N\alpha\rceil)}$.
+\end{enumerate}
+\end{statübersicht}
 
 \end{document}
