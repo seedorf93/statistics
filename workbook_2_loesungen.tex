@@ -1,0 +1,334 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{xcolor}
+\geometry{margin=2.5cm}
+
+% Kopf- und Fußzeile
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Workbook 2: Lösungen}
+\fancyhead[R]{Seite \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Lösungsumgebung
+\newenvironment{loesung}{\par\medskip\noindent\textcolor{blue}{\textbf{Lösung:}}\par\nopagebreak}{\par\medskip}
+
+% Math operators
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+
+\begin{document}
+
+\begin{center}
+{\Huge\bfseries Lösungen zu Workbook 2}\\[0.5cm]
+{\LARGE Wahrscheinlichkeitstheorie}\\[1cm]
+{\large Dozenten-Exemplar}
+\end{center}
+
+\vspace{1cm}
+
+\section*{Teil A: Grundlagen der Wahrscheinlichkeit (9 Punkte)}
+
+\subsection*{Aufgabe 1: Ergebnisraum und Ereignisse (5 Punkte)}
+
+\begin{loesung}
+\textbf{a)} Der Ergebnisraum $\Omega$ besteht aus allen geordneten Paaren $(x_1, x_2)$, wobei $x_1, x_2 \in \{1,2,3,4,5,6\}$:
+
+\begin{align*}
+\Omega = \{&(1,1), (1,2), (1,3), (1,4), (1,5), (1,6), \\
+&(2,1), (2,2), (2,3), (2,4), (2,5), (2,6), \\
+&(3,1), (3,2), (3,3), (3,4), (3,5), (3,6), \\
+&(4,1), (4,2), (4,3), (4,4), (4,5), (4,6), \\
+&(5,1), (5,2), (5,3), (5,4), (5,5), (5,6), \\
+&(6,1), (6,2), (6,3), (6,4), (6,5), (6,6)\}
+\end{align*}
+
+$|\Omega| = 36$ Elementarereignisse (2 Punkte)
+
+\bigskip
+
+\textbf{b)} Ereignis $A$: „Die Summe der Augenzahlen ist 7"
+
+\[A = \{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\}\]
+
+$|A| = 6$ Elementarereignisse (2 Punkte)
+
+\bigskip
+
+\textbf{c)} Da alle Elementarereignisse gleich wahrscheinlich sind (fairer Würfel):
+\[P(A) = \frac{|A|}{|\Omega|} = \frac{6}{36} = \frac{1}{6} \approx 0,167\]
+(1 Punkt)
+\end{loesung}
+
+\newpage
+
+\subsection*{Aufgabe 2: Kolmogorov-Axiome (4 Punkte)}
+
+\begin{loesung}
+\textbf{a)} Überprüfung der drei Kolmogorov-Axiome:
+
+\textbf{Axiom 1 (Nichtnegativität):} $P(A) \geq 0$ für alle Ereignisse $A$
+
+$P(\{a\}) = 0,3 \geq 0$ \checkmark
+
+$P(\{b\}) = 0,5 \geq 0$ \checkmark
+
+$P(\{c\}) = 0,2 \geq 0$ \checkmark
+
+\medskip
+
+\textbf{Axiom 2 (Normierung):} $P(\Omega) = 1$
+
+$P(\Omega) = P(\{a\}) + P(\{b\}) + P(\{c\}) = 0,3 + 0,5 + 0,2 = 1,0$ \checkmark
+
+\medskip
+
+\textbf{Axiom 3 (Additivität):} Für disjunkte Ereignisse $A_1, A_2$ gilt: $P(A_1 \cup A_2) = P(A_1) + P(A_2)$
+
+Die Elementarereignisse sind paarweise disjunkt, daher ist Additivität gegeben. \checkmark
+
+\textbf{Alle drei Axiome sind erfüllt.} (2 Punkte)
+
+\bigskip
+
+\textbf{b)} Da $\{a\}$ und $\{c\}$ disjunkt sind:
+\[P(\{a, c\}) = P(\{a\}) + P(\{c\}) = 0,3 + 0,2 = 0,5\]
+(1 Punkt)
+
+\bigskip
+
+\textbf{c)} $P(\Omega) = P(\{a, b, c\}) = 0,3 + 0,5 + 0,2 = 1,0$ (1 Punkt)
+\end{loesung}
+
+\newpage
+
+\section*{Teil B: Wahrscheinlichkeitsverteilungen (diskret) (11 Punkte)}
+
+\subsection*{Aufgabe 3: Wahrscheinlichkeitsfunktion (6 Punkte)}
+
+\begin{loesung}
+\textbf{a)} Eine gültige Wahrscheinlichkeitsfunktion muss erfüllen:
+\begin{enumerate}
+\item $p(x) \geq 0$ für alle $x$
+\item $\sum_{x} p(x) = 1$
+\end{enumerate}
+
+\textbf{Prüfung:}
+\begin{itemize}
+\item Alle Werte sind nicht-negativ \checkmark
+\item $\sum p(x) = 0,1 + 0,15 + 0,2 + 0,25 + 0,2 + 0,1 = 1,0$ \checkmark
+\end{itemize}
+
+Es handelt sich um eine gültige Wahrscheinlichkeitsfunktion. (2 Punkte)
+
+\bigskip
+
+\textbf{b)} $P(X \geq 4) = P(X=4) + P(X=5) + P(X=6)$
+\[= 0,25 + 0,2 + 0,1 = 0,55\]
+(2 Punkte)
+
+\bigskip
+
+\textbf{c)} $P(2 \leq X \leq 4) = P(X=2) + P(X=3) + P(X=4)$
+\[= 0,15 + 0,2 + 0,25 = 0,6\]
+(2 Punkte)
+\end{loesung}
+
+\newpage
+
+\subsection*{Aufgabe 4: Verteilungsfunktion (diskret) (5 Punkte)}
+
+\begin{loesung}
+\textbf{a)} Die Verteilungsfunktion ist definiert als:
+\[F(3) = P(X \leq 3) = P(X=1) + P(X=2) + P(X=3)\]
+\[= 0,1 + 0,15 + 0,2 = 0,45\]
+(2 Punkte)
+
+\bigskip
+
+\textbf{b)}
+\[F(5) = P(X \leq 5) = P(X=1) + P(X=2) + P(X=3) + P(X=4) + P(X=5)\]
+\[= 0,1 + 0,15 + 0,2 + 0,25 + 0,2 = 0,9\]
+(2 Punkte)
+
+\bigskip
+
+\textbf{c)} Mit der Eigenschaft der Verteilungsfunktion:
+\[P(3 < X \leq 5) = F(5) - F(3) = 0,9 - 0,45 = 0,45\]
+
+\textit{Kontrolle:} $P(3 < X \leq 5) = P(X=4) + P(X=5) = 0,25 + 0,2 = 0,45$ \checkmark
+
+(1 Punkt)
+\end{loesung}
+
+\newpage
+
+\section*{Teil C: Stetige Verteilungen (9 Punkte)}
+
+\subsection*{Aufgabe 5: Gleichverteilung (stetig) (5 Punkte)}
+
+\begin{loesung}
+\textbf{a)} Überprüfung der Normierung:
+\[\int_{0}^{12} f(x) \, dx = \int_{0}^{12} \frac{1}{12} \, dx = \frac{1}{12} \cdot [x]_{0}^{12} = \frac{1}{12} \cdot (12-0) = \frac{12}{12} = 1\]
+
+Die Dichtefunktion ist korrekt normiert. \checkmark (2 Punkte)
+
+\bigskip
+
+\textbf{b)} Wahrscheinlichkeit, höchstens 5 Minuten zu warten:
+\[P(X \leq 5) = \int_{0}^{5} \frac{1}{12} \, dx = \frac{1}{12} \cdot [x]_{0}^{5} = \frac{1}{12} \cdot 5 = \frac{5}{12} \approx 0,417\]
+
+Die Wahrscheinlichkeit beträgt etwa 41,7\%. (2 Punkte)
+
+\bigskip
+
+\textbf{c)} $P(X = 6) = 0$
+
+\textbf{Begründung:} Bei stetigen Zufallsvariablen ist die Wahrscheinlichkeit für jeden einzelnen Punkt immer 0. Nur Intervalle haben positive Wahrscheinlichkeiten.
+
+Mathematisch: $P(X = 6) = \int_{6}^{6} f(x) \, dx = 0$ (1 Punkt)
+\end{loesung}
+
+\newpage
+
+\subsection*{Aufgabe 6: Erwartungswert (diskret) (5 Punkte)}
+
+\begin{loesung}
+\textbf{a)} Überprüfung:
+\[\sum p(x) = 0,5 + 0,3 + 0,2 = 1,0 \text{ \checkmark}\]
+
+Alle $p(x) \geq 0$ \checkmark
+
+Es handelt sich um eine gültige Wahrscheinlichkeitsfunktion. (1 Punkt)
+
+\bigskip
+
+\textbf{b)} Erwartungswert:
+\begin{align*}
+\E[X] &= \sum x \cdot p(x) \\
+&= 0 \cdot 0,5 + 5 \cdot 0,3 + 10 \cdot 0,2 \\
+&= 0 + 1,5 + 2 \\
+&= 3,5 \text{ Euro}
+\end{align*}
+(3 Punkte: 1 Punkt für Formel, 2 Punkte für korrekte Berechnung)
+
+\bigskip
+
+\textbf{c)} \textbf{Interpretation:}
+
+Der erwartete Gewinn beträgt 3,50 €. Das bedeutet:
+\begin{itemize}
+\item Bei einem einzelnen Spiel gewinnt man 0, 5 oder 10 €
+\item Wenn man sehr oft spielt (z.B. 1000-mal), wird der durchschnittliche Gewinn pro Spiel etwa 3,50 € betragen
+\item Der Erwartungswert ist der theoretische Mittelwert auf lange Sicht
+\end{itemize}
+(1 Punkt)
+\end{loesung}
+
+\newpage
+
+\subsection*{Aufgabe 7: Varianz (diskret) (6 Punkte)}
+
+\begin{loesung}
+\textbf{a)} Berechnung von $\E[X^2]$:
+\begin{align*}
+\E[X^2] &= \sum x^2 \cdot p(x) \\
+&= 0^2 \cdot 0,5 + 5^2 \cdot 0,3 + 10^2 \cdot 0,2 \\
+&= 0 + 25 \cdot 0,3 + 100 \cdot 0,2 \\
+&= 0 + 7,5 + 20 \\
+&= 27,5 \text{ €}^2
+\end{align*}
+(2 Punkte)
+
+\bigskip
+
+\textbf{b)} Varianz mit der Verschiebungsformel:
+
+Aus Aufgabe 6 wissen wir: $\E[X] = 3,5$ €
+
+\begin{align*}
+\Var(X) &= \E[X^2] - (\E[X])^2 \\
+&= 27,5 - (3,5)^2 \\
+&= 27,5 - 12,25 \\
+&= 15,25 \text{ €}^2
+\end{align*}
+(3 Punkte)
+
+\bigskip
+
+\textbf{c)} Standardabweichung:
+\[\sigma = \sqrt{\Var(X)} = \sqrt{15,25} \approx 3,91 \text{ €}\]
+
+\textit{Interpretation: Die Gewinne streuen im Durchschnitt um etwa 3,91 € um den Erwartungswert von 3,50 €.}
+
+(1 Punkt)
+\end{loesung}
+
+\newpage
+
+\subsection*{Aufgabe 8: Verteilungsfunktion (stetig) (4 Punkte)}
+
+\begin{loesung}
+\textbf{a)} Berechnung der Verteilungsfunktion für $x \in [0, 12]$:
+
+\begin{align*}
+F(x) &= \int_{0}^{x} \frac{1}{12} \, dt \\
+&= \frac{1}{12} \cdot [t]_{0}^{x} \\
+&= \frac{1}{12} \cdot x \\
+&= \frac{x}{12}
+\end{align*}
+
+Vollständig:
+\[F(x) = \begin{cases}
+0 & \text{für } x < 0 \\
+\frac{x}{12} & \text{für } 0 \leq x \leq 12 \\
+1 & \text{für } x > 12
+\end{cases}\]
+(2 Punkte)
+
+\bigskip
+
+\textbf{b)} Berechnung und Interpretation:
+\[F(8) = \frac{8}{12} = \frac{2}{3} \approx 0,667\]
+
+\textbf{Interpretation:} Die Wahrscheinlichkeit, höchstens 8 Minuten zu warten, beträgt etwa 66,7\%. Anders formuliert: In etwa 2/3 aller Fälle wartet man 8 Minuten oder weniger auf den Bus.
+
+(2 Punkte: 1 Punkt für Berechnung, 1 Punkt für Interpretation)
+\end{loesung}
+
+\vfill
+
+\begin{center}
+\rule{10cm}{0.4pt}
+
+\bigskip
+
+\textbf{Punkteverteilung}
+
+\begin{tabular}{ll}
+Teil A (Grundlagen): & 9 Punkte \\
+Teil B (Diskrete Verteilungen): & 11 Punkte \\
+Teil C (Stetige Verteilungen): & 20 Punkte \\
+\hline
+\textbf{Gesamt:} & \textbf{40 Punkte}
+\end{tabular}
+
+\bigskip
+
+\textbf{Notenschlüssel (Vorschlag):}
+
+\begin{tabular}{ll}
+40-36 Punkte & Sehr gut (1,0-1,3) \\
+35-32 Punkte & Gut (1,7-2,3) \\
+31-28 Punkte & Befriedigend (2,7-3,3) \\
+27-24 Punkte & Ausreichend (3,7-4,0) \\
+$<$ 24 Punkte & Nicht bestanden (5,0)
+\end{tabular}
+\end{center}
+
+\end{document}

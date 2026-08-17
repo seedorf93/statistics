@@ -1,0 +1,138 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Standardfehler und Teststatistiken: Eine Zusammenfassung}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Grundkonzept: Standardfehler}
+
+Der \textbf{Standardfehler (SE)} ist die Standardabweichung eines Schätzers. Er misst, wie stark ein Schätzer von Stichprobe zu Stichprobe schwankt.
+
+\begin{center}
+\textbf{Standardfehler = Standardabweichung der Stichprobenverteilung eines Schätzers}
+\end{center}
+
+\subsection{Wichtige Erkenntnis}
+Der Standardfehler ist \textbf{nicht exklusiv} für den Stichprobenmittelwert. \textbf{Jeder Schätzer} hat seinen eigenen Standardfehler.
+
+\section{Beispiele für Standardfehler}
+
+\subsection{Stichprobenmittelwert}
+\[
+SE(\bar{x}) = \frac{\sigma}{\sqrt{n}} \quad \text{bzw.} \quad \frac{s}{\sqrt{n}}
+\]
+
+\subsection{Stichprobenanteil (Proportion)}
+\[
+SE(\hat{p}) = \sqrt{\frac{p(1-p)}{n}}
+\]
+
+\subsection{Differenz zweier Mittelwerte}
+\[
+SE(\bar{x}_1 - \bar{x}_2) = \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}
+\]
+
+\subsection{Regressionskoeffizient}
+\[
+SE(\hat{\beta}_j) = \hat{\sigma} \sqrt{[(X'X)^{-1}]_{jj}}
+\]
+
+\subsection{Korrelationskoeffizient}
+\[
+SE(r) \approx \sqrt{\frac{1-r^2}{n-2}}
+\]
+
+\section{t-Tests und z-Tests: Nicht nur für Mittelwerte}
+
+\subsection{Das Grundprinzip}
+t- und z-Tests sind \textbf{nicht spezifisch} für Mittelwerte, sondern für \textbf{standardisierte Teststatistiken}, die einer t- bzw. z-Verteilung folgen.
+
+\subsection{Allgemeine Form der Teststatistik}
+\[
+\text{Teststatistik} = \frac{\text{Schätzwert} - \text{Hypothesenwert}}{\text{Standardfehler}}
+\]
+
+\textbf{Entscheidend:} Die konstruierte Teststatistik muss einer bekannten Verteilung folgen (t oder z), damit p-Werte berechnet werden können.
+
+\section{Anwendungen von t-Tests und z-Tests}
+
+\subsection{Häufigste Anwendungen (Mittelwerte)}
+
+\subsubsection{Einstichproben-t-Test}
+\[
+t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}} \quad \sim \quad t_{n-1}
+\]
+Hypothese: $H_0: \mu = \mu_0$
+
+\subsubsection{Zweistichproben-t-Test}
+\[
+t = \frac{(\bar{x}_1 - \bar{x}_2) - 0}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}} \quad \sim \quad t_{\text{df}}
+\]
+Hypothese: $H_0: \mu_1 = \mu_2$
+
+\subsubsection{Gepaarter t-Test}
+\[
+t = \frac{\bar{d} - 0}{s_d/\sqrt{n}} \quad \sim \quad t_{n-1}
+\]
+Hypothese: $H_0: \mu_d = 0$
+
+\subsection{Andere Anwendungen (Nicht-Mittelwerte)}
+
+\subsubsection{t-Test für Regressionskoeffizienten}
+\[
+t = \frac{\hat{\beta}_j - 0}{SE(\hat{\beta}_j)} \quad \sim \quad t_{n-k-1}
+\]
+Hypothese: $H_0: \beta_j = 0$
+
+\subsubsection{t-Test für Korrelationen}
+\[
+t = \frac{r\sqrt{n-2}}{\sqrt{1-r^2}} \quad \sim \quad t_{n-2}
+\]
+Hypothese: $H_0: \rho = 0$
+
+\subsubsection{z-Test für Proportionen}
+\[
+z = \frac{\hat{p} - p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}} \quad \sim \quad N(0,1)
+\]
+Hypothese: $H_0: p = p_0$
+
+\section{Warum funktioniert das?}
+
+\subsection{Mathematischer Hintergrund}
+
+\begin{enumerate}
+\item \textbf{Zentraler Grenzwertsatz:} Viele Schätzer ($\bar{x}$, $\hat{p}$, $\hat{\beta}$) sind asymptotisch normalverteilt
+
+\item \textbf{Standardisierung:} Durch Division durch den Standardfehler entsteht eine standardisierte Größe
+
+\item \textbf{Verteilungstheorie:}
+\begin{itemize}
+\item Bei \textbf{bekannter Varianz} oder \textbf{großen Stichproben}: $\sim N(0,1)$ (z-Verteilung)
+\item Bei \textbf{geschätzter Varianz} und \textbf{kleinen Stichproben}: $\sim t_{\text{df}}$ (t-Verteilung)
+\end{itemize}
+\end{enumerate}
+
+\subsection{Die Kernaussage}
+t- und z-Verteilungen sind \textbf{allgemeine mathematische Werkzeuge} für standardisierte Statistiken, nicht spezifisch für Mittelwerte.
+
+\section{Zusammenfassung}
+
+\begin{itemize}
+\item Der \textbf{Standardfehler} ist die Streuung eines beliebigen Schätzers, nicht nur des Mittelwerts
+\item \textbf{Jeder Schätzer} hat seinen eigenen Standardfehler mit eigener Formel
+\item \textbf{t- und z-Tests} können auf jeden Parameter angewendet werden, dessen Teststatistik der t- bzw. z-Verteilung folgt
+\item Die \textbf{Teststatistik} muss t- oder z-verteilt sein – der getestete Parameter kann beliebig sein
+\item Ohne bekannte Verteilung der Teststatistik sind keine Signifikanzaussagen möglich
+\end{itemize}
+
+\end{document}

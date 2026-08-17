@@ -1,0 +1,711 @@
+\documentclass[8pt,a4paper,twoside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{math}
+\usepackage{pgf-pie}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{statistics}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15.34767pt}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Define theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{example}{Example}[chapter]
+\newtheorem{statexample}{Statexample}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[chapter]
+\newtheorem{note}{Note}[chapter]
+
+\theoremstyle{definition}
+\newtheorem{exercise}{Exercise}[chapter]
+
+\definecolor{ProbBack}{RGB}{232,246,245} % heller Hintergrund im Kasten
+\definecolor{ProbBackLight}{RGB}{248,252,251} % sehr heller Hintergrund für Beispiele
+\definecolor{ProbLine}{RGB}{0,110,120}   % dunkles Grün (Rahmen + Titelbalken)
+
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+
+% ==== Styles ====
+\tcbset{
+  probstyle/.style={
+    colback=Teal!6, colframe=Teal!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{probnote}[1][]{probstyle, title={#1}}
+
+% Text-inline (für normale Wörter/Sätze)
+\newcommand{\probtext}[1]{\textcolor{Teal!70!black}{#1}}
+
+% Mathe-inline (funktioniert im Textmodus UND im Mathemodus)
+\newcommand{\prob}[1]{\ensuremath{\color{Teal!70!black}{#1}}}
+
+% Abschnittstitel-Variante
+\newcommand{\probsection}[1]{%
+  \section{\textcolor{Teal!80!black}{#1}\,\textcolor{Teal!70}{\small\,(W-Theorie)}}}
+
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\newtcbtheorem[number within=chapter]{probdef}{Definition}{%
+  enhanced, breakable,
+  colback=ProbBack,       % Hintergrund im Textteil
+  colframe=ProbLine,      % Rahmenfarbe
+  colbacktitle=ProbLine,  % Hintergrund der Titelleiste = dunkelgrün
+  coltitle=white,         % Schrift im Titel = weiß
+  fonttitle=\bfseries,    % fett
+  title filled            % Titelleiste als Balken
+}{probdef}
+
+
+% Lemma
+\newtcbtheorem[number within=chapter]{problemma}{Lemma}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{lem}
+
+% Probability Theorem
+\newtcbtheorem[number within=chapter]{probtheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probthm}
+
+% ==== STATISTICS (BLUE) STYLES ====
+\definecolor{StatBack}{RGB}{232,242,254} % heller blauer Hintergrund im Kasten
+\definecolor{StatBackLight}{RGB}{248,251,254} % sehr heller blauer Hintergrund für Beispiele
+\definecolor{StatLine}{RGB}{0,84,164}     % dunkles Blau (Rahmen + Titelbalken)
+
+\tcbset{
+  statstyle/.style={
+    colback=Blue!6, colframe=Blue!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{statnote}[1][]{statstyle, title={#1}}
+\newtcolorbox{statbox}[1][]{statstyle, title={#1}}
+
+% Text-inline für Statistik (für normale Wörter/Sätze)
+\newcommand{\stattext}[1]{\textcolor{Blue!70!black}{#1}}
+
+% Mathe-inline für Statistik (funktioniert im Textmodus UND im Mathemodus)
+\newcommand{\stat}[1]{\ensuremath{\color{Blue!70!black}{#1}}}
+
+% Abschnittstitel-Variante für Statistik
+\newcommand{\statsection}[1]{%
+  \section{\textcolor{Blue!80!black}{#1}\,\textcolor{Blue!70}{\small\,(Statistik)}}}
+
+% Statistics Definition
+\newtcbtheorem[number within=chapter]{statdef}{Definition}{%
+  enhanced, breakable,
+  colback=StatBack,       % Hintergrund im Textteil
+  colframe=StatLine,      % Rahmenfarbe
+  colbacktitle=StatLine,  % Hintergrund der Titelleiste = dunkelblau
+  coltitle=white,         % Schrift im Titel = weiß
+  fonttitle=\bfseries,    % fett
+  title filled            % Titelleiste als Balken
+}{statdef}
+
+% Statistics Theorem
+\newtcbtheorem[number within=chapter]{stattheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statthm}
+
+% Statistics Lemma
+\newtcbtheorem[number within=chapter]{statlemma}{Lemma}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statlem}
+
+% Statistics Example
+\newtcbtheorem[number within=chapter]{statbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbsp}
+
+% Statistics Remark
+\newtcbtheorem[number within=chapter]{statbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbem}
+
+% Statistics Overview/Summary
+\newtcbtheorem[number within=chapter]{statübersicht}{Übersicht}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statüber}
+
+% Probability Example
+\newtcbtheorem[number within=chapter]{probbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probbsp}
+
+% Statistics Remark
+\newtcbtheorem[number within=chapter]{probbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probbem}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Title page information
+\title{Statistik\\[1em]
+\large Kursskript für Bachelor-Studierende}
+\author{Jan Daumann}
+\date{\today}
+\begin{document}
+\frontmatter
+
+
+\section{Was ist ein Zufallsexperiment?}\label{sec:zufallsexperiment}
+
+Bevor wir Statistik verstehen können, müssen wir ein grundlegendes
+Verständnis der Wahrscheinlichkeitstheorie entwickeln. Der Ausgangspunkt
+ist das Konzept des Zufallsexperiments. In diesem Abschnitt definieren wir
+die fundamentalen Begriffe \emph{Zufallsexperiment} und
+\emph{Zufallsvariable}, die als Grundlage für alle weiteren
+wahrscheinlichkeitstheoretischen Überlegungen dienen.
+
+\begin{probdef}{Zufallsexperiment}{}
+Ein \emph{Zufallsexperiment} (oder Zufallsversuch) ist ein Vorgang mit
+mehreren möglichen \emph{Ergebnissen}, dessen tatsächlich eintretendes
+Ergebnis nicht mit Sicherheit vorhersagbar ist. Das bei einer
+Durchführung eingetretene Ergebnis heißt \emph{Realisation}.
+\end{probdef}
+
+\begin{probdef}{Ergebnisraum}{}
+Die Menge aller möglichen Ergebnisse eines Zufallsexperiments heißt
+\emph{Ergebnisraum} (auch \emph{Grundraum} oder \emph{Stichprobenraum})
+und wird mit $\Omega$ bezeichnet.
+\end{probdef}
+
+\begin{probdef}{Ergebnis, Elementarereignis und Ereignis}{ergebnisereignis}
+Sei $\Omega$ der Ergebnisraum eines Zufallsexperiments.
+\begin{itemize}
+    \item Die Elemente $\omega \in \Omega$ heißen \emph{Ergebnisse}
+          (oder \emph{Elementarergebnisse}).
+    \item Eine einelementige Teilmenge $\{\omega\} \subseteq \Omega$ heißt
+          \emph{Elementarereignis}.
+    \item Eine Teilmenge $A \subseteq \Omega$ heißt \emph{Ereignis}.
+          Ein Ereignis $A$ \emph{tritt ein}, wenn das realisierte Ergebnis
+          $\omega$ in $A$ liegt.
+\end{itemize}
+Insbesondere heißt $\Omega$ das \emph{sichere} und $\emptyset$ das
+\emph{unmögliche} Ereignis.
+
+\medskip
+\footnotesize
+\emph{Hinweise.} (i)~Die Bezeichnungen sind in der Literatur nicht
+einheitlich: Vielfach wird bereits $\omega$ selbst „Elementarereignis``
+genannt. (ii)~Dass \emph{jede} Teilmenge von $\Omega$ ein Ereignis ist,
+lässt sich nur für höchstens abzählbares $\Omega$ widerspruchsfrei
+fordern. Im allgemeinen Fall betrachtet man als Ereignisse nur die
+Elemente einer $\sigma$-Algebra
+$\mathcal{A} \subseteq \mathcal{P}(\Omega)$; siehe
+Definition~\ref{probdef:sigmaalgebra}.
+\end{probdef}
+
+\begin{probbemerkung}{Ergebnisse vs.\ Ereignisse}{}
+\textbf{Wichtige Unterscheidung:}
+\begin{itemize}
+    \item \textbf{Ergebnisse} sind \emph{Elemente} von $\Omega$. Beim
+          Würfeln ist $6$ ein Ergebnis.
+    \item \textbf{Ereignisse} sind \emph{Teilmengen} von $\Omega$ und
+          enthalten Ergebnisse als Elemente. Beim Würfeln ist $\{6\}$ ein
+          Ereignis (genauer: ein Elementarereignis), aber kein Ergebnis.
+    \item Wahrscheinlichkeiten werden ausschließlich \emph{Ereignissen}
+          zugeordnet, nicht Ergebnissen -- das Wahrscheinlichkeitsmaß $P$
+          ist auf Teilmengen von $\Omega$ definiert, nicht auf deren
+          Elementen (siehe Definition~\ref{probdef:wraum}).
+    \item In der Praxis schreibt man dennoch oft $P(6)$ statt $P(\{6\})$
+          als Kurzschreibweise.
+\end{itemize}
+\end{probbemerkung}
+
+\begin{probbeispiel}{Einmaliges Würfeln}{}
+Ein fairer Würfel wird einmal geworfen.
+\begin{itemize}
+    \item Ergebnisraum: $\Omega = \{1,2,3,4,5,6\}$.
+    \item $\omega = 3$ ist ein Ergebnis, $\{3\}$ das zugehörige
+          Elementarereignis.
+    \item $A = \{2,4,6\} \subseteq \Omega$ ist das Ereignis
+          „gerade Augenzahl``.
+    \item Zeigt der Würfel bei der Durchführung eine $4$, so ist $\omega = 4$
+          die Realisation; das Ereignis $A$ ist eingetreten, das Ereignis
+          $B = \{1\}$ dagegen nicht.
+\end{itemize}
+\end{probbeispiel}
+
+\begin{probbeispiel}{Drehrad mit drei Farben}{}
+Wir betrachten das zweimalige Drehen eines Kinderdrehrades mit drei
+Farben (Rot, Gelb, Blau). Ein Ergebnis ist das geordnete Farbpaar beider
+Drehungen, der Ergebnisraum also
+\[
+\Omega = \{\underbrace{RR}_{\omega_1}, \underbrace{RG}_{\omega_2},
+          \underbrace{RB}_{\omega_3}, \underbrace{GR}_{\omega_4},
+          \underbrace{GG}_{\omega_5}, \underbrace{GB}_{\omega_6},
+          \underbrace{BR}_{\omega_7}, \underbrace{BG}_{\omega_8},
+          \underbrace{BB}_{\omega_9}\}
+\]
+mit neun Ergebnissen $\omega_1, \dots, \omega_9$; die zugehörigen
+Elementarereignisse sind $\{\omega_1\}, \dots, \{\omega_9\}$.
+Das Ereignis „beim ersten Dreh Rot`` ist die Teilmenge
+\[
+A = \{RR, RG, RB\} = \{\omega_1, \omega_2, \omega_3\} \subseteq \Omega .
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    every node/.style={font=\small},
+    set/.style={circle, draw, minimum size=3.5cm, thick, line width=1pt},
+    element/.style={circle, fill=black, inner sep=2pt}
+]
+    % ---------- links: Ergebnisraum ----------
+    \node[set, label={[font=\normalsize]above:{\textbf{Ergebnisraum} $\Omega$}}] at (0,0) {};
+    \foreach \x/\y/\n in {-0.8/0.8/1, 0/1.2/2, 0.8/0.8/3,
+                          -1/0/4, 0/0/5, 1/0/6,
+                          -0.8/-0.8/7, 0/-1.2/8, 0.8/-0.8/9}{
+        \node[element] at (\x,\y) {};
+    }
+    \node[font=\tiny] at (-1.05,0.95) {$\omega_1$};
+    \node[font=\tiny] at (-0.3,1.35)  {$\omega_2$};
+    \node[font=\tiny] at (1.05,0.95)  {$\omega_3$};
+    \node[font=\tiny] at (-1.3,0.15)  {$\omega_4$};
+    \node[font=\tiny] at (-0.3,0.15)  {$\omega_5$};
+    \node[font=\tiny] at (1.3,0.15)   {$\omega_6$};
+    \node[font=\tiny] at (-1.05,-0.6) {$\omega_7$};
+    \node[font=\tiny] at (-0.3,-1.0)  {$\omega_8$};
+    \node[font=\tiny] at (1.05,-0.6)  {$\omega_9$};
+
+    % ---------- rechts: Ereignis A ----------
+    \node[set, label={[font=\normalsize]above:{\textbf{Ereignis} $A \subseteq \Omega$}}] at (6,0) {};
+    % Ereignis-Ellipse zuerst, damit die Punkte darüber liegen
+    \draw[blue, thick, fill=blue!8] (6,0.95) ellipse (1.32cm and 0.62cm);
+    \node[blue, font=\small] at (6,0.52) {$A$};
+    \foreach \x/\y in {5.2/0.8, 6/1.2, 6.8/0.8}{\node[element, blue] at (\x,\y) {};}
+    \foreach \x/\y in {5/0, 6/0, 7/0, 5.2/-0.8, 6/-1.2, 6.8/-0.8}{\node[element] at (\x,\y) {};}
+    \node[font=\tiny, blue] at (4.95,0.95) {$\omega_1$};
+    \node[font=\tiny, blue] at (5.7,1.35)  {$\omega_2$};
+    \node[font=\tiny, blue] at (7.05,0.95) {$\omega_3$};
+    \node[font=\tiny] at (4.7,0.15)   {$\omega_4$};
+    \node[font=\tiny] at (5.7,0.15)   {$\omega_5$};
+    \node[font=\tiny] at (7.3,0.15)   {$\omega_6$};
+    \node[font=\tiny] at (4.95,-0.6)  {$\omega_7$};
+    \node[font=\tiny] at (5.7,-1.0)   {$\omega_8$};
+    \node[font=\tiny] at (7.05,-0.6)  {$\omega_9$};
+\end{tikzpicture}
+\caption{Ergebnisse sind die Punkte, ein Ereignis ist eine Teilmenge davon.}
+\end{figure}
+\end{probbeispiel}
+
+\subsection{Zufallsexperimente mathematisch analysierbar machen -- mit Zufallsvariablen}
+
+\begin{probdef}{$\sigma$-Algebra und Messraum}{sigmaalgebra}
+Sei $\Omega$ eine nichtleere Menge. Ein Mengensystem
+$\mathcal{A} \subseteq \mathcal{P}(\Omega)$ heißt \emph{$\sigma$-Algebra}
+(in der Wahrscheinlichkeitstheorie auch \emph{Ereignisalgebra}) über
+$\Omega$, falls gilt:
+\begin{enumerate}
+    \item $\Omega \in \mathcal{A}$,
+    \item $A \in \mathcal{A} \;\Longrightarrow\;
+          A^{c} = \Omega \setminus A \in \mathcal{A}$,
+    \item $A_1, A_2, \dots \in \mathcal{A} \;\Longrightarrow\;
+          \bigcup_{n=1}^{\infty} A_n \in \mathcal{A}$.
+\end{enumerate}
+Das Paar $(\Omega, \mathcal{A})$ heißt \emph{Messraum}; die Elemente von
+$\mathcal{A}$ heißen \emph{messbare Mengen}. Sie treten ab hier an die
+Stelle der Ereignisse aus Definition~\ref{probdef:ergebnisereignis}: Als
+\emph{Ereignis} bezeichnen wir fortan genau die Mengen
+$A \in \mathcal{A}$.
+
+Die drei Eigenschaften garantieren, dass die natürlichen Rechen\-operationen
+mit Ereignissen -- Komplement, abzählbare Vereinigung und (daraus folgend)
+abzählbarer Durchschnitt -- nicht aus $\mathcal{A}$ herausführen.
+\end{probdef}
+
+\begin{probbemerkung}{Wie sieht $\mathcal{A}$ in der Praxis aus?}{}
+\begin{itemize}
+    \item Bei \textbf{endlichem} oder \textbf{abzählbarem} $\Omega$ (Würfel-,
+          Münzwurf) wählt man in der Regel $\mathcal{A} =
+          \mathcal{P}(\Omega)$: \emph{Alle} Teilmengen sind Ereignisse, und
+          die vorläufige Fassung aus
+          Definition~\ref{probdef:ergebnisereignis} bleibt unverändert
+          gültig. Beim Würfel ist $\mathcal{A}$ also die Menge aller
+          $2^6 = 64$ Teilmengen von $\{1,\dots,6\}$.
+    \item Bei $\Omega = \mathbb{R}$ oder $\mathbb{R}^n$ (stetige
+          Verteilungen, etwa die Normalverteilung) ist diese Wahl nicht mehr
+          möglich, ohne dass die Wahrscheinlichkeitszuweisung
+          widersprüchlich wird: Es existieren pathologische Teilmengen von
+          $\mathbb{R}$ (etwa Vitali-Mengen), denen sich keine konsistente
+          Wahrscheinlichkeit zuordnen lässt. Man verwendet dort die
+          \emph{Borel-$\sigma$-Algebra} $\mathcal{B}(\mathbb{R})$ -- die
+          kleinste $\sigma$-Algebra, die alle Intervalle enthält. Sie
+          umfasst alle praktisch relevanten Mengen und schließt nur die
+          pathologischen Fälle aus.
+\end{itemize}
+\end{probbemerkung}
+
+\begin{probdef}{Zufallsvariable}{zufallsvariable}
+Seien $(\Omega,\mathcal{A})$ und $(E,\mathcal{E})$ Messräume. Eine
+\emph{Zufallsvariable} ist eine messbare Abbildung
+\[
+X \colon \Omega \to E,
+\qquad\text{d.\,h.}\qquad
+X^{-1}(B) := \{\omega \in \Omega : X(\omega) \in B\} \in \mathcal{A}
+\quad \text{für alle } B \in \mathcal{E},
+\]
+die also jedem Ergebnis $\omega$ einen Wert $X(\omega) \in E$ zuordnet.
+Der Wert $x = X(\omega)$ zum eingetretenen Ergebnis $\omega$ heißt
+\emph{Realisation} von $X$. Konvention: Großbuchstabe $X$ für die
+Zufallsvariable, Kleinbuchstabe $x$ für ihre Realisation.
+
+Häufig ist $E = \mathbb{R}$ mit der Borel-$\sigma$-Algebra
+(\emph{reellwertige} Zufallsvariable); ebenso gebräuchlich sind abzählbare
+Zielmengen wie $\{0,1\}$, $\mathbb{N}$ oder kategoriale Mengen
+(\emph{diskrete} Zufallsvariablen) sowie $E = \mathbb{R}^d$
+(\emph{Zufallsvektoren}).
+
+\medskip
+\footnotesize
+\emph{Zur Messbarkeit.} Die Bedingung stellt sicher, dass $\{X \in B\}$
+ein Ereignis ist und ihm daher überhaupt eine Wahrscheinlichkeit
+$P(X \in B)$ zugeordnet werden kann. Ist $\Omega$ höchstens abzählbar und
+$\mathcal{A} = \mathcal{P}(\Omega)$, so ist sie automatisch erfüllt und
+darf beim ersten Lesen ignoriert werden. Wir werden den Begriff
+„messbar`` im weiteren Verlauf nicht mehr aktiv verwenden; er steht hier
+nur der mathematischen Korrektheit halber.
+\end{probdef}
+
+\begin{statbemerkung}{}{}
+In der Statistik heißt eine solche Abbildung $X$ ein \emph{Merkmal}:
+$\Omega$ ist dann die Menge der statistischen Einheiten (etwa Personen),
+und die Zielmenge $E$ ist der Raum der \emph{Merkmalsausprägungen} --
+also nicht die Personen selbst, sondern ihre Eigenschaften, etwa das Alter
+in Jahren. Vgl.\ Beispiel~\ref{statbsp:prezterminmerk}.
+
+Ein Ergebnis $\omega \in \Omega$ kann dabei sehr reichhaltig sein, etwa ein
+Tupel
+$\omega = (\text{1{,}85\,m},\ \text{blau},\ 2000\,\text{EUR},\
+\text{angestellt})$.
+Die Zufallsvariable $X$ isoliert daraus genau die eine Eigenschaft, die
+wir untersuchen möchten -- $\Omega$ trägt die volle Information, $E$ nur
+den betrachteten Aspekt.
+\end{statbemerkung}
+
+\begin{probbeispiel}{Zufallsvariablen beim Würfelwurf}{}
+Wir betrachten den Würfelwurf mit $\Omega = \{1,2,3,4,5,6\}$ und bilden
+verschiedene Zufallsvariablen mit jeweils eigenem Zielraum $E$.
+\begin{enumerate}
+    \item \textbf{Identität:} $X(\omega) = \omega$ liefert direkt die
+          Augenzahl; $E_X = \{1,\dots,6\}$.
+    \item \textbf{Indikatorvariable:}
+    \[
+    Y(\omega) =
+    \begin{cases}
+        1, & \omega \in \{2,4,6\},\\
+        0, & \omega \in \{1,3,5\},
+    \end{cases}
+    \qquad E_Y = \{0,1\}.
+    \]
+    $Y$ zeigt an, ob eine gerade Zahl geworfen wurde.
+    \item \textbf{Weitere Zufallsvariable:}
+    \[
+    Z(\omega) =
+    \begin{cases}
+        1, & \omega > 3,\\
+        0, & \omega \leq 3,
+    \end{cases}
+    \qquad E_Z = \{0,1\}.
+    \]
+    $Z$ zeigt an, ob die Augenzahl größer als $3$ ist.
+\end{enumerate}
+\textbf{Wichtige Bemerkung:} Zu einem Zufallsexperiment können mehrere
+Zufallsvariablen existieren. Alle drei beziehen sich auf dasselbe
+Zufallsexperiment (den Würfelwurf), erfassen aber unterschiedliche
+Aspekte des Ergebnisses. $Y$ und $Z$ haben denselben Zielraum $\{0,1\}$
+und sind dennoch verschiedene Zufallsvariablen -- etwa gilt $Y(4) = 1 = Z(4)$,
+aber $Y(2) = 1 \neq 0 = Z(2)$.
+\end{probbeispiel}
+
+\begin{probbeispiel}{Zufallsvariablen bei einer Wahl}{}
+\textbf{Situation 1: Ein Merkmal extrahieren.}
+Aus einer Grundgesamtheit von 100 Wählern wird zufällig eine Person
+ausgewählt. Jede Person $i$ trägt ein Alter $a_i$ und eine
+Wahlentscheidung $p_i$; ein Ergebnis ist die ausgewählte Person, also
+\[
+\Omega = \{\textit{Person}_1, \dots, \textit{Person}_{100}\}.
+\]
+Wir definieren verschiedene Zufallsvariablen auf diesem $\Omega$:
+\begin{itemize}
+    \item $X(\textit{Person}_i) = a_i$ (Alter), mit
+          $E_X = \{18, 19, \dots, 99\}$.
+    \item $Y(\textit{Person}_i) = p_i$ (Wahlentscheidung), mit
+          $E_Y = \{\text{Partei A}, \text{Partei B}, \text{Partei C}\}$.
+    \item $Z(\textit{Person}_i) = 1$, falls $a_i \geq 60$ \emph{und}
+          $p_i = \text{Partei A}$, sonst $0$; $E_Z = \{0,1\}$.
+\end{itemize}
+Dies zeigt: Der Ergebnisraum $\Omega$ trägt die volle Information über die
+ausgewählte Einheit, während Zufallsvariablen gezielt einzelne Aspekte
+extrahieren oder daraus neue Größen berechnen ($Z$ kombiniert zwei
+Merkmale).
+
+\medskip
+\textbf{Situation 2: Gesamtzahl der Stimmen.}
+Nun ist nicht die Auswahl einer Person das Zufallsexperiment, sondern der
+Wahlausgang selbst. Ein Ergebnis ist die vollständige Liste aller 100
+Wahlentscheidungen:
+\[
+\Omega' = \{\text{Partei A}, \text{Partei B}, \text{Partei C}\}^{100},
+\qquad |\Omega'| = 3^{100}
+\]
+-- ein sehr großer Raum. Die Zufallsvariable
+\[
+S \colon \Omega' \to \{0, 1, \dots, 100\},
+\qquad
+S(\omega) = \#\{i : \omega_i = \text{Partei A}\},
+\]
+zählt die Stimmen für Partei A. Hier ist $E_S = \{0,1,\dots,100\}$ der
+Raum der Merkmalsausprägungen (mögliche Stimmenzahlen).
+
+\medskip
+\textbf{Wichtig:}
+\begin{itemize}
+    \item $\Omega$ enthält die Ergebnisse des Zufallsexperiments; welcher
+          Raum das ist, hängt davon ab, \emph{was} als zufällig modelliert
+          wird -- in Situation 1 die Personenauswahl, in Situation 2 der
+          gesamte Wahlausgang.
+    \item $E$ enthält die Werte, die die Zufallsvariable annehmen kann.
+    \item Die Merkmalsausprägungen (z.\,B.\ „57 Stimmen``) liegen in $E$,
+          nicht in $\Omega$.
+\end{itemize}
+\end{probbeispiel}
+
+\subsection{Wahrscheinlichkeitsraum}
+
+\begin{probdef}{Wahrscheinlichkeitsraum}{wraum}
+Formal beschreibt man ein Zufallsexperiment durch ein Tripel
+\[
+(\Omega, \mathcal{A}, P),
+\]
+den \emph{Wahrscheinlichkeitsraum}, wobei
+\begin{itemize}
+    \item $\Omega$ der Ergebnisraum ist,
+    \item $\mathcal{A}$ eine $\sigma$-Algebra über $\Omega$ ist
+          (Definition~\ref{probdef:sigmaalgebra}), also das System der
+          zulässigen Ereignisse, und
+    \item $P \colon \mathcal{A} \to [0,1]$ ein
+          \emph{Wahrscheinlichkeitsmaß} ist, d.\,h.\ es gilt
+          $P(\Omega) = 1$ sowie die \emph{$\sigma$-Additivität}
+          \[
+          P\Big(\bigcup_{n=1}^{\infty} A_n\Big)
+          = \sum_{n=1}^{\infty} P(A_n)
+          \quad\text{für paarweise disjunkte } A_1, A_2, \dots \in \mathcal{A}.
+          \]
+\end{itemize}
+\end{probdef}
+
+\begin{probbemerkung}{Die Rolle von $\mathcal{A}$}{}
+$\mathcal{A}$ existiert genau zu einem Zweck: festzulegen, \emph{welchen}
+Teilmengen von $\Omega$ das Wahrscheinlichkeitsmaß $P$ überhaupt eine
+Wahrscheinlichkeit zuordnen kann.
+
+\begin{center}
+\fbox{\begin{minipage}{0.9\textwidth}
+\textbf{Kernaussage:} $\mathcal{A}$ ist der \emph{Definitionsbereich} von
+$P$. Nur Mengen $A \in \mathcal{A}$ haben eine definierte
+Wahrscheinlichkeit $P(A)$.
+\end{minipage}}
+\end{center}
+
+Beim Würfelwurf ordnet $P$ dem Ereignis $\{6\}$ die Wahrscheinlichkeit
+$\tfrac{1}{6}$ zu -- aber eben nur, weil $\{6\} \in \mathcal{A}$ gilt.
+Man kann sich $P$ als die „wahre``, in der Realität wirksame
+Wahrscheinlichkeitsverteilung des Experiments vorstellen; die Statistik
+versucht später, aus Daten Rückschlüsse auf dieses unbekannte $P$ zu
+ziehen.
+
+\medskip
+\textbf{In diesem Kurs:} Wir arbeiten mit diskreten oder stetigen
+Standardverteilungen, bei denen die technischen Details von $\mathcal{A}$
+im Hintergrund bleiben. Die $\sigma$-Algebra wird im weiteren Verlauf
+nicht mehr explizit erwähnt -- sie ist aber implizit immer vorhanden,
+damit $P$ wohldefiniert ist.
+\end{probbemerkung}
+
+\begin{probbemerkung}{Takeaways -- Zufallsvariablen und Statistik}{}
+Mithilfe von Zufallsexperimenten und Zufallsvariablen lassen sich erhobene
+Daten als \emph{Realisationen} von Zufallsvariablen auffassen. Da
+Zufallsvariablen mathematisch gesehen Funktionen sind, lassen sie sich
+nach Gesetzmäßigkeiten analysieren -- dies ist die Hauptaufgabe der
+Wahrscheinlichkeitstheorie. Wenn bestimmte Arten von Zufallsvariablen
+bestimmten Wahrscheinlichkeitsgesetzen folgen, können wir deren Methoden
+nutzen, um zusätzliche Schlussfolgerungen aus unserer Datenanalyse zu
+ziehen. Die wichtigsten Gesetze, die wir uns zunutze machen werden, sind
+das Gesetz der großen Zahlen (\ref{probdef:sggz}) und der zentrale
+Grenzwertsatz (Abschnitt~\ref{sec:zentraler-grenzwertsatz}). Beide gelten
+für eine sehr breite Klasse von Zufallsvariablen und sind damit
+universelle Werkzeuge. Später dazu mehr.
+\end{probbemerkung}
+
+\subsection{Univariate und multivariate Zufallsvariablen}
+
+Zunächst führen wir die Terminologie dafür ein, ob man genau ein oder
+mehrere Merkmale desselben Zufallsexperiments gleichzeitig analysiert.
+
+\begin{probdef}{Univariate Zufallsvariable}{univariat}
+Eine Zufallsvariable $X \colon \Omega \to E$ heißt \emph{univariat}, wenn
+sie ein einzelnes statistisches Merkmal modelliert. $E$ ist dann der Raum
+der Ausprägungen dieses einen Merkmals -- häufig $E = \mathbb{R}$, aber
+ebenso $\mathbb{N}$, $\{0,1\}$ oder eine kategoriale Menge.
+
+\medskip
+\footnotesize
+Ob eine Zufallsvariable als univariat oder multivariat gilt, ist eine
+Frage der Modellierung, nicht der Mengenlehre: Ein Zufallsvektor
+$(X_1,\dots,X_n)$ ist formal selbst wieder \emph{eine} Zufallsvariable mit
+Zielraum $E_1 \times \cdots \times E_n$. „Univariat`` heißt also: Der
+Zielraum wird nicht als Produkt mehrerer Merkmalsräume gelesen.
+\end{probdef}
+
+\begin{probbeispiel}{Univariat}{}
+Beim Würfelwurf mit $\Omega = \{1,2,3,4,5,6\}$ sei $X(\omega) = \omega$
+die geworfene Augenzahl.
+\end{probbeispiel}
+
+\begin{probdef}{Multivariate Zufallsvariablen}{multivariat}
+Werden mehrere Merkmale gleichzeitig betrachtet, so definiert man auf
+\emph{demselben} Ergebnisraum $\Omega$ mehrere Zufallsvariablen
+\[
+X_1 \colon \Omega \to E_1, \quad
+X_2 \colon \Omega \to E_2, \quad \dots, \quad
+X_n \colon \Omega \to E_n,
+\]
+die man zum \emph{Zufallsvektor}
+\[
+(X_1, X_2, \dots, X_n) \colon \Omega \to E_1 \times E_2 \times \cdots \times E_n
+\]
+zusammenfasst. Häufig ist $E_i = \mathbb{R}$ für alle $i$, sodass
+$(X_1, \dots, X_n) \colon \Omega \to \mathbb{R}^n$.
+\end{probdef}
+
+\begin{probbeispiel}{Multivariat: zwei Würfel}{}
+Beim gleichzeitigen Werfen zweier Würfel ist
+$\Omega = \{1,\dots,6\}^2$; es sei $X_1(\omega)$ die Augenzahl des ersten
+und $X_2(\omega)$ die des zweiten Würfels. Dann ist
+$(X_1, X_2) \colon \Omega \to \{1,\dots,6\} \times \{1,\dots,6\}$ ein
+zweidimensionaler Zufallsvektor.
+\end{probbeispiel}
+
+\begin{probbeispiel}{Multivariat: Wahlanalyse}{}
+Wir greifen Situation~2 des Wahlbeispiels auf: Ein Ergebnis
+$\omega \in \Omega' = \{\text{A}, \text{B}, \text{C}\}^{100}$ ist der
+vollständige Wahlausgang. Auf diesem $\Omega'$ betrachten wir drei
+Merkmale gleichzeitig:
+\begin{itemize}
+    \item $X_1(\omega) = $ Anzahl der Stimmen für Partei A,
+    \item $X_2(\omega) = $ Anzahl der Stimmen für Partei B,
+    \item $X_3(\omega) = $ Stimmenanteil von Partei A in Prozent.
+\end{itemize}
+Der Zufallsvektor ist
+\[
+(X_1, X_2, X_3) \colon \Omega' \to E_1 \times E_2 \times E_3
+\]
+mit $E_1 = E_2 = \{0, 1, \dots, 100\}$ und $E_3 = [0, 100]$. Man beachte,
+dass alle drei auf demselben $\Omega'$ definiert sein müssen -- nur dann
+lässt sich ihr Zusammenhang (etwa die Korrelation von $X_1$ und $X_2$)
+überhaupt untersuchen.
+\end{probbeispiel}
+\end{document}

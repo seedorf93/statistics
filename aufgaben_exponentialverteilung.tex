@@ -1,0 +1,258 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\geometry{margin=2.5cm}
+
+% Kopf- und Fußzeile
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Übungsaufgaben: Exponentialverteilung}
+\fancyhead[R]{Seite \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Lösungsumgebung
+\usepackage{xcolor}
+\newenvironment{loesung}{\par\medskip\noindent\textcolor{blue}{\textbf{Lösung:}}\par\nopagebreak}{\par\medskip}
+
+% Math operators
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+
+\begin{document}
+
+\begin{center}
+{\Huge\bfseries Übungsaufgaben}\\[0.5cm]
+{\LARGE Exponentialverteilung}\\[1cm]
+{\large Prüfungsvorbereitung Statistik}
+\end{center}
+
+\vspace{1cm}
+
+\section*{Wichtige Formeln}
+
+\textbf{Exponentialverteilung} $X \sim \text{Exp}(\lambda)$:
+
+\begin{itemize}
+\item \textbf{Dichtefunktion}: $f(x) = \lambda e^{-\lambda x}$ für $x \geq 0$
+\item \textbf{Verteilungsfunktion}: $F(x) = P(X \leq x) = 1 - e^{-\lambda x}$ für $x \geq 0$
+\item \textbf{Erwartungswert}: $\E[X] = \frac{1}{\lambda}$
+\item \textbf{Varianz}: $\Var(X) = \frac{1}{\lambda^2}$
+\item \textbf{Wahrscheinlichkeit}: $P(X > x) = e^{-\lambda x}$
+\item \textbf{Gedächtnislosigkeit}: $P(X > s + t \mid X > s) = P(X > t)$
+\end{itemize}
+
+\textbf{Wichtig}: Der Parameter $\lambda$ ist die \textbf{Rate} (z.B. Ereignisse pro Zeiteinheit), während $\frac{1}{\lambda}$ die \textbf{mittlere Wartezeit} ist.
+
+\vspace{1cm}
+
+\section*{Aufgaben}
+
+\subsection*{Aufgabe 1: Wartezeit an der Bushaltestelle}
+
+An einer Bushaltestelle kommt durchschnittlich alle 10 Minuten ein Bus. Die Wartezeit $X$ (in Minuten) bis zum nächsten Bus ist exponentialverteilt.
+
+\begin{enumerate}
+\item[(a)] Bestimmen Sie den Parameter $\lambda$ der Exponentialverteilung.
+\item[(b)] Wie groß ist die Wahrscheinlichkeit, dass Sie höchstens 5 Minuten warten müssen?
+\item[(c)] Wie groß ist die Wahrscheinlichkeit, dass Sie länger als 15 Minuten warten müssen?
+\item[(d)] Sie warten bereits 8 Minuten. Wie groß ist die Wahrscheinlichkeit, dass Sie noch mindestens weitere 10 Minuten warten müssen?
+\end{enumerate}
+
+\begin{loesung}
+\textbf{a)} Gegeben: Durchschnittliche Wartezeit $\E[X] = 10$ Minuten
+
+Da $\E[X] = \frac{1}{\lambda}$, folgt:
+\[\lambda = \frac{1}{\E[X]} = \frac{1}{10} = 0{,}1 \text{ pro Minute}\]
+
+\textbf{Antwort:} $\lambda = 0{,}1$ (bzw. $X \sim \text{Exp}(0{,}1)$)
+
+\bigskip
+
+\textbf{b)} Gesucht: $P(X \leq 5)$
+
+Mit der Verteilungsfunktion:
+\begin{align*}
+P(X \leq 5) &= F(5) = 1 - e^{-\lambda \cdot 5}\\
+&= 1 - e^{-0{,}1 \cdot 5}\\
+&= 1 - e^{-0{,}5}\\
+&= 1 - 0{,}6065\\
+&= 0{,}3935
+\end{align*}
+
+\textbf{Antwort:} Die Wahrscheinlichkeit beträgt etwa 39,35\%.
+
+\bigskip
+
+\textbf{c)} Gesucht: $P(X > 15)$
+
+\begin{align*}
+P(X > 15) &= e^{-\lambda \cdot 15}\\
+&= e^{-0{,}1 \cdot 15}\\
+&= e^{-1{,}5}\\
+&= 0{,}2231
+\end{align*}
+
+\textbf{Antwort:} Die Wahrscheinlichkeit beträgt etwa 22,31\%.
+
+\bigskip
+
+\textbf{d)} Gesucht: $P(X > 8 + 10 \mid X > 8) = P(X > 18 \mid X > 8)$
+
+\textbf{Gedächtnislosigkeit}: Die bereits vergangene Wartezeit hat keinen Einfluss auf die zukünftige Wartezeit!
+
+\begin{align*}
+P(X > 8 + 10 \mid X > 8) &= P(X > 10)\\
+&= e^{-\lambda \cdot 10}\\
+&= e^{-0{,}1 \cdot 10}\\
+&= e^{-1}\\
+&= 0{,}3679
+\end{align*}
+
+Alternativ (ohne Gedächtnislosigkeit):
+\begin{align*}
+P(X > 18 \mid X > 8) &= \frac{P(X > 18)}{P(X > 8)}\\
+&= \frac{e^{-1{,}8}}{e^{-0{,}8}}\\
+&= e^{-1{,}8 + 0{,}8}\\
+&= e^{-1} = 0{,}3679
+\end{align*}
+
+\textbf{Antwort:} Die Wahrscheinlichkeit beträgt etwa 36,79\%. Die bereits vergangenen 8 Minuten spielen keine Rolle!
+\end{loesung}
+
+\newpage
+
+\subsection*{Aufgabe 2: Lebensdauer von LED-Lampen}
+
+Die Lebensdauer von LED-Lampen folgt einer Exponentialverteilung mit einer durchschnittlichen Lebensdauer von 20.000 Stunden.
+
+\begin{enumerate}
+\item[(a)] Bestimmen Sie den Parameter $\lambda$ und berechnen Sie die Varianz der Lebensdauer.
+\item[(b)] Wie groß ist die Wahrscheinlichkeit, dass eine LED-Lampe mindestens 25.000 Stunden funktioniert?
+\item[(c)] Ein Hersteller möchte eine Garantiezeit festlegen, sodass höchstens 10\% der Lampen innerhalb der Garantiezeit ausfallen. Wie lang sollte die Garantiezeit sein?
+\end{enumerate}
+
+\begin{loesung}
+\textbf{a)} Gegeben: $\E[X] = 20.000$ Stunden
+
+Parameter:
+\[\lambda = \frac{1}{20.000} = 0{,}00005 \text{ pro Stunde}\]
+
+Varianz:
+\begin{align*}
+\Var(X) &= \frac{1}{\lambda^2}\\
+&= \frac{1}{(0{,}00005)^2}\\
+&= \frac{1}{0{,}0000000025}\\
+&= 400.000.000 \text{ Stunden}^2
+\end{align*}
+
+Oder: $\Var(X) = (20.000)^2 = 400.000.000$ Stunden$^2$
+
+\textbf{Antwort:} $\lambda = 0{,}00005$ pro Stunde, $\Var(X) = 400.000.000$ Stunden$^2$
+
+\bigskip
+
+\textbf{b)} Gesucht: $P(X \geq 25.000)$
+
+\begin{align*}
+P(X \geq 25.000) &= P(X > 25.000)\\
+&= e^{-\lambda \cdot 25.000}\\
+&= e^{-0{,}00005 \cdot 25.000}\\
+&= e^{-1{,}25}\\
+&= 0{,}2865
+\end{align*}
+
+\textbf{Antwort:} Die Wahrscheinlichkeit beträgt etwa 28,65\%.
+
+\bigskip
+
+\textbf{c)} Gesucht: $x$ mit $P(X \leq x) = 0{,}10$
+
+Aus der Verteilungsfunktion:
+\begin{align*}
+P(X \leq x) &= 1 - e^{-\lambda x} = 0{,}10\\
+e^{-\lambda x} &= 0{,}90\\
+-\lambda x &= \ln(0{,}90)\\
+x &= \frac{-\ln(0{,}90)}{\lambda}\\
+x &= \frac{-\ln(0{,}90)}{0{,}00005}\\
+x &= \frac{0{,}1054}{0{,}00005}\\
+x &= 2.107{,}2 \text{ Stunden}
+\end{align*}
+
+\textbf{Antwort:} Die Garantiezeit sollte etwa 2.107 Stunden betragen. Dann fallen nur 10\% der Lampen innerhalb der Garantiezeit aus.
+\end{loesung}
+
+\newpage
+
+\subsection*{Aufgabe 3: Kundenankünfte im Restaurant}
+
+In einem Restaurant kommen durchschnittlich 4 Kunden pro Stunde an. Die Zeit $T$ (in Minuten) zwischen zwei aufeinanderfolgenden Kundenankünften ist exponentialverteilt.
+
+\begin{enumerate}
+\item[(a)] Bestimmen Sie den Parameter $\lambda$ (beachten Sie die Einheit: Minuten!).
+\item[(b)] Wie groß ist die Wahrscheinlichkeit, dass zwischen zwei Kunden mehr als 20 Minuten vergehen?
+\item[(c)] In einem Zeitraum von 30 Minuten kamen bereits 3 Kunden. Der letzte Kunde kam vor genau 10 Minuten. Wie groß ist die Wahrscheinlichkeit, dass der nächste Kunde in den kommenden 5 Minuten kommt?
+\end{enumerate}
+
+\begin{loesung}
+\textbf{a)} Gegeben: 4 Kunden pro Stunde = 4 Kunden pro 60 Minuten
+
+Rate pro Minute:
+\[\lambda_{\text{Minute}} = \frac{4 \text{ Kunden}}{60 \text{ Minuten}} = \frac{1}{15} \approx 0{,}0667 \text{ Kunden pro Minute}\]
+
+Durchschnittliche Wartezeit zwischen Kunden:
+\[\E[T] = \frac{1}{\lambda} = 15 \text{ Minuten}\]
+
+\textbf{Antwort:} $\lambda = \frac{1}{15} \approx 0{,}0667$ pro Minute (bzw. $T \sim \text{Exp}(\frac{1}{15})$)
+
+\bigskip
+
+\textbf{b)} Gesucht: $P(T > 20)$
+
+\begin{align*}
+P(T > 20) &= e^{-\lambda \cdot 20}\\
+&= e^{-\frac{1}{15} \cdot 20}\\
+&= e^{-\frac{20}{15}}\\
+&= e^{-1{,}333}\\
+&= 0{,}2636
+\end{align*}
+
+\textbf{Antwort:} Die Wahrscheinlichkeit beträgt etwa 26,36\%.
+
+\bigskip
+
+\textbf{c)} Gesucht: $P(T \leq 5)$
+
+\textbf{Wichtig}: Die Information über die 3 Kunden in den letzten 30 Minuten ist \textbf{irrelevant}! Auch die Tatsache, dass der letzte Kunde vor 10 Minuten kam, spielt aufgrund der \textbf{Gedächtnislosigkeit} keine Rolle.
+
+Die Frage lautet einfach: Wie groß ist die Wahrscheinlichkeit, dass der nächste Kunde innerhalb von 5 Minuten kommt?
+
+\begin{align*}
+P(T \leq 5) &= 1 - e^{-\lambda \cdot 5}\\
+&= 1 - e^{-\frac{1}{15} \cdot 5}\\
+&= 1 - e^{-\frac{5}{15}}\\
+&= 1 - e^{-0{,}333}\\
+&= 1 - 0{,}7165\\
+&= 0{,}2835
+\end{align*}
+
+\textbf{Antwort:} Die Wahrscheinlichkeit beträgt etwa 28,35\%. Die bereits vergangenen 10 Minuten seit dem letzten Kunden haben keinen Einfluss auf die zukünftige Wartezeit (Gedächtnislosigkeit)!
+\end{loesung}
+
+\vspace{2cm}
+
+\section*{Hinweise zur Bearbeitung}
+
+\begin{itemize}
+\item Achten Sie auf die Einheiten! Wenn $\lambda$ in „pro Minute" angegeben ist, müssen auch alle Zeiten in Minuten sein.
+\item Die Exponentialverteilung ist \textbf{gedächtnislos}: Bereits vergangene Wartezeiten beeinflussen die zukünftige Wartezeit nicht.
+\item Verwenden Sie $e \approx 2{,}71828$ oder die e-Taste Ihres Taschenrechners.
+\item Für $P(X > x)$ gilt die einfache Formel: $P(X > x) = e^{-\lambda x}$
+\item Für $P(X \leq x)$ gilt: $P(X \leq x) = 1 - e^{-\lambda x}$
+\end{itemize}
+
+\end{document}

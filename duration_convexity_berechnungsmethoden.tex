@@ -1,0 +1,326 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{hyperref}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Define custom boxes
+\newtcolorbox{methodbox}[1]{
+  colback=blue!5!white,
+  colframe=blue!75!black,
+  fonttitle=\bfseries,
+  title={#1},
+  breakable
+}
+
+% R code style
+\lstset{
+  language=R,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  stringstyle=\color{red},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!10}
+}
+
+\title{Berechnungsmethoden für Duration und Convexity}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Übersicht}
+
+Dieses Dokument präsentiert drei verschiedene Methoden zur Berechnung von Duration und Convexity für Anleihen. Jede Methode hat spezifische Vor- und Nachteile, abhängig von der verfügbaren Information und der gewünschten Genauigkeit.
+
+\section{Methode 1: Approximationsformeln}
+
+\begin{methodbox}{Approximationsformeln -- schnell aber weniger genau}
+Diese Methode verwendet analytische Näherungsformeln, die keine explizite Iteration über Cash Flows erfordern.
+\end{methodbox}
+
+\subsection{Modified Duration (Approximation)}
+
+\textbf{Für Zero-Coupon Bonds:}
+\[
+D_{\text{mod}} = \frac{T}{1 + y}
+\]
+
+\textbf{Für Coupon Bonds (Approximation):}
+\[
+D_{\text{mac}} = \frac{1 + y}{y} - \frac{1 + y + T(c - y)}{c \cdot ((1+y)^T - 1) + y}
+\]
+\[
+D_{\text{mod}} = \frac{D_{\text{mac}}}{1 + y}
+\]
+
+wobei:
+\begin{itemize}
+    \item $T$ = Restlaufzeit (Jahre)
+    \item $y$ = Yield to Maturity (YTM)
+    \item $c$ = Coupon-Rate
+\end{itemize}
+
+\subsection{Convexity (Approximation)}
+
+\[
+C \approx \frac{D_{\text{mac}}^2 + D_{\text{mac}} + T}{(1 + y)^2}
+\]
+
+\subsection{Bewertung}
+
+\textbf{Vorteil:}
+\begin{itemize}
+    \item Sehr schnell berechenbar
+    \item Keine Iteration über Cash Flows notwendig
+    \item Gut für Standardanleihen mit regelmäßigen Coupons
+\end{itemize}
+
+\textbf{Nachteil:}
+\begin{itemize}
+    \item Bei unregelmäßigen Coupons ungenau
+    \item Nicht geeignet für Anleihen mit eingebetteten Optionen
+    \item Approximationsfehler bei extremen Parametern
+\end{itemize}
+
+\section{Methode 2: Exakte Formeln}
+
+\begin{methodbox}{Exakte Berechnung -- präzise und per Hand durchführbar}
+Diese Methode basiert auf der direkten Berechnung mit allen Cash Flows und liefert exakte Ergebnisse.
+\end{methodbox}
+
+\subsection{Modified Duration (Exakt)}
+
+\textbf{Formel:}
+\[
+D_{\text{mod}} = \frac{1}{P} \cdot \frac{1}{1+y} \cdot \sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+\textbf{Schrittweise Berechnung:}
+
+\begin{enumerate}
+    \item \textbf{Berechne den Barwert (P):}
+    \[
+    P = \sum_{t=1}^{T} \frac{CF_t}{(1+y)^t}
+    \]
+
+    \item \textbf{Berechne die gewichtete Summe:}
+    \[
+    \text{Weighted Sum} = \sum_{t=1}^{T} t \cdot \frac{CF_t}{(1+y)^t}
+    \]
+
+    \item \textbf{Modified Duration:}
+    \[
+    D_{\text{mod}} = \frac{\text{Weighted Sum}}{P \cdot (1+y)}
+    \]
+\end{enumerate}
+
+\subsection{Beispiel: Modified Duration}
+
+\textbf{Anleihe:} 5 Jahre Laufzeit, Coupon 4\%, YTM 3\%, Nominal 100 EUR
+
+\vspace{0.3cm}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+Jahr ($t$) & Cash Flow & $\text{PV}(CF)$ & $t \times \text{PV}(CF)$ \\
+\midrule
+1 & 4 & 3,883 & 3,883 \\
+2 & 4 & 3,770 & 7,540 \\
+3 & 4 & 3,660 & 10,981 \\
+4 & 4 & 3,554 & 14,215 \\
+5 & 104 & 89,703 & 448,514 \\
+\midrule
+\textbf{Summe} & & \textbf{104,570} & \textbf{485,133} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+
+\textbf{Berechnung:}
+\[
+D_{\text{mod}} = \frac{485{,}133}{104{,}570 \times 1{,}03} = \frac{485{,}133}{107{,}707} = 4{,}504 \text{ Jahre}
+\]
+
+\subsection{Convexity (Exakt)}
+
+\textbf{Formel:}
+\[
+C = \frac{1}{P} \cdot \frac{1}{(1+y)^2} \cdot \sum_{t=1}^{T} t \cdot (t+1) \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+\textbf{Schrittweise Berechnung:}
+
+\begin{enumerate}
+    \item \textbf{Berechne die doppelt gewichtete Summe:}
+    \[
+    \text{Double Weighted Sum} = \sum_{t=1}^{T} t \cdot (t+1) \cdot \frac{CF_t}{(1+y)^t}
+    \]
+
+    \item \textbf{Convexity:}
+    \[
+    C = \frac{\text{Double Weighted Sum}}{P \cdot (1+y)^2}
+    \]
+\end{enumerate}
+
+\subsection{Beispiel: Convexity}
+
+\textbf{Gleiche Anleihe wie oben}
+
+\vspace{0.3cm}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{cccccc}
+\toprule
+Jahr ($t$) & $t(t+1)$ & CF & $\text{PV}(CF)$ & $t(t+1) \times \text{PV}(CF)$ \\
+\midrule
+1 & 2 & 4 & 3,883 & 7,767 \\
+2 & 6 & 4 & 3,770 & 22,621 \\
+3 & 12 & 4 & 3,660 & 43,925 \\
+4 & 20 & 4 & 3,554 & 71,073 \\
+5 & 30 & 104 & 89,703 & 2691,095 \\
+\midrule
+\textbf{Summe} & & & \textbf{104,570} & \textbf{2836,481} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+
+\textbf{Berechnung:}
+\[
+C = \frac{2836{,}481}{104{,}570 \times 1{,}03^2} = \frac{2836{,}481}{110{,}939} = 25{,}57
+\]
+
+\section{Methode 3: Numerische Approximation (Finite Differenzen)}
+
+\begin{methodbox}{Numerische Methode -- flexibel und programmierbar}
+Diese Methode approximiert Duration und Convexity durch Berechnung von Preisänderungen bei kleinen Zinsänderungen.
+\end{methodbox}
+
+\subsection{Modified Duration (Numerisch)}
+
+\textbf{Formel:}
+\[
+D_{\text{mod}} \approx \frac{P(y - \Delta y) - P(y + \Delta y)}{2 \cdot P(y) \cdot \Delta y}
+\]
+
+\textbf{Algorithmus:}
+\begin{enumerate}
+    \item Berechne Preis bei YTM = $y$: $P(y)$
+    \item Berechne Preis bei YTM = $y - 0{,}01\%$: $P(y - 0{,}0001)$
+    \item Berechne Preis bei YTM = $y + 0{,}01\%$: $P(y + 0{,}0001)$
+    \item Duration = $\frac{P(y-\Delta y) - P(y+\Delta y)}{2 \times P(y) \times 0{,}0001}$
+\end{enumerate}
+
+\textbf{R-Code Beispiel:}
+\begin{lstlisting}
+calculate_duration_numeric <- function(bond, ytm, delta_y = 0.0001) {
+  p_base <- price_bond(bond, ytm)
+  p_down <- price_bond(bond, ytm - delta_y)
+  p_up   <- price_bond(bond, ytm + delta_y)
+
+  duration <- (p_down - p_up) / (2 * p_base * delta_y)
+  return(duration)
+}
+\end{lstlisting}
+
+\subsection{Convexity (Numerisch)}
+
+\textbf{Formel:}
+\[
+C \approx \frac{P(y - \Delta y) + P(y + \Delta y) - 2 \cdot P(y)}{P(y) \cdot (\Delta y)^2}
+\]
+
+\textbf{Algorithmus:}
+\begin{enumerate}
+    \item Berechne Preis bei YTM = $y$: $P(y)$
+    \item Berechne Preis bei YTM = $y - 0{,}01\%$: $P(y - 0{,}0001)$
+    \item Berechne Preis bei YTM = $y + 0{,}01\%$: $P(y + 0{,}0001)$
+    \item Convexity = $\frac{P(y-\Delta y) + P(y+\Delta y) - 2 \times P(y)}{P(y) \times (0{,}0001)^2}$
+\end{enumerate}
+
+\textbf{R-Code Beispiel:}
+\begin{lstlisting}
+calculate_convexity_numeric <- function(bond, ytm, delta_y = 0.0001) {
+  p_base <- price_bond(bond, ytm)
+  p_down <- price_bond(bond, ytm - delta_y)
+  p_up   <- price_bond(bond, ytm + delta_y)
+
+  convexity <- (p_down + p_up - 2 * p_base) / (p_base * delta_y^2)
+  return(convexity)
+}
+\end{lstlisting}
+
+\subsection{Bewertung der numerischen Methode}
+
+\textbf{Vorteil:}
+\begin{itemize}
+    \item Funktioniert für beliebige Anleihenstrukturen
+    \item Keine analytischen Formeln erforderlich
+    \item Leicht zu implementieren
+    \item Flexibel für komplexe Instrumente
+\end{itemize}
+
+\textbf{Nachteil:}
+\begin{itemize}
+    \item Erfordert drei Preisberechnungen (rechenintensiver)
+    \item Approximationsfehler durch Wahl von $\Delta y$
+    \item Rundungsfehler bei zu kleinem $\Delta y$
+\end{itemize}
+
+\section{Methodenvergleich}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Kriterium} & \textbf{Approximation} & \textbf{Exakt} & \textbf{Numerisch} \\
+\midrule
+Genauigkeit & Mittel & Hoch & Hoch \\
+Geschwindigkeit & Sehr schnell & Mittel & Langsam \\
+Komplexität & Niedrig & Mittel & Niedrig \\
+Flexibilität & Niedrig & Mittel & Hoch \\
+Per Hand & Ja & Ja (aufwändig) & Nein \\
+Für irreguläre CF & Nein & Ja & Ja \\
+\bottomrule
+\end{tabular}
+\caption{Vergleich der drei Berechnungsmethoden}
+\end{table}
+
+\section{Empfehlungen}
+
+\begin{itemize}
+    \item \textbf{Methode 1 (Approximation):} Verwenden für schnelle Überschlagsrechnungen bei Standardanleihen mit regelmäßigen Coupons
+
+    \item \textbf{Methode 2 (Exakt):} Verwenden für präzise Berechnungen, insbesondere wenn per Hand gerechnet wird oder für Prüfungen
+
+    \item \textbf{Methode 3 (Numerisch):} Verwenden für komplexe Anleihen, programmierte Anwendungen oder wenn bereits eine Preisfunktion existiert
+\end{itemize}
+
+\end{document}

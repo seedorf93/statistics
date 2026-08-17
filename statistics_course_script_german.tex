@@ -390,24 +390,65 @@ Eine gute Stichprobe sollte folgende Eigenschaften erfüllen:
 Bevor wir Statistik verstehen können, müssen wir ein grundlegendes Verständnis der Wahrscheinlichkeitstheorie entwickeln. Der Ausgangspunkt ist das Konzept des Zufallsexperiments. In diesem Abschnitt definieren wir die fundamentalen Begriffe \emph{Zufallsexperiment} und \emph{Zufallsvariable}, die als Grundlage für alle weiteren wahrscheinlichkeitstheoretischen Überlegungen dienen.
 
 \begin{probdef}{Zufallsexperiment}{}
-Ein \emph{Zufallsexperiment} (oder Zufallsversuch) ist ein Vorgang, der mehrere mögliche Ergebnisse (sogenannte Realisationen) haben kann, dessen genaues Ergebnis aber nicht vorhersagbar ist.
+Ein \emph{Zufallsexperiment} (oder Zufallsversuch) ist ein Vorgang mit
+mehreren möglichen \emph{Ergebnissen}, dessen tatsächlich eintretendes
+Ergebnis nicht mit Sicherheit vorhersagbar ist. Das bei einer
+Durchführung eingetretene Ergebnis heißt \emph{Realisation}.
 \end{probdef}
-
-\begin{probbeispiel}{Zufallsexperiment}{}
-Ein einmaliges Werfen eines fairen Würfels.
-\end{probbeispiel}
 
 \begin{probdef}{Ergebnisraum}{}
-Die Menge aller möglichen Ergebnisse eines Zufallsexperiments wird als \emph{Ergebnisraum} $\Omega$ bezeichnet.
+Die Menge aller möglichen Ergebnisse eines Zufallsexperiments heißt
+\emph{Ergebnisraum} (auch \emph{Grundraum} oder \emph{Stichprobenraum})
+und wird mit $\Omega$ bezeichnet.
 \end{probdef}
 
-\begin{probdef}{Ergebnis, Elementarereignis und Ereignis}{}
+\begin{probdef}{Ergebnis, Elementarereignis und Ereignis}{ergebnisereignis}
+Sei $\Omega$ der Ergebnisraum eines Zufallsexperiments.
 \begin{itemize}
-    \item Jedes Element $\omega \in \Omega$ heißt \emph{Ergebnis} (oder \emph{Elementarergebnis}).
-    \item Eine einelementige Teilmenge $\{\omega\} \subseteq \Omega$ heißt \emph{Elementarereignis}.
+    \item Die Elemente $\omega \in \Omega$ heißen \emph{Ergebnisse}
+          (oder \emph{Elementarergebnisse}).
+    \item Eine einelementige Teilmenge $\{\omega\} \subseteq \Omega$ heißt
+          \emph{Elementarereignis}.
     \item Eine beliebige Teilmenge $A \subseteq \Omega$ heißt \emph{Ereignis}.
+          Ein Ereignis $A$ \emph{tritt ein}, wenn das realisierte Ergebnis
+          $\omega$ in $A$ liegt.
 \end{itemize}
+Insbesondere heißt $\Omega$ das \emph{sichere} und $\emptyset$ das
+\emph{unmögliche} Ereignis.
+
+\medskip
+\footnotesize
+\emph{Hinweise.} (i)~Die Bezeichnungen sind in der Literatur nicht
+einheitlich: Vielfach wird bereits $\omega$ selbst „Elementarereignis``
+genannt. (ii)~Dass \emph{jede} Teilmenge von $\Omega$ ein Ereignis ist,
+lässt sich nur für höchstens abzählbares $\Omega$ widerspruchsfrei fordern.
+Im allgemeinen Fall betrachtet man die Ereignisse einer $\sigma$-Algebra
+$\mathcal{A} \subseteq \mathcal{P}(\Omega)$. Dazu später mehr.
 \end{probdef}
+
+\begin{probbeispiel}{Einmaliges Würfeln}{}
+Ein fairer Würfel wird einmal geworfen.
+\begin{itemize}
+    \item Ergebnisraum: $\Omega = \{1,2,3,4,5,6\}$.
+    \item $\omega = 3$ ist ein Ergebnis, $\{3\}$ das zugehörige
+          Elementarereignis.
+    \item $A = \{2,4,6\} \subseteq \Omega$ ist das Ereignis
+          „gerade Augenzahl``.
+    \item Zeigt der Würfel bei der Durchführung eine $4$, so ist $\omega = 4$
+          die Realisation; das Ereignis $A$ ist eingetreten, das Ereignis
+          $B = \{1\}$ dagegen nicht.
+\end{itemize}
+\end{probbeispiel}
+
+\begin{probbemerkung}{Ausblick: Zufallsvariablen}{}
+Häufig interessiert nicht das Ergebnis $\omega$ selbst, sondern eine daraus
+abgeleitete Zahl -- etwa die Augensumme zweier Würfe statt des Paars der
+Einzelwürfe. Eine solche Zuordnung $X\colon \Omega \to \mathbb{R}$ heißt
+\emph{Zufallsvariable}; der Wert $x = X(\omega)$, den sie beim eingetretenen
+Ergebnis $\omega$ annimmt, heißt ebenfalls \emph{Realisation} -- dann eben
+Realisation von $X$. Konvention: Großbuchstabe $X$ für die Zufallsvariable,
+Kleinbuchstabe $x$ für ihre Realisation.
+\end{probbemerkung}
 
 \begin{probbemerkung}{Ergebnisse vs. Ereignisse}{}
 \textbf{Wichtige Unterscheidung:}
@@ -499,103 +540,465 @@ Das Ereignis $A$ könnte beispielsweise „beim ersten Dreh Rot" sein und würde
 
 \subsection{Zufallsexperimente mathemisch analysierbar machen -- mit Zufallsvariablen}
 
-\begin{probdef}{Zufallsvariable}{}
-Eine \emph{Zufallsvariable} ist eine (messbare) Funktion
-\[
-X : \Omega \to E,
-\]
-die jedem Ergebnis $\omega \in \Omega$ einen Wert aus einem messbaren Raum $E$ zuordnet. Häufig ist $E = \mathbb{R}$ (reellwertige Zufallsvariable), aber $E$ kann auch andere Räume wie $\mathbb{N}$, $\{0,1\}$ oder diskrete Mengen sein.
+\section{Was ist ein Zufallsexperiment?}\label{sec:zufallsexperiment}
+
+Bevor wir Statistik verstehen können, müssen wir ein grundlegendes
+Verständnis der Wahrscheinlichkeitstheorie entwickeln. Der Ausgangspunkt
+ist das Konzept des Zufallsexperiments. In diesem Abschnitt definieren wir
+die fundamentalen Begriffe \emph{Zufallsexperiment} und
+\emph{Zufallsvariable}, die als Grundlage für alle weiteren
+wahrscheinlichkeitstheoretischen Überlegungen dienen.
+
+\begin{probdef}{Zufallsexperiment}{}
+Ein \emph{Zufallsexperiment} (oder Zufallsversuch) ist ein Vorgang mit
+mehreren möglichen \emph{Ergebnissen}, dessen tatsächlich eintretendes
+Ergebnis nicht mit Sicherheit vorhersagbar ist. Das bei einer
+Durchführung eingetretene Ergebnis heißt \emph{Realisation}.
 \end{probdef}
+
+\begin{probdef}{Ergebnisraum}{}
+Die Menge aller möglichen Ergebnisse eines Zufallsexperiments heißt
+\emph{Ergebnisraum} (auch \emph{Grundraum} oder \emph{Stichprobenraum})
+und wird mit $\Omega$ bezeichnet.
+\end{probdef}
+
+\begin{probdef}{Ergebnis, Elementarereignis und Ereignis}{ergebnisereignis}
+Sei $\Omega$ der Ergebnisraum eines Zufallsexperiments.
+\begin{itemize}
+    \item Die Elemente $\omega \in \Omega$ heißen \emph{Ergebnisse}
+          (oder \emph{Elementarergebnisse}).
+    \item Eine einelementige Teilmenge $\{\omega\} \subseteq \Omega$ heißt
+          \emph{Elementarereignis}.
+    \item Eine Teilmenge $A \subseteq \Omega$ heißt \emph{Ereignis}.
+          Ein Ereignis $A$ \emph{tritt ein}, wenn das realisierte Ergebnis
+          $\omega$ in $A$ liegt.
+\end{itemize}
+Insbesondere heißt $\Omega$ das \emph{sichere} und $\emptyset$ das
+\emph{unmögliche} Ereignis.
+
+\medskip
+\footnotesize
+\emph{Hinweise.} (i)~Die Bezeichnungen sind in der Literatur nicht
+einheitlich: Vielfach wird bereits $\omega$ selbst „Elementarereignis``
+genannt. (ii)~Dass \emph{jede} Teilmenge von $\Omega$ ein Ereignis ist,
+lässt sich nur für höchstens abzählbares $\Omega$ widerspruchsfrei
+fordern. Im allgemeinen Fall betrachtet man als Ereignisse nur die
+Elemente einer $\sigma$-Algebra
+$\mathcal{A} \subseteq \mathcal{P}(\Omega)$; siehe
+Definition~\ref{probdef:sigmaalgebra}.
+\end{probdef}
+
+\begin{probbemerkung}{Ergebnisse vs.\ Ereignisse}{}
+\textbf{Wichtige Unterscheidung:}
+\begin{itemize}
+    \item \textbf{Ergebnisse} sind \emph{Elemente} von $\Omega$. Beim
+          Würfeln ist $6$ ein Ergebnis.
+    \item \textbf{Ereignisse} sind \emph{Teilmengen} von $\Omega$ und
+          enthalten Ergebnisse als Elemente. Beim Würfeln ist $\{6\}$ ein
+          Ereignis (genauer: ein Elementarereignis), aber kein Ergebnis.
+    \item Wahrscheinlichkeiten werden ausschließlich \emph{Ereignissen}
+          zugeordnet, nicht Ergebnissen -- das Wahrscheinlichkeitsmaß $P$
+          ist auf Teilmengen von $\Omega$ definiert, nicht auf deren
+          Elementen (siehe Definition~\ref{probdef:wraum}).
+    \item In der Praxis schreibt man dennoch oft $P(6)$ statt $P(\{6\})$
+          als Kurzschreibweise.
+\end{itemize}
+\end{probbemerkung}
+
+\begin{probbeispiel}{Einmaliges Würfeln}{}
+Ein fairer Würfel wird einmal geworfen.
+\begin{itemize}
+    \item Ergebnisraum: $\Omega = \{1,2,3,4,5,6\}$.
+    \item $\omega = 3$ ist ein Ergebnis, $\{3\}$ das zugehörige
+          Elementarereignis.
+    \item $A = \{2,4,6\} \subseteq \Omega$ ist das Ereignis
+          „gerade Augenzahl``.
+    \item Zeigt der Würfel bei der Durchführung eine $4$, so ist $\omega = 4$
+          die Realisation; das Ereignis $A$ ist eingetreten, das Ereignis
+          $B = \{1\}$ dagegen nicht.
+\end{itemize}
+\end{probbeispiel}
+
+\begin{probbeispiel}{Drehrad mit drei Farben}{}
+Wir betrachten das zweimalige Drehen eines Kinderdrehrades mit drei
+Farben (Rot, Gelb, Blau). Ein Ergebnis ist das geordnete Farbpaar beider
+Drehungen, der Ergebnisraum also
+\[
+\Omega = \{\underbrace{RR}_{\omega_1}, \underbrace{RG}_{\omega_2},
+          \underbrace{RB}_{\omega_3}, \underbrace{GR}_{\omega_4},
+          \underbrace{GG}_{\omega_5}, \underbrace{GB}_{\omega_6},
+          \underbrace{BR}_{\omega_7}, \underbrace{BG}_{\omega_8},
+          \underbrace{BB}_{\omega_9}\}
+\]
+mit neun Ergebnissen $\omega_1, \dots, \omega_9$; die zugehörigen
+Elementarereignisse sind $\{\omega_1\}, \dots, \{\omega_9\}$.
+Das Ereignis „beim ersten Dreh Rot`` ist die Teilmenge
+\[
+A = \{RR, RG, RB\} = \{\omega_1, \omega_2, \omega_3\} \subseteq \Omega .
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    every node/.style={font=\small},
+    set/.style={circle, draw, minimum size=3.5cm, thick, line width=1pt},
+    element/.style={circle, fill=black, inner sep=2pt}
+]
+    % ---------- links: Ergebnisraum ----------
+    \node[set, label={[font=\normalsize]above:{\textbf{Ergebnisraum} $\Omega$}}] at (0,0) {};
+    \foreach \x/\y/\n in {-0.8/0.8/1, 0/1.2/2, 0.8/0.8/3,
+                          -1/0/4, 0/0/5, 1/0/6,
+                          -0.8/-0.8/7, 0/-1.2/8, 0.8/-0.8/9}{
+        \node[element] at (\x,\y) {};
+    }
+    \node[font=\tiny] at (-1.05,0.95) {$\omega_1$};
+    \node[font=\tiny] at (-0.3,1.35)  {$\omega_2$};
+    \node[font=\tiny] at (1.05,0.95)  {$\omega_3$};
+    \node[font=\tiny] at (-1.3,0.15)  {$\omega_4$};
+    \node[font=\tiny] at (-0.3,0.15)  {$\omega_5$};
+    \node[font=\tiny] at (1.3,0.15)   {$\omega_6$};
+    \node[font=\tiny] at (-1.05,-0.6) {$\omega_7$};
+    \node[font=\tiny] at (-0.3,-1.0)  {$\omega_8$};
+    \node[font=\tiny] at (1.05,-0.6)  {$\omega_9$};
+
+    % ---------- rechts: Ereignis A ----------
+    \node[set, label={[font=\normalsize]above:{\textbf{Ereignis} $A \subseteq \Omega$}}] at (6,0) {};
+    % Ereignis-Ellipse zuerst, damit die Punkte darüber liegen
+    \draw[blue, thick, fill=blue!8] (6,0.95) ellipse (1.32cm and 0.62cm);
+    \node[blue, font=\small] at (6,0.52) {$A$};
+    \foreach \x/\y in {5.2/0.8, 6/1.2, 6.8/0.8}{\node[element, blue] at (\x,\y) {};}
+    \foreach \x/\y in {5/0, 6/0, 7/0, 5.2/-0.8, 6/-1.2, 6.8/-0.8}{\node[element] at (\x,\y) {};}
+    \node[font=\tiny, blue] at (4.95,0.95) {$\omega_1$};
+    \node[font=\tiny, blue] at (5.7,1.35)  {$\omega_2$};
+    \node[font=\tiny, blue] at (7.05,0.95) {$\omega_3$};
+    \node[font=\tiny] at (4.7,0.15)   {$\omega_4$};
+    \node[font=\tiny] at (5.7,0.15)   {$\omega_5$};
+    \node[font=\tiny] at (7.3,0.15)   {$\omega_6$};
+    \node[font=\tiny] at (4.95,-0.6)  {$\omega_7$};
+    \node[font=\tiny] at (5.7,-1.0)   {$\omega_8$};
+    \node[font=\tiny] at (7.05,-0.6)  {$\omega_9$};
+\end{tikzpicture}
+\caption{Ergebnisse sind die Punkte, ein Ereignis ist eine Teilmenge davon.}
+\end{figure}
+\end{probbeispiel}
+
+\subsection{Zufallsexperimente mathematisch analysierbar machen -- mit Zufallsvariablen}
+
+\begin{probdef}{$\sigma$-Algebra und Messraum}{sigmaalgebra}
+Sei $\Omega$ eine nichtleere Menge. Ein Mengensystem
+$\mathcal{A} \subseteq \mathcal{P}(\Omega)$ heißt \emph{$\sigma$-Algebra}
+(in der Wahrscheinlichkeitstheorie auch \emph{Ereignisalgebra}) über
+$\Omega$, falls gilt:
+\begin{enumerate}
+    \item $\Omega \in \mathcal{A}$,
+    \item $A \in \mathcal{A} \;\Longrightarrow\;
+          A^{c} = \Omega \setminus A \in \mathcal{A}$,
+    \item $A_1, A_2, \dots \in \mathcal{A} \;\Longrightarrow\;
+          \bigcup_{n=1}^{\infty} A_n \in \mathcal{A}$.
+\end{enumerate}
+Das Paar $(\Omega, \mathcal{A})$ heißt \emph{Messraum}; die Elemente von
+$\mathcal{A}$ heißen \emph{messbare Mengen}. Sie treten ab hier an die
+Stelle der Ereignisse aus Definition~\ref{probdef:ergebnisereignis}: Als
+\emph{Ereignis} bezeichnen wir fortan genau die Mengen
+$A \in \mathcal{A}$.
+
+Die drei Eigenschaften garantieren, dass die natürlichen Rechen\-operationen
+mit Ereignissen -- Komplement, abzählbare Vereinigung und (daraus folgend)
+abzählbarer Durchschnitt -- nicht aus $\mathcal{A}$ herausführen.
+\end{probdef}
+
+\begin{probbemerkung}{Wie sieht $\mathcal{A}$ in der Praxis aus?}{}
+\begin{itemize}
+    \item Bei \textbf{endlichem} oder \textbf{abzählbarem} $\Omega$ (Würfel-,
+          Münzwurf) wählt man in der Regel $\mathcal{A} =
+          \mathcal{P}(\Omega)$: \emph{Alle} Teilmengen sind Ereignisse, und
+          die vorläufige Fassung aus
+          Definition~\ref{probdef:ergebnisereignis} bleibt unverändert
+          gültig. Beim Würfel ist $\mathcal{A}$ also die Menge aller
+          $2^6 = 64$ Teilmengen von $\{1,\dots,6\}$.
+    \item Bei $\Omega = \mathbb{R}$ oder $\mathbb{R}^n$ (stetige
+          Verteilungen, etwa die Normalverteilung) ist diese Wahl nicht mehr
+          möglich, ohne dass die Wahrscheinlichkeitszuweisung
+          widersprüchlich wird: Es existieren pathologische Teilmengen von
+          $\mathbb{R}$ (etwa Vitali-Mengen), denen sich keine konsistente
+          Wahrscheinlichkeit zuordnen lässt. Man verwendet dort die
+          \emph{Borel-$\sigma$-Algebra} $\mathcal{B}(\mathbb{R})$ -- die
+          kleinste $\sigma$-Algebra, die alle Intervalle enthält. Sie
+          umfasst alle praktisch relevanten Mengen und schließt nur die
+          pathologischen Fälle aus.
+\end{itemize}
+\end{probbemerkung}
+
+\begin{probdef}{Zufallsvariable}{zufallsvariable}
+Seien $(\Omega,\mathcal{A})$ und $(E,\mathcal{E})$ Messräume. Eine
+\emph{Zufallsvariable} ist eine messbare Abbildung
+\[
+X \colon \Omega \to E,
+\qquad\text{d.\,h.}\qquad
+X^{-1}(B) := \{\omega \in \Omega : X(\omega) \in B\} \in \mathcal{A}
+\quad \text{für alle } B \in \mathcal{E},
+\]
+die also jedem Ergebnis $\omega$ einen Wert $X(\omega) \in E$ zuordnet.
+Der Wert $x = X(\omega)$ zum eingetretenen Ergebnis $\omega$ heißt
+\emph{Realisation} von $X$. Konvention: Großbuchstabe $X$ für die
+Zufallsvariable, Kleinbuchstabe $x$ für ihre Realisation.
+
+Häufig ist $E = \mathbb{R}$ mit der Borel-$\sigma$-Algebra
+(\emph{reellwertige} Zufallsvariable); ebenso gebräuchlich sind abzählbare
+Zielmengen wie $\{0,1\}$, $\mathbb{N}$ oder kategoriale Mengen
+(\emph{diskrete} Zufallsvariablen) sowie $E = \mathbb{R}^d$
+(\emph{Zufallsvektoren}).
+
+\medskip
+\footnotesize
+\emph{Zur Messbarkeit.} Die Bedingung stellt sicher, dass $\{X \in B\}$
+ein Ereignis ist und ihm daher überhaupt eine Wahrscheinlichkeit
+$P(X \in B)$ zugeordnet werden kann. Ist $\Omega$ höchstens abzählbar und
+$\mathcal{A} = \mathcal{P}(\Omega)$, so ist sie automatisch erfüllt und
+darf beim ersten Lesen ignoriert werden. Wir werden den Begriff
+„messbar`` im weiteren Verlauf nicht mehr aktiv verwenden; er steht hier
+nur der mathematischen Korrektheit halber.
+\end{probdef}
+
 \begin{statbemerkung}{}{}
-Die Zielmenge $E$ ist der Raum der Merkmalsausprägungen, siehe \ref{statbsp:prezterminmerk}. $\Omega$ enthält beispielsweise Personen, $E$ aber ihre Eigenschaften wie ihr Alter.
+In der Statistik heißt eine solche Abbildung $X$ ein \emph{Merkmal}:
+$\Omega$ ist dann die Menge der statistischen Einheiten (etwa Personen),
+und die Zielmenge $E$ ist der Raum der \emph{Merkmalsausprägungen} --
+also nicht die Personen selbst, sondern ihre Eigenschaften, etwa das Alter
+in Jahren. Vgl.\ Beispiel~\ref{statbsp:prezterminmerk}.
+
+Ein Ergebnis $\omega \in \Omega$ kann dabei sehr reichhaltig sein, etwa ein
+Tupel
+$\omega = (\text{1{,}85\,m},\ \text{blau},\ 2000\,\text{EUR},\
+\text{angestellt})$.
+Die Zufallsvariable $X$ isoliert daraus genau die eine Eigenschaft, die
+wir untersuchen möchten -- $\Omega$ trägt die volle Information, $E$ nur
+den betrachteten Aspekt.
 \end{statbemerkung}
-Der Ergebnisraum $\Omega$ kann beispielsweise ein Tupel von menschlichen Eigenschaften haben, also (groß, blaue Augenfarbe, 2000EUR Nettogehalt pro Monat, angestellt), aber $E$ isoliert genau die Eigenschaft, die wir aus diesen möglichen Eigenschaften. untersuchen möchten.\\
-\textbf{Notiz}: Wir werden das Wort "messbar" im weiteren Verlauf nicht mehr verwenden. Es ist nur für die mathematische Korrektheit hier.
+
 \begin{probbeispiel}{Zufallsvariablen beim Würfelwurf}{}
-Wir betrachten den Würfelwurf mit $\Omega = \{1,2,3,4,5,6\}$ und bilden unsere gewünschten Zufallsvariablen mit Zielraum $E$.
-    \begin{enumerate}
-    \item Die Identität: $X(\omega) = \omega$ liefert direkt die Augenzahl.
-    \item Indikatorvariable: 
+Wir betrachten den Würfelwurf mit $\Omega = \{1,2,3,4,5,6\}$ und bilden
+verschiedene Zufallsvariablen mit jeweils eigenem Zielraum $E$.
+\begin{enumerate}
+    \item \textbf{Identität:} $X(\omega) = \omega$ liefert direkt die
+          Augenzahl; $E_X = \{1,\dots,6\}$.
+    \item \textbf{Indikatorvariable:}
     \[
-    Y(\omega) = 
+    Y(\omega) =
     \begin{cases}
-        1, & \omega \in \{2,4,6\} \\
-        0, & \omega \in \{1,3,5\}
+        1, & \omega \in \{2,4,6\},\\
+        0, & \omega \in \{1,3,5\},
     \end{cases}
+    \qquad E_Y = \{0,1\}.
     \]
     $Y$ zeigt an, ob eine gerade Zahl geworfen wurde.
-    \item Weitere Zufallsvariable:
+    \item \textbf{Weitere Zufallsvariable:}
     \[
-    Z(\omega) = 
+    Z(\omega) =
     \begin{cases}
-        1, & \omega>3 \\
-        0, & \omega \leq 3
+        1, & \omega > 3,\\
+        0, & \omega \leq 3,
     \end{cases}
+    \qquad E_Z = \{0,1\}.
     \]
-    $Z$ zeigt an, ob die Augenzahl größer als 3 ist.
+    $Z$ zeigt an, ob die Augenzahl größer als $3$ ist.
 \end{enumerate}
-
-\textbf{Wichtige Bemerkung:} Zu einem Zufallsexperiment können mehrere Zufallsvariablen existieren. Alle drei Zufallsvariablen $X$, $Y$ und $Z$ beziehen sich auf dasselbe Zufallsexperiment (den Würfelwurf), messen aber unterschiedliche Aspekte des Ergebnisses.
+\textbf{Wichtige Bemerkung:} Zu einem Zufallsexperiment können mehrere
+Zufallsvariablen existieren. Alle drei beziehen sich auf dasselbe
+Zufallsexperiment (den Würfelwurf), erfassen aber unterschiedliche
+Aspekte des Ergebnisses. $Y$ und $Z$ haben denselben Zielraum $\{0,1\}$
+und sind dennoch verschiedene Zufallsvariablen -- etwa gilt $Y(4) = 1 = Z(4)$,
+aber $Y(2) = 1 \neq 0 = Z(2)$.
 \end{probbeispiel}
 
-\begin{probbeispiel}{Zufallsvariable bei einer Wahl}{}
-Wir betrachten eine Wahl mit drei Parteien bei 100 Wählern.
-
-\textbf{Situation 1: Extraktion eines Merkmals}
-
-Wir wählen zufällig einen Wähler aus. Jeder Wähler wird durch ein Tupel $(\textit{Person}_i, \text{Wahlentscheidung})$ beschrieben. Der Ergebnisraum ist
+\begin{probbeispiel}{Zufallsvariablen bei einer Wahl}{}
+\textbf{Situation 1: Ein Merkmal extrahieren.}
+Aus einer Grundgesamtheit von 100 Wählern wird zufällig eine Person
+ausgewählt. Jede Person $i$ trägt ein Alter $a_i$ und eine
+Wahlentscheidung $p_i$; ein Ergebnis ist die ausgewählte Person, also
 \[
-\Omega = \{\textit{Person}_i \mid i = 1, \dots, 100\} \times \{\text{Partei A}, \text{Partei B}, \text{Partei C}\}.
+\Omega = \{\textit{Person}_1, \dots, \textit{Person}_{100}\}.
 \]
-Wir definieren verschiedene Zufallsvariablen:
+Wir definieren verschiedene Zufallsvariablen auf diesem $\Omega$:
 \begin{itemize}
-    \item $X(\omega) =$ Alter des Wählers (erste Komponente von $\omega$), mit Wertebereich $E_X = \{18, 19, \ldots, 99\}$.
-    \item $Y(\omega) =$ Wahlentscheidung (zweite Komponente von $\omega$), mit Wertebereich $E_Y = \{\text{Partei A}, \text{Partei B}, \text{Partei C}\}$.
-    \item $Z(\omega) = 1$, falls das Alter $\geq 60$ ist und Partei~A gewählt wurde, sonst $0$; Wertebereich $E_Z = \{0,1\}$.
+    \item $X(\textit{Person}_i) = a_i$ (Alter), mit
+          $E_X = \{18, 19, \dots, 99\}$.
+    \item $Y(\textit{Person}_i) = p_i$ (Wahlentscheidung), mit
+          $E_Y = \{\text{Partei A}, \text{Partei B}, \text{Partei C}\}$.
+    \item $Z(\textit{Person}_i) = 1$, falls $a_i \geq 60$ \emph{und}
+          $p_i = \text{Partei A}$, sonst $0$; $E_Z = \{0,1\}$.
 \end{itemize}
+Dies zeigt: Der Ergebnisraum $\Omega$ trägt die volle Information über die
+ausgewählte Einheit, während Zufallsvariablen gezielt einzelne Aspekte
+extrahieren oder daraus neue Größen berechnen ($Z$ kombiniert zwei
+Merkmale).
 
-Dies zeigt: Der Ergebnisraum~$\Omega$ kann komplex sein (er enthält alle Informationen), 
-während Zufallsvariablen gezielt einzelne Aspekte extrahieren oder transformieren.
-
-\textbf{Situation 2: Gesamtzahl der Stimmen}
-
-Wir zählen, wie viele der 100 Wähler Partei A wählen. Der Ergebnisraum $\Omega$ besteht aus allen möglichen Kombinationen von 100 Wahlentscheidungen (ein sehr großer Raum!). Die Zufallsvariable
+\medskip
+\textbf{Situation 2: Gesamtzahl der Stimmen.}
+Nun ist nicht die Auswahl einer Person das Zufallsexperiment, sondern der
+Wahlausgang selbst. Ein Ergebnis ist die vollständige Liste aller 100
+Wahlentscheidungen:
 \[
-Y: \Omega \to \{0, 1, 2, \ldots, 100\}
+\Omega' = \{\text{Partei A}, \text{Partei B}, \text{Partei C}\}^{100},
+\qquad |\Omega'| = 3^{100}
 \]
-zählt für jede Kombination $\omega \in \Omega$, wie viele Stimmen Partei A erhält. Hier ist $E = \{0, 1, 2, \ldots, 100\}$ der Raum der Merkmalsausprägungen (mögliche Stimmenzahlen).
+-- ein sehr großer Raum. Die Zufallsvariable
+\[
+S \colon \Omega' \to \{0, 1, \dots, 100\},
+\qquad
+S(\omega) = \#\{i : \omega_i = \text{Partei A}\},
+\]
+zählt die Stimmen für Partei A. Hier ist $E_S = \{0,1,\dots,100\}$ der
+Raum der Merkmalsausprägungen (mögliche Stimmenzahlen).
 
+\medskip
 \textbf{Wichtig:}
 \begin{itemize}
-    \item $\Omega$ enthält die elementaren Ergebnisse des Zufallsexperiments (Wahlentscheidungen)
-    \item $E$ enthält die Werte, die die Zufallsvariable annehmen kann (Codes oder Anzahlen)
-    \item Die Merkmalsausprägungen (z.B. "57 Stimmen") liegen in $E$, nicht in $\Omega$
+    \item $\Omega$ enthält die Ergebnisse des Zufallsexperiments; welcher
+          Raum das ist, hängt davon ab, \emph{was} als zufällig modelliert
+          wird -- in Situation 1 die Personenauswahl, in Situation 2 der
+          gesamte Wahlausgang.
+    \item $E$ enthält die Werte, die die Zufallsvariable annehmen kann.
+    \item Die Merkmalsausprägungen (z.\,B.\ „57 Stimmen``) liegen in $E$,
+          nicht in $\Omega$.
 \end{itemize}
 \end{probbeispiel}
-
 
 \subsection{Wahrscheinlichkeitsraum}
 
-\begin{probdef}{Wahrscheinlichkeitsraum}{}
-Formal beschreibt man ein Zufallsexperiment durch einen \emph{Wahrscheinlichkeitsraum}
+\begin{probdef}{Wahrscheinlichkeitsraum}{wraum}
+Formal beschreibt man ein Zufallsexperiment durch ein Tripel
 \[
-(\Omega, \mathcal{F}, P),
+(\Omega, \mathcal{A}, P),
 \]
-wobei gilt:
+den \emph{Wahrscheinlichkeitsraum}, wobei
 \begin{itemize}
-    \item $\Omega$ = Ergebnisraum
-    \item $\mathcal{F}$ = Ereignisalgebra (zulässige Teilmengen von $\Omega$)
-    \item $P$ = Wahrscheinlichkeitsmaß mit $P(\Omega) = 1$
+    \item $\Omega$ der Ergebnisraum ist,
+    \item $\mathcal{A}$ eine $\sigma$-Algebra über $\Omega$ ist
+          (Definition~\ref{probdef:sigmaalgebra}), also das System der
+          zulässigen Ereignisse, und
+    \item $P \colon \mathcal{A} \to [0,1]$ ein
+          \emph{Wahrscheinlichkeitsmaß} ist, d.\,h.\ es gilt
+          $P(\Omega) = 1$ sowie die \emph{$\sigma$-Additivität}
+          \[
+          P\Big(\bigcup_{n=1}^{\infty} A_n\Big)
+          = \sum_{n=1}^{\infty} P(A_n)
+          \quad\text{für paarweise disjunkte } A_1, A_2, \dots \in \mathcal{A}.
+          \]
 \end{itemize}
-Eine Zufallsvariable $X$ ist dann eine messbare Abbildung $X : \Omega \to \mathbb{R}$.
 \end{probdef}
-Wir werden die Ereignisalgebra im weiteren Verlauf nicht mehr verwenden. Sie wird hier lediglich für die mathematische Korrektheit \emph{genannt}.
-Das Wahrscheinlichkeitsmaß kann man sich als die "echte" oder "wahre" Wahrscheinlichkeit in einem Zufallsexperiment vorstellen.
-Beim Würfelwurf würde $P$ dem Ereignis ${6}$ die Wahrscheinlichkeit $\frac{1}{6}$ zuordnen.
+
+\begin{probbemerkung}{Die Rolle von $\mathcal{A}$}{}
+$\mathcal{A}$ existiert genau zu einem Zweck: festzulegen, \emph{welchen}
+Teilmengen von $\Omega$ das Wahrscheinlichkeitsmaß $P$ überhaupt eine
+Wahrscheinlichkeit zuordnen kann.
+
+\begin{center}
+\fbox{\begin{minipage}{0.9\textwidth}
+\textbf{Kernaussage:} $\mathcal{A}$ ist der \emph{Definitionsbereich} von
+$P$. Nur Mengen $A \in \mathcal{A}$ haben eine definierte
+Wahrscheinlichkeit $P(A)$.
+\end{minipage}}
+\end{center}
+
+Beim Würfelwurf ordnet $P$ dem Ereignis $\{6\}$ die Wahrscheinlichkeit
+$\tfrac{1}{6}$ zu -- aber eben nur, weil $\{6\} \in \mathcal{A}$ gilt.
+Man kann sich $P$ als die „wahre``, in der Realität wirksame
+Wahrscheinlichkeitsverteilung des Experiments vorstellen; die Statistik
+versucht später, aus Daten Rückschlüsse auf dieses unbekannte $P$ zu
+ziehen.
+
+\medskip
+\textbf{In diesem Kurs:} Wir arbeiten mit diskreten oder stetigen
+Standardverteilungen, bei denen die technischen Details von $\mathcal{A}$
+im Hintergrund bleiben. Die $\sigma$-Algebra wird im weiteren Verlauf
+nicht mehr explizit erwähnt -- sie ist aber implizit immer vorhanden,
+damit $P$ wohldefiniert ist.
+\end{probbemerkung}
 
 \begin{probbemerkung}{Takeaways -- Zufallsvariablen und Statistik}{}
-Mithilfe von Zufallsexperimenten und Zufallsvariablen (ZV) lassen sich erhobene Daten als Realisierungen von Zufallsvariablen auffassen. Da Zufallsvariablen mathematisch gesehen Funktionen sind, lassen diese sich nach Gesetzmäßigkeiten analysieren. Dies ist die Hauptaufgabe der Wahrscheinlichkeitstheorie. Wenn nach dieser letztendlich bestimmte Arten von Zufallsvariablen bestimmten Wahrscheinlichkeitsgesetzen folgen, können wir Methoden der Wahrscheinlichkeitstheorie nutzen, um zusätzliche Schlussfolgerungen aus unserer Datenanalyse zu ziehen. Die wichtigsten Gesetze, die wir uns zu Nutze machen werden, sind das Gesetz der großen Zahlen \ref{probdef:sggz} und der zentrale Grenzwertsatz \ref{sec:zentraler-grenzwertsatz}. Diese gelten sogar für eine sehr breite Klasse an Zufallsvariablen und sind somit universelle Werkzeuge. Später dazu mehr.
-\end{probbemerkung} 
+Mithilfe von Zufallsexperimenten und Zufallsvariablen lassen sich erhobene
+Daten als \emph{Realisationen} von Zufallsvariablen auffassen. Da
+Zufallsvariablen mathematisch gesehen Funktionen sind, lassen sie sich
+nach Gesetzmäßigkeiten analysieren -- dies ist die Hauptaufgabe der
+Wahrscheinlichkeitstheorie. Wenn bestimmte Arten von Zufallsvariablen
+bestimmten Wahrscheinlichkeitsgesetzen folgen, können wir deren Methoden
+nutzen, um zusätzliche Schlussfolgerungen aus unserer Datenanalyse zu
+ziehen. Die wichtigsten Gesetze, die wir uns zunutze machen werden, sind
+das Gesetz der großen Zahlen (\ref{probdef:sggz}) und der zentrale
+Grenzwertsatz (Abschnitt~\ref{sec:zentraler-grenzwertsatz}). Beide gelten
+für eine sehr breite Klasse von Zufallsvariablen und sind damit
+universelle Werkzeuge. Später dazu mehr.
+\end{probbemerkung}
+
+\subsection{Univariate und multivariate Zufallsvariablen}
+
+Zunächst führen wir die Terminologie dafür ein, ob man genau ein oder
+mehrere Merkmale desselben Zufallsexperiments gleichzeitig analysiert.
+
+\begin{probdef}{Univariate Zufallsvariable}{univariat}
+Eine Zufallsvariable $X \colon \Omega \to E$ heißt \emph{univariat}, wenn
+sie ein einzelnes statistisches Merkmal modelliert. $E$ ist dann der Raum
+der Ausprägungen dieses einen Merkmals -- häufig $E = \mathbb{R}$, aber
+ebenso $\mathbb{N}$, $\{0,1\}$ oder eine kategoriale Menge.
+
+\medskip
+\footnotesize
+Ob eine Zufallsvariable als univariat oder multivariat gilt, ist eine
+Frage der Modellierung, nicht der Mengenlehre: Ein Zufallsvektor
+$(X_1,\dots,X_n)$ ist formal selbst wieder \emph{eine} Zufallsvariable mit
+Zielraum $E_1 \times \cdots \times E_n$. „Univariat`` heißt also: Der
+Zielraum wird nicht als Produkt mehrerer Merkmalsräume gelesen.
+\end{probdef}
+
+\begin{probbeispiel}{Univariat}{}
+Beim Würfelwurf mit $\Omega = \{1,2,3,4,5,6\}$ sei $X(\omega) = \omega$
+die geworfene Augenzahl.
+\end{probbeispiel}
+
+\begin{probdef}{Multivariate Zufallsvariablen}{multivariat}
+Werden mehrere Merkmale gleichzeitig betrachtet, so definiert man auf
+\emph{demselben} Ergebnisraum $\Omega$ mehrere Zufallsvariablen
+\[
+X_1 \colon \Omega \to E_1, \quad
+X_2 \colon \Omega \to E_2, \quad \dots, \quad
+X_n \colon \Omega \to E_n,
+\]
+die man zum \emph{Zufallsvektor}
+\[
+(X_1, X_2, \dots, X_n) \colon \Omega \to E_1 \times E_2 \times \cdots \times E_n
+\]
+zusammenfasst. Häufig ist $E_i = \mathbb{R}$ für alle $i$, sodass
+$(X_1, \dots, X_n) \colon \Omega \to \mathbb{R}^n$.
+\end{probdef}
+
+\begin{probbeispiel}{Multivariat: zwei Würfel}{}
+Beim gleichzeitigen Werfen zweier Würfel ist
+$\Omega = \{1,\dots,6\}^2$; es sei $X_1(\omega)$ die Augenzahl des ersten
+und $X_2(\omega)$ die des zweiten Würfels. Dann ist
+$(X_1, X_2) \colon \Omega \to \{1,\dots,6\} \times \{1,\dots,6\}$ ein
+zweidimensionaler Zufallsvektor.
+\end{probbeispiel}
+
+\begin{probbeispiel}{Multivariat: Wahlanalyse}{}
+Wir greifen Situation~2 des Wahlbeispiels auf: Ein Ergebnis
+$\omega \in \Omega' = \{\text{A}, \text{B}, \text{C}\}^{100}$ ist der
+vollständige Wahlausgang. Auf diesem $\Omega'$ betrachten wir drei
+Merkmale gleichzeitig:
+\begin{itemize}
+    \item $X_1(\omega) = $ Anzahl der Stimmen für Partei A,
+    \item $X_2(\omega) = $ Anzahl der Stimmen für Partei B,
+    \item $X_3(\omega) = $ Stimmenanteil von Partei A in Prozent.
+\end{itemize}
+Der Zufallsvektor ist
+\[
+(X_1, X_2, X_3) \colon \Omega' \to E_1 \times E_2 \times E_3
+\]
+mit $E_1 = E_2 = \{0, 1, \dots, 100\}$ und $E_3 = [0, 100]$. Man beachte,
+dass alle drei auf demselben $\Omega'$ definiert sein müssen -- nur dann
+lässt sich ihr Zusammenhang (etwa die Korrelation von $X_1$ und $X_2$)
+überhaupt untersuchen.
+\end{probbeispiel}
 
 \subsection{Univariate und multivariate Zufallsvariablen}
 Zunächst möchten wir die Terminologie dafür einleiten, wenn man genau eine oder mehrere Zufallsvariablen einem zugehörigen Zufallsexperimentes analysiert.
@@ -3263,7 +3666,7 @@ Das \emph{arithmetische Mittel} (Durchschnitt) ist die Summe aller Werte geteilt
 Das arithmetische Mittel ist das empirische Pendant zum \textbf{Erwartungswert} einer Zufallsvariable, den wir in \ref{probdef:erwartungswert} kennenlernen werden. Während $\bar{x}$ den Durchschnitt einer Stichprobe berechnet, gibt der Erwartungswert $\E[X] = \mu$ den theoretischen Mittelwert der Grundgesamtheit an.
 \end{statbemerkung}
 
-\begin{statbeispiel}{Arithmetisches Mittel}{}
+\begin{statbeispiel}{Arithmetisches Mittel Nr. 1}{}
 Testergebnisse: 45, 67, 72, 78, 82, 89, 95
 
 \[
@@ -3275,6 +3678,19 @@ Gehälter: 32000, 35000, 38000, 42000, 45000, 120000
 \[
 \bar{x} = \frac{312000}{6} = 52000
 \]
+\end{statbeispiel}
+\begin{statbeispiel}{Arithmetisches Mittel Nr. 2 -- gewichteter Durchschnitt}{}
+\begin{enumerate}
+\item Rendite von Fonds $A$ über Jahr 1: $5\%$ mit Startkapital $50\$$,
+\item Rendite von Fonds $B$ über Jahr 1: $4\%$  mit Startkapital $60\$$
+\end{enumerate}
+Gesamtrendite $= 5\% + 4\% = 9\%$
+Das macht auch Sinn, denn $\frac{50\times0.05+60\times0.04}{50+60}=9\%$
+\[
+\bar{x} = \frac{50}{50+60}\times 5\% + \frac{60}{50+60}\times 4\%=4.45\%
+\]
+
+
 \end{statbeispiel}
 
 \subsubsection{Das Mittel als Gleichgewichtspunkt}
@@ -4031,6 +4447,21 @@ s^2 &= \frac{1}{6} \left[(45-75{,}43)^2 + (67-75{,}43)^2 + \ldots + (95-75{,}43)
 s = \sqrt{271{,}15} = 16{,}47 \text{ Punkte}
 \]
 \end{statbeispiel}
+
+\begin{statbemerkung}{Ausblick: Varianz des Stichprobenmittels}{}
+Die Varianz und Standardabweichung, die wir gerade kennengelernt haben, beziehen sich auf die Streuung einzelner Datenwerte. Eine weitere wichtige Frage, die später in der ebenfalls zuzuordneten \textbf{Schätztheorie} behandelt wird, ist:
+
+\textit{Wenn wir aus einer Stichprobe das arithmetische Mittel $\bar{x}$ berechnen -- wie stark würde dieses Mittel schwanken, wenn wir viele solcher Stichproben ziehen würden? Das Stichprobenmittel bildet dann selber eine Zufallsvariable.}
+
+Es stellt sich heraus, dass die Varianz des Stichprobenmittels deutlich kleiner ist als die Varianz der Einzelwerte:
+\[
+	\Var(\bar{X}) = \frac{\sigma^2}{n}, \text{ im Fall von bekannter Populationsvarianz}
+\] und
+\[
+	\Var(\bar{X}) = \frac{s^2}{n}, \text{ im Fall von unbekannter Populationsvarianz}
+\] und
+Je größer die Stichprobe $n$, desto stabiler wird das Mittel -- eine fundamentale Eigenschaft für die gesamte induktive Statistik. Dies werden wir in Abschnitt \ref{subsubsec:varianz-stichprobenmittel} ausführlich behandeln.
+\end{statbemerkung}
 
 \subsection{Variationskoeffizient}
 
@@ -5576,11 +6007,28 @@ Das \textbf{Streudiagramm} (Scatterplot) ist die wichtigste grafische Darstellun
 Der Pearson-Korrelationskoeffizient misst \emph{lineare} Zusammenhänge zwischen metrischen Variablen. Für andere Datentypen oder Beziehungsformen gibt es spezialisierte Maße:
 
 \begin{statdef}{Spearman-Rangkorrelation}{spearman}
-Für ordinale Daten oder monotone (aber nicht notwendig lineare) Beziehungen ist die \emph{Spearman-Rangkorrelation} definiert als:
+Die Spearman-Korrelation ist ein linearer Korrelationsschätzer, der auf die \emph{Ränge} der Beobachtungen angewendet wird. Die Stärke des linearen Zusammenhangs zwischen den Rängen -- und nicht zwischen den Variablen selbst -- bestimmt die Rangkorrelation.
+
+Bei zwei Zufallsvariablen $(X, Y)$ mit $n$ Beobachtungen werden $\text{Rang}_X$ und $\text{Rang}_Y$ als die Ränge der Variablen definiert. Der Wert 1 entspricht der kleinsten Beobachtung, 2 der zweitkleinsten, 3 der drittkleinsten, usw., bis $n$ die größte Beobachtung darstellt.
+
+Die Spearman-Korrelation kann allgemein als Kovarianz der Ränge geschrieben werden:
 \[
-r_s = 1 - \frac{6 \sum_{i=1}^{n} d_i^2}{n(n^2 - 1)}
+\hat{\rho}_s = \frac{\widehat{\text{Cov}}[\text{Rang}_X, \text{Rang}_Y]}{\sqrt{\widehat{\text{Var}}[\text{Rang}_X]} \cdot \sqrt{\widehat{\text{Var}}[\text{Rang}_Y]}}
 \]
-wobei $d_i$ die Differenz zwischen den Rängen der $i$-ten Beobachtung ist.
+
+Unter der Annahme, dass die Ränge distinkt sind und $d_i = \text{Rang}_{X_i} - \text{Rang}_{Y_i}$ die Differenz der Ränge für dieselbe Beobachtung darstellt, vereinfacht sich die Formel zu:
+\[
+\hat{\rho}_s = 1 - \frac{6 \sum_{i=1}^{n} d_i^2}{n(n^2 - 1)}
+\]
+
+\textbf{Interpretation:}
+\begin{itemize}
+    \item Die Korrelation liegt nahe bei 1, wenn hohe Ränge von $X$ mit hohen Rängen von $Y$ gepaart sind (starker positiver monotoner Zusammenhang)
+    \item Die Korrelation liegt nahe bei $-1$, wenn große Werte einer Variable mit kleinen Werten der anderen Variable zusammentreffen (starker negativer monotoner Zusammenhang)
+    \item Wenn die Variablen selbst einen starken linearen Zusammenhang aufweisen, sind Rang- und lineare Korrelation ähnlich
+    \item Große Unterschiede zwischen linearer und Rangkorrelation deuten auf einen wichtigen nichtlinearen Zusammenhang hin
+    \item Im Gegensatz zur linearen Korrelation ist die Rangkorrelation robuster gegenüber Ausreißern, da Ränge statt Variablenwerte verwendet werden
+\end{itemize}
 \end{statdef}
 
 \textbf{Wann verwenden?}
@@ -5590,7 +6038,157 @@ wobei $d_i$ die Differenz zwischen den Rängen der $i$-ten Beobachtung ist.
     \item Bei monotonen, aber nicht-linearen Beziehungen
 \end{itemize}
 
-\section{Lineare Regression}
+\begin{statbeispiel}{Spearman-Rangkorrelation für Aktienrenditen}{}
+Berechnen Sie die Spearman-Rangkorrelation für die Renditen der Aktien X und Y aus der folgenden Tabelle:
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Jahr & Aktie X & Aktie Y \\
+\midrule
+2011 & 25,0\% & $-20,0\%$ \\
+2012 & $-20,0\%$ & 10,0\% \\
+2013 & 40,0\% & 20,0\% \\
+2014 & $-10,0\%$ & 30,0\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Lösung:}
+
+Die Berechnung des Spearman-Rangkorrelationskoeffizienten erfolgt in folgenden Schritten:
+
+\begin{enumerate}
+    \item Die Renditen für Aktie X werden von niedrigster zu höchster Rendite geordnet und gerankt
+    \item Für jedes Jahr werden die entsprechenden Renditen von Aktie Y zugeordnet
+    \item Beide Variablen werden gerankt
+    \item Die Differenzen zwischen den Rängen für jedes Jahr werden berechnet
+    \item Die Summe der quadrierten Differenzen wird bestimmt
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+Jahr & X & Y & Rang X & Rang Y & $d_i$ & $d_i^2$ \\
+\midrule
+2012 & $-20,0\%$ & 10,0\% & 1 & 2 & $-1$ & 1 \\
+2014 & $-10,0\%$ & 30,0\% & 2 & 4 & $-2$ & 4 \\
+2011 & 25,0\% & $-20,0\%$ & 3 & 1 & 2 & 4 \\
+2013 & 40,0\% & 20,0\% & 4 & 3 & 1 & 1 \\
+\midrule
+\multicolumn{6}{r}{Summe =} & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Der Spearman-Rangkorrelationskoeffizient ergibt sich dann als:
+\[
+\hat{\rho}_s = 1 - \frac{6 \sum_{i=1}^{n} d_i^2}{n(n^2 - 1)} = 1 - \frac{6 \times 10}{4(16 - 1)} = 1 - \frac{60}{60} = 0{,}0
+\]
+
+\textbf{Interpretation:} Ein Korrelationskoeffizient von 0,0 bedeutet, dass kein monotoner Zusammenhang zwischen den Renditen der beiden Aktien besteht. Die Ränge der Renditen sind unabhängig voneinander.
+\end{statbeispiel}
+
+\begin{statdef}{Kendall's Tau}{kendall}
+Kendall's Tau ist ein weiteres rangbasiertes Korrelationsmaß, das auf der Anzahl \emph{konkordanter} und \emph{diskordanter} Beobachtungspaare basiert.
+
+Für zwei Beobachtungspaare $(x_i, y_i)$ und $(x_j, y_j)$ mit $i < j$ gilt:
+\begin{itemize}
+    \item \textbf{Konkordant}: Beide Variablen sind in die gleiche Richtung geordnet, d.h. $(x_i - x_j)(y_i - y_j) > 0$
+    \item \textbf{Diskordant}: Die Variablen sind in entgegengesetzte Richtungen geordnet, d.h. $(x_i - x_j)(y_i - y_j) < 0$
+\end{itemize}
+
+Kendall's Tau ist definiert als:
+\[
+\tau = \frac{C - D}{\binom{n}{2}} = \frac{C - D}{n(n-1)/2}
+\]
+wobei $C$ die Anzahl konkordanter Paare und $D$ die Anzahl diskordanter Paare bezeichnet.
+
+\textbf{Eigenschaften:}
+\begin{itemize}
+    \item $\tau \in [-1, 1]$: Perfekte positive Konkordanz ($\tau = 1$), perfekte negative Konkordanz ($\tau = -1$), keine Assoziation ($\tau = 0$)
+    \item Hat eine direkte probabilistische Interpretation: $\tau = P(\text{Konkordanz}) - P(\text{Diskordanz})$
+    \item Liegt üblicherweise näher bei 0 als Spearman's $\rho_s$ für denselben Datensatz
+    \item Besonders robust gegenüber Ausreißern
+    \item Bei gebundenen Rängen (ties) existieren verschiedene Varianten (Tau-a, Tau-b, Tau-c)
+\end{itemize}
+\end{statdef}
+
+\textbf{Wann verwenden?}
+\begin{itemize}
+    \item Bei kleinen Stichproben
+    \item Bei vielen gebundenen Rängen (tied ranks)
+    \item Wenn eine probabilistische Interpretation gewünscht ist
+    \item Als robuste Alternative zu Spearman
+\end{itemize}
+
+\begin{statbeispiel}{Kendall's Tau für Aktienrenditen}{}
+Berechnen Sie Kendall's Tau für dieselben Aktienrenditen wie im vorherigen Beispiel:
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Jahr & Aktie X & Aktie Y \\
+\midrule
+2011 & 25,0\% & $-20,0\%$ \\
+2012 & $-20,0\%$ & 10,0\% \\
+2013 & 40,0\% & 20,0\% \\
+2014 & $-10,0\%$ & 30,0\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Lösung:}
+
+Wir vergleichen alle möglichen Paare von Beobachtungen. Bei $n = 4$ Beobachtungen gibt es $\binom{4}{2} = 6$ Paare.
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Paar & $(x_i, y_i)$ & $(x_j, y_j)$ & $(x_i - x_j)(y_i - y_j)$ & Konkordanz \\
+\midrule
+(2011, 2012) & $(25, -20)$ & $(-20, 10)$ & $(45)(-30) = -1350$ & Diskordant \\
+(2011, 2013) & $(25, -20)$ & $(40, 20)$ & $(-15)(40) = -600$ & Diskordant \\
+(2011, 2014) & $(25, -20)$ & $(-10, 30)$ & $(35)(-50) = -1750$ & Diskordant \\
+(2012, 2013) & $(-20, 10)$ & $(40, 20)$ & $(-60)(10) = -600$ & Diskordant \\
+(2012, 2014) & $(-20, 10)$ & $(-10, 30)$ & $(-10)(-20) = 200$ & Konkordant \\
+(2013, 2014) & $(40, 20)$ & $(-10, 30)$ & $(50)(-10) = -500$ & Diskordant \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Anzahl konkordanter Paare: $C = 1$
+
+Anzahl diskordanter Paare: $D = 5$
+
+Kendall's Tau ergibt sich dann als:
+\[
+\tau = \frac{C - D}{\binom{n}{2}} = \frac{1 - 5}{6} = \frac{-4}{6} = -0{,}667
+\]
+
+\textbf{Interpretation:} Ein Tau von $-0{,}667$ deutet auf einen moderaten negativen monotonen Zusammenhang hin. Dies bedeutet, dass in etwa 67\% mehr Paare diskordant als konkordant sind. Im Vergleich zu Spearman's $\rho_s = 0{,}0$ zeigt Kendall's Tau eine stärkere Tendenz zur negativen Assoziation -- ein typisches Phänomen, da Tau sensitiver auf die Richtung der Paarvergleiche reagiert, während Spearman auf Rangdifferenzen basiert.
+\end{statbeispiel}
+
+\textbf{Vergleich der rangbasierten Korrelationsmaße:}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Eigenschaft & Spearman's $\rho_s$ & Kendall's $\tau$ \\
+\midrule
+Basis & Rangdifferenzen & Paarvergleiche \\
+Berechnung & Summe quadrierter Differenzen & Anzahl konkordanter vs. diskordanter Paare \\
+Interpretation & Lineare Korrelation der Ränge & Wahrscheinlichkeit der Konkordanz \\
+Wertbereich & $[-1, 1]$ & $[-1, 1]$ (tendenziell näher bei 0) \\
+Robustheit & Robust gegenüber Ausreißern & Noch robuster \\
+Rechenaufwand & $O(n \log n)$ & $O(n^2)$ \\
+Bei ties & Einfache Anpassung & Mehrere Varianten (a, b, c) \\
+Stichprobengröße & Alle Größen & Besonders bei kleinen $n$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Lineare Regression}\label{sec:lineare-regression}
 
 Kovarianz und Korrelation zeigen uns, \emph{ob} und \emph{wie stark} zwei Variablen zusammenhängen. Doch oft wollen wir weiter gehen: Können wir eine Variable basierend auf der anderen \emph{vorhersagen}? Hier kommt die Regression ins Spiel.
 
@@ -5804,474 +6402,106 @@ Das bedeutet: 92,5\% der Variation im Gewicht werden durch die Körpergröße er
 
 % Beispiel-Abweichungen für einen Punkt (Person 6: 185 cm, 85 kg)
 % Gesamtabweichung: von Mittelwert zu Datenpunkt
-\draw[black, thick, <->] (axis cs:165,69.5) -- (axis cs:165,85)
-    node[midway, left] {\footnotesize $y_i - \bar{y}$};
-\draw[black, thick] (axis cs:163,69.5) -- (axis cs:167,69.5);
-\draw[black, thick] (axis cs:163,85) -- (axis cs:167,85);
+%\draw[black, thick, <->] (axis cs:185,69.5) -- (axis cs:185,85)
+%    node[midway, left] {\footnotesize $y_i - \bar{y}$};
+%\draw[black, thick] (axis cs:183,69.5) -- (axis cs:187,69.5);
+%\draw[black, thick] (axis cs:183,85) -- (axis cs:187,85);
 
 % Erklärte Abweichung: von Mittelwert zur Regression
-\draw[red, thick, <->] (axis cs:170,69.5) -- (axis cs:170,83.19)
-    node[midway, left] {\footnotesize $\hat{y}_i - \bar{y}$};
-\draw[red, thick] (axis cs:168,69.5) -- (axis cs:172,69.5);
-\draw[red, thick] (axis cs:168,83.19) -- (axis cs:172,83.19);
+\draw[red, thick, <->] (axis cs:185,69.5) -- (axis cs:185,83.19)
+    node[midway, right=0.38cm] {\footnotesize $\hat{y}_i - \bar{y}$};
+\draw[red, thick] (axis cs:183.5,69.5) -- (axis cs:186.5,69.5);
+\draw[red, thick] (axis cs:183.5,83.19) -- (axis cs:186.5,83.19);
 
 % Unerklärte Abweichung: von Regression zu Datenpunkt
 \draw[orange, thick, <->] (axis cs:185,83.19) -- (axis cs:185,85)
-    node[midway, right=0.3cm] {\footnotesize $y_i - \hat{y}_i$};
-\draw[orange, thick] (axis cs:183,83.19) -- (axis cs:187,83.19);
-\draw[orange, thick] (axis cs:183,85) -- (axis cs:187,85);
+    node[midway, right=0.38cm] {\footnotesize $y_i - \hat{y}_i$};
+\draw[orange, thick] (axis cs:183.5,83.19) -- (axis cs:186.5,83.19);
+\draw[orange, thick] (axis cs:183.5,85) -- (axis cs:186.5,85);
+
+% Geschweifte Klammer für TSS (Gesamtabweichung)
+\draw[black, thick, decorate, decoration={brace, amplitude=8pt, mirror}]
+    (axis cs:184,85) -- (axis cs:184,69.5)
+    node[midway, left=0.32cm] {\footnotesize $y_i - \bar{y}$};
 
 % Punkt markieren
 \addplot[only marks, mark=*, mark size=3pt, black] coordinates {(185,85)};
 
-% Verbindungslinien zur Verdeutlichung
-\draw[black, dashed, thin] (axis cs:185,85) -- (axis cs:185,69.5);
-\draw[red, dashed, thin] (axis cs:185,83.19) -- (axis cs:185,69.5);
-
 \legend{Datenpunkte, $\bar{y} = 69{,}5$ kg, Regressionsgerade}
 \end{axis}
 \end{tikzpicture}
-\caption{Varianzzerlegung: Gesamtvariation = Erklärte + Unerklärte Variation}
 \end{figure}
 
-\textbf{Grafische Interpretation}:
+\textbf{Varianzzerlegung}:
 \begin{itemize}
-    \item \textbf{Schwarz}: Gesamtabweichung vom Mittelwert ($y_i - \bar{y}$)
-    \item \textbf{Rot}: Durch Regression erklärte Abweichung ($\hat{y}_i - \bar{y}$)
-    \item \textbf{Orange}: Unerklärte Abweichung/Residuum ($y_i - \hat{y}_i$)
+    \item \textbf{TSS} (Total Sum of Squares): Gesamtvariation $\sum(y_i - \bar{y})^2$ -- schwarze geschweifte Klammer
+    \item \textbf{ESS} (Explained Sum of Squares): Erklärte Variation $\sum(\hat{y}_i - \bar{y})^2$ -- roter Anteil
+    \item \textbf{RSS} (Residual Sum of Squares): Unerklärte Variation $\sum(y_i - \hat{y}_i)^2$ -- oranger Anteil
 \end{itemize}
+
+Es gilt: $\text{TSS} = \text{ESS} + \text{RSS}$ und $R^2 = \frac{\text{ESS}}{\text{TSS}} = 1 - \frac{\text{RSS}}{\text{TSS}}$
 
 Bei $R^2 = 92{,}5\%$ sind die roten Balken deutlich länger als die orangen -- die Regression erklärt den größten Teil der Variation.
 \end{statbeispiel}
 
-\subsection{Exkurs: Das Capital Asset Pricing Model (CAPM)}
-
-Die lineare Regression ist nicht nur ein theoretisches Werkzeug -- sie ist fundamental für eines der wichtigsten Modelle der Finanzwirtschaft: das \textbf{Capital Asset Pricing Model (CAPM)}. Dieses Modell nutzt die Regressionsanalyse, um das Risiko und die erwartete Rendite von Wertpapieren zu quantifizieren.
-
-\subsubsection*{Die Grundidee des CAPM}
-
-Das CAPM beschreibt den Zusammenhang zwischen der Rendite einer einzelnen Aktie und der Rendite des Gesamtmarktes. Die zentrale Gleichung ist eine lineare Regression:
-
+\begin{statdef}{Adjustiertes Bestimmtheitsmaß $R^2_{\text{adj}}$}{}
+Das \emph{adjustierte Bestimmtheitsmaß} (auch: korrigiertes $R^2$) berücksichtigt die Anzahl der Prädiktoren im Modell:
 \[
-R_i = \alpha + \beta \cdot R_M + \varepsilon
+R^2_{\text{adj}} = 1 - \frac{(1-R^2)(n-1)}{n-p-1}
 \]
 
-wobei:
+wobei $n$ die Stichprobengröße und $p$ die Anzahl der Prädiktoren (unabhängige Variablen) ist.
+
+\vspace{0.3cm}
+
+\textbf{Warum adjustiertes $R^2$?}
+
+\textbf{Problem mit $R^2$}: Das normale $R^2$ steigt \textbf{immer}, wenn man weitere Prädiktoren hinzufügt -- selbst wenn diese keinen echten Erklärungswert haben. Dies kann zu \textbf{Overfitting} führen.
+
+\textbf{Lösung}: $R^2_{\text{adj}}$ bestraft das Hinzufügen von Prädiktoren:
 \begin{itemize}
-    \item $R_i$ = Rendite der Aktie $i$ (abhängige Variable)
-    \item $R_M$ = Rendite des Marktportfolios (unabhängige Variable, z.B. DAX oder S\&P 500)
-    \item $\beta$ = \textbf{Beta-Koeffizient}: Maß für das systematische Risiko
-    \item $\alpha$ = \textbf{Alpha}: Überrendite der Aktie (Achsenabschnitt)
-    \item $\varepsilon$ = unsystematisches (diversifizierbares) Risiko
+    \item Wenn ein neuer Prädiktor echten Erklärungswert hat: $R^2_{\text{adj}}$ steigt
+    \item Wenn ein neuer Prädiktor keinen Wert hat: $R^2_{\text{adj}}$ sinkt oder bleibt gleich
 \end{itemize}
 
-\subsubsection*{Interpretation des Beta-Koeffizienten}
+\vspace{0.3cm}
 
-Der Beta-Koeffizient ist die Steigung der Regressionsgeraden und misst die \textbf{Sensitivität} der Aktienrendite gegenüber Marktbewegungen:
-
+\textbf{Eigenschaften}:
 \begin{itemize}
-    \item $\beta = 1$: Die Aktie bewegt sich im Durchschnitt genau wie der Markt (gleiche Volatilität)
-    \item $\beta > 1$: Die Aktie ist \textbf{volatiler} als der Markt (höheres Risiko, z.B. Tech-Aktien)
-    \item $\beta < 1$: Die Aktie ist \textbf{weniger volatil} als der Markt (defensiv, z.B. Versorger)
-    \item $\beta \approx 0$: Die Aktie ist nahezu unabhängig vom Markt
-    \item $\beta < 0$: Die Aktie bewegt sich entgegengesetzt zum Markt (selten, z.B. Gold)
+    \item $R^2_{\text{adj}} \leq R^2$ (immer kleiner oder gleich dem normalen $R^2$)
+    \item $R^2_{\text{adj}}$ kann negativ werden (wenn das Modell sehr schlecht ist)
+    \item Bei einfacher linearer Regression ($p=1$) ist der Unterschied gering
+    \item Bei multipler Regression ($p > 1$) ist $R^2_{\text{adj}}$ wichtiger für Modellvergleiche
 \end{itemize}
+\end{statdef}
 
-\textbf{Beispiel}: Hat eine Aktie $\beta = 1{,}5$ und der Markt steigt um 10\%, dann erwarten wir, dass die Aktie um $1{,}5 \times 10\% = 15\%$ steigt.
+\begin{statbeispiel}{Vergleich $R^2$ vs. $R^2_{\text{adj}}$}{}
+Angenommen, wir haben $n=50$ Beobachtungen und vergleichen zwei Modelle:
 
-\subsubsection*{Interpretation von Alpha}
-
-Der Alpha-Koeffizient (Achsenabschnitt) misst die \textbf{Überrendite}:
-\begin{itemize}
-    \item $\alpha > 0$: Die Aktie erzielt eine höhere Rendite als durch ihr Beta gerechtfertigt wäre (positives Alpha -- Ziel aktiver Fondsmanager!)
-    \item $\alpha = 0$: Die Aktie liefert genau die durch ihr Risiko gerechtfertigte Rendite
-    \item $\alpha < 0$: Die Aktie underperformt relativ zu ihrem Risiko
-\end{itemize}
-
-\subsubsection*{Praktisches Beispiel: Tesla vs. S\&P 500}
-
-Angenommen, wir haben monatliche Renditedaten für Tesla-Aktien und den S\&P 500 über 2 Jahre (24 Monate) gesammelt und führen eine lineare Regression durch:
-
+\textbf{Modell 1}: 1 Prädiktor, $R^2 = 0{,}70$
 \[
-R_{\text{Tesla}} = \alpha + \beta \cdot R_{\text{S\&P 500}} + \varepsilon
+R^2_{\text{adj}} = 1 - \frac{(1-0{,}70)(50-1)}{50-1-1} = 1 - \frac{0{,}30 \cdot 49}{48} = 1 - 0{,}306 = 0{,}694
 \]
 
-\textbf{Ergebnis der Regression}:
+\textbf{Modell 2}: 5 Prädiktoren, $R^2 = 0{,}73$
 \[
-\hat{R}_{\text{Tesla}} = 0{,}8\% + 1{,}6 \cdot R_{\text{S\&P 500}}
+R^2_{\text{adj}} = 1 - \frac{(1-0{,}73)(50-1)}{50-5-1} = 1 - \frac{0{,}27 \cdot 49}{44} = 1 - 0{,}301 = 0{,}699
 \]
-
-mit $R^2 = 0{,}65$.
 
 \textbf{Interpretation}:
 \begin{itemize}
-    \item \textbf{Beta $= 1{,}6$}: Tesla ist deutlich volatiler als der Gesamtmarkt. Wenn der S\&P 500 um 10\% steigt, erwarten wir, dass Tesla um $1{,}6 \times 10\% = 16\%$ steigt. Umgekehrt: Bei einem Marktrückgang von 10\% fällt Tesla erwartungsgemäß um 16\%.
-
-    \item \textbf{Alpha $= 0{,}8\%$}: Tesla erzielt im Durchschnitt eine monatliche Überrendite von 0,8\% über das hinaus, was durch das Marktrisiko erklärt wird. Annualisiert wären das ca. $0{,}8\% \times 12 = 9{,}6\%$ Überrendite pro Jahr.
-
-    \item \textbf{$R^2 = 0{,}65$}: 65\% der Schwankungen in Tesla-Renditen werden durch Marktbewegungen erklärt. Die restlichen 35\% sind unternehmensspezifisches Risiko (z.B. Elon Musks Tweets, Produktionsprobleme, regulatorische Änderungen).
+    \item Modell 2 hat ein höheres $R^2$ (0,73 vs. 0,70)
+    \item Aber Modell 2 hat auch ein höheres $R^2_{\text{adj}}$ (0,699 vs. 0,694)
+    \item Die vier zusätzlichen Prädiktoren bringen tatsächlich Erklärungswert
+    \item Der Unterschied ist aber gering -- man sollte abwägen, ob die Komplexität gerechtfertigt ist
 \end{itemize}
 
-\subsubsection*{CAPM und Portfoliotheorie}
+\textbf{Faustregel}: Verwende $R^2_{\text{adj}}$ zum Vergleich von Modellen mit unterschiedlich vielen Prädiktoren. Das Modell mit dem höheren $R^2_{\text{adj}}$ ist in der Regel vorzuziehen.
+\end{statbeispiel}
 
-Das CAPM unterscheidet zwischen zwei Risikoarten:
-
-\begin{enumerate}
-    \item \textbf{Systematisches Risiko} (gemessen durch $\beta$): Risiko, das den gesamten Markt betrifft (Zinsen, Rezession, Inflation). Kann \emph{nicht} durch Diversifikation eliminiert werden.
-
-    \item \textbf{Unsystematisches Risiko} (gemessen durch $\varepsilon$ bzw. $1-R^2$): Unternehmensspezifisches Risiko. Kann durch Diversifikation (Anlage in viele verschiedene Aktien) weitgehend eliminiert werden.
-\end{enumerate}
-
-\textbf{Kernaussage}: Investoren werden nur für das systematische Risiko ($\beta$) entlohnt, da das unsystematische Risiko durch Diversifikation vermieden werden kann.
-
-\subsubsection*{Berechnung von Beta}
-
-Mathematisch ist Beta nichts anderes als unser Regressionskoeffizient:
-
-\[
-\beta = \frac{\text{Cov}(R_i, R_M)}{\text{Var}(R_M)} = r_{i,M} \cdot \frac{s_i}{s_M}
-\]
-
-wobei:
-\begin{itemize}
-    \item $\text{Cov}(R_i, R_M)$ = Kovarianz zwischen Aktien- und Marktrendite
-    \item $\text{Var}(R_M)$ = Varianz der Marktrendite
-    \item $r_{i,M}$ = Korrelation zwischen Aktie und Markt
-    \item $s_i$ = Standardabweichung der Aktienrendite
-    \item $s_M$ = Standardabweichung der Marktrendite
-\end{itemize}
-
-Dies ist exakt die gleiche Formel wie $\hat{\beta}_1 = r \cdot \frac{s_y}{s_x}$ aus der linearen Regression!
-
-\subsubsection*{Anwendungen in der Praxis}
-
-\begin{itemize}
-    \item \textbf{Portfoliomanagement}: Konstruktion von Portfolios mit gewünschtem Risikoprofil
-    \item \textbf{Performance-Messung}: Bewertung von Fondsmanagern anhand ihres Alphas
-    \item \textbf{Kapitalkostenberechnung}: Unternehmen nutzen Beta zur Bestimmung ihrer Eigenkapitalkosten
-    \item \textbf{Risikosteuerung}: Hedgefonds nutzen Beta zur Absicherung gegen Marktrisiken
-\end{itemize}
-
-\begin{statbemerkung}{CAPM = Angewandte lineare Regression}{}
-Das CAPM ist ein perfektes Beispiel dafür, wie die lineare Regression in der realen Welt eingesetzt wird. Alle Konzepte, die wir gelernt haben -- Steigung, Achsenabschnitt, Korrelation, Bestimmtheitsmaß -- finden direkte Anwendung:
-\begin{itemize}
-    \item Die \textbf{Steigung} ($\beta$) misst das systematische Risiko
-    \item Der \textbf{Achsenabschnitt} ($\alpha$) misst die Überrendite
-    \item Das \textbf{Bestimmtheitsmaß} ($R^2$) zeigt den Anteil des Marktrisikos
-    \item Die \textbf{Residuen} ($\varepsilon$) repräsentieren das diversifizierbare Risiko
-\end{itemize}
-
-Finanzanalysten führen täglich tausende solcher Regressionen durch, um Investitionsentscheidungen zu treffen!
+\begin{statbemerkung}{Exkurs: Das Capital Asset Pricing Model (CAPM)}{}
+Ein umfangreicher Exkurs zum Capital Asset Pricing Model (CAPM) -- einer wichtigen Anwendung der linearen Regression in der Finanzwirtschaft -- wurde in das separate Dokument \texttt{capm\_exkurs.tex} ausgelagert. Dort werden die Konzepte Beta, Alpha, systematisches vs. unsystematisches Risiko, sowie die Security Market Line (SML), Capital Market Line (CML) und Effizienzlinie ausführlich behandelt.
 \end{statbemerkung}
-
-\subsubsection*{Von der Regression zur Portfoliotheorie: SML, CML und Effizienzlinie}
-
-Das CAPM, das wir gerade als Regressionsanwendung kennengelernt haben, ist Teil eines größeren theoretischen Rahmens der modernen Portfoliotheorie. Drei zentrale Konzepte bauen aufeinander auf und zeigen, wie aus der einfachen linearen Regression ein komplettes Modell für optimale Investitionsentscheidungen wird.
-
-\paragraph{Schritt 1: Die Effizienzlinie (Efficient Frontier)}
-
-Stellen wir uns vor, wir haben viele verschiedene Aktien zur Auswahl und wollen ein Portfolio zusammenstellen. Für jede mögliche Kombination von Aktien können wir:
-\begin{itemize}
-    \item Die erwartete Rendite $E(R_p)$ berechnen
-    \item Das Risiko (Standardabweichung $\sigma_p$) berechnen
-\end{itemize}
-
-Die \textbf{Effizienzlinie} ist die Menge aller Portfolios, die entweder:
-\begin{itemize}
-    \item Bei gegebenem Risiko die \emph{höchste} erwartete Rendite bieten, oder
-    \item Bei gegebener Rendite das \emph{geringste} Risiko aufweisen
-\end{itemize}
-
-\begin{center}
-\begin{tikzpicture}
-\begin{axis}[
-  height=10cm, width=12cm,
-  axis lines=center,
-  xlabel={Risiko (Standardabweichung $\sigma$)},
-  ylabel={Erwartete Rendite $\mu$},
-  xmin=0, xmax=40,
-  ymin=0, ymax=25,
-  enlargelimits=true,
-  grid=both,
-  legend style={draw=none, at={(0.02,0.85)}, anchor=north west}
-]
-
-% Beispiel-Assets
-\addplot[
-  scatter, only marks, mark=*, mark size=2.5pt,
-  fill=green!70!black
-] coordinates {
-(14, 8) (17, 6) (18, 12) (23, 15) (28, 10)
-(25, 7) (29, 20) (32, 18) (26, 14) (35, 22)
-(20, 11) (22, 9) (27, 16) (30, 13) (33, 19)
-};
-\addlegendentry{Einzelne Assets}
-
-% Ineffiziente Hälfte (cyan)
-\draw[cyan!70!black, very thick]
-  (axis cs:13.5,0)
-    to[out=135, in=-90, looseness=0.7] (axis cs:9.5,7);
-
-% Effiziente Frontier (rot)
-\draw[red, very thick]
-  (axis cs:9.5,7)
-    to[out=90, in=-136, looseness=0.7] (axis cs:15,16)
-    to[out=44, in=-140, looseness=0.7] (axis cs:37,27);
-
-% Minimum-Varianz-Portfolio (MVP)
-\addplot[mark=*, mark size=3pt, green!60!black] coordinates {(9.5,7)};
-\node[anchor=east] at (axis cs:9.5,7) {MVP};
-
-% Marktportfolio (Tangentialpunkt)
-\addplot[mark=*, mark size=3pt, red] coordinates {(15,16)};
-\node[anchor=south west] at (axis cs:15,16) {Marktportfolio};
-
-\addlegendentry{Effiziente Frontier}
-
-\end{axis}
-\end{tikzpicture}
-\end{center}
-
-\textbf{Interpretation}:
-\begin{itemize}
-    \item Der \textbf{effizienter Rand} (rot) zeigt alle Portfolios, die bei gegebenem Risiko die höchste Rendite bieten
-    \item Der \textbf{ineffiziente Teil} (grün) zeigt Portfolios unterhalb des Minimum-Varianz-Portfolios (MVP) -- niemand würde diese wählen
-    \item \textbf{Einzelne Aktien} (braune Punkte) liegen meist rechts von der Effizienzlinie -- sie haben höheres Risiko bei gleicher Rendite
-    \item Der \textbf{MVP} ist das Portfolio mit dem geringsten Gesamtrisiko
-\end{itemize}
-
-\paragraph{Schritt 2: Die Capital Market Line (CML)}
-
-Jetzt führen wir eine wichtige Neuerung ein: Angenommen, Investoren können zu einem \textbf{risikofreien Zinssatz $R_f$} Geld anlegen oder leihen (z.B. Staatsanleihen). Dies verändert alles!
-
-Ein Investor kann nun:
-\begin{itemize}
-    \item Einen Teil seines Kapitals risikofrei anlegen ($R_f$, $\sigma = 0$)
-    \item Den Rest in ein riskantes Portfolio auf der Effizienzlinie investieren
-\end{itemize}
-
-Die \textbf{Capital Market Line (CML)} ist die Gerade, die vom risikofreien Zinssatz ausgeht und die Effizienzlinie tangiert:
-
-\[
-E(R_p) = R_f + \frac{E(R_M) - R_f}{\sigma_M} \cdot \sigma_p
-\]
-
-wobei:
-\begin{itemize}
-    \item $R_f$ = Risikofreier Zinssatz (z.B. 2\% für Staatsanleihen)
-    \item $M$ = Marktportfolio (Tangentialpunkt)
-    \item $\sigma_p$ = Standardabweichung des Portfolios
-\end{itemize}
-
-\begin{center}
-\begin{tikzpicture}
-\begin{axis}[
-  height=10cm, width=12cm,
-  axis lines=center,
-  xlabel={Risiko (Standardabweichung $\sigma$)},
-  ylabel={Erwartete Rendite $\mu$},
-  xmin=0, xmax=40,
-  ymin=0, ymax=25,
-  enlargelimits=true,
-  grid=both,
-  legend style={draw=none, at={(0.02,0.85)}, anchor=north west}
-]
-
-% Frontier (grau, als Referenz)
-\draw[gray!60, very thick]
-  (axis cs:13.5,0)
-    to[out=135, in=-90, looseness=0.7] (axis cs:9.5,7)
-    to[out=90, in=-136, looseness=0.7] (axis cs:15,16)
-    to[out=44, in=-140, looseness=0.7] (axis cs:37,27);
-
-% Risk-free rate r_f
-\addplot[mark=*, only marks] coordinates {(0,2)};
-\node[anchor=east] at (axis cs:0,2) {$R_f$};
-
-% Markt-/Tangentialportfolio M
-\addplot[mark=*, only marks] coordinates {(15,16)};
-\node[anchor=south west] at (axis cs:15,16) {$M$};
-
-% CML: Gerade durch (0, r_f) und (15, 16)
-\addplot[black, very thick, domain=-5:45, samples=2] {2 + (14/15)*x};
-\addlegendentry{CML}
-
-% Leverage-Bereich (gestrichelt)
-\addplot[black, densely dashed, domain=15:45, samples=2] {2 + (14/15)*x};
-
-\end{axis}
-\end{tikzpicture}
-\end{center}
-
-\textbf{Kernaussage der CML}:
-\begin{itemize}
-    \item Die CML \emph{dominiert} die Effizienzlinie! Jeder Punkt auf der CML bietet ein besseres Rendite-Risiko-Verhältnis als Portfolios auf der Effizienzlinie (außer $M$).
-
-    \item \textbf{Alle rationalen Investoren} sollten nur Kombinationen aus:
-    \begin{enumerate}
-        \item Risikofreier Anlage ($R_f$), und
-        \item Dem Marktportfolio $M$
-    \end{enumerate}
-    halten -- unabhängig von ihrer Risikopräferenz!
-
-    \item \textbf{Risikoarme Investoren}: Mehr Gewicht auf $R_f$ (links von $M$)
-    \item \textbf{Risikofreudige Investoren}: Kredit aufnehmen zum Zinssatz $R_f$ und mehr als 100\% in $M$ investieren (rechts von $M$, Hebel)
-\end{itemize}
-
-\textbf{Verbindung zur linearen Regression}: Die CML ist eine \emph{Gerade} mit:
-\begin{itemize}
-    \item Achsenabschnitt: $R_f$
-    \item Steigung: $\frac{E(R_M) - R_f}{\sigma_M}$ (Sharpe Ratio des Marktes)
-\end{itemize}
-
-\paragraph{Schritt 3: Die Security Market Line (SML)}
-
-Während die CML nur für \emph{effiziente, diversifizierte Portfolios} gilt, gilt die \textbf{Security Market Line (SML)} für \emph{jede einzelne Aktie}!
-
-\subsubsection*{Herleitung der SML aus der CML}
-
-Die CML beschreibt die erwartete Rendite eines effizienten Portfolios in Abhängigkeit vom Gesamtrisiko $\sigma_p$:
-\[
-E(R_p) = R_f + \frac{E(R_M) - R_f}{\sigma_M} \cdot \sigma_p
-\]
-
-Für eine \emph{einzelne Aktie} $i$ gilt diese Formel nicht direkt, da einzelne Aktien typischerweise nicht auf der CML liegen (sie haben unsystematisches Risiko). Aber wir können die relevante Risikokomponente isolieren:
-
-Das \textbf{systematische Risiko} einer Aktie $i$ ist der Teil, der mit dem Markt korreliert. Dies wird gemessen durch:
-\[
-\beta_i = \frac{\text{Cov}(R_i, R_M)}{\text{Var}(R_M)} = \rho_{i,M} \cdot \frac{\sigma_i}{\sigma_M}
-\]
-
-wobei $\rho_{i,M}$ die Korrelation zwischen Aktie $i$ und dem Markt ist.
-
-Wenn wir nur das systematische Risiko betrachten (das durch Diversifikation nicht eliminierbar ist), dann ist die „effektive" Standardabweichung bezüglich des Marktes:
-\[
-\sigma_{i,\text{sys}} = \beta_i \cdot \sigma_M
-\]
-
-Setzen wir dies in die CML-Formel ein:
-\[
-E(R_i) = R_f + \frac{E(R_M) - R_f}{\sigma_M} \cdot \sigma_{i,\text{sys}}
-\]
-\[
-E(R_i) = R_f + \frac{E(R_M) - R_f}{\sigma_M} \cdot \beta_i \cdot \sigma_M
-\]
-\[
-E(R_i) = R_f + \beta_i \cdot [E(R_M) - R_f]
-\]
-
-Dies ist die \textbf{Security Market Line (SML)}!
-
-\medskip
-\textbf{Kernunterschied CML vs. SML}:
-\begin{itemize}
-    \item \textbf{CML}: Verwendet Gesamtrisiko $\sigma_p$ → gilt nur für effiziente Portfolios
-    \item \textbf{SML}: Verwendet systematisches Risiko $\beta$ → gilt für \emph{alle} Wertpapiere
-\end{itemize}
-
-Die SML-Gleichung lautet also:
-\[
-E(R_i) = R_f + \beta_i \cdot [E(R_M) - R_f]
-\]
-
-\begin{center}
-\begin{tikzpicture}
-\begin{axis}[
-  height=10cm, width=12cm,
-  axis lines=center,
-  xlabel={$\beta$},
-  ylabel={Erwartete Rendite $\mu$},
-  xmin=-0.2, xmax=1.8,
-  ymin=0, ymax=20,
-  grid=both,
-  legend style={draw=none, at={(0.02,0.85)}, anchor=north west}
-]
-
-\def\rf{2}   % risikofreier Zinssatz (%)
-\def\ERM{16}  % Marktrendite (%)
-
-% SML
-\addplot[red, very thick, domain=-0.1:1.7] {\rf + (\ERM-\rf)*x};
-\addlegendentry{SML}
-
-% Risikofreie Anlage
-\addplot[mark=*, only marks] coordinates {(0,\rf)};
-\node[anchor=east] at (axis cs:0,\rf) {$R_f$};
-
-% Marktportfolio
-\addplot[mark=*, only marks] coordinates {(1,\ERM)};
-\node[anchor=south west] at (axis cs:1,\ERM) {$M$};
-
-% Beispiel-Assets relativ zur SML
-\addplot[mark=*, only marks, mark size=3pt] coordinates {(0.6,10.4) (1.2,18.8) (0.8,13.2)};
-\node[anchor=south] at (axis cs:0.6,10.4) {Versorger};
-\node[anchor=south west] at (axis cs:1.2,18.8) {Tech (überbewertet)};
-\node[anchor=south west] at (axis cs:0.8,13.2) {Industrie};
-
-\end{axis}
-\end{tikzpicture}
-\end{center}
-
-\textbf{Interpretation der SML}:
-\begin{itemize}
-    \item Die SML zeigt die \textbf{faire erwartete Rendite} für jedes $\beta$-Niveau
-    \item Aktien \emph{auf} der SML sind fair bewertet
-    \item Aktien \emph{über} der SML haben positives Alpha ($\alpha > 0$) -- unterbewertet, Kaufgelegenheit!
-    \item Aktien \emph{unter} der SML haben negatives Alpha ($\alpha < 0$) -- überbewertet, vermeiden!
-\end{itemize}
-
-\textbf{Verbindung zur Regression}: Wenn wir für eine Aktie $i$ die Regression durchführen:
-\[
-R_i = \alpha + \beta \cdot R_M + \varepsilon
-\]
-
-dann misst $\alpha$ den \emph{vertikalen Abstand zur SML}:
-\begin{itemize}
-    \item $\alpha = 0$: Aktie liegt auf der SML (fair bewertet)
-    \item $\alpha > 0$: Aktie liegt über der SML (outperformance)
-    \item $\alpha < 0$: Aktie liegt unter der SML (underperformance)
-\end{itemize}
-
-\paragraph{Zusammenfassung: Wie hängen CML und SML zusammen?}
-
-\begin{center}
-\begin{tabular}{|l|p{5cm}|p{5cm}|}
-\hline
-\textbf{Aspekt} & \textbf{CML} & \textbf{SML} \\
-\hline
-\textbf{X-Achse} & Gesamtrisiko $\sigma_p$ & Systematisches Risiko $\beta$ \\
-\hline
-\textbf{Gilt für} & Nur effiziente, vollständig diversifizierte Portfolios & Alle Wertpapiere (auch einzelne Aktien) \\
-\hline
-\textbf{Gleichung} & $E(R_p) = R_f + \frac{E(R_M)-R_f}{\sigma_M} \cdot \sigma_p$ & $E(R_i) = R_f + \beta_i \cdot [E(R_M)-R_f]$ \\
-\hline
-\textbf{Steigung} & $\frac{E(R_M)-R_f}{\sigma_M}$ (Sharpe Ratio) & $E(R_M)-R_f$ (Marktrisikoprämie) \\
-\hline
-\textbf{Anwendung} & Asset Allocation (wie viel in $R_f$ vs. Markt?) & Aktienbewertung (fair/über-/unterbewertet?) \\
-\hline
-\textbf{Alpha} & Nicht relevant (alle Portfolios auf CML) & Misst Über-/Underperformance \\
-\hline
-\end{tabular}
-\end{center}
-
-\begin{statbemerkung}{Von der Regression zur Investmentstrategie}{}
-Wir haben eine beeindruckende Reise gemacht:
-
-\begin{enumerate}
-    \item \textbf{Lineare Regression}: $y = \beta_0 + \beta_1 x + \varepsilon$ -- ein statistisches Werkzeug
-
-    \item \textbf{CAPM-Regression}: $R_i = \alpha + \beta \cdot R_M + \varepsilon$ -- Beta misst Risiko, Alpha misst Performance
-
-    \item \textbf{Effizienzlinie}: Alle optimalen Portfolios im Rendite-Risiko-Raum
-
-    \item \textbf{CML}: Mit risikofreier Anlage wird die Tangente zur optimalen Strategie
-
-    \item \textbf{SML}: Zeigt die faire Bewertung jeder Aktie basierend auf ihrem Beta
-\end{enumerate}
-
-Dies zeigt die Macht der Statistik: Eine einfache lineare Regression wird zum Fundament milliardenschwerer Investmentstrategien. Hedge-Fonds, Pensionsfonds und Zentralbanken nutzen diese Konzepte täglich!
-\end{statbemerkung}
-
 
 \section{Streudiagramme und Kontingenztabellen}
 
@@ -6990,6 +7220,260 @@ Wir werden sehen, dass das \textbf{Gesetz der großen Zahlen} \ref{probdef:sggz}
 \textbf{Praktische Bedeutung}: Eine beobachtete relative Häufigkeit von 0,3 in einer großen Stichprobe deutet darauf hin, dass die theoretische Wahrscheinlichkeit etwa $P(A) \approx 0,3$ beträgt.
 \end{statbemerkung}
 
+\subsection{Wahrscheinlichkeitsmaß vs. induzierte Verteilung}
+
+Bevor wir uns den Wahrscheinlichkeitsverteilungen im Detail zuwenden, klären wir einen wichtigen begrifflichen Unterschied, der oft zu Verwirrung führt: den Unterschied zwischen dem ursprünglichen Wahrscheinlichkeitsmaß $P$ auf dem Ergebnisraum $\Omega$ und der induzierten Verteilung $P_X$ auf dem Wertebereich $E$ einer Zufallsvariablen.
+
+\begin{probbeispiel}{Zweimaliger Münzwurf}{}
+Wir werfen eine faire Münze zweimal und betrachten verschiedene Wahrscheinlichkeiten.
+
+\medskip
+\noindent
+\textbf{1. Der Wahrscheinlichkeitsraum $(\Omega, P)$}
+
+Der Ergebnisraum enthält alle möglichen Ausgänge des Experiments:
+\[\Omega = \{KK, KZ, ZK, ZZ\}\]
+
+Das Wahrscheinlichkeitsmaß $P$ auf $\Omega$ ordnet jedem Elementarereignis eine Wahrscheinlichkeit zu:
+\[P(\{KK\}) = P(\{KZ\}) = P(\{ZK\}) = P(\{ZZ\}) = \frac{1}{4}\]
+
+Das Wahrscheinlichkeitsmaß $P$ beantwortet Fragen wie: \textit{Wie wahrscheinlich ist das Ergebnis KZ?}
+\[P(\{KZ\}) = \frac{1}{4}\]
+
+\medskip
+\noindent
+\textbf{2. Die Zufallsvariable $X: \Omega \rightarrow E$}
+
+Wir definieren die Zufallsvariable $X$ als die \textbf{Anzahl der Würfe, die „Kopf" zeigen}. Diese Funktion überführt die nicht-numerischen Ergebnisse in Zahlen:
+
+\begin{center}
+\begin{tabular}{rcl}
+$X(KK)$ &$=$& $2$ \\
+$X(KZ)$ &$=$& $1$ \\
+$X(ZK)$ &$=$& $1$ \\
+$X(ZZ)$ &$=$& $0$
+\end{tabular}
+\end{center}
+
+Der Wertebereich (Zielmenge) ist $E = \{0, 1, 2\}$.
+
+\medskip
+\noindent
+\textbf{3. Die induzierte Verteilung $P_X$ auf $E$}
+
+Die Verteilung $P_X$ auf $E$ gibt an, wie wahrscheinlich es ist, dass die Zufallsvariable $X$ einen bestimmten Zahlenwert annimmt. Wir berechnen $P_X$ mithilfe des ursprünglichen Maßes $P$:
+
+\begin{itemize}
+\item \textbf{0-mal Kopf} ($X=0$): Das Ereignis $\{X=0\}$ entspricht $\{ZZ\} \subseteq \Omega$
+\[P_X(X=0) = P(\{ZZ\}) = \frac{1}{4}\]
+
+\item \textbf{1-mal Kopf} ($X=1$): Das Ereignis $\{X=1\}$ entspricht $\{KZ, ZK\} \subseteq \Omega$
+\[P_X(X=1) = P(\{KZ, ZK\}) = P(\{KZ\}) + P(\{ZK\}) = \frac{1}{4} + \frac{1}{4} = \frac{1}{2}\]
+
+\item \textbf{2-mal Kopf} ($X=2$): Das Ereignis $\{X=2\}$ entspricht $\{KK\} \subseteq \Omega$
+\[P_X(X=2) = P(\{KK\}) = \frac{1}{4}\]
+\end{itemize}
+
+\medskip
+\noindent
+\textbf{Zusammenfassung}
+
+\begin{center}
+\begin{tabular}{llll}
+\hline
+\textbf{Maß} & \textbf{Definiert auf} & \textbf{Was misst es?} & \textbf{Beispiel} \\
+\hline
+$P$ & $\Omega$ (Ergebnisse) & W'keit nicht-numerischer & $P(\{KZ\}) = \frac{1}{4}$ \\
+ & & Ausgänge wie KZ & \\
+\hline
+$P_X$ & $E$ (Zahlen) & W'keit, dass $X$ einen & $P_X(X=1) = \frac{1}{2}$ \\
+ & & bestimmten Wert annimmt & \\
+\hline
+\end{tabular}
+\end{center}
+
+\end{probbeispiel}
+
+\begin{statbemerkung}{Notationskonvention}{}
+In der Praxis schreibt man oft vereinfacht $P(X=1)$ statt $P_X(X=1)$ oder $P(\{X=1\})$, wenn aus dem Kontext klar ist, dass es um die Zufallsvariable $X$ geht. Formal korrekt wäre:
+\[P(X=1) := P(\{\omega \in \Omega : X(\omega) = 1\}) = P(\{KZ, ZK\})\]
+
+Diese Notation ist eine Kurzschreibweise für das Urbild von $\{1\}$ unter $X$.
+\end{statbemerkung}
+
+\subsection{Gemeinsame Verteilungen und stochastische Unabhängigkeit}
+
+In vielen Situationen betrachten wir nicht nur eine einzelne Zufallsvariable, sondern mehrere Zufallsvariablen gleichzeitig. Dies führt zu den Konzepten der gemeinsamen Wahrscheinlichkeit, bedingten Wahrscheinlichkeit und stochastischen Unabhängigkeit.
+
+\begin{probdef}{Gemeinsame Wahrscheinlichkeit}{gemeinsame-wahrscheinlichkeit}
+Für zwei diskrete Zufallsvariablen $X$ und $Y$ bezeichnet
+\[
+P(X = x \cap Y = y) \quad \text{oder kurz} \quad P(X = x, Y = y)
+\]
+die \emph{gemeinsame Wahrscheinlichkeit} (joint probability), dass $X$ den Wert $x$ und gleichzeitig $Y$ den Wert $y$ annimmt.
+
+Die Gesamtheit aller gemeinsamen Wahrscheinlichkeiten $P(X = x, Y = y)$ für alle möglichen Werte $x$ und $y$ bildet die \emph{gemeinsame Verteilung} (joint distribution) von $X$ und $Y$.
+\end{probdef}
+
+\begin{probbeispiel}{Gemeinsame Verteilung beim Würfeln}{}
+Wir werfen zwei faire Würfel und definieren:
+\begin{itemize}
+    \item $X$ = Augenzahl des ersten Würfels
+    \item $Y$ = Augenzahl des zweiten Würfels
+\end{itemize}
+
+Die gemeinsame Wahrscheinlichkeit für $X = 3$ und $Y = 5$ ist:
+\[
+P(X = 3, Y = 5) = P(X = 3) \cdot P(Y = 5) = \frac{1}{6} \cdot \frac{1}{6} = \frac{1}{36}
+\]
+
+Dies gilt, weil die beiden Würfe unabhängig voneinander sind (siehe unten).
+
+Die gemeinsame Verteilung kann als Tabelle dargestellt werden, wobei jede Zelle die Wahrscheinlichkeit $P(X = x, Y = y) = \frac{1}{36}$ enthält.
+\end{probbeispiel}
+
+\begin{probdef}{Bedingte Wahrscheinlichkeit}{bedingte-wahrscheinlichkeit}
+Die \emph{bedingte Wahrscheinlichkeit} (conditional probability) von $X = x$ gegeben $Y = y$ ist definiert als:
+\[
+P(X = x \mid Y = y) = \frac{P(X = x, Y = y)}{P(Y = y)}
+\]
+vorausgesetzt $P(Y = y) > 0$.
+
+Sie gibt an, wie wahrscheinlich $X = x$ ist, wenn wir bereits wissen, dass $Y = y$ eingetreten ist.
+\end{probdef}
+
+\begin{probdef}{Stochastische Unabhängigkeit}{stochastische-unabhaengigkeit}
+Zwei Zufallsvariablen $X$ und $Y$ heißen \emph{stochastisch unabhängig}, wenn für alle möglichen Werte $x$ und $y$ gilt:
+\[
+P(X = x, Y = y) = P(X = x) \cdot P(Y = y)
+\]
+
+\textbf{Äquivalente Charakterisierungen}:
+\begin{itemize}
+    \item Die gemeinsame Wahrscheinlichkeit ist das Produkt der Randwahrscheinlichkeiten
+    \item Die bedingte Wahrscheinlichkeit entspricht der unbedingten: $P(X = x \mid Y = y) = P(X = x)$
+    \item Das Wissen über $Y$ verändert nicht die Wahrscheinlichkeitsverteilung von $X$
+\end{itemize}
+
+\textbf{Interpretation}: Unabhängigkeit bedeutet, dass die beiden Zufallsvariablen sich nicht gegenseitig beeinflussen. Das Eintreten eines Ereignisses bei $X$ gibt keinerlei Information über $Y$ und umgekehrt.
+\end{probdef}
+
+\begin{statbemerkung}{Multiplikationsregel}{}
+Die Definition der bedingten Wahrscheinlichkeit kann umgestellt werden zur \textbf{Multiplikationsregel}:
+\[
+P(X = x, Y = y) = P(X = x \mid Y = y) \cdot P(Y = y)
+\]
+
+\textbf{Spezialfall Unabhängigkeit}: Wenn $X$ und $Y$ unabhängig sind, vereinfacht sich dies zu:
+\[
+P(X = x, Y = y) = P(X = x) \cdot P(Y = y)
+\]
+da dann $P(X = x \mid Y = y) = P(X = x)$ gilt.
+\end{statbemerkung}
+
+\begin{probbeispiel}{Unabhängigkeit vs. Abhängigkeit}{}
+\textbf{Beispiel 1: Unabhängige Variablen}
+
+Ein fairer Würfel wird geworfen ($X$) und eine faire Münze wird geworfen ($Y$ = 1 für Kopf, 0 für Zahl).
+
+\begin{itemize}
+    \item $P(X = 6) = \frac{1}{6}$
+    \item $P(Y = 1) = \frac{1}{2}$
+    \item $P(X = 6, Y = 1) = P(X = 6) \cdot P(Y = 1) = \frac{1}{6} \cdot \frac{1}{2} = \frac{1}{12}$
+\end{itemize}
+
+$X$ und $Y$ sind unabhängig, da das Würfelergebnis keinen Einfluss auf den Münzwurf hat.
+
+\medskip
+\noindent
+\textbf{Beispiel 2: Abhängige Variablen}
+
+In einer Urne sind 3 rote und 2 blaue Kugeln. Wir ziehen ohne Zurücklegen:
+\begin{itemize}
+    \item $X$ = Farbe der ersten Kugel (1 = rot, 0 = blau)
+    \item $Y$ = Farbe der zweiten Kugel (1 = rot, 0 = blau)
+\end{itemize}
+
+\begin{align*}
+P(X = 1) &= \frac{3}{5} \\
+P(Y = 1 \mid X = 1) &= \frac{2}{4} = \frac{1}{2} \quad \text{(nur noch 2 rote von 4 Kugeln)} \\
+P(Y = 1 \mid X = 0) &= \frac{3}{4} \quad \text{(noch 3 rote von 4 Kugeln)}
+\end{align*}
+
+Da $P(Y = 1 \mid X = 1) \neq P(Y = 1 \mid X = 0)$, sind $X$ und $Y$ \textbf{abhängig}. Die erste Ziehung beeinflusst die Wahrscheinlichkeiten der zweiten Ziehung.
+\end{probbeispiel}
+
+\begin{statbeispiel}{Gemeinsame Wahrscheinlichkeit bei fehlender Information}{}
+Gegeben seien zwei diskrete Zufallsvariablen $X$ und $Y$ mit:
+\begin{itemize}
+    \item $P(X = 3) = 0{,}20$
+    \item $P(Y = 4) = 0{,}30$
+\end{itemize}
+
+\textbf{Frage}: Wie groß ist $P(X = 3, Y = 4)$?
+
+\textbf{Lösung}:
+
+Diese Frage kann \textbf{nicht} ohne zusätzliche Information beantwortet werden!
+
+\begin{itemize}
+    \item \textbf{Falls $X$ und $Y$ unabhängig sind}:
+    \[
+    P(X = 3, Y = 4) = P(X = 3) \cdot P(Y = 4) = 0{,}20 \cdot 0{,}30 = 0{,}06
+    \]
+
+    \item \textbf{Falls $X$ und $Y$ abhängig sind}:
+
+    Es sind beliebige Werte zwischen 0 und $\min(0{,}20, 0{,}30) = 0{,}20$ möglich, solange die Konsistenzbedingungen erfüllt sind:
+
+    \begin{itemize}
+        \item $P(X = 3, Y = 4) \leq P(X = 3) = 0{,}20$
+        \item $P(X = 3, Y = 4) \leq P(Y = 4) = 0{,}30$
+        \item $P(X = 3, Y = 4) \geq 0$
+    \end{itemize}
+
+    Beispiele:
+    \begin{itemize}
+        \item Bei perfekter positiver Assoziation: $P(X = 3, Y = 4) = 0{,}20$
+        \item Bei Unabhängigkeit: $P(X = 3, Y = 4) = 0{,}06$
+        \item Bei keinem Zusammenhang: $P(X = 3, Y = 4) = 0$
+    \end{itemize}
+\end{itemize}
+
+\textbf{Fazit}: Um die gemeinsame Wahrscheinlichkeit zu berechnen, benötigen wir entweder:
+\begin{enumerate}
+    \item Die Information, dass $X$ und $Y$ unabhängig sind, oder
+    \item Die vollständige gemeinsame Verteilungstabelle
+\end{enumerate}
+\end{statbeispiel}
+
+\begin{statbemerkung}{Unabhängigkeit in der Praxis}{}
+\textbf{Wann sind Variablen unabhängig?}
+
+\begin{itemize}
+    \item Bei \textbf{verschiedenen, nicht miteinander verbundenen Experimenten}:\\
+    Würfelwurf und Münzwurf; Aktienkurs in Deutschland und Temperatur in Australien
+
+    \item Bei \textbf{Ziehen mit Zurücklegen}:\\
+    Jede Ziehung ist unabhängig von vorherigen Ziehungen
+
+    \item Bei \textbf{großen Grundgesamtheiten}:\\
+    Ziehen ohne Zurücklegen aus sehr großen Populationen (Näherung)
+
+    \item Bei \textbf{unabhängigen Wiederholungen}:\\
+    Multiple Messungen unter identischen, kontrollierten Bedingungen
+\end{itemize}
+
+\textbf{Vorsicht}: In der Praxis sind viele Variablen abhängig, selbst wenn es nicht offensichtlich ist!
+\begin{itemize}
+    \item Aktienkurse verschiedener Unternehmen (Marktbedingungen)
+    \item Testergebnisse verschiedener Studierender (gemeinsame Lerngruppen)
+    \item Wetterbedingungen an aufeinanderfolgenden Tagen (Zeitreihen)
+\end{itemize}
+
+\textbf{Merke}: Unabhängigkeit ist eine \emph{Annahme}, die gerechtfertigt werden muss -- nicht die Standardsituation!
+\end{statbemerkung}
+
 \section{Grundlagen von Wahrscheinlichkeitsverteilungen}
 
 % OPTION 1 - Über Verteilungsfunktion (allgemein):
@@ -7000,7 +7484,10 @@ Die \emph{Wahrscheinlichkeitsverteilung} beschreibt, wie sich die Wahrscheinlich
 Je nach Art der Zufallsvariable unterscheidet man:
 \begin{itemize}
     \item \textbf{Diskrete Verteilung}: Durch \textbf{Wahrscheinlichkeitsfunktion} $p(x) = P(X = x)$ mit $\sum_x p(x) = 1$\\
-    \item \textbf{Stetige Verteilung}: Durch \textbf{Dichtefunktion} $f(x)$ mit $F(x) = \int_{-\infty}^x f(t) \, dt$ und  $\int_{-\infty}^{\infty} f(x) \, dx = 1$.
+    Verteilungsfunktion: $F(x) = P(X \leq x) = \sum_{t \leq x} p(t)$
+
+    \item \textbf{Stetige Verteilung}: Durch \textbf{Dichtefunktion} $f(x)$ mit $\int_{-\infty}^{\infty} f(x) \, dx = 1$\\
+    Verteilungsfunktion: $F(x) = P(X \leq x) = \int_{-\infty}^x f(t) \, dt$
 \end{itemize}
 \end{probdef}
 
@@ -7174,6 +7661,49 @@ Die empirische Verteilungsfunktion $\hat{F}_n(x)$ (vgl. Definition \ref{statdef:
     \item Vergleich verschiedener Stichproben
 \end{itemize}
 \end{statbemerkung}
+
+\subsection{Quantilfunktion}
+
+Die Quantilfunktion ist die Umkehrfunktion der Verteilungsfunktion und spielt eine zentrale Rolle in der Statistik, insbesondere bei der Berechnung von Konfidenzintervallen, Hypothesentests und Risikomaßen.
+
+\begin{probdef}{Quantilfunktion (inverse Verteilungsfunktion)}{quantilfunktion}
+Die \emph{Quantilfunktion} $F^{-1}(p)$ einer Zufallsvariable $X$ mit Verteilungsfunktion $F$ ist definiert als:
+\[
+F^{-1}(p) = \inf\{x \in \mathbb{R} : F(x) \geq p\}
+\]
+wobei $p \in (0,1)$ eine Wahrscheinlichkeit ist.
+
+\textbf{Interpretation}: $F^{-1}(p)$ ist der kleinste Wert $x$, für den gilt: „Mit Wahrscheinlichkeit $p$ liegt $X$ unterhalb von $x$."
+
+\textbf{Spezielle Quantile}:
+\begin{itemize}
+    \item $F^{-1}(0{,}25)$ = 25\%-Quantil (1. Quartil $Q_1$)
+    \item $F^{-1}(0{,}5)$ = 50\%-Quantil (Median $Q_2$)
+    \item $F^{-1}(0{,}75)$ = 75\%-Quantil (3. Quartil $Q_3$)
+    \item $F^{-1}(0{,}95)$ = 95\%-Quantil (für Konfidenzintervalle und Tests)
+    \item $F^{-1}(0{,}99)$ = 99\%-Quantil (für Value-at-Risk in der Finanzwelt)
+\end{itemize}
+\end{probdef}
+
+\begin{statbemerkung}{Quantilfunktion vs. Quantilberechnung für Stichproben}{}
+Die \textbf{Quantilfunktion} $F^{-1}(p)$ ist ein theoretisches Konzept für Verteilungen in der Grundgesamtheit.
+
+Im Gegensatz dazu haben wir in Kapitel \ref{subsec:quantile} die \textbf{empirische Quantilberechnung} für Stichproben kennengelernt:
+\begin{itemize}
+    \item Empirische Quantile: Sortiere Daten, berechne Position $k = p \cdot n$, interpoliere falls nötig
+    \item Theoretische Quantile: Nutze die inverse Verteilungsfunktion $F^{-1}(p)$
+\end{itemize}
+
+\textbf{Beispiel}: Für die Standardnormalverteilung $N(0,1)$ ist:
+\begin{itemize}
+    \item $F^{-1}(0{,}5) = 0$ (Median liegt bei 0)
+    \item $F^{-1}(0{,}975) \approx 1{,}96$ (95\%-Konfidenzintervall: $\pm 1{,}96$)
+    \item $F^{-1}(0{,}025) \approx -1{,}96$
+\end{itemize}
+
+Diese theoretischen Quantile werden in der Praxis für statistische Tests und Konfidenzintervalle verwendet.
+\end{statbemerkung}
+
 \section{Erwartungswert und Varianz}
 
 Nachdem wir verschiedene Arten von Verteilungsfunktionen kennengelernt haben, können wir nun zentrale Kennzahlen einer Wahrscheinlichkeitsverteilung definieren. Diese Parameter charakterisieren das "Zentrum" (Erwartungswert) und die "Streuung" (Varianz) einer Verteilung und sind die theoretischen Pendants zu den Lagemaßen und Streuungsmaßen aus der deskriptiven Statistik.
@@ -7405,10 +7935,13 @@ Eine Zufallsvariable $X$ folgt einer \emph{Poisson-Verteilung} mit Parameter $\l
 P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}, \quad k = 0, 1, 2, \ldots
 \]
 
-\textbf{Parameter}: $\lambda>0$\\
+\textbf{Parameter}: $\lambda>0$ -- die durchschnittliche Ereignisrate pro Zeiteinheit oder Intervall\\
 
 \textbf{Erwartungswert}: $\E[X] = \lambda$\\
 \textbf{Varianz}: $\Var(X) = \lambda$\\
+
+\textbf{Interpretation von $\lambda$}: Der Parameter $\lambda$ gibt an, wie viele Ereignisse im Durchschnitt pro Zeiteinheit (oder Raumeinheit) auftreten. Gleichzeitig ist $\lambda$ sowohl der Erwartungswert als auch die Varianz der Verteilung.\\
+
 \textbf{Anwendung}: Seltene Ereignisse in festen Zeit- oder Raumintervallen
 
 \textbf{Typische Anwendungen}:
@@ -7793,6 +8326,118 @@ Die Lebensdauer von Glühbirnen folgt einer Exponentialverteilung mit $\lambda =
 \end{tikzpicture}
 \end{center}
 
+\begin{statbemerkung}{Unterschied und Zusammenhang: Poisson- vs. Exponentialverteilung}{poissonvsexp}
+
+\textbf{Poisson-Verteilung}: $X \sim \text{Pois}(\lambda)$
+\[
+P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}, \quad k = 0, 1, 2, \ldots
+\]
+mit $\E[X] = \lambda$ und $\Var(X) = \lambda$
+
+\vspace{0.3cm}
+
+\textbf{Exponentialverteilung}: $T \sim \text{Exp}(\lambda)$
+\[
+f(t) = \lambda e^{-\lambda t}, \quad t \geq 0
+\]
+\[
+F(t) = P(T \leq t) = 1 - e^{-\lambda t}, \quad t \geq 0
+\]
+mit $\E[T] = \frac{1}{\lambda}$ und $\Var(T) = \frac{1}{\lambda^2}$
+
+\vspace{0.5cm}
+
+Die Poisson- und Exponentialverteilung sind eng miteinander verwandt, beschreiben aber unterschiedliche Aspekte desselben Prozesses:
+
+\vspace{0.3cm}
+
+\begin{center}
+\begin{tabular}{p{5cm}|p{5cm}|p{4cm}}
+\toprule
+\textbf{Eigenschaft} & \textbf{Poisson-Verteilung} & \textbf{Exponentialverteilung} \\
+\midrule
+\textbf{Typ} & Diskret & Stetig \\
+\textbf{Was wird gezählt?} & \textbf{Anzahl} der Ereignisse & \textbf{Zeit} zwischen Ereignissen \\
+\textbf{Fragestellung} & Wie viele Ereignisse in festem Zeitintervall? & Wie lange bis zum nächsten Ereignis? \\
+\textbf{Wertebereich} & $k \in \{0,1,2,\ldots\}$ & $x \in [0, \infty)$ \\
+\textbf{Parameter} & $\lambda$ (Anzahl/Zeit) & $\lambda$ (Rate/Zeit) \\
+\textbf{Erwartungswert} & $\E[X] = \lambda$ & $\E[X] = \frac{1}{\lambda}$ \\
+\textbf{Gedächtnislos?} & Nein & Ja \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+\textbf{Zusammenhang}: Beide beschreiben denselben Poisson-Prozess aus unterschiedlichen Perspektiven:
+
+\begin{itemize}
+    \item \textbf{Poisson}: Zählt Ereignisse in einem festen Zeitintervall
+    \item \textbf{Exponential}: Misst die Wartezeit zwischen aufeinanderfolgenden Ereignissen
+\end{itemize}
+
+\textbf{Mathematischer Zusammenhang}: Wenn die Anzahl der Ereignisse $N$ in einem Zeitintervall $[0,t]$ Poisson-verteilt ist mit Parameter $\lambda t$, dann ist die Zeit $T$ bis zum ersten Ereignis exponentialverteilt mit Parameter $\lambda$.
+
+\vspace{0.3cm}
+
+\textbf{Beispiel: Call-Center}
+
+Ein Call-Center erhält durchschnittlich $\lambda = 3$ Anrufe pro Minute.
+
+\begin{itemize}
+    \item \textbf{Poisson-Fragestellung}: „Wie viele Anrufe kommen in den nächsten 2 Minuten?"
+    \begin{itemize}
+        \item $X \sim \text{Pois}(\lambda \cdot t) = \text{Pois}(3 \cdot 2) = \text{Pois}(6)$
+        \item $P(X = 5) = \frac{6^5 e^{-6}}{5!} = 0{,}161$
+        \item $\E[X] = 6$ Anrufe
+    \end{itemize}
+
+    \item \textbf{Exponential-Fragestellung}: „Wie lange dauert es, bis der nächste Anruf kommt?"
+    \begin{itemize}
+        \item $T \sim \text{Exp}(\lambda) = \text{Exp}(3)$
+        \item $P(T \leq 0{,}5) = 1 - e^{-3 \cdot 0{,}5} = 1 - e^{-1{,}5} = 0{,}777$
+        \item $\E[T] = \frac{1}{3} \approx 0{,}33$ Minuten $= 20$ Sekunden
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Wann welche Verteilung verwenden?}
+
+\begin{itemize}
+    \item \textbf{Verwende Poisson}, wenn du fragst: \textit{„Wie viele ...?"}
+    \begin{itemize}
+        \item Wie viele Kunden kommen in einer Stunde?
+        \item Wie viele Fehler gibt es pro Produktionscharge?
+        \item Wie viele Erdbeben pro Jahr?
+    \end{itemize}
+
+    \item \textbf{Verwende Exponential}, wenn du fragst: \textit{„Wie lange bis ...?"}
+    \begin{itemize}
+        \item Wie lange bis zum nächsten Kunden?
+        \item Wie lange hält eine Maschine?
+        \item Wie lange bis zum nächsten Erdbeben?
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Gedächtnislosigkeit der Exponentialverteilung}
+
+Eine wichtige Eigenschaft der Exponentialverteilung ist die \textbf{Gedächtnislosigkeit}:
+
+\[
+P(T > s + t \mid T > s) = P(T > t)
+\]
+
+\textbf{Interpretation}: Wenn bereits $s$ Zeiteinheiten vergangen sind, ohne dass ein Ereignis eingetreten ist, dann ist die Wahrscheinlichkeit, noch weitere $t$ Zeiteinheiten zu warten, dieselbe wie am Anfang.
+
+\textbf{Beispiel Glühbirne}: Eine Glühbirne, die bereits 1000 Stunden gebrannt hat, hat dieselbe „Restlebenserwartung" wie eine neue Glühbirne. Das Bauteil „altert nicht".
+
+\textbf{Wichtig}: Die Gedächtnislosigkeit gilt \textbf{nur} für die Exponentialverteilung (unter den stetigen Verteilungen)!
+
+\end{statbemerkung}
+
 \subsection{Normalverteilung}\label{subsec:normalverteilung}
 
 Die Normalverteilung ist die wichtigste stetige Verteilung in der Statistik. Sie beschreibt viele natürliche Phänomene und bildet die Grundlage für zahlreiche statistische Verfahren. Durch den zentralen Grenzwertsatz konvergieren Summen und insbesondere das arithmetische Mittel von unabhängigen Zufallsvariablen gegen eine Normalverteilung, was ihre zentrale Rolle in der Statistik erklärt.
@@ -7888,13 +8533,15 @@ Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0,1)
     \item \textbf{Vergleichbarkeit}: Verschiedene Studien mit unterschiedlichen $n$ vergleichbar machen
 \end{itemize}
 
-Hier wird das \textbf{Stichprobenmittel} $\bar{X}$ standardisiert. Das $\sqrt{n}$ im Nenner ist notwendig, weil:
+Hier wird das \textbf{Stichprobenmittel} $\bar{X}$ standardisiert. Das $\sqrt{n}$ im Nenner ist notwendig, weil die Varianz des Stichprobenmittels $\Var(\bar{X}) = \frac{\sigma^2}{n}$ ist (siehe Abschnitt \ref{subsubsec:varianz-stichprobenmittel} zur Varianz des Stichprobenmittels).
+
+Da beim Mitteln sich Zufallsschwankungen ausgleichen, gilt:
 \begin{itemize}
     \item Einzelwert $X$: $\Var(X) = \sigma^2$\\
     \item Stichprobenmittel $\bar{X}$: $\Var(\bar{X}) = \frac{\sigma^2}{n}$\\
 \end{itemize}
 
-\textbf{Warum kleinere Varianz beim Mittelwert?} Beim Mitteln gleichen sich Zufallsschwankungen aus. Je größer $n$, desto stabiler wird $\bar{X}$.
+Je größer $n$, desto stabiler wird $\bar{X}$ als Schätzer für $\mu$.
 
 \textbf{Beispiel: IQ-Werte}
 
@@ -8331,7 +8978,7 @@ Eine sehr berechtigte Frage: Wie kann es sein, dass wir plötzlich die Standarda
     \item \textbf{Simulationen}: Computergenerierte Daten mit bekannten Parametern
 \end{itemize}
 
-\textbf{Praktische Konsequenz}: >95\% aller statistischen Tests verwenden die t-Verteilung, weil $\sigma$ praktisch nie bekannt ist! Die t-Verteilung ist also nicht die Ausnahme, sondern der \textbf{Standard} in der angewandten Statistik.
+\textbf{Praktische Konsequenz}: $>95\%$ aller statistischen Tests verwenden die t-Verteilung, weil $\sigma$ praktisch nie bekannt ist! Die t-Verteilung ist also nicht die Ausnahme, sondern der \textbf{Standard} in der angewandten Statistik.
 
 \textbf{Faustregel für Stichprobenmittel}:
 \begin{itemize}
@@ -8929,7 +9576,7 @@ Der ZGS ist entscheidend, weil er:
 
 \chapter{Schätztheorie}\label{chap:schaetztheorie}
 
-Im vorigen Kapitel haben wir mit dem \textbf{Satz von Glivenko-Cantelli} einen fundamentalen Zusammenhang kennengelernt: Die empirische Verteilungsfunktion $\hat{F}_n(x)$ konvergiert gleichmäßig gegen die theoretische Verteilungsfunktion $F(x)$ für $n \to \infty$. Dies zeigt uns, dass statistische Konzepte aus Stichproben systematisch gegen die wahren theoretischen Konzepte der Grundgesamtheit konvergieren - und zwar \textbf{bei immer größer werdender Datenmenge}.
+Im vorigen Kapitel haben wir mit dem \textbf{Satz von Glivenko-Cantelli} einen fundamentalen Zusammenhang kennengelernt: Die empirische Verteilungsfunktion \ref{empirische-verteilungsfunktion} $\hat{F}_n(x)$ konvergiert gleichmäßig gegen die theoretische Verteilungsfunktion $F(x)$ \ref{theovertfunktion} für $n \to \infty$. Dies zeigt uns, dass statistische Konzepte aus Stichproben systematisch gegen die wahren theoretischen Konzepte der Grundgesamtheit konvergieren - und zwar \textbf{bei immer größer werdender Datenmenge}.
 
 Dieser Zusammenhang ist das Fundament der \textbf{Schätztheorie}: Wenn empirische Größen bei wachsender Stichprobengröße gegen theoretische konvergieren, können wir Stichproben nutzen, um unbekannte Parameter der Grundgesamtheit zu schätzen. Genau wie $\hat{F}_n(x) \to F(x)$ für $n \to \infty$ konvergiert auch das Stichprobenmittel $\bar{X}_n \to \mu$ und die Stichprobenvarianz $S^2_n \to \sigma^2$ mit wachsendem $n$.
 
@@ -8958,6 +9605,89 @@ Ein \emph{Punktschätzer} $\hat{\theta}$ ist eine Funktion der Stichprobe $X_1, 
     \item Stichprobenanteil: $\hat{p} = \frac{X}{n}$ schätzt $p$\\
 \end{itemize}
 \end{statdef}
+
+\begin{statbemerkung}{Wie wird ein Schätzer zu einer Zufallsvariable?}{}
+\textbf{Ein wichtiger konzeptioneller Punkt (kann beim ersten Lesen übersprungen werden):}
+
+Nach der obigen Definition ist der Schätzer $\hat{\theta}$ eine Abbildung von $S^n$ (den möglichen Datenwerten) nach $\mathbb{R}$. Eine Zufallsvariable im Sinne von Definition~3.1 muss aber auf dem Wahrscheinlichkeitsraum $\Omega$ definiert sein. Wie passt das zusammen?
+
+Die Auflösung liegt in der \textbf{Verkettung (Komposition) von Funktionen}.
+
+\textbf{Die Zutaten:}
+
+\begin{itemize}
+    \item \textbf{Der Ur-Zufall ($\Omega$):} Wir haben den Wahrscheinlichkeitsraum $\Omega$, auf dem der Zufall wirkt (z.B. könnten die Elemente $\omega \in \Omega$ die verschiedenen möglichen Stichproben repräsentieren).
+
+    \item \textbf{Die Stichprobe ($X$):} Wir erheben Daten als $n$ Zufallsvariablen $X_1, \ldots, X_n$ mit $X_i: \Omega \to S$. Zusammengefasst ist das ein Vektor $X = (X_1, \ldots, X_n)$. Dieser Vektor ist eine Zufallsvariable im Sinne von Definition~3.1 mit Zustandsraum $E = S^n$:
+    \[
+    X: \Omega \rightarrow S^n
+    \]
+    Er nimmt ein $\omega$ (Zufallsereignis) und liefert konkrete Datenwerte im Raum $S^n$.
+
+    \item \textbf{Der Schätzer ($\hat{\theta}$):} Das ist unsere Definition oben. Das ist eine Abbildung
+    \[
+    \hat{\theta}: S^n \rightarrow \mathbb{R}
+    \]
+    Er nimmt Datenwerte aus $S^n$ und berechnet daraus eine Zahl (z.B. das arithmetische Mittel).
+\end{itemize}
+
+\textbf{Die Verkettung (das "Zusammenstecken"):}
+
+Wenn wir in der Statistik sagen "Der Schätzer ist eine Zufallsvariable", meinen wir in Wirklichkeit die verkettete Funktion:
+\[
+Y(\omega) = \hat{\theta}(X(\omega))
+\]
+
+Schauen wir uns die Wege an:
+\[
+\Omega \xrightarrow{\quad X \quad} S^n \xrightarrow{\quad \hat{\theta} \quad} \mathbb{R}
+\]
+
+\begin{itemize}
+    \item Die Funktion $X$ transportiert den Zufall von $\Omega$ nach $S^n$ (wir ziehen eine Stichprobe).
+    \item Die Funktion $\hat{\theta}$ (der Schätzer) verarbeitet die Daten von $S^n$ nach $\mathbb{R}$ (wir berechnen den Schätzwert).
+    \item Das Gesamtergebnis (die Verkettung $\hat{\theta} \circ X$) ist also eine Abbildung direkt von $\Omega$ nach $\mathbb{R}$.
+\end{itemize}
+
+\textbf{Der Check mit Definition 3.1:}
+
+\begin{itemize}
+    \item Definition~3.1 verlangt: Eine Funktion von $\Omega$ in einen Zustandsraum (hier $\mathbb{R}$).
+    \item Wir haben: Die Verkettung $\hat{\theta} \circ X$ bildet von $\Omega$ nach $\mathbb{R}$ ab.
+    \item \checkmark\, Es passt.
+\end{itemize}
+
+\textbf{Warum steht in der Definition "messbare Abbildung"?}
+
+Das ist das entscheidende technische Detail aus der Maßtheorie. Es gilt der Satz:
+
+\begin{quote}
+\textit{"Eine messbare Funktion angewendet auf eine messbare Funktion ergibt wieder eine messbare Funktion."}
+\end{quote}
+
+Nur weil in der Definition steht, dass der Schätzer messbar sein muss, ist garantiert, dass das Endergebnis $\hat{\theta} \circ X$ wieder eine gültige Zufallsvariable nach Definition~3.1 ist. Wäre die Schätzfunktion "nicht messbar" (pathologisch), wäre das Ergebnis keine Zufallsvariable mehr.
+
+\textbf{Zusammenfassung:}
+
+\begin{itemize}
+    \item Die Definition des Schätzers beschreibt die \textbf{Rechenvorschrift} (z.B. "Summiere alles auf und teile durch $n$"). Diese Vorschrift lebt auf dem Raum der möglichen Daten ($S^n$).
+    \item Wenn wir diese Vorschrift auf Zufallsvariablen ($X: \Omega \to S^n$) anwenden, wird das Ergebnis automatisch zu einer Zufallsvariable auf $\Omega$.
+    \item Man sagt also etwas salopp "Der Schätzer ist eine Zufallsvariable", meint aber präzise: "Der Schätzer, angewendet auf die Stichproben-Zufallsvariablen, definiert eine neue Zufallsvariable."
+\end{itemize}
+
+\textbf{In der Praxis:} Wir arbeiten meist direkt mit der Verkettung $\hat{\theta}(X_1,\ldots,X_n)$ und schreiben vereinfacht $\hat{\theta}$, wobei aus dem Kontext klar ist, dass dieser auf die Zufallsvariablen angewendet wird.
+
+\textbf{Konkretes Beispiel:} Betrachten wir das Stichprobenmittel $\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$ mit $n=3$ Münzwürfen ($S=\{0,1\}$ für Zahl/Kopf):
+
+\begin{itemize}
+    \item Der Schätzer ist die Funktion $\hat{\mu}: S^3 \to \mathbb{R}$ mit $\hat{\mu}(x_1,x_2,x_3) = \frac{x_1+x_2+x_3}{3}$.
+    \item Zum Beispiel: $\hat{\mu}(1,0,1) = \frac{2}{3}$, $\hat{\mu}(0,0,0) = 0$, $\hat{\mu}(1,1,1) = 1$.
+    \item Die Stichprobe ist $X = (X_1,X_2,X_3): \Omega \to S^3$, wobei jedes $X_i$ eine Bernoulli-Zufallsvariable ist.
+    \item Die Zufallsvariable "Schätzer" ist dann $\bar{X}(\omega) = \hat{\mu}(X(\omega)) = \frac{X_1(\omega)+X_2(\omega)+X_3(\omega)}{3}$.
+\end{itemize}
+
+Wenn wir dreimal würfeln und $(1,0,1)$ erhalten, ist der Schätzwert $\frac{2}{3}$. Bei einem anderen Zufallsergebnis würden wir einen anderen Schätzwert erhalten -- daher ist der Schätzer eine Zufallsvariable.
+\end{statbemerkung}
 
 \subsection{Eigenschaften von Schätzern}
 
@@ -9018,8 +9748,145 @@ Ein \emph{$(1-\alpha)$-Konfidenzintervall} für einen Parameter $\theta$ ist ein
 P(L \leq \theta \leq U) = 1-\alpha
 \]
 
-\textbf{Interpretation}: Bei wiederholten Stichproben enthalten $(1-\alpha) \cdot 100\%$ der Intervalle den wahren Parameter.
+\textbf{Interpretation}:
+Bei wiederholten Stichproben enthalten $(1-\alpha) \cdot 100\%$ der Intervalle den wahren Parameter.
+
+\textbf{Wichtig}: $\theta$ ist eine \textbf{feste} (wenn auch unbekannte) Konstante. Die Zufallsvariablen sind $L$ und $U$ (sie hängen von der Stichprobe ab). Nach Beobachtung der Daten ist das konkrete Intervall $[l, u]$ fest, und $\theta$ liegt entweder darin oder nicht -- wir wissen nur, dass unser Verfahren in $(1-\alpha) \cdot 100\%$ aller Anwendungen richtig liegt.
+
+\textbf{Häufiges Missverständnis}: $P(L \leq \theta \leq U) = 1-\alpha$ bedeutet NICHT "Die Wahrscheinlichkeit, dass $\theta$ in $[L,U]$ liegt, ist $1-\alpha$". Stattdessen: "Die Wahrscheinlichkeit, dass unser zufälliges Intervall $[L,U]$ den festen Wert $\theta$ einfängt, ist $1-\alpha$".
 \end{statdef}
+
+\subsubsection{Dualität zwischen Konfidenzintervallen und Hypothesentests}
+
+Konfidenzintervalle und Hypothesentests sind zwei Seiten derselben Medaille. Sie verwenden dieselbe mathematische Grundlage, stellen aber entgegengesetzte Fragen.
+
+\begin{stattheorem}{Allgemeine Test-Konfidenzintervall-Dualität}{}
+Sei $\theta$ ein Parameter und $\alpha \in (0,1)$ ein Signifikanzniveau.
+
+\textbf{Konfidenzintervall}: Ein $(1-\alpha)$-Konfidenzintervall $C(X)$ erfüllt:
+\[
+P_\theta(\theta \in C(X)) \geq 1-\alpha \quad \text{für alle } \theta
+\]
+
+\textbf{Hypothesentest}: Für $H_0: \theta = \theta_0$ sei $A(\theta_0)$ der Ablehnungsbereich zum Niveau $\alpha$:
+\[
+P_{\theta_0}(X \in A(\theta_0)) \leq \alpha
+\]
+
+\textbf{Dann gilt die Äquivalenz}:
+\[
+\theta_0 \in C(X) \quad \Longleftrightarrow \quad X \notin A(\theta_0)
+\]
+
+\textbf{In Worten}: Ein Parameterwert $\theta_0$ liegt genau dann im Konfidenzintervall, wenn die Nullhypothese $H_0: \theta = \theta_0$ beim entsprechenden Test \textbf{nicht} abgelehnt wird.
+
+\vspace{0.3cm}
+
+\textbf{Äquivalente Formulierungen der Testentscheidung}:
+
+Die folgenden drei Aussagen sind mathematisch äquivalent:
+\begin{enumerate}
+    \item $\theta_0 \in C(X)$ \quad (der Parameter liegt im Konfidenzintervall)
+    \item $X \notin A(\theta_0)$ \quad (die Stichprobe liegt nicht im Ablehnungsbereich)
+    \item $p > \alpha$ \quad (der p-Wert überschreitet das Signifikanzniveau)
+\end{enumerate}
+
+Entsprechend sind auch diese drei Aussagen äquivalent (für die Ablehnung von $H_0$):
+\begin{enumerate}
+    \item $\theta_0 \notin C(X)$ \quad (der Parameter liegt nicht im Konfidenzintervall)
+    \item $X \in A(\theta_0)$ \quad (die Stichprobe liegt im Ablehnungsbereich)
+    \item $p \leq \alpha$ \quad (der p-Wert unterschreitet das Signifikanzniveau)
+\end{enumerate}
+
+Der \textbf{p-Wert} (siehe Abschnitt~\ref{sec:p-wert}) ist dabei die Wahrscheinlichkeit, unter $H_0$ ein mindestens so extremes Ergebnis zu beobachten. Diese Äquivalenz zeigt: Konfidenzintervalle, Teststatistiken und p-Werte sind drei verschiedene Darstellungen derselben statistischen Aussage.
+\end{stattheorem}
+
+\begin{proof}
+Wir beweisen beide Richtungen der Äquivalenz.
+
+\textbf{Konstruktion des Konfidenzintervalls aus dem Test}:
+
+Definiere das Konfidenzintervall durch "Umkehrung" des Ablehnungsbereichs:
+\[
+C(X) := \{\theta : X \notin A(\theta)\}
+\]
+
+Das heißt: $C(X)$ enthält genau alle Parameterwerte, für die die Nullhypothese $H_0: \theta = \theta_0$ nicht abgelehnt wird.
+
+Dann gilt:
+\begin{align*}
+P_\theta(\theta \in C(X)) &= P_\theta(X \notin A(\theta)) \\
+&= 1 - P_\theta(X \in A(\theta)) \\
+&\geq 1 - \alpha
+\end{align*}
+
+Die letzte Ungleichung gilt, weil der Test das Niveau $\alpha$ einhält, d.h. $P_\theta(X \in A(\theta)) \leq \alpha$ für $\theta = \theta_0$ (unter der Nullhypothese).
+
+Also ist $C(X)$ ein $(1-\alpha)$-Konfidenzintervall.
+
+\textbf{Konstruktion des Tests aus dem Konfidenzintervall}:
+
+Umgekehrt können wir aus einem Konfidenzintervall einen Test konstruieren:
+\[
+A(\theta_0) := \{X : \theta_0 \notin C(X)\}
+\]
+
+Das heißt: Wir lehnen $H_0: \theta = \theta_0$ ab, wenn $\theta_0$ nicht im Konfidenzintervall liegt.
+
+Dann ist die Wahrscheinlichkeit eines Fehlers 1. Art (Ablehnung, obwohl $H_0$ wahr ist):
+\begin{align*}
+P_{\theta_0}(X \in A(\theta_0)) &= P_{\theta_0}(\theta_0 \notin C(X)) \\
+&= 1 - P_{\theta_0}(\theta_0 \in C(X)) \\
+&\leq 1 - (1-\alpha) = \alpha
+\end{align*}
+
+Also hält der Test das Niveau $\alpha$ ein.
+\end{proof}
+
+\begin{statbemerkung}{Intuitive Interpretation: Die Umkehrung der Blickrichtung}{}
+Man kann die Dualität als eine Art \textbf{Umkehrung der Perspektive} verstehen:
+
+\textbf{Der Hypothesentest: Vom Parameter zur Stichprobe}
+
+Hier startet man mit einer Behauptung über die Wahrheit (dem hypothetischen Parameterwert).
+
+\textbf{Blickrichtung}: "Angenommen, der wahre Wert $\mu$ ist 100. Wie wahrscheinlich ist es dann, dass ich meine gemessene Stichprobe bekomme?"
+
+\textbf{Vorgehen}: Man stellt sich auf den hypothetischen Wert 100 und schaut, ob die Messung zu weit weg liegt (im "Ablehnungsbereich").
+
+\textbf{Analogie}: Man weiß, wo die Zielscheibe hängt, und prüft, ob der Pfeil (die Messung) die Scheibe getroffen hat.
+
+\textbf{Das Konfidenzintervall: Von der Stichprobe zum Parameter}
+
+Hier startet man mit der Realität (der Messung) und versucht, die Wahrheit einzugrenzen.
+
+\textbf{Blickrichtung}: "Ich habe 102 gemessen. Wo liegt -- ausgehend von diesem Wert -- wahrscheinlich der wahre Wert $\mu$?"
+
+\textbf{Vorgehen}: Man nimmt den Messwert und spannt ein "Netz" (das Intervall) um ihn herum auf. Man hofft, dass der wahre (unbekannte) Parameter in diesem Netz gefangen wird.
+
+\textbf{Analogie}: Der Pfeil steckt bereits in der Wand. Man malt jetzt einen Kreis um den Pfeil und sagt: "Wenn ich diese Methode wiederholt anwende, werden 95\% meiner Kreise die wahre (aber unsichtbare) Zielscheibe enthalten."
+
+\textbf{Die mathematische Spiegelbeziehung}:
+
+Wenn ein hypothetischer Wert (z.B. 100) \textbf{innerhalb} des 95\%-Konfidenzintervalls liegt, dann ist das genau dasselbe, als würde man einen zweiseitigen Hypothesentest durchführen und die Nullhypothese $H_0: \mu = 100$ \textbf{nicht ablehnen} (auf dem 5\%-Niveau).
+
+\begin{itemize}
+    \item \textbf{Hypothesentest}: Prüft, ob ein spezifischer Wert zur Datenlage passt.
+    \item \textbf{Konfidenzintervall}: Zeigt alle Werte, die zur Datenlage passen würden (und somit als Hypothese nicht abgelehnt würden).
+\end{itemize}
+
+\textbf{Wichtige Klarstellung zur frequentistischen Interpretation}:
+
+Die Formulierung "Ich bin mir zu 95\% sicher, dass der wahre Parameter im Intervall liegt" ist \textbf{umgangssprachlich hilfreich}, aber frequentistisch nicht ganz präzise.
+
+\textbf{Frequentistisch korrekt}: "Wenn ich diese Methode immer wieder anwende, werden 95\% der so konstruierten Intervalle den wahren Parameter enthalten."
+
+Der Unterschied: Die Zufallsvariable ist das \textbf{Intervall}, nicht der Parameter. Der Parameter ist eine feste (wenn auch unbekannte) Konstante. Nach Beobachtung der Daten ist das konkrete Intervall fest, und der Parameter liegt entweder darin oder nicht -- wir wissen nur, dass unser \textbf{Verfahren} in 95\% aller Anwendungen korrekt ist.
+
+Dies ist der Grund, warum Konfidenzintervalle zunächst schwer zu verstehen sein können -- die Wahrscheinlichkeitsaussage bezieht sich auf das Verfahren, nicht auf den einzelnen konkreten Fall.
+\end{statbemerkung}
+
+\textbf{Notation}: Im Folgenden bezeichnen wir mit $\theta$ den jeweils interessierenden Parameter. Beim Schätzen des Mittelwerts ist $\theta = \mu$, beim Schätzen der Varianz ist $\theta = \sigma^2$, beim Schätzen eines Anteils ist $\theta = p$, etc.
 
 \begin{statbeispiel}{Konfidenzintervall für den Mittelwert (bekannte Varianz)}{}
 Bei normalverteilten Daten mit bekannter Varianz $\sigma^2$ ist ein $(1-\alpha)$-Konfidenzintervall für $\mu$:
@@ -9027,7 +9894,7 @@ Bei normalverteilten Daten mit bekannter Varianz $\sigma^2$ ist ein $(1-\alpha)$
 \bar{x} \pm z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}
 \]
 
-\textbf{Beispiel}: Bei $n=25$, $\bar{x}=100$, $\sigma=15$ und $\alpha=0.05$ (95\% Konfidenz):
+\textbf{Beispiel}: Bei $n=25$, $\bar{x}=100$, $\sigma=15$ und $\alpha=0.05$ (95\% Konfidenz) für den unbekannten Parameter $\theta = \mu$:
 \begin{itemize}
     \item $z_{0.025} = 1.96$\\
     \item Standardfehler: $\frac{15}{\sqrt{25}} = 3$\\
@@ -9036,7 +9903,7 @@ Bei normalverteilten Daten mit bekannter Varianz $\sigma^2$ ist ein $(1-\alpha)$
 \end{statbeispiel}
 
 \begin{statbeispiel}{Konfidenzintervall für den Mittelwert (unbekannte Varianz)}{}
-Bei unbekannter Varianz verwenden wir die t-Verteilung (siehe \ref{statdef:tverteilung}):
+Bei unbekannter Varianz verwenden wir die t-Verteilung (siehe  \ref{subsec:t-verteilung}):
 \[
 \bar{x} \pm t_{\alpha/2,n-1} \cdot \frac{s}{\sqrt{n}}
 \]
@@ -9063,15 +9930,224 @@ Für große Stichproben ($np > 5$ und $n(1-p) > 5$) ist ein $(1-\alpha)$-Konfide
 \end{itemize}
 \end{statbeispiel}
 
-\begin{statbemerkung}{Interpretation von Konfidenzintervallen}{}
-\textbf{Korrekte Interpretation}: "95\% aller Konfidenzintervalle aus wiederholten Stichproben enthalten den wahren Parameter."
+%\begin{statbemerkung}{Interpretation von Konfidenzintervallen}{}
+%\textbf{Korrekte Interpretation}: "95\% aller Konfidenzintervalle aus wiederholten Stichproben enthalten den wahren Parameter."
+%
+%\textbf{Falsche Interpretation}: "Der wahre Parameter liegt mit 95\%iger Wahrscheinlichkeit im Intervall."
+%
+%Der Parameter ist eine feste (aber unbekannte) Konstante - das Intervall ist zufällig!
+%\end{statbemerkung}
 
-\textbf{Falsche Interpretation}: "Der wahre Parameter liegt mit 95\%iger Wahrscheinlichkeit im Intervall."
+\subsection{Die Varianz von Schätzern -- der Standardfehler }
 
-Der Parameter ist eine feste (aber unbekannte) Konstante - das Intervall ist zufällig!
+\begin{statdef}{Standardfehler -- Ein Überblick}{}
+Der \emph{Standardfehler} (SE) eines Schätzers ist die Standardabweichung seiner Stichprobenverteilung.
+
+\begin{center}
+\textbf{Standardfehler = Standardabweichung der Stichprobenverteilung eines Schätzers}
+\end{center}
+
+\textbf{Wichtige Erkenntnis}: Der Standardfehler ist \textbf{nicht exklusiv} für den Stichprobenmittelwert, welchen wir in \ref{subsubsec:varianz-stichprobenmittel} näher besprechen werden. \textbf{Jeder Schätzer} hat seinen eigenen Standardfehler.
+
+\vspace{0.3cm}
+
+\textbf{Standardfehler des Stichprobenmittels}:
+\[
+SE(\bar{X}) = \frac{\sigma}{\sqrt{n}}
+\]
+
+\textbf{Geschätzter Standardfehler} (wenn $\sigma$ unbekannt):
+\[
+\widehat{SE}(\bar{X}) = \frac{s}{\sqrt{n}}
+\]
+
+\textbf{Standardfehler des Anteils}:
+\[
+SE(\hat{p}) = \sqrt{\frac{p(1-p)}{n}}
+\]
+
+\textbf{Standardfehler der Differenz zweier Mittelwerte}:
+\[
+SE(\bar{X}_1 - \bar{X}_2) = \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}
+\]
+
+\textbf{Standardfehler eines Regressionskoeffizienten}:
+\[
+SE(\hat{\beta}_j) = \hat{\sigma} \sqrt{[(X'X)^{-1}]_{jj}}
+\]
+
+\textbf{Standardfehler eines Korrelationskoeffizienten}:
+\[
+SE(r) \approx \sqrt{\frac{1-r^2}{n-2}}
+\]
+
+Der Standardfehler misst die Präzision eines Schätzers: Je kleiner der Standardfehler, desto genauer ist die Schätzung.
+\end{statdef}
+
+\subsubsection{Finite Population Correction (Endlichkeitskorrektur)}
+
+Bei Stichproben ohne Zurücklegen aus einer endlichen Grundgesamtheit der Größe $N$ muss der Standardfehler \textbf{jedes Schätzers} angepasst werden.
+
+\textbf{Allgemeine Regel}:
+\[
+SE_{\text{FPC}}(\hat{\theta}) = SE(\hat{\theta}) \times \sqrt{\frac{N-n}{N-1}}
+\]
+
+wobei:
+\begin{itemize}
+    \item $SE(\hat{\theta})$ = Standardfehler bei Ziehung mit Zurücklegen (oder aus unendlicher Population)
+    \item $\sqrt{\frac{N-n}{N-1}}$ = Finite Population Correction Factor (FPC)
+    \item $N$ = Größe der Grundgesamtheit
+    \item $n$ = Stichprobengröße
+\end{itemize}
+
+\textbf{Beispiel für den Stichprobenmittelwert}:
+\[
+SE(\bar{X}) = \frac{\sigma}{\sqrt{n}} \times \sqrt{\frac{N-n}{N-1}}
+\]
+
+\textbf{Beispiel für einen Stichprobenanteil}:
+\[
+SE(\hat{p}) = \sqrt{\frac{p(1-p)}{n}} \times \sqrt{\frac{N-n}{N-1}}
+\]
+
+\begin{statbemerkung}{Wann ist die Korrektur notwendig?}{}
+Die Endlichkeitskorrektur ist relevant, wenn:
+\begin{itemize}
+    \item \textbf{Ohne Zurücklegen} gestichprobt wird (sampling without replacement)
+    \item Die Stichprobengröße einen \textbf{nennenswerten Anteil} der Grundgesamtheit ausmacht
+    \item \textbf{Faustregel}: Korrektur notwendig, wenn $\frac{n}{N} > 0{,}05$ (mehr als 5\% der Population)
+\end{itemize}
+
+\textbf{Warum die Korrektur?}
+\begin{itemize}
+    \item Bei großen Populationen ist jede Beobachtung vernachlässigbar klein
+    \item Bei kleineren Populationen reduziert jede gezogene Beobachtung die verfügbare Variabilität
+    \item Der FPC-Faktor ist immer $\leq 1$, macht also den Standardfehler kleiner
+    \item Je größer $\frac{n}{N}$, desto kleiner wird der Standardfehler
+\end{itemize}
 \end{statbemerkung}
 
-\subsection{Eigenschaften der Stichprobenverteilung des Mittelwerts}
+\begin{statbeispiel}{Endlichkeitskorrektur in der Praxis}{}
+Eine Firma mit $N = 200$ Mitarbeitern führt eine Zufriedenheitsumfrage durch.
+
+\textbf{Szenario 1}: Stichprobe von $n = 30$ Mitarbeitern
+\begin{itemize}
+    \item $\frac{n}{N} = \frac{30}{200} = 0{,}15 = 15\%$ der Population
+    \item FPC = $\sqrt{\frac{200-30}{200-1}} = \sqrt{\frac{170}{199}} = 0{,}923$
+    \item Korrigierter Standardfehler ist etwa 8\% kleiner als unkorrrigiert
+\end{itemize}
+
+\textbf{Szenario 2}: Stichprobe von $n = 5$ Mitarbeitern
+\begin{itemize}
+    \item $\frac{n}{N} = \frac{5}{200} = 0{,}025 = 2{,}5\%$ der Population
+    \item FPC = $\sqrt{\frac{200-5}{200-1}} = \sqrt{\frac{195}{199}} = 0{,}990$
+    \item Korrektur vernachlässigbar (nur 1\% Reduktion)
+\end{itemize}
+
+\textbf{Fazit}: Bei großen Stichproben aus kleinen Populationen macht die Korrektur einen deutlichen Unterschied!
+\end{statbeispiel}
+
+\begin{statdef}{Stichprobenverteilung}{}
+Die \emph{Stichprobenverteilung} eines Schätzers ist die Verteilung seiner Werte über alle möglichen Stichproben.
+
+\textbf{Stichprobenmittel} (bei bekannter Varianz):
+\[
+\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right)
+\]
+
+\textbf{Standardisiert}:
+\[
+Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0,1)
+\]
+\end{statdef}
+
+\begin{statbemerkung}{Verbindung zum Zentralen Grenzwertsatz}{}
+Die Normalverteilung der Stichprobenverteilung ist eine direkte Folge des \textbf{Zentralen Grenzwertsatzes} aus \ref{probdef:zentralergrenzwertsatz}. Der ZGS besagt, dass das standardisierte Stichprobenmittel $\frac{\bar{X} - \mu}{\sigma/\sqrt{n}}$ für große $n$ gegen $N(0,1)$ konvergiert - unabhängig von der ursprünglichen Verteilung der Grundgesamtheit. Dies ermöglicht es uns, Konfidenzintervalle und statistische Tests zu konstruieren.
+\end{statbemerkung}
+\subsubsection{Varianz des Stichprobenmittels}\label{subsubsec:varianz-stichprobenmittel}
+
+\begin{statbemerkung}{Das Stichprobenmittel als Zufallsvariable}{varm}
+Wenn wir eine Stichprobe vom Umfang $n$ aus einer Grundgesamtheit ziehen und das arithmetische Mittel $\bar{X}$ berechnen, ist dieses Mittel selbst eine Zufallsvariable. Bei wiederholten Stichproben würden wir unterschiedliche Werte für $\bar{X}$ erhalten.
+
+Eine zentrale Eigenschaft ist, dass die Varianz des Stichprobenmittels kleiner ist als die Varianz der Einzelwerte:
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\textwidth}
+\textbf{Varianz des Stichprobenmittels:}
+\[
+\Var(\bar{X}) = \frac{\sigma^2}{n}
+\]
+
+wobei $\sigma^2$ die Varianz der Grundgesamtheit und $n$ der Stichprobenumfang ist.
+
+Die Standardabweichung des Stichprobenmittels (auch \textbf{Standardfehler} genannt):
+\[
+\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}
+\]
+\end{minipage}
+}
+\end{center}
+
+\textbf{Intuition}: Warum wird die Varianz kleiner?
+\begin{itemize}
+    \item Bei der Bildung des Mittelwerts gleichen sich zufällige Schwankungen aus
+    \item Extreme Werte nach oben und unten kompensieren sich gegenseitig
+    \item Je größer $n$, desto stabiler und präziser wird $\bar{X}$ als Schätzer für $\mu$
+    \item Die Streuung nimmt mit dem Faktor $\frac{1}{\sqrt{n}}$ ab
+\end{itemize}
+
+\textbf{Wichtige Konsequenzen}:
+\begin{enumerate}
+    \item Um die Standardabweichung zu halbieren, braucht man die vierfache Stichprobengröße ($n \to 4n$)
+    \item Das Stichprobenmittel ist ein genauerer Schätzer als einzelne Beobachtungen
+    \item Diese Eigenschaft ist fundamental für Konfidenzintervalle und Hypothesentests
+\end{enumerate}
+
+\textbf{Praktische Anwendung}:
+
+In der Praxis kennen wir $\sigma$ meist nicht. Dann schätzen wir den Standardfehler mit der Stichprobenstandardabweichung $s$:
+\[
+\hat{\sigma}_{\bar{X}} = \frac{s}{\sqrt{n}}
+\]
+
+wobei $s = \sqrt{\frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2}$ die empirische Standardabweichung ist.
+
+\textbf{Wichtige Konsequenz für die Inferenzstatistik}:
+
+Wenn wir $\sigma$ durch $s$ ersetzen, fügen wir eine zusätzliche Unsicherheitsquelle hinzu, da $s$ selbst eine Zufallsvariable ist. Dies hat fundamentale Auswirkungen:
+
+\begin{itemize}
+    \item Mit \textbf{bekanntem} $\sigma$: $\frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0,1)$ (Standardnormalverteilung)
+    \item Mit \textbf{geschätztem} $s$: $\frac{\bar{X} - \mu}{s/\sqrt{n}} \sim t_{n-1}$ (t-Verteilung mit schwereren Rändern)
+\end{itemize}
+
+Die \textbf{t-Verteilung} berücksichtigt die zusätzliche Unsicherheit durch die Schätzung von $\sigma$ und wird daher in der Praxis für Konfidenzintervalle und Hypothesentests verwendet (siehe Abschnitt \ref{subsec:t-verteilung}).
+
+Für große Stichproben ($n \geq 30$) konvergiert die t-Verteilung gegen die Normalverteilung, sodass der Unterschied vernachlässigbar wird.
+\end{statbemerkung}
+
+\begin{statbeispiel}{Varianz des Stichprobenmittels}{}
+Angenommen, die Körpergröße in einer Population hat eine Standardabweichung von $\sigma = 10$ cm.
+
+\textbf{Bei Einzelmessungen}:
+\[
+\Var(X) = \sigma^2 = 100 \text{ cm}^2, \quad \sigma_X = 10 \text{ cm}
+\]
+
+\textbf{Bei Stichprobenmittel mit $n=25$ Personen}:
+\[
+\Var(\bar{X}) = \frac{\sigma^2}{n} = \frac{100}{25} = 4 \text{ cm}^2, \quad \sigma_{\bar{X}} = \frac{10}{\sqrt{25}} = 2 \text{ cm}
+\]
+
+\textbf{Bei Stichprobenmittel mit $n=100$ Personen}:
+\[
+\Var(\bar{X}) = \frac{\sigma^2}{n} = \frac{100}{100} = 1 \text{ cm}^2, \quad \sigma_{\bar{X}} = \frac{10}{\sqrt{100}} = 1 \text{ cm}
+\]
+
+Das Mittel von 100 Messungen schwankt also nur noch mit einer Standardabweichung von 1 cm, während Einzelmessungen mit 10 cm schwanken.
+\end{statbeispiel}
 
 \begin{stattheorem}{Eigenschaften der Stichprobenverteilung von $\bar{X}$}{}
 Wenn wir Stichproben der Größe $n$ aus einer Grundgesamtheit mit Mittelwert $\mu$ und Standardabweichung $\sigma$ ziehen:
@@ -9193,99 +10269,6 @@ Diese Eigenschaften zeigen uns:
 \label{fig:population-samples-german}
 \end{figure}
 
-\subsection{Verteilung von Schätzern}
-
-\begin{statdef}{Standardfehler}{}
-Der \emph{Standardfehler} (SE) eines Schätzers ist die Standardabweichung seiner Stichprobenverteilung.
-
-\textbf{Standardfehler des Stichprobenmittels}:
-\[
-SE(\bar{X}) = \frac{\sigma}{\sqrt{n}}
-\]
-
-\textbf{Geschätzter Standardfehler} (wenn $\sigma$ unbekannt):
-\[
-\widehat{SE}(\bar{X}) = \frac{s}{\sqrt{n}}
-\]
-
-\textbf{Standardfehler des Anteils}:
-\[
-SE(\hat{p}) = \sqrt{\frac{p(1-p)}{n}}
-\]
-
-Der Standardfehler misst die Präzision eines Schätzers: Je kleiner der Standardfehler, desto genauer ist die Schätzung.
-\end{statdef}
-
-\subsubsection{Finite Population Correction (Endlichkeitskorrektur)}
-
-Bei Stichproben ohne Zurücklegen aus einer endlichen Grundgesamtheit der Größe $N$ muss die Standardfehler-Formel angepasst werden:
-
-\[
-SE(\bar{X}) = \frac{\sigma}{\sqrt{n}} \times \sqrt{\frac{N-n}{N-1}}
-\]
-
-wobei:
-\begin{itemize}
-    \item $N$ = Größe der Grundgesamtheit
-    \item $n$ = Stichprobengröße
-    \item $\sqrt{\frac{N-n}{N-1}}$ = Finite Population Correction Factor (FPC)
-\end{itemize}
-
-\begin{statbemerkung}{Wann ist die Korrektur notwendig?}{}
-Die Endlichkeitskorrektur ist relevant, wenn:
-\begin{itemize}
-    \item \textbf{Ohne Zurücklegen} gestichprobt wird (sampling without replacement)
-    \item Die Stichprobengröße einen \textbf{nennenswerten Anteil} der Grundgesamtheit ausmacht
-    \item \textbf{Faustregel}: Korrektur notwendig, wenn $\frac{n}{N} > 0{,}05$ (mehr als 5\% der Population)
-\end{itemize}
-
-\textbf{Warum die Korrektur?}
-\begin{itemize}
-    \item Bei großen Populationen ist jede Beobachtung vernachlässigbar klein
-    \item Bei kleineren Populationen reduziert jede gezogene Beobachtung die verfügbare Variabilität
-    \item Der FPC-Faktor ist immer $\leq 1$, macht also den Standardfehler kleiner
-    \item Je größer $\frac{n}{N}$, desto kleiner wird der Standardfehler
-\end{itemize}
-\end{statbemerkung}
-
-\begin{statbeispiel}{Endlichkeitskorrektur in der Praxis}{}
-Eine Firma mit $N = 200$ Mitarbeitern führt eine Zufriedenheitsumfrage durch.
-
-\textbf{Szenario 1}: Stichprobe von $n = 30$ Mitarbeitern
-\begin{itemize}
-    \item $\frac{n}{N} = \frac{30}{200} = 0{,}15 = 15\%$ der Population
-    \item FPC = $\sqrt{\frac{200-30}{200-1}} = \sqrt{\frac{170}{199}} = 0{,}923$
-    \item Korrigierter Standardfehler ist etwa 8\% kleiner als unkorrrigiert
-\end{itemize}
-
-\textbf{Szenario 2}: Stichprobe von $n = 5$ Mitarbeitern
-\begin{itemize}
-    \item $\frac{n}{N} = \frac{5}{200} = 0{,}025 = 2{,}5\%$ der Population
-    \item FPC = $\sqrt{\frac{200-5}{200-1}} = \sqrt{\frac{195}{199}} = 0{,}990$
-    \item Korrektur vernachlässigbar (nur 1\% Reduktion)
-\end{itemize}
-
-\textbf{Fazit}: Bei großen Stichproben aus kleinen Populationen macht die Korrektur einen deutlichen Unterschied!
-\end{statbeispiel}
-
-\begin{statdef}{Stichprobenverteilung}{}
-Die \emph{Stichprobenverteilung} eines Schätzers ist die Verteilung seiner Werte über alle möglichen Stichproben.
-
-\textbf{Stichprobenmittel} (bei bekannter Varianz):
-\[
-\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right)
-\]
-
-\textbf{Standardisiert}:
-\[
-Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0,1)
-\]
-\end{statdef}
-
-\begin{statbemerkung}{Verbindung zum Zentralen Grenzwertsatz}{}
-Die Normalverteilung der Stichprobenverteilung ist eine direkte Folge des \textbf{Zentralen Grenzwertsatzes} aus \ref{probdef:zentralergrenzwertsatz}. Der ZGS besagt, dass das standardisierte Stichprobenmittel $\frac{\bar{X} - \mu}{\sigma/\sqrt{n}}$ für große $n$ gegen $N(0,1)$ konvergiert - unabhängig von der ursprünglichen Verteilung der Grundgesamtheit. Dies ermöglicht es uns, Konfidenzintervalle und statistische Tests zu konstruieren.
-\end{statbemerkung}
-
 \subsection{Stichprobenverteilung bei unbekannter Varianz}
 
 \begin{statdef}{t-Statistik}{}
@@ -9294,7 +10277,7 @@ Wenn $\sigma$ unbekannt ist und durch die Stichprobenstandardabweichung $S$ gesc
 T = \frac{\bar{X} - \mu}{S/\sqrt{n}} \sim t_{n-1}
 \]
 
-Die Statistik $T$ folgt einer \emph{t-Verteilung} mit $n-1$ Freiheitsgraden (siehe \ref{statdef:tverteilung}).
+Die Statistik $T$ folgt einer \emph{t-Verteilung} mit $n-1$ Freiheitsgraden (siehe \ref{probdef:tverteilung}).
 
 \textbf{Wichtiger Unterschied zur Z-Statistik}:
 \begin{itemize}
@@ -9590,7 +10573,7 @@ Wir sagen nie "Die Nullhypothese ist wahr", sondern "Wir haben keine ausreichend
 \subsection{Teststatistik und Verwerfungsbereich}
 
 \begin{statdef}{Teststatistik}{}
-Eine \emph{Teststatistik} $T$ ist eine Funktion der Stichprobendaten, die zur Entscheidung über $H_0$ verwendet wird.
+Eine \emph{Teststatistik}  ist eine Funktion der Stichprobendaten, die zur Entscheidung über $H_0$ verwendet wird.
 
 \textbf{Beispiele}:
 \begin{itemize}
@@ -9618,7 +10601,7 @@ Die Teststatistik folgt unter $H_0$ einer bekannten Verteilung (z.B. $N(0,1)$ od
 \subsection{p-Wert}\label{sec:p-wert}
 
 \begin{statdef}{p-Wert}{}
-Der \emph{p-Wert} ist die Wahrscheinlichkeit, unter $H_0$ ein mindestens so extremes Ergebnis zu beobachten, wie es tatsächlich eingetreten ist.
+Der \emph{p-Wert} ist die Wahrscheinlichkeit, unter $H_0$ ein mindestens so extremes Ergebnis bei einem weiteren Versuch zu beobachten, wie es tatsächlich eingetreten ist.
 
 \textbf{Interpretation}:
 \begin{itemize}
@@ -9784,7 +10767,7 @@ noch präzise
 \begin{itemize}
     \item \textbf{Accuracy}: Wie nah sind wir im Mittel an der Wahrheit?
     \item \textbf{Precision}: Wie konsistent sind unsere Messungen?
-    \item \textbf{Sensitivity}: Wie gut erkennen wir positive Fälle? (Trefferquote bei Kranken)
+    \item \textbf{Sensitivity o. Recall}: Wie gut erkennen wir positive Fälle? (Trefferquote bei Kranken)
     \item \textbf{Specificity}: Wie gut erkennen wir negative Fälle? (Trefferquote bei Gesunden)
 \end{itemize}
 
@@ -9899,11 +10882,61 @@ Krank & 2 (FN) & 8 (TP) & 10 \\
 \textbf{Lehre}: Bei unbalancierten Daten kann hohe Accuracy irreführend sein. Sensitivity, Specificity und Precision geben ein vollständigeres Bild der Testqualität.
 \end{statbeispiel}
 
+\section{t-Tests und z-Tests: Allgemeine Theorie}
+
+\begin{statbemerkung}{Wichtige Erkenntnis: Tests sind nicht auf Mittelwerte beschränkt}{}
+Die t- und z-Tests sind \textbf{allgemeine mathematische Werkzeuge} für standardisierte Teststatistiken. Sie können auf \textbf{jeden Parameter} angewendet werden, dessen Teststatistik der t- bzw. z-Verteilung folgt -- nicht nur auf Mittelwerte.
+
+\vspace{0.3cm}
+
+\textbf{Das Grundprinzip}:
+
+Alle t- und z-Tests basieren auf der gleichen fundamentalen Form:
+\[
+\boxed{\text{Teststatistik} = \frac{\text{Schätzwert} - \text{Hypothesenwert}}{\text{Standardfehler (vom Schätzer)}}}
+\]
+
+\textbf{Entscheidend}: Die konstruierte Teststatistik muss einer bekannten Verteilung folgen (t oder z), damit p-Werte berechnet werden können. Der getestete \textbf{Parameter} kann beliebig sein -- Mittelwert, Anteil, Regressionskoeffizient, Korrelation, etc.
+
+\vspace{0.3cm}
+
+\textbf{Warum funktioniert das?}
+
+\begin{enumerate}
+    \item \textbf{Zentraler Grenzwertsatz}: Viele Schätzer ($\bar{X}$, $\hat{p}$, $\hat{\beta}$, $r$) sind asymptotisch normalverteilt
+    \item \textbf{Standardisierung}: Durch Division durch den Standardfehler entsteht eine standardisierte Größe
+    \item \textbf{Verteilungstheorie}:
+    \begin{itemize}
+        \item Bei \textbf{bekannter Varianz} oder \textbf{großen Stichproben}: Teststatistik $\sim N(0,1)$ (z-Verteilung)
+        \item Bei \textbf{geschätzter Varianz} und \textbf{kleinen Stichproben}: Teststatistik $\sim t_{\text{df}}$ (t-Verteilung)
+    \end{itemize}
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Übersicht der Anwendungen}:
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Test} & \textbf{Beispiel in diesem Skript} \\
+\hline
+Mittelwert $\mu$ & t-Test / z-Test & Abschnitt \ref{sec:z-tests}, \ref{sec:t-tests} \\
+Anteil $p$ & z-Test & Abschnitt \ref{sec:z-tests} \\
+Regressionskoeff. $\beta_j$ & t-Test & Siehe unten \\
+Korrelation $\rho$ & t-Test & Siehe unten \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{In den folgenden Abschnitten} werden wir zuerst die bekannten Anwendungen für Mittelwerte und Anteile sehen, gefolgt von Anwendungen auf Regressionskoeffizienten und Korrelationen.
+\end{statbemerkung}
+
 \section{z-Tests}\label{sec:z-tests}
 
 Der z-Test wird verwendet, wenn die  \textbf{Varianz der Grundgesamtheit bekannt} ist (seltener Fall in der Praxis).
 
-\subsection{Einstichproben-z-Test}
+\subsection{Einstichproben-z-Test für Mittelwerte}
 
 \begin{statdef}{Einstichproben-z-Test}{}
 \textbf{Anwendung}: Test einer Behauptung über den Mittelwert $\mu$ einer normalverteilten Grundgesamtheit bei  \textbf{bekannter} Varianz $\sigma^2$.
@@ -10055,20 +11088,528 @@ T = \frac{82 - 75}{8{,}46 \cdot \sqrt{\frac{1}{15} + \frac{1}{12}}} = \frac{7}{8
 \textbf{Interpretation}: Methode A ist signifikant besser als Methode B.
 \end{probbeispiel}
 
-\begin{statbemerkung}{Verbindung zur Schätztheorie}{}
+\begin{statbemerkung}{Dualität zwischen Test und Konfidenzintervall}{}
 Hypothesentests und Konfidenzintervalle (aus Kapitel~\ref{chap:schaetztheorie}) sind eng verwandt:
 
 \textbf{Äquivalenz}: Ein zweiseitiger Test mit Signifikanzniveau $\alpha$ verwirft $H_0: \mu = \mu_0$ genau dann, wenn $\mu_0$  \textbf{nicht} im $(1-\alpha)$-Konfidenzintervall liegt.
 
+\vspace{0.3cm}
+
+\textbf{Mathematischer Beweis der Äquivalenz}:
+
+\textit{Weg A -- Hypothesentest}: Wir verwerfen $H_0$, wenn:
+\[
+|T| = \left| \frac{\bar{X} - \mu_0}{\text{SE}(\bar{X})} \right| > t_{\alpha/2, n-1}
+\]
+
+\textit{Weg B -- Konfidenzintervall}: Das $(1-\alpha)$-KI für $\mu$ ist:
+\[
+\text{KI} = \bar{X} \pm t_{\alpha/2, n-1} \cdot \text{SE}(\bar{X})
+\]
+
+$\mu_0$ liegt \textbf{nicht} im KI, wenn:
+\[
+\mu_0 < \bar{X} - t_{\alpha/2, n-1} \cdot \text{SE}(\bar{X}) \quad \text{oder} \quad \mu_0 > \bar{X} + t_{\alpha/2, n-1} \cdot \text{SE}(\bar{X})
+\]
+
+Das ist äquivalent zu:
+\[
+|\bar{X} - \mu_0| > t_{\alpha/2, n-1} \cdot \text{SE}(\bar{X})
+\]
+
+Division durch $\text{SE}(\bar{X})$ ergibt:
+\[
+\left| \frac{\bar{X} - \mu_0}{\text{SE}(\bar{X})} \right| > t_{\alpha/2, n-1}
+\]
+
+Dies ist exakt die Bedingung von Weg A! \textbf{Die beiden Ansätze sind mathematisch identisch.}
+
+\vspace{0.3cm}
+
+\textbf{Praktische Konsequenz}: Alle drei Aussagen sind äquivalent:
+\begin{itemize}
+    \item Der p-Wert ist $< \alpha$
+    \item Der t-Wert überschreitet den kritischen Wert: $|T| > t_{\alpha/2, n-1}$
+    \item Der Nullhypothesen-Parameter $\mu_0$ liegt nicht im $(1-\alpha)$-Konfidenzintervall
+\end{itemize}
+
+\vspace{0.3cm}
+
 \textbf{Beispiel}:
 \begin{itemize}
-    \item 95\%-Konfidenzintervall für $\mu$: $[45{,}2; 54{,}8]$\\
-    \item Test $H_0: \mu = 60$ bei $\alpha = 0{,}05$: Da $60 \notin [45{,}2; 54{,}8]$ \\
-    \item Test $H_0: \mu = 50$ bei $\alpha = 0{,}05$: Da $50 \in [45{,}2; 54{,}8]$ \\
+    \item 95\%-Konfidenzintervall für $\mu$: $[45{,}2; 54{,}8]$
+    \item Test $H_0: \mu = 60$ bei $\alpha = 0{,}05$: Da $60 \notin [45{,}2; 54{,}8]$ $\Rightarrow$ $H_0$ wird verworfen
+    \item Test $H_0: \mu = 50$ bei $\alpha = 0{,}05$: Da $50 \in [45{,}2; 54{,}8]$ $\Rightarrow$ $H_0$ wird nicht verworfen
 \end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Wichtiger Hinweis -- Einseitige Tests}: Diese Äquivalenz gilt strikt nur für \textbf{zweiseitige} Tests. Bei einseitigen Tests (z.B. $H_1: \mu > \mu_0$) müsste man ein einseitiges Konfidenzintervall verwenden, das auf einer Seite bis $\infty$ reicht, oder ein $(1-2\alpha)$-Intervall betrachten.
+
+\vspace{0.3cm}
 
 Diese Verbindung zeigt: 	\textbf{Schätzen und Testen sind zwei Seiten derselben Medaille.}
 \end{statbemerkung}
+
+\subsection{t-Tests für andere Parameter}
+
+Wie in Abschnitt "t-Tests und z-Tests: Allgemeine Theorie" erklärt, können t-Tests auch für andere Parameter als Mittelwerte verwendet werden.
+
+\subsubsection{t-Test für Regressionskoeffizienten}
+
+In der linearen Regression (Kapitel~\ref{sec:lineare-regression}) testen wir häufig, ob ein Prädiktor einen signifikanten Einfluss hat:
+
+\begin{statdef}{t-Test für Regressionskoeffizienten}{}
+\textbf{Hypothese}: $H_0: \beta_j = 0$ (kein Effekt des Prädiktors $j$)
+
+\textbf{Teststatistik}:
+\[
+t = \frac{\hat{\beta}_j - 0}{SE(\hat{\beta}_j)} \sim t_{n-k-1}
+\]
+
+wobei:
+\begin{itemize}
+    \item $\hat{\beta}_j$ = geschätzter Regressionskoeffizient
+    \item $SE(\hat{\beta}_j)$ = Standardfehler des Koeffizienten
+    \item $n$ = Stichprobengröße
+    \item $k$ = Anzahl der Prädiktoren
+\end{itemize}
+
+\textbf{Interpretation}: Wenn $|t| > t_{\alpha/2, n-k-1}$, dann hat der Prädiktor $j$ einen signifikanten Einfluss auf die abhängige Variable.
+\end{statdef}
+
+\begin{statbeispiel}{Regression: Kaffee und Tippgeschwindigkeit}{}
+Aus unserem Regressionsbeispiel (Kapitel Lineare Regression) haben wir $\hat{\beta}_1 = 19{,}4$ (Effekt von Kaffeekonsum auf Tippgeschwindigkeit). Angenommen $SE(\hat{\beta}_1) = 3{,}2$ bei $n = 6$ Beobachtungen.
+
+\textbf{Test}: $H_0: \beta_1 = 0$ (Kaffee hat keinen Effekt)
+
+\[
+t = \frac{19{,}4 - 0}{3{,}2} = 6{,}06 \sim t_4
+\]
+
+\textbf{Kritischer Wert}: $t_{4, 0{,}025} = 2{,}776$
+
+\textbf{Entscheidung}: Da $|t| = 6{,}06 > 2{,}776$ verwerfen wir $H_0$. Der Kaffeekonsum hat einen \textbf{signifikanten} Effekt auf die Tippgeschwindigkeit ($p < 0{,}05$).
+\end{statbeispiel}
+
+\subsubsection{t-Test für Korrelationen}
+
+Um zu testen, ob eine Korrelation signifikant von Null verschieden ist:
+
+\begin{statdef}{t-Test für Korrelationen}{}
+\textbf{Hypothese}: $H_0: \rho = 0$ (keine lineare Beziehung in der Grundgesamtheit)
+
+\textbf{Teststatistik}:
+\[
+t = \frac{r\sqrt{n-2}}{\sqrt{1-r^2}} \sim t_{n-2}
+\]
+
+wobei:
+\begin{itemize}
+    \item $r$ = Stichproben-Korrelationskoeffizient
+    \item $n$ = Stichprobengröße
+\end{itemize}
+
+\textbf{Herleitung}: Der Standardfehler der Korrelation ist $SE(r) \approx \sqrt{\frac{1-r^2}{n-2}}$, daher ist $t = \frac{r - 0}{SE(r)} = \frac{r}{\sqrt{(1-r^2)/(n-2)}} = \frac{r\sqrt{n-2}}{\sqrt{1-r^2}}$.
+\end{statdef}
+
+\begin{statbeispiel}{Körpergröße und Gewicht}{}
+Aus unserem Korrelationsbeispiel mit $r = 0{,}962$ und $n = 8$ Beobachtungen:
+
+\[
+t = \frac{0{,}962 \cdot \sqrt{8-2}}{\sqrt{1-0{,}962^2}} = \frac{0{,}962 \cdot \sqrt{6}}{\sqrt{1-0{,}925}} = \frac{2{,}357}{0{,}274} = 8{,}60 \sim t_6
+\]
+
+\textbf{Kritischer Wert}: $t_{6, 0{,}025} = 2{,}447$
+
+\textbf{Entscheidung}: Da $|t| = 8{,}60 > 2{,}447$ ist die Korrelation \textbf{hochsignifikant} ($p < 0{,}05$). Es gibt eine signifikante lineare Beziehung zwischen Körpergröße und Gewicht.
+\end{statbeispiel}
+
+\begin{statbemerkung}{Universalität der t-Teststatistik}{}
+Beachten Sie das wiederkehrende Muster bei allen t-Tests:
+
+\[
+t = \frac{\text{Schätzwert} - \text{Nullhypothesenwert}}{\text{Standardfehler}}
+\]
+
+\begin{itemize}
+    \item \textbf{Mittelwert}: $t = \frac{\bar{X} - \mu_0}{s/\sqrt{n}}$
+    \item \textbf{Regressionskoeffizient}: $t = \frac{\hat{\beta}_j - 0}{SE(\hat{\beta}_j)}$
+    \item \textbf{Korrelation}: $t = \frac{r - 0}{\sqrt{(1-r^2)/(n-2)}}$
+\end{itemize}
+
+Die t-Verteilung ist ein \textbf{universelles Werkzeug}, nicht auf Mittelwerte beschränkt!
+\end{statbemerkung}
+
+\section{Robustheit des t-Tests: Wann ist Normalverteilung nötig?}
+
+Eine häufige Frage bei t-Tests: "Müssen meine Daten normalverteilt sein?" Die Antwort ist nuanciert.
+\subsection{Die entscheidende Unterscheidung}
+
+\begin{statbemerkung}{Was muss wirklich normalverteilt sein?}{}
+\textbf{Alte (zu strenge) Lehre}:
+\begin{quote}
+"Für den t-Test müssen die \textbf{Daten} normalverteilt sein."
+\end{quote}
+
+\textbf{Moderne (korrekte) Sicht}:
+\begin{quote}
+"Für den t-Test muss die \textbf{Teststatistik} $T = \frac{\bar{X} - \mu_0}{S/\sqrt{n}}$ einer t-Verteilung folgen."
+\end{quote}
+
+\vspace{0.3cm}
+
+\textbf{Der Unterschied}:
+\begin{itemize}
+    \item Die \textbf{Rohdaten} $X_1, \ldots, X_n$ können beliebig verteilt sein
+    \item Der \textbf{Mittelwert} $\bar{X}$ wird durch den ZGS approximativ normalverteilt (bei großem $n$)
+    \item Die \textbf{Teststatistik} $T$ ist dann approximativ t-verteilt
+\end{itemize}
+
+Dies funktioniert in zwei Szenarien:
+\begin{enumerate}
+    \item \textbf{Exakt}: Daten sind normalverteilt $\Rightarrow$ $T$ ist exakt $t_{n-1}$-verteilt (für jedes $n$)
+    \item \textbf{Approximativ}: Daten sind nicht normalverteilt $\Rightarrow$ $T$ ist approximativ $t_{n-1}$-verteilt (für großes $n$, dank ZGS)
+\end{enumerate}
+\end{statbemerkung}
+
+\subsection{Die Rettung durch den Zentralen Grenzwertsatz}
+
+Der ZGS (siehe Abschnitt~\ref{sec:zentraler-grenzwertsatz}) ist der Grund, warum t-Tests so robust sind:
+
+\begin{stattheorem}{ZGS rettet den Mittelwert}{}
+Auch wenn die Rohdaten $X_1, \ldots, X_n$ \textbf{nicht} normalverteilt sind (exponential, uniform, schief, diskret, etc.), gilt für großes $n$:
+
+\[
+\bar{X} \approx N\left(\mu, \frac{\sigma^2}{n}\right)
+\]
+
+Daraus folgt:
+\[
+T = \frac{\bar{X} - \mu_0}{S/\sqrt{n}} \approx t_{n-1}
+\]
+
+Der t-Test funktioniert also auch bei \textbf{nicht-normalverteilten} Daten, solange $n$ groß genug ist!
+\end{stattheorem}
+
+\begin{statbeispiel}{Würfelwürfe und t-Test}{}
+Betrachten Sie Würfelwürfe: $X \in \{1,2,3,4,5,6\}$ -- definitiv nicht normalverteilt (diskret, uniform)!
+
+\textbf{Kleine Stichprobe} ($n = 5$):
+\begin{itemize}
+    \item $\bar{X}$ kann Werte wie 2.4, 3.8, 4.2 annehmen -- noch nicht normal
+    \item t-Test fragwürdig
+\end{itemize}
+
+\textbf{Große Stichprobe} ($n = 50$):
+\begin{itemize}
+    \item $\bar{X}$ ist approximativ normalverteilt (ZGS!)
+    \item t-Test funktioniert einwandfrei
+\end{itemize}
+\end{statbeispiel}
+
+\subsection{Faustregeln: Wie groß muss $n$ sein?}
+
+Die benötigte Stichprobengröße hängt von der \textbf{Form der Datenverteilung} ab:
+
+\begin{center}
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Datenverteilung} & \textbf{Benötigtes $n$} & \textbf{Beispiele} \\
+\hline
+Normalverteilt & Jedes $n$ & Körpergröße, IQ \\
+\hline
+Approximativ symmetrisch & $n \geq 15$ & Leicht schiefe Messungen \\
+\hline
+Leicht schief & $n \geq 30$ & Einkommen (moderate Schiefe) \\
+\hline
+Stark schief & $n \geq 50-100$ & Reaktionszeiten, Exponentialvert. \\
+\hline
+Mit Ausreißern & $n \gg 100$ & Vermögensdaten, oder robuste Tests \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{statbemerkung}{Die klassische $n \geq 30$ Faustregel}{}
+Die oft zitierte Regel "$n \geq 30$" stammt aus der Annahme \textbf{leicht schiefer} Daten. Sie ist:
+\begin{itemize}
+    \item \textbf{Oft ausreichend} bei typischen sozialwissenschaftlichen/biologischen Daten
+    \item \textbf{Zu konservativ} bei symmetrischen Daten (n = 15 reicht oft)
+    \item \textbf{Zu optimistisch} bei stark schiefen Daten oder Ausreißern
+\end{itemize}
+
+\textbf{Fazit}: Die Regel ist ein guter Startpunkt, aber nicht universal!
+\end{statbemerkung}
+
+\subsection{Grenzen des Zentralen Grenzwertsatzes}
+
+Der ZGS rettet nicht \textbf{immer}. Es gibt Situationen, wo auch große $n$ nicht helfen:
+
+\begin{statbeispiel}{Pathologische Verteilungen}{}
+\textbf{Cauchy-Verteilung}:
+\begin{itemize}
+    \item Hat keinen definierten Erwartungswert: $E[X]$ existiert nicht!
+    \item $\bar{X}$ konvergiert \textbf{nicht} zur Normalverteilung, egal wie groß $n$ ist
+    \item t-Test funktioniert \textbf{überhaupt nicht}
+\end{itemize}
+
+\textbf{Heavy-tailed Verteilungen} (z.B. Student's t mit df = 2):
+\begin{itemize}
+    \item Varianz extrem groß oder unendlich
+    \item ZGS sehr langsam, benötigt $n \gg 100$
+    \item t-Test technisch anwendbar, aber wenig Power
+\end{itemize}
+
+\textbf{Extreme Ausreißer}:
+\begin{itemize}
+    \item Daten: 1, 2, 3, 4, 5, ..., 1000000
+    \item Ein einziger Ausreißer kann $\bar{X}$ und $S$ stark verzerren
+    \item ZGS gilt, aber benötigt sehr großes $n$ oder Ausreißerbehandlung
+\end{itemize}
+\end{statbeispiel}
+
+\subsection{Warum ist der Mittelwert $\bar{X}$ so besonders?}
+
+Der Mittelwert ist der Schätzer, bei dem der ZGS am \textbf{stärksten} und \textbf{schnellsten} wirkt:
+
+\begin{center}
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Schätzer} & \textbf{ZGS-Stärke} & \textbf{Bemerkung} \\
+\hline
+$\bar{X}$ (Mittelwert) & Sehr hoch & ZGS gilt fast immer, $n \geq 30$ meist ok \\
+\hline
+$\hat{p}$ (Anteil) & Hoch & $\hat{p} = \bar{X}$ für Bernoulli, aber np $\geq$ 10 nötig \\
+\hline
+$\hat{\beta}$ (Regression) & Hoch & Bei unabh. Fehlern, großes $n$ \\
+\hline
+$r$ (Korrelation) & Mittel & Langsamer, Fisher-Transformation oft besser \\
+\hline
+Median & Niedrig & ZGS gilt, aber langsamer als bei $\bar{X}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Grund}: Der ZGS gilt direkt für Summen (und damit Mittelwerte):
+\[
+\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i
+\]
+
+Unter minimalen Bedingungen (Unabhängigkeit, endliche Varianz) konvergiert diese Summe zur Normalverteilung.
+
+\subsection{Praktische Empfehlungen}
+
+\begin{statbox}[Was tun in der Praxis?]
+\textbf{1. Daten visualisieren}:
+\begin{itemize}
+    \item Histogramm oder QQ-Plot erstellen
+    \item Schiefe und Ausreißer identifizieren
+\end{itemize}
+
+\textbf{2. Stichprobengröße prüfen}:
+\begin{itemize}
+    \item Symmetrische Daten + $n \geq 15$: t-Test ok
+    \item Leicht schief + $n \geq 30$: t-Test ok
+    \item Stark schief + $n < 50$: Vorsicht geboten
+    \item Ausreißer vorhanden: Robuste Tests erwägen
+\end{itemize}
+
+\textbf{3. Bei Zweifeln}:
+\begin{itemize}
+    \item \textbf{Robuste Tests}: Wilcoxon-Test, Trimmed-Mean-Test
+    \item \textbf{Bootstrap}: Empirische Verteilung der Teststatistik
+    \item \textbf{Transformation}: Log-Transformation bei rechtschiefen Daten
+    \item \textbf{Ausreißer behandeln}: Entfernen oder gesondert analysieren
+\end{itemize}
+
+\textbf{4. Wichtigste Erkenntnis}:
+\begin{quote}
+Der t-Test ist \textbf{robuster} als oft gedacht! Bei $n \geq 30$ und moderater Schiefe funktioniert er in der Praxis sehr gut.
+\end{quote}
+\end{statbox}
+
+\section{F-Test zum Vergleich von Varianzen}
+
+Bisher haben wir Tests für Mittelwerte (t-Test) und Anteile (z-Test) kennengelernt. Oft interessiert uns aber auch, ob sich die \textbf{Variabilität} bzw. \textbf{Volatilität} zwischen zwei Gruppen unterscheidet. Hierfür verwenden wir den F-Test für Varianzgleichheit.
+
+\subsection{Motivation und Anwendungsfälle}
+
+\begin{statbemerkung}{Wann testen wir Varianzen?}{}
+Der Vergleich von Varianzen ist wichtig in verschiedenen Kontexten:
+
+\begin{itemize}
+    \item \textbf{Finanzwesen}: Vergleich der Volatilität (Risiko) verschiedener Anlagen, z.B. Aktien verschiedener Branchen
+    \item \textbf{Qualitätskontrolle}: Vergleich der Produktionsvariabilität verschiedener Maschinen oder Prozesse
+    \item \textbf{Medizin}: Vergleich der Stabilität von Behandlungseffekten (konstante vs. schwankende Wirkung)
+    \item \textbf{Vortest für t-Test}: Prüfung der Annahme gleicher Varianzen beim Zweistichproben-t-Test (Homoskedastizität)
+\end{itemize}
+
+\textbf{Wichtig}: Während t-Tests Unterschiede in der \emph{Lage} (Mittelwerte) testen, testet der F-Test Unterschiede in der \emph{Streuung} (Varianzen). Das sind völlig verschiedene Fragestellungen!
+\end{statbemerkung}
+
+\subsection{F-Test für Gleichheit zweier Varianzen}
+
+\begin{statdef}{F-Test für Varianzgleichheit}{f-test-varianzen}
+\textbf{Anwendung}: Vergleich der Varianzen zweier unabhängiger Gruppen.
+
+\textbf{Hypothesen}:
+\begin{itemize}
+    \item $H_0: \sigma_1^2 = \sigma_2^2$ (gleiche Varianzen, Homoskedastizität)
+    \item $H_1: \sigma_1^2 \neq \sigma_2^2$ (unterschiedliche Varianzen)
+\end{itemize}
+
+\textbf{Teststatistik}:
+\[
+F = \frac{s_1^2}{s_2^2}
+\]
+wobei \textbf{konventionell} die \textbf{größere Varianz im Zähler} steht, d.h. $s_1^2 \geq s_2^2$.
+
+\textbf{Verteilung unter $H_0$}:
+\[
+F \sim F_{n_1-1, n_2-1}
+\]
+wobei $n_1-1$ die Freiheitsgrade des Zählers und $n_2-1$ die Freiheitsgrade des Nenners sind.
+
+\textbf{Entscheidungsregel} (zweiseitiger Test bei $\alpha = 0{,}05$):
+\begin{itemize}
+    \item $H_0$ ablehnen, wenn $F > F_{n_1-1, n_2-1; \alpha/2}$ (kritischer Wert)
+    \item Beachte: Da die größere Varianz im Zähler steht, ist $F \geq 1$ und wir testen nur im rechten Schwanz
+\end{itemize}
+\end{statdef}
+
+\begin{statbemerkung}{Warum F-Verteilung?}{}
+Die F-Verteilung ist die natürliche Verteilung für das Verhältnis zweier unabhängiger Chi-Quadrat-verteilter Größen:
+\[
+F = \frac{\chi_1^2 / df_1}{\chi_2^2 / df_2}
+\]
+
+Da die Stichprobenvarianz $s^2$ eng mit der Chi-Quadrat-Verteilung verwandt ist:
+\[
+\frac{(n-1)s^2}{\sigma^2} \sim \chi^2_{n-1}
+\]
+folgt unter $H_0: \sigma_1^2 = \sigma_2^2$ das Verhältnis der Stichprobenvarianzen einer F-Verteilung:
+\[
+\frac{s_1^2/\sigma_1^2}{s_2^2/\sigma_2^2} = \frac{s_1^2}{s_2^2} \sim F_{n_1-1, n_2-1}
+\]
+
+Die F-Verteilung hat zwei Parameter (Freiheitsgrade): einen für Zähler und einen für Nenner.
+\end{statbemerkung}
+
+\begin{statbeispiel}{Volatilität von Rohstoffunternehmen}{}
+Abby Ness ist Analystin bei einer Firma, die auf die Bewertung von Rohstoffunternehmen spezialisiert ist. Ness glaubt, dass die Gewinne von Kupferabbau-Unternehmen volatiler sind als die von Bauxitabbau-Unternehmen. Um dies zu testen, untersucht Ness die Volatilität der Gewinne von 31 Kupferunternehmen und 25 Bauxitunternehmen.
+
+\textbf{Daten}:
+\begin{itemize}
+    \item Kupfer: $n_1 = 31$, $s_1 = \$2{,}69$
+    \item Bauxit: $n_2 = 25$, $s_2 = \$2{,}92$
+\end{itemize}
+
+\textbf{Hypothesen}:
+\begin{itemize}
+    \item $H_0: \sigma_1^2 = \sigma_2^2$ (gleiche Volatilität)
+    \item $H_1: \sigma_1^2 \neq \sigma_2^2$ (unterschiedliche Volatilität)
+\end{itemize}
+
+\textbf{Signifikanzniveau}: $\alpha = 0{,}05$ (95\% Konfidenzniveau)
+
+\textbf{Lösung}:
+
+\textbf{Schritt 1}: Berechne die F-Statistik. Da $s_2^2 > s_1^2$, steht die Bauxit-Varianz im Zähler:
+\begin{align*}
+F &= \frac{s_2^2}{s_1^2} = \frac{(2{,}92)^2}{(2{,}69)^2} = \frac{8{,}5264}{7{,}2361} = 1{,}18
+\end{align*}
+
+\textbf{Schritt 2}: Bestimme die Freiheitsgrade:
+\begin{itemize}
+    \item Zähler: $df_1 = n_2 - 1 = 25 - 1 = 24$
+    \item Nenner: $df_2 = n_1 - 1 = 31 - 1 = 30$
+\end{itemize}
+
+\textbf{Schritt 3}: Finde den kritischen Wert aus der F-Tabelle (Anhang):
+
+Für einen zweiseitigen Test bei $\alpha = 0{,}05$ benötigen wir $F_{24, 30; 0{,}025}$.
+
+Aus der F-Tabelle (Interpolation zwischen $df_1 = 24$ und $df_2 = 30$): $F_{24,30;0{,}025} \approx 1{,}89$
+
+\textbf{Schritt 4}: Vergleiche F-Statistik mit kritischem Wert:
+\[
+F = 1{,}18 < 1{,}89 = F_{\text{krit}}
+\]
+
+Die Differenz beträgt: $1{,}89 - 1{,}18 = 0{,}71$
+
+\textbf{Entscheidung}: Da $F = 1{,}18$ den kritischen Wert $F_{24,30;0{,}025} = 1{,}89$ \textbf{nicht überschreitet}, können wir $H_0$ \textbf{nicht ablehnen}.
+
+\textbf{Interpretation}: Bei einem 95\%-Konfidenzniveau gibt es \textbf{keine statistisch signifikante} Evidenz dafür, dass die Volatilität der Gewinne von Kupferunternehmen sich von der Volatilität der Bauxitunternehmen unterscheidet. Obwohl Bauxitunternehmen eine etwas höhere Standardabweichung (\$2{,}92 vs. \$2{,}69) aufweisen, könnte dieser Unterschied durch Zufall entstanden sein.
+
+\textbf{Antwort}: Die Nullhypothese wird \textbf{nicht abgelehnt}. Der kritische Wert überschreitet die F-Statistik um 0{,}71.
+\end{statbeispiel}
+
+\begin{statbemerkung}{Praktische Hinweise zum F-Test}{}
+\textbf{1. Konvention für einseitige vs. zweiseitige Tests}:
+\begin{itemize}
+    \item \textbf{Zweiseitiger Test}: Teste $H_1: \sigma_1^2 \neq \sigma_2^2$. Setze die größere Varianz in den Zähler und verwende $\alpha/2$ für den kritischen Wert.
+    \item \textbf{Einseitiger Test}: Teste z.B. $H_1: \sigma_1^2 > \sigma_2^2$. Setze $s_1^2$ in den Zähler (unabhängig davon, welche größer ist) und verwende $\alpha$ für den kritischen Wert.
+\end{itemize}
+
+\textbf{2. Annahmen}:
+\begin{itemize}
+    \item Beide Stichproben sind unabhängig
+    \item Beide Grundgesamtheiten sind normalverteilt
+\end{itemize}
+
+\textbf{3. Sensitivität gegenüber Normalverteilungsannahme}:
+\begin{quote}
+\textbf{Achtung}: Der F-Test für Varianzen ist \textbf{sehr sensitiv} gegenüber Abweichungen von der Normalverteilung! Viel mehr als der t-Test. Bei nicht-normalverteilten Daten können die tatsächlichen Fehlerwahrscheinlichkeiten stark von den nominellen ($\alpha$) abweichen.
+\end{quote}
+
+\textbf{4. Alternativen bei Nicht-Normalverteilung}:
+\begin{itemize}
+    \item \textbf{Levene-Test}: Robuster gegenüber Nicht-Normalverteilung
+    \item \textbf{Brown-Forsythe-Test}: Basiert auf Medianen statt Mittelwerten
+    \item \textbf{Grafische Methoden}: Boxplots zum visuellen Varianzvergleich
+\end{itemize}
+
+\textbf{5. Verbindung zum t-Test}:
+
+Der Zweistichproben-t-Test (mit gepoolter Varianz) setzt voraus, dass $\sigma_1^2 = \sigma_2^2$. Der F-Test kann diese Annahme prüfen:
+\begin{itemize}
+    \item Falls $H_0$ nicht abgelehnt wird: Verwende t-Test mit gepoolter Varianz
+    \item Falls $H_0$ abgelehnt wird: Verwende Welch-t-Test (ungleiche Varianzen)
+\end{itemize}
+
+\textbf{Moderne Empfehlung}: Viele Statistiker empfehlen, direkt den Welch-t-Test zu verwenden, ohne vorherigen F-Test, da dieser robuster ist.
+\end{statbemerkung}
+
+\begin{statbeispiel}{F-Test vs. t-Test: Der Unterschied}{}
+Betrachten Sie dieselben Daten wie im vorherigen Beispiel:
+\begin{itemize}
+    \item Kupfer: $n_1 = 31$, $\bar{x}_1 = \$5{,}20$, $s_1 = \$2{,}69$
+    \item Bauxit: $n_2 = 25$, $\bar{x}_2 = \$4{,}80$, $s_2 = \$2{,}92$
+\end{itemize}
+
+\textbf{F-Test} testet: $H_0: \sigma_1^2 = \sigma_2^2$
+
+"Sind die Gewinne \textbf{gleich volatil/variabel}?"
+\[
+F = \frac{s_2^2}{s_1^2} = 1{,}18
+\]
+Ergebnis: Kein signifikanter Unterschied in der Variabilität.
+
+\textbf{t-Test} würde testen: $H_0: \mu_1 = \mu_2$
+
+"Sind die \textbf{durchschnittlichen} Gewinne gleich hoch?"
+\[
+T = \frac{\bar{x}_1 - \bar{x}_2}{s_p\sqrt{1/n_1 + 1/n_2}}
+\]
+Dies beantwortet eine völlig andere Frage!
+
+\textbf{Fazit}:
+\begin{itemize}
+    \item \textbf{t-Test}: Vergleicht Lage (Mittelwerte) $\rightarrow$ "Wer verdient mehr?"
+    \item \textbf{F-Test}: Vergleicht Streuung (Varianzen) $\rightarrow$ "Wer ist risikoreicher/volatiler?"
+\end{itemize}
+\end{statbeispiel}
 
 \section{Zusammenfassung Inferenzielle Statistik}
 
@@ -10079,7 +11620,11 @@ Diese Verbindung zeigt: 	\textbf{Schätzen und Testen sind zwei Seiten derselben
     \item \textbf{p-Wert}: Wahrscheinlichkeit für mindestens so extreme Daten unter $H_0$\\
     \item \textbf{Fehlerarten}: $\alpha$ (Fehlalarm) vs. $\beta$ (übersehener Effekt)
     \item \textbf{t-Test = Standard}: Bei unbekannter Varianz (praktisch immer der Fall)
-    \item \textbf{Stichprobengröße}: Mehr Daten \\
+    \item \textbf{t/z-Tests nicht nur für Mittelwerte}: Jeder Parameter, dessen Teststatistik t- oder z-verteilt ist, kann getestet werden (Mittelwerte, Proportionen, Regressionskoeffizienten, Korrelationen)
+    \item \textbf{Standardfehler}: Jeder Schätzer hat seinen eigenen Standardfehler -- nicht nur Mittelwerte
+    \item \textbf{Teststatistik-Formel}: $\frac{\text{Schätzwert} - \text{Hypothesenwert}}{\text{Standardfehler}}$ gilt universal
+    \item \textbf{Robustheit des t-Tests}: Nicht die Daten müssen normalverteilt sein, sondern die Teststatistik -- ZGS rettet uns bei großem $n$
+    \item \textbf{Stichprobengröße}: Mehr Daten $\rightarrow$ kleinerer Standardfehler $\rightarrow$ höhere Power\\
 \
     \item \textbf{Verbindung}: Tests und Konfidenzintervalle sind äquivalent
 \end{enumerate}

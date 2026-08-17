@@ -1,0 +1,558 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\geometry{margin=2.5cm}
+
+% Kopf- und Fußzeile
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Übungsaufgaben: Hypothesentests}
+\fancyhead[R]{Seite \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Math operators
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+
+\begin{document}
+
+\begin{center}
+{\Huge\bfseries Übungsaufgaben}\\[0.5cm]
+{\LARGE Hypothesentests}\\[1cm]
+{\large Prüfungsvorbereitung Statistik}
+\end{center}
+
+\vspace{1cm}
+
+\section*{Tabelle der Standardnormalverteilung (z-Werte)}
+
+Die Tabelle zeigt Werte der Verteilungsfunktion $\Phi(z) = P(Z \leq z)$ der Standardnormalverteilung $N(0,1)$.
+
+\vspace{0.3cm}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{c|cccccccccc}
+\toprule
+$z$ & \textbf{.00} & \textbf{.01} & \textbf{.02} & \textbf{.03} & \textbf{.04} & \textbf{.05} & \textbf{.06} & \textbf{.07} & \textbf{.08} & \textbf{.09} \\
+\midrule
+\textbf{0.0} & 0.5000 & 0.5040 & 0.5080 & 0.5120 & 0.5160 & 0.5199 & 0.5239 & 0.5279 & 0.5319 & 0.5359 \\
+\textbf{0.1} & 0.5398 & 0.5438 & 0.5478 & 0.5517 & 0.5557 & 0.5596 & 0.5636 & 0.5675 & 0.5714 & 0.5753 \\
+\textbf{0.2} & 0.5793 & 0.5832 & 0.5871 & 0.5910 & 0.5948 & 0.5987 & 0.6026 & 0.6064 & 0.6103 & 0.6141 \\
+\textbf{0.3} & 0.6179 & 0.6217 & 0.6255 & 0.6293 & 0.6331 & 0.6368 & 0.6406 & 0.6443 & 0.6480 & 0.6517 \\
+\textbf{0.4} & 0.6554 & 0.6591 & 0.6628 & 0.6664 & 0.6700 & 0.6736 & 0.6772 & 0.6808 & 0.6844 & 0.6879 \\
+\textbf{0.5} & 0.6915 & 0.6950 & 0.6985 & 0.7019 & 0.7054 & 0.7088 & 0.7123 & 0.7157 & 0.7190 & 0.7224 \\
+\textbf{0.6} & 0.7257 & 0.7291 & 0.7324 & 0.7357 & 0.7389 & 0.7422 & 0.7454 & 0.7486 & 0.7517 & 0.7549 \\
+\textbf{0.7} & 0.7580 & 0.7611 & 0.7642 & 0.7673 & 0.7704 & 0.7734 & 0.7764 & 0.7794 & 0.7823 & 0.7852 \\
+\textbf{0.8} & 0.7881 & 0.7910 & 0.7939 & 0.7967 & 0.7995 & 0.8023 & 0.8051 & 0.8078 & 0.8106 & 0.8133 \\
+\textbf{0.9} & 0.8159 & 0.8186 & 0.8212 & 0.8238 & 0.8264 & 0.8289 & 0.8315 & 0.8340 & 0.8365 & 0.8389 \\
+\textbf{1.0} & 0.8413 & 0.8438 & 0.8461 & 0.8485 & 0.8508 & 0.8531 & 0.8554 & 0.8577 & 0.8599 & 0.8621 \\
+\textbf{1.1} & 0.8643 & 0.8665 & 0.8686 & 0.8708 & 0.8729 & 0.8749 & 0.8770 & 0.8790 & 0.8810 & 0.8830 \\
+\textbf{1.2} & 0.8849 & 0.8869 & 0.8888 & 0.8907 & 0.8925 & 0.8944 & 0.8962 & 0.8980 & 0.8997 & 0.9015 \\
+\textbf{1.3} & 0.9032 & 0.9049 & 0.9066 & 0.9082 & 0.9099 & 0.9115 & 0.9131 & 0.9147 & 0.9162 & 0.9177 \\
+\textbf{1.4} & 0.9192 & 0.9207 & 0.9222 & 0.9236 & 0.9251 & 0.9265 & 0.9279 & 0.9292 & 0.9306 & 0.9319 \\
+\textbf{1.5} & 0.9332 & 0.9345 & 0.9357 & 0.9370 & 0.9382 & 0.9394 & 0.9406 & 0.9418 & 0.9429 & 0.9441 \\
+\textbf{1.6} & 0.9452 & 0.9463 & 0.9474 & 0.9484 & 0.9495 & 0.9505 & 0.9515 & 0.9525 & 0.9535 & 0.9545 \\
+\textbf{1.7} & 0.9554 & 0.9564 & 0.9573 & 0.9582 & 0.9591 & 0.9599 & 0.9608 & 0.9616 & 0.9625 & 0.9633 \\
+\textbf{1.8} & 0.9641 & 0.9649 & 0.9656 & 0.9664 & 0.9671 & 0.9678 & 0.9686 & 0.9693 & 0.9699 & 0.9706 \\
+\textbf{1.9} & 0.9713 & 0.9719 & 0.9726 & 0.9732 & 0.9738 & 0.9744 & 0.9750 & 0.9756 & 0.9761 & 0.9767 \\
+\textbf{2.0} & 0.9772 & 0.9778 & 0.9783 & 0.9788 & 0.9793 & 0.9798 & 0.9803 & 0.9808 & 0.9812 & 0.9817 \\
+\textbf{2.1} & 0.9821 & 0.9826 & 0.9830 & 0.9834 & 0.9838 & 0.9842 & 0.9846 & 0.9850 & 0.9854 & 0.9857 \\
+\textbf{2.2} & 0.9861 & 0.9864 & 0.9868 & 0.9871 & 0.9875 & 0.9878 & 0.9881 & 0.9884 & 0.9887 & 0.9890 \\
+\textbf{2.3} & 0.9893 & 0.9896 & 0.9898 & 0.9901 & 0.9904 & 0.9906 & 0.9909 & 0.9911 & 0.9913 & 0.9916 \\
+\textbf{2.4} & 0.9918 & 0.9920 & 0.9922 & 0.9925 & 0.9927 & 0.9929 & 0.9931 & 0.9932 & 0.9934 & 0.9936 \\
+\textbf{2.5} & 0.9938 & 0.9940 & 0.9941 & 0.9943 & 0.9945 & 0.9946 & 0.9948 & 0.9949 & 0.9951 & 0.9952 \\
+\textbf{2.6} & 0.9953 & 0.9955 & 0.9956 & 0.9957 & 0.9959 & 0.9960 & 0.9961 & 0.9962 & 0.9963 & 0.9964 \\
+\textbf{2.7} & 0.9965 & 0.9966 & 0.9967 & 0.9968 & 0.9969 & 0.9970 & 0.9971 & 0.9972 & 0.9973 & 0.9974 \\
+\textbf{2.8} & 0.9974 & 0.9975 & 0.9976 & 0.9977 & 0.9977 & 0.9978 & 0.9979 & 0.9979 & 0.9980 & 0.9981 \\
+\textbf{2.9} & 0.9981 & 0.9982 & 0.9982 & 0.9983 & 0.9984 & 0.9984 & 0.9985 & 0.9985 & 0.9986 & 0.9986 \\
+\textbf{3.0} & 0.9987 & 0.9987 & 0.9987 & 0.9988 & 0.9988 & 0.9989 & 0.9989 & 0.9989 & 0.9990 & 0.9990 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Wichtige Werte für Hypothesentests:}
+\begin{itemize}
+\item $\Phi(1{,}645) = 0{,}95$ $\Rightarrow$ $z_{0{,}05} = 1{,}645$ (einseitig, $\alpha = 0{,}05$)
+\item $\Phi(1{,}96) = 0{,}975$ $\Rightarrow$ $z_{0{,}025} = 1{,}96$ (zweiseitig, $\alpha = 0{,}05$)
+\item $\Phi(2{,}326) \approx 0{,}99$ $\Rightarrow$ $z_{0{,}01} = 2{,}326$ (einseitig, $\alpha = 0{,}01$)
+\item $\Phi(2{,}576) = 0{,}995$ $\Rightarrow$ $z_{0{,}005} = 2{,}576$ (zweiseitig, $\alpha = 0{,}01$)
+\end{itemize}
+
+\textbf{Symmetrieeigenschaft:} $\Phi(-z) = 1 - \Phi(z)$
+
+\newpage
+
+\section*{Tabelle der t-Verteilung}
+
+Die Tabelle zeigt kritische Werte $t_{df,\alpha}$ der t-Verteilung mit $df$ Freiheitsgraden.
+
+\vspace{0.3cm}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{c|ccccc}
+\toprule
+$df$ & $\alpha = 0{,}10$ & $\alpha = 0{,}05$ & $\alpha = 0{,}025$ & $\alpha = 0{,}01$ & $\alpha = 0{,}005$ \\
+\midrule
+1 & 3.078 & 6.314 & 12.706 & 31.821 & 63.657 \\
+2 & 1.886 & 2.920 & 4.303 & 6.965 & 9.925 \\
+3 & 1.638 & 2.353 & 3.182 & 4.541 & 5.841 \\
+4 & 1.533 & 2.132 & 2.776 & 3.747 & 4.604 \\
+5 & 1.476 & 2.015 & 2.571 & 3.365 & 4.032 \\
+6 & 1.440 & 1.943 & 2.447 & 3.143 & 3.707 \\
+7 & 1.415 & 1.895 & 2.365 & 2.998 & 3.499 \\
+8 & 1.397 & 1.860 & 2.306 & 2.896 & 3.355 \\
+9 & 1.383 & 1.833 & 2.262 & 2.821 & 3.250 \\
+10 & 1.372 & 1.812 & 2.228 & 2.764 & 3.169 \\
+11 & 1.363 & 1.796 & 2.201 & 2.718 & 3.106 \\
+12 & 1.356 & 1.782 & 2.179 & 2.681 & 3.055 \\
+13 & 1.350 & 1.771 & 2.160 & 2.650 & 3.012 \\
+14 & 1.345 & 1.761 & 2.145 & 2.624 & 2.977 \\
+15 & 1.341 & 1.753 & 2.131 & 2.602 & 2.947 \\
+16 & 1.337 & 1.746 & 2.120 & 2.583 & 2.921 \\
+17 & 1.333 & 1.740 & 2.110 & 2.567 & 2.898 \\
+18 & 1.330 & 1.734 & 2.101 & 2.552 & 2.878 \\
+19 & 1.328 & 1.729 & 2.093 & 2.539 & 2.861 \\
+20 & 1.325 & 1.725 & 2.086 & 2.528 & 2.845 \\
+21 & 1.323 & 1.721 & 2.080 & 2.518 & 2.831 \\
+22 & 1.321 & 1.717 & 2.074 & 2.508 & 2.819 \\
+23 & 1.319 & 1.714 & 2.069 & 2.500 & 2.807 \\
+24 & 1.318 & 1.711 & 2.064 & 2.492 & 2.797 \\
+25 & 1.316 & 1.708 & 2.060 & 2.485 & 2.787 \\
+26 & 1.315 & 1.706 & 2.056 & 2.479 & 2.779 \\
+27 & 1.314 & 1.703 & 2.052 & 2.473 & 2.771 \\
+28 & 1.313 & 1.701 & 2.048 & 2.467 & 2.763 \\
+29 & 1.311 & 1.699 & 2.045 & 2.462 & 2.756 \\
+30 & 1.310 & 1.697 & 2.042 & 2.457 & 2.750 \\
+40 & 1.303 & 1.684 & 2.021 & 2.423 & 2.704 \\
+50 & 1.299 & 1.676 & 2.009 & 2.403 & 2.678 \\
+60 & 1.296 & 1.671 & 2.000 & 2.390 & 2.660 \\
+80 & 1.292 & 1.664 & 1.990 & 2.374 & 2.639 \\
+100 & 1.290 & 1.660 & 1.984 & 2.364 & 2.626 \\
+$\infty$ & 1.282 & 1.645 & 1.960 & 2.326 & 2.576 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+\textbf{Anleitung:}
+\begin{itemize}
+\item Für einen \textbf{einseitigen Test} bei Signifikanzniveau $\alpha$: Verwenden Sie die Spalte mit $\alpha$
+\item Für einen \textbf{zweiseitigen Test} bei Signifikanzniveau $\alpha$: Verwenden Sie die Spalte mit $\alpha/2$
+\item Beispiel: Zweiseitiger Test, $\alpha = 0{,}05$, $df = 24$ $\Rightarrow$ $t_{24,0{,}025} = 2{,}064$
+\item Bei $df \to \infty$ konvergiert die t-Verteilung zur Standardnormalverteilung
+\end{itemize}
+
+\newpage
+
+\section*{Einführung und Lösungsstrategie}
+
+\subsection*{Was ist ein Hypothesentest?}
+
+Ein \textbf{Hypothesentest} ist ein systematisches Verfahren, um Behauptungen über eine Grundgesamtheit zu überprüfen. Wir formulieren zwei konkurrierende Hypothesen:
+
+\begin{itemize}
+\item \textbf{Nullhypothese} $H_0$: Die zu testende Behauptung (z.B. „kein Effekt", „kein Unterschied")
+\item \textbf{Alternativhypothese} $H_1$: Die Gegenhypothese (das, was wir zeigen wollen)
+\end{itemize}
+
+\textbf{Wichtige Analogie zum Gerichtsverfahren}:
+\begin{itemize}
+\item $H_0$: „Der Angeklagte ist unschuldig" (Unschuldsvermutung)
+\item $H_1$: „Der Angeklagte ist schuldig"
+\item Wir können $H_0$ nur \textbf{verwerfen} (widerlegen) oder \textbf{nicht verwerfen} (nicht widerlegen)
+\item Wir sagen nie „$H_0$ ist wahr", sondern „Wir haben keine ausreichenden Belege gegen $H_0$"
+\end{itemize}
+
+\subsection*{Überblick: Welchen Test wann verwenden?}
+
+\begin{center}
+\begin{tabular}{|p{3.5cm}|p{4cm}|p{3cm}|p{2.5cm}|}
+\hline
+\textbf{Testverfahren} & \textbf{Fragestellung} & \textbf{Varianz} & \textbf{Beispiel} \\
+\hline
+\textbf{z-Test} (1 Stichprobe) & Ist der Mittelwert einer Stichprobe gleich einem Sollwert? ($\mu = \mu_0$) & $\sigma^2$ \textbf{bekannt} & Aufgabe 1: Schraubenlänge \\
+\hline
+\textbf{t-Test} (1 Stichprobe) & Ist der Mittelwert einer Stichprobe gleich einem Sollwert? ($\mu = \mu_0$) & $\sigma^2$ \textbf{unbekannt} (aus Stichprobe geschätzt) & Aufgabe 2: Algorithmus-Genauigkeit \\
+\hline
+\textbf{t-Test} (2 Stichproben) & Unterscheiden sich die Mittelwerte zweier unabhängiger Gruppen? ($\mu_1 = \mu_2$) & $\sigma_1^2, \sigma_2^2$ \textbf{beide unbekannt} (gepoolt) & Aufgabe 3: Vergleich Lehrmethoden \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+\textbf{Faustregeln:}
+\begin{itemize}
+\item \textbf{Bekannte Varianz?} $\Rightarrow$ z-Test (sehr selten in der Praxis)
+\item \textbf{Unbekannte Varianz?} $\Rightarrow$ t-Test (häufigster Fall)
+\item \textbf{Eine Gruppe vs. Sollwert?} $\Rightarrow$ Einstichprobentest
+\item \textbf{Zwei Gruppen vergleichen?} $\Rightarrow$ Zweistichprobentest
+\end{itemize}
+
+\subsection*{Wichtige Formeln}
+
+\subsubsection*{z-Test (bekannte Varianz)}
+
+\textbf{Einstichproben-z-Test}: Vergleich einer Stichprobe mit einem bekannten Sollwert, wenn die Varianz $\sigma^2$ der Grundgesamtheit \textbf{bekannt} ist (z.B. aus langjähriger Erfahrung).
+
+\textbf{Teststatistik}:
+\[Z = \frac{\bar{X} - \mu_0}{\sigma/\sqrt{n}} \sim N(0,1) \text{ unter } H_0\]
+
+\textbf{Kritische Werte} (für $\alpha = 0{,}05$):
+\begin{itemize}
+\item Zweiseitig: $z_{\text{krit}} = \pm 1{,}96$
+\item Einseitig (rechtsseitig): $z_{\text{krit}} = 1{,}645$
+\item Einseitig (linksseitig): $z_{\text{krit}} = -1{,}645$
+\end{itemize}
+
+\subsubsection*{t-Test (unbekannte Varianz)}
+
+Anwendung: Wenn die Varianz $\sigma^2$ der Grundgesamtheit \textbf{unbekannt} ist (Standardfall in der Praxis!).
+
+\textbf{Einstichproben-t-Test}: Vergleich einer Stichprobe mit einem Sollwert, wenn die Varianz aus der Stichprobe geschätzt werden muss.
+
+Teststatistik:
+\[T = \frac{\bar{X} - \mu_0}{S/\sqrt{n}} \sim t_{n-1} \text{ unter } H_0\]
+
+Freiheitsgrade: $df = n-1$
+
+\vspace{0.3cm}
+
+\textbf{Zweistichproben-t-Test}: Vergleich der Mittelwerte zweier unabhängiger Gruppen (z.B. Kontrollgruppe vs. Behandlungsgruppe).
+
+Gepoolte Varianz:
+\[S_p^2 = \frac{(n_1-1)S_1^2 + (n_2-1)S_2^2}{n_1 + n_2 - 2}\]
+
+Teststatistik:
+\[T = \frac{\bar{X}_1 - \bar{X}_2}{S_p \sqrt{\frac{1}{n_1} + \frac{1}{n_2}}} \sim t_{n_1+n_2-2} \text{ unter } H_0\]
+
+Freiheitsgrade: $df = n_1 + n_2 - 2$
+
+\textbf{Wichtig}: Die gepoolte Varianz $S_p^2$ kombiniert die beiden Stichprobenvarianzen $S_1^2$ und $S_2^2$ unter der Annahme, dass die Grundgesamtheitsvarianzen gleich sind.
+
+\subsection*{Schritt-für-Schritt-Anleitung}
+
+\textbf{Schritt 1: Hypothesen aufstellen}
+\begin{itemize}
+\item Formulieren Sie $H_0$ und $H_1$
+\item Entscheiden Sie: zweiseitig ($\neq$) oder einseitig ($>$ oder $<$)?
+\end{itemize}
+
+\textbf{Schritt 2: Signifikanzniveau wählen}
+\begin{itemize}
+\item Meist: $\alpha = 0{,}05$ (5\% Fehlerwahrscheinlichkeit)
+\end{itemize}
+
+\textbf{Schritt 3: Teststatistik berechnen}
+\begin{itemize}
+\item Verwenden Sie z-Test (bekannte Varianz) oder t-Test (unbekannte Varianz)
+\item Berechnen Sie den Wert der Teststatistik aus den Stichprobendaten
+\end{itemize}
+
+\textbf{Schritt 4: Kritischen Wert bestimmen}
+\begin{itemize}
+\item Für z-Test: Aus Standardnormalverteilungstabelle
+\item Für t-Test: Aus t-Tabelle mit $df = n-1$ (bzw. $n_1+n_2-2$ für Zweistichprobentest)
+\end{itemize}
+
+\textbf{Schritt 5: Entscheidung treffen}
+\begin{itemize}
+\item Wenn $|T| > t_{\text{krit}}$ (bzw. $|Z| > z_{\text{krit}}$): $H_0$ verwerfen (signifikant)
+\item Sonst: $H_0$ nicht verwerfen (nicht signifikant)
+\end{itemize}
+
+\textbf{Schritt 6: Interpretation}
+\begin{itemize}
+\item Formulieren Sie das Ergebnis im Kontext der Aufgabe
+\item Optional: Berechnen Sie den p-Wert
+\end{itemize}
+
+\subsection*{Fehlerarten}
+
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Realität} & \textbf{$H_0$ nicht verwerfen} & \textbf{$H_0$ verwerfen} \\
+\hline
+$H_0$ ist wahr & Korrekt & \textbf{Fehler 1. Art} ($\alpha$) \\
+\hline
+$H_0$ ist falsch & \textbf{Fehler 2. Art} ($\beta$) & Korrekt (Power: $1-\beta$) \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item \textbf{Fehler 1. Art} ($\alpha$): Fälschliche Verwerfung einer wahren $H_0$ (Fehlalarm)
+\item \textbf{Fehler 2. Art} ($\beta$): Fälschliches Beibehalten einer falschen $H_0$ (übersehener Effekt)
+\item \textbf{Teststärke (Power)}: $1-\beta$ = Wahrscheinlichkeit, eine falsche $H_0$ korrekt zu verwerfen
+\end{itemize}
+
+\subsection*{p-Wert}
+
+Der \textbf{p-Wert} ist die Wahrscheinlichkeit, unter $H_0$ ein mindestens so extremes Ergebnis zu beobachten.
+
+\textbf{Interpretation}:
+\begin{itemize}
+\item $p < 0{,}001$: Sehr starker Beleg gegen $H_0$ (***)
+\item $p < 0{,}01$: Starker Beleg gegen $H_0$ (**)
+\item $p < 0{,}05$: Mäßiger Beleg gegen $H_0$ (*)
+\item $p \geq 0{,}05$: Schwacher Beleg gegen $H_0$ (nicht signifikant)
+\end{itemize}
+
+\textbf{Entscheidungsregel}: Wenn $p < \alpha$, dann $H_0$ verwerfen.
+
+\newpage
+
+\section*{Aufgaben}
+
+\subsection*{Aufgabe 1: Qualitätskontrolle in der Produktion (z-Test)}
+
+Eine Firma produziert Schrauben mit einer Solllänge von $\mu_0 = 50$ mm. Aus Erfahrung ist bekannt, dass die Standardabweichung $\sigma = 2{,}5$ mm beträgt. Der Qualitätskontrolleur entnimmt eine Stichprobe von $n = 36$ Schrauben und misst eine durchschnittliche Länge von $\bar{x} = 50{,}8$ mm.
+
+\begin{enumerate}
+\item[(a)] Formulieren Sie die Null- und Alternativhypothese für einen zweiseitigen Test.
+\item[(b)] Berechnen Sie die Teststatistik.
+\item[(c)] Entscheiden Sie bei einem Signifikanzniveau von $\alpha = 0{,}05$, ob $H_0$ verworfen werden kann.
+\item[(d)] Berechnen Sie den p-Wert und interpretieren Sie das Ergebnis.
+\end{enumerate}
+
+\vspace{1cm}
+
+\subsection*{Aufgabe 1 (Studentenversion): Abfüllanlage für Getränkeflaschen}
+
+Eine Abfüllanlage für Getränkeflaschen soll durchschnittlich $\mu_0 = 500$ ml pro Flasche abfüllen. Die Standardabweichung beträgt $\sigma = 3$ ml. Ein Qualitätsprüfer entnimmt eine Stichprobe von $n = 49$ Flaschen und misst eine durchschnittliche Füllmenge von $\bar{x} = 501{,}2$ ml.
+
+\begin{enumerate}
+\item[(a)] Formulieren Sie die Null- und Alternativhypothese für einen zweiseitigen Test.
+\item[(b)] Berechnen Sie die Teststatistik.
+\item[(c)] Entscheiden Sie bei einem Signifikanzniveau von $\alpha = 0{,}05$, ob $H_0$ verworfen werden kann.
+\item[(d)] Berechnen Sie den p-Wert und interpretieren Sie das Ergebnis.
+\end{enumerate}
+
+\vspace{6cm}
+
+\subsection*{Aufgabe 2: Wirksamkeit eines Trainingsalgorithmus (t-Test)}
+
+Ein Softwareunternehmen behauptet, dass ihr neuer Trainingsalgorithmus die Genauigkeit eines neuronalen Netzes auf durchschnittlich 85\% steigert. Ein unabhängiger Forscher testet den Algorithmus $n = 10$ Mal und erhält folgende Genauigkeiten (in \%): 82, 87, 84, 86, 83, 88, 85, 82, 86, 84.
+
+\begin{enumerate}
+\item[(a)] Berechnen Sie Mittelwert und Standardabweichung der Stichprobe.
+\item[(b)] Testen Sie bei $\alpha = 0{,}05$, ob die behauptete durchschnittliche Genauigkeit erreicht wird (zweiseitiger Test).
+\item[(c)] Was würde sich ändern, wenn Sie nur testen wollten, ob die Genauigkeit \textbf{geringer} als 85\% ist (einseitiger Test)?
+\end{enumerate}
+
+\vspace{1cm}
+
+\subsection*{Aufgabe 2 (Studentenversion): Akkulaufzeit eines neuen Smartphones}
+
+Ein Hersteller behauptet, dass die Akkulaufzeit seines neuen Smartphones durchschnittlich 12 Stunden beträgt. Ein Testlabor misst bei $n = 8$ Geräten folgende Laufzeiten (in Stunden): 11.5, 12.8, 11.2, 12.3, 11.9, 12.5, 11.8, 12.0.
+
+\begin{enumerate}
+\item[(a)] Berechnen Sie Mittelwert und Standardabweichung der Stichprobe.
+\item[(b)] Testen Sie bei $\alpha = 0{,}05$, ob die behauptete durchschnittliche Laufzeit erreicht wird (zweiseitiger Test).
+\item[(c)] Was würde sich ändern, wenn Sie nur testen wollten, ob die Laufzeit \textbf{kürzer} als 12 Stunden ist (einseitiger Test)?
+\end{enumerate}
+
+\vspace{6cm}
+
+\subsection*{Aufgabe 3: Vergleich zweier Lehrmethoden (Zweistichproben-t-Test)}
+
+An einer Universität werden zwei verschiedene Lehrmethoden getestet. Methode A wird bei $n_1 = 20$ Studenten angewendet, Methode B bei $n_2 = 18$ Studenten. Die Prüfungsergebnisse (Punktzahl) sind:
+
+\begin{itemize}
+\item Methode A: $\bar{x}_1 = 78{,}5$ Punkte, $s_1 = 12{,}3$ Punkte
+\item Methode B: $\bar{x}_2 = 72{,}1$ Punkte, $s_2 = 11{,}8$ Punkte
+\end{itemize}
+
+Testen Sie bei $\alpha = 0{,}05$, ob sich die beiden Methoden signifikant unterscheiden. Nehmen Sie an, dass die Varianzen gleich sind.
+
+\vspace{1cm}
+
+\subsection*{Aufgabe 3 (Studentenversion): Vergleich zweier Trainingsmethoden}
+
+In einem Fitnessstudio werden zwei verschiedene Trainingsmethoden getestet. Die Teilnehmer werden zufällig in zwei Gruppen eingeteilt. Nach 8 Wochen wird der Gewichtsverlust (in kg) gemessen:
+
+\begin{itemize}
+\item Methode A: $\bar{x}_1 = 5{,}2$ kg, $s_1 = 1{,}5$ kg, $n_1 = 20$ Teilnehmer
+\item Methode B: $\bar{x}_2 = 4{,}9$ kg, $s_2 = 1{,}2$ kg, $n_2 = 18$ Teilnehmer
+\end{itemize}
+
+Testen Sie bei $\alpha = 0{,}05$, ob sich die beiden Methoden signifikant unterscheiden. Nehmen Sie an, dass die Varianzen gleich sind.
+
+\newpage
+
+\subsection*{Aufgabe 4: Fehlerarten und Teststärke}
+
+Ein Pharmaunternehmen entwickelt einen neuen Bluttest zur Früherkennung einer Krankheit. Der Test wurde an 1000 Personen durchgeführt, von denen tatsächlich 200 erkrankt sind.
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Realität} & \textbf{Test negativ} & \textbf{Test positiv} & \textbf{Summe} \\
+\hline
+Gesund & 750 & 50 & 800 \\
+\hline
+Krank & 30 & 170 & 200 \\
+\hline
+\textbf{Summe} & 780 & 220 & 1000 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+\item[(a)] Berechnen Sie die Wahrscheinlichkeit für einen Fehler 1. Art ($\alpha$).
+\item[(b)] Berechnen Sie die Wahrscheinlichkeit für einen Fehler 2. Art ($\beta$).
+\item[(c)] Berechnen Sie die Teststärke (Power) des Tests.
+\item[(d)] Berechnen Sie Sensitivität, Spezifität, Präzision und Genauigkeit.
+\end{enumerate}
+
+\vspace{1cm}
+
+\subsection*{Aufgabe 4 (Studentenversion): Diagnostischer Test für Diabetes}
+
+Ein medizinisches Labor entwickelt einen neuen Diabetes-Test. Der Test wurde an 800 Personen durchgeführt, von denen tatsächlich 150 an Diabetes erkrankt sind.
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Realität} & \textbf{Test negativ} & \textbf{Test positiv} & \textbf{Summe} \\
+\hline
+Kein Diabetes & 610 & 40 & 650 \\
+\hline
+Diabetes & 25 & 125 & 150 \\
+\hline
+\textbf{Summe} & 635 & 165 & 800 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+\item[(a)] Berechnen Sie die Wahrscheinlichkeit für einen Fehler 1. Art ($\alpha$).
+\item[(b)] Berechnen Sie die Wahrscheinlichkeit für einen Fehler 2. Art ($\beta$).
+\item[(c)] Berechnen Sie die Teststärke (Power) des Tests.
+\item[(d)] Berechnen Sie Sensitivität, Spezifität, Präzision und Genauigkeit.
+\end{enumerate}
+
+\vspace{6cm}
+
+\subsection*{Aufgabe 5: p-Wert-Interpretation}
+
+Ein Forscher untersucht, ob ein neues Lernprogramm die Prüfungsleistung verbessert. Er testet $H_0: \mu = 70$ gegen $H_1: \mu > 70$ (einseitiger Test) und erhält eine Teststatistik von $Z = 1{,}82$.
+
+\begin{enumerate}
+\item[(a)] Berechnen Sie den p-Wert für diesen einseitigen Test.
+\item[(b)] Würde $H_0$ bei $\alpha = 0{,}05$ verworfen?
+\item[(c)] Würde $H_0$ bei $\alpha = 0{,}01$ verworfen?
+\item[(d)] Interpretieren Sie den p-Wert in eigenen Worten.
+\end{enumerate}
+
+\vspace{1cm}
+
+\subsection*{Aufgabe 5 (Studentenversion): p-Wert eines Studienergebnisses}
+
+Ein Forscher untersucht, ob eine neue Unterrichtsmethode die Mathematikleistung verbessert. Er testet $H_0: \mu = 75$ gegen $H_1: \mu > 75$ (einseitiger Test) und erhält eine Teststatistik von $Z = 2{,}15$.
+
+\begin{enumerate}
+\item[(a)] Berechnen Sie den p-Wert für diesen einseitigen Test.
+\item[(b)] Würde $H_0$ bei $\alpha = 0{,}05$ verworfen?
+\item[(c)] Würde $H_0$ bei $\alpha = 0{,}01$ verworfen?
+\item[(d)] Interpretieren Sie den p-Wert in eigenen Worten.
+\end{enumerate}
+
+\vspace{6cm}
+
+\subsection*{Aufgabe 6: Einseitiger vs. zweiseitiger Test}
+
+Ein Hersteller von Energy-Drinks behauptet, dass sein Produkt die Reaktionszeit um durchschnittlich 50 ms verkürzt. Ein unabhängiges Labor testet das Produkt an $n = 25$ Probanden und misst eine durchschnittliche Verkürzung von $\bar{x} = 45$ ms bei einer Standardabweichung von $s = 15$ ms.
+
+\begin{enumerate}
+\item[(a)] Formulieren Sie die Hypothesen für einen \textbf{zweiseitigen} Test (Abweichung in beide Richtungen möglich).
+\item[(b)] Formulieren Sie die Hypothesen für einen \textbf{einseitigen} Test (nur prüfen, ob die Verkürzung geringer als behauptet ist).
+\item[(c)] Führen Sie beide Tests bei $\alpha = 0{,}05$ durch und vergleichen Sie die Ergebnisse.
+\end{enumerate}
+
+\vspace{1cm}
+
+\subsection*{Aufgabe 6 (Studentenversion): Wirksamkeit eines Schlafmittels}
+
+Ein Pharmaunternehmen behauptet, dass sein Schlafmittel die Einschlafzeit um durchschnittlich 15 Minuten verkürzt. Ein unabhängiges Labor testet das Mittel an $n = 20$ Probanden und misst eine durchschnittliche Verkürzung von $\bar{x} = 12{,}5$ Minuten bei einer Standardabweichung von $s = 8$ Minuten.
+
+\begin{enumerate}
+\item[(a)] Formulieren Sie die Hypothesen für einen \textbf{zweiseitigen} Test (Abweichung in beide Richtungen möglich).
+\item[(b)] Formulieren Sie die Hypothesen für einen \textbf{einseitigen} Test (nur prüfen, ob die Verkürzung geringer als behauptet ist).
+\item[(c)] Führen Sie beide Tests bei $\alpha = 0{,}05$ durch und vergleichen Sie die Ergebnisse.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Aufgabe 7: Stichprobengröße und Teststärke}
+
+Ein Forscher plant eine Studie, um zu testen, ob ein neues Medikament den Blutdruck senkt. Aus früheren Studien ist bekannt, dass $\sigma = 10$ mmHg. Der Forscher möchte einen Unterschied von mindestens $\delta = 5$ mmHg nachweisen.
+
+\begin{enumerate}
+\item[(a)] Mit welcher Formel könnte man die benötigte Stichprobengröße $n$ berechnen, um eine bestimmte Teststärke (z.B. $1-\beta = 0{,}8$) zu erreichen?
+\item[(b)] Erkläre qualitativ: Was passiert mit der Teststärke, wenn man die Stichprobengröße verdoppelt?
+\item[(c)] Ein Kollege schlägt vor, nur $n = 16$ Probanden zu testen. Berechnen Sie die Teststatistik, wenn tatsächlich $\bar{x} = 5$ mmHg Reduktion gemessen wird (Test gegen $H_0: \mu = 0$).
+\end{enumerate}
+
+\vspace{1cm}
+
+\subsection*{Aufgabe 7 (Studentenversion): Planung einer klinischen Studie}
+
+Ein Forscher plant eine Studie, um zu testen, ob ein neues Schmerzmittel den Schmerz reduziert. Aus früheren Studien ist bekannt, dass $\sigma = 8$ (Schmerzskala 0-100). Der Forscher möchte einen Unterschied von mindestens $\delta = 6$ Punkten nachweisen.
+
+\begin{enumerate}
+\item[(a)] Mit welcher Formel könnte man die benötigte Stichprobengröße $n$ berechnen, um eine bestimmte Teststärke (z.B. $1-\beta = 0{,}8$) zu erreichen?
+\item[(b)] Erkläre qualitativ: Was passiert mit der Teststärke, wenn man die Stichprobengröße verdreifacht?
+\item[(c)] Ein Kollege schlägt vor, nur $n = 25$ Probanden zu testen. Berechnen Sie die Teststatistik, wenn tatsächlich $\bar{x} = 6$ Punkte Reduktion gemessen wird (Test gegen $H_0: \mu = 0$).
+\end{enumerate}
+
+\vspace{6cm}
+
+\subsection*{Aufgabe 8: Verbindung zwischen Test und Konfidenzintervall}
+
+Ein Wissenschaftler untersucht die durchschnittliche Körpergröße von Studenten. Aus einer Stichprobe von $n = 40$ Studenten berechnet er ein 95\%-Konfidenzintervall für die mittlere Körpergröße: $[172{,}3; 178{,}7]$ cm.
+
+\begin{enumerate}
+\item[(a)] Ohne weitere Berechnungen: Würde ein Test von $H_0: \mu = 180$ cm bei $\alpha = 0{,}05$ verworfen werden?
+\item[(b)] Würde ein Test von $H_0: \mu = 175$ cm bei $\alpha = 0{,}05$ verworfen werden?
+\item[(c)] Erkläre den Zusammenhang zwischen Konfidenzintervallen und Hypothesentests.
+\end{enumerate}
+
+\vspace{1cm}
+
+\subsection*{Aufgabe 8 (Studentenversion): Konfidenzintervall und Hypothesentest}
+
+Ein Ernährungswissenschaftler untersucht den durchschnittlichen täglichen Zuckerkonsum von Erwachsenen. Aus einer Stichprobe von $n = 50$ Personen berechnet er ein 95\%-Konfidenzintervall für den mittleren Konsum: $[58{,}2; 67{,}4]$ Gramm pro Tag.
+
+\begin{enumerate}
+\item[(a)] Ohne weitere Berechnungen: Würde ein Test von $H_0: \mu = 70$ g bei $\alpha = 0{,}05$ verworfen werden?
+\item[(b)] Würde ein Test von $H_0: \mu = 60$ g bei $\alpha = 0{,}05$ verworfen werden?
+\item[(c)] Erkläre den Zusammenhang zwischen Konfidenzintervallen und Hypothesentests.
+\end{enumerate}
+
+\vspace{6cm}
+
+\section*{Zusammenfassung und Tipps}
+
+\begin{itemize}
+\item \textbf{Formulierung ist wichtig}: Achten Sie darauf, ob ein einseitiger oder zweiseitiger Test gefordert ist.
+\item \textbf{z-Test vs. t-Test}: Verwenden Sie z-Test nur bei bekannter Varianz, sonst t-Test.
+\item \textbf{Freiheitsgrade}: Bei t-Tests ist $df = n-1$ (Einstichproben) bzw. $df = n_1+n_2-2$ (Zweistichproben).
+\item \textbf{Interpretation}: „$H_0$ nicht verwerfen" bedeutet NICHT „$H_0$ ist wahr", sondern „keine ausreichenden Belege gegen $H_0$".
+\item \textbf{p-Wert}: Je kleiner der p-Wert, desto stärker der Beleg gegen $H_0$.
+\item \textbf{Fehlerarten merken}: Alpha = Alarm ohne Grund, Beta = Blind für wahren Effekt.
+\item \textbf{Teststärke}: Mehr Daten $\Rightarrow$ höhere Power $\Rightarrow$ bessere Erkennung echter Effekte.
+\end{itemize}
+
+\end{document}

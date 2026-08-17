@@ -1,0 +1,165 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\geometry{margin=2.5cm}
+
+% Kopf- und Fußzeile
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Übungsaufgaben: Hypothesentests (Studentenversion)}
+\fancyhead[R]{Seite \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Math operators
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+
+\begin{document}
+
+\begin{center}
+{\Huge\bfseries Übungsaufgaben}\\[0.5cm]
+{\LARGE Hypothesentests}\\[0.5cm]
+{\large Studentenversion – Zum selbstständigen Üben}\\[1cm]
+{\large Prüfungsvorbereitung Statistik}
+\end{center}
+
+\vspace{1cm}
+
+\section*{Aufgaben zum selbstständigen Bearbeiten}
+
+\textbf{Hinweis}: Diese Aufgaben sind analog zu den Tafelaufgaben aufgebaut. Nutzen Sie die Tabellen und die Einführung aus dem Hauptdokument.
+
+\vspace{1cm}
+
+\subsection*{Aufgabe 1: Abfüllanlage für Getränkeflaschen (z-Test)}
+
+Eine Abfüllanlage für Getränkeflaschen soll pro Flasche genau $\mu_0 = 500$ ml abfüllen. Aus Erfahrung ist bekannt, dass die Standardabweichung $\sigma = 3{,}2$ ml beträgt. Der Betriebsleiter entnimmt eine Stichprobe von $n = 40$ Flaschen und misst einen durchschnittlichen Füllstand von $\bar{x} = 499{,}2$ ml.
+
+\begin{enumerate}
+\item[(a)] Formulieren Sie die Null- und Alternativhypothese für einen zweiseitigen Test.
+\item[(b)] Berechnen Sie die Teststatistik.
+\item[(c)] Entscheiden Sie bei einem Signifikanzniveau von $\alpha = 0{,}05$, ob $H_0$ verworfen werden kann.
+\item[(d)] Berechnen Sie den p-Wert und interpretieren Sie das Ergebnis.
+\end{enumerate}
+
+\vspace{8cm}
+
+\subsection*{Aufgabe 2: Akkulaufzeit von Smartphones (t-Test)}
+
+Ein Hersteller behauptet, dass die Akkulaufzeit seines neuen Smartphones durchschnittlich 12 Stunden beträgt. Ein unabhängiger Tester misst bei $n = 8$ Geräten folgende Akkulaufzeiten (in Stunden): 11.2, 12.5, 11.8, 12.1, 11.5, 12.8, 11.9, 12.0.
+
+\begin{enumerate}
+\item[(a)] Berechnen Sie Mittelwert und Standardabweichung der Stichprobe.
+\item[(b)] Testen Sie bei $\alpha = 0{,}05$, ob die behauptete durchschnittliche Akkulaufzeit erreicht wird (zweiseitiger Test).
+\item[(c)] Was würde sich ändern, wenn Sie nur testen wollten, ob die Akkulaufzeit \textbf{geringer} als 12 Stunden ist (einseitiger Test)?
+\end{enumerate}
+
+\vspace{8cm}
+
+\subsection*{Aufgabe 3: Vergleich zweier Trainingsmethoden (Zweistichproben-t-Test)}
+
+In einem Fitnessstudio werden zwei verschiedene Trainingsmethoden getestet. Methode A wird bei $n_1 = 16$ Teilnehmern angewendet, Methode B bei $n_2 = 14$ Teilnehmern. Der Gewichtsverlust (in kg) nach 4 Wochen ist:
+
+\begin{itemize}
+\item Methode A: $\bar{x}_1 = 5{,}8$ kg, $s_1 = 1{,}4$ kg
+\item Methode B: $\bar{x}_2 = 4{,}9$ kg, $s_2 = 1{,}2$ kg
+\end{itemize}
+
+Testen Sie bei $\alpha = 0{,}05$, ob sich die beiden Methoden signifikant unterscheiden. Nehmen Sie an, dass die Varianzen gleich sind.
+
+\newpage
+
+\subsection*{Aufgabe 4: Diagnostischer Test für Diabetes (Fehlerarten)}
+
+Ein neuer Bluttest zur Diagnose von Diabetes wurde an 800 Personen durchgeführt, von denen tatsächlich 150 an Diabetes erkrankt sind.
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Realität} & \textbf{Test negativ} & \textbf{Test positiv} & \textbf{Summe} \\
+\hline
+Gesund & 610 & 40 & 650 \\
+\hline
+Diabetes & 25 & 125 & 150 \\
+\hline
+\textbf{Summe} & 635 & 165 & 800 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+\item[(a)] Berechnen Sie die Wahrscheinlichkeit für einen Fehler 1. Art ($\alpha$).
+\item[(b)] Berechnen Sie die Wahrscheinlichkeit für einen Fehler 2. Art ($\beta$).
+\item[(c)] Berechnen Sie die Teststärke (Power) des Tests.
+\item[(d)] Berechnen Sie Sensitivität, Spezifität, Präzision und Genauigkeit.
+\end{enumerate}
+
+\vspace{8cm}
+
+\subsection*{Aufgabe 5: p-Wert eines Studienergebnisses}
+
+Ein Forscher untersucht, ob eine neue Unterrichtsmethode die Mathematikleistung verbessert. Er testet $H_0: \mu = 75$ gegen $H_1: \mu > 75$ (einseitiger Test) und erhält eine Teststatistik von $Z = 2{,}15$.
+
+\begin{enumerate}
+\item[(a)] Berechnen Sie den p-Wert für diesen einseitigen Test.
+\item[(b)] Würde $H_0$ bei $\alpha = 0{,}05$ verworfen?
+\item[(c)] Würde $H_0$ bei $\alpha = 0{,}01$ verworfen?
+\item[(d)] Interpretieren Sie den p-Wert in eigenen Worten.
+\end{enumerate}
+
+\vspace{8cm}
+
+\subsection*{Aufgabe 6: Wirksamkeit eines Schlafmittels (Einseitig vs. zweiseitig)}
+
+Ein Pharmaunternehmen behauptet, dass sein Schlafmittel die Einschlafzeit um durchschnittlich 15 Minuten verkürzt. Ein unabhängiges Labor testet das Mittel an $n = 20$ Probanden und misst eine durchschnittliche Verkürzung von $\bar{x} = 12{,}5$ Minuten bei einer Standardabweichung von $s = 8$ Minuten.
+
+\begin{enumerate}
+\item[(a)] Formulieren Sie die Hypothesen für einen \textbf{zweiseitigen} Test (Abweichung in beide Richtungen möglich).
+\item[(b)] Formulieren Sie die Hypothesen für einen \textbf{einseitigen} Test (nur prüfen, ob die Verkürzung geringer als behauptet ist).
+\item[(c)] Führen Sie beide Tests bei $\alpha = 0{,}05$ durch und vergleichen Sie die Ergebnisse.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Aufgabe 7: Planung einer klinischen Studie (Stichprobengröße)}
+
+Ein Forscher plant eine Studie, um zu testen, ob ein neues Schmerzmittel den Schmerz reduziert. Aus früheren Studien ist bekannt, dass $\sigma = 8$ (Schmerzskala 0-100). Der Forscher möchte einen Unterschied von mindestens $\delta = 6$ Punkten nachweisen.
+
+\begin{enumerate}
+\item[(a)] Mit welcher Formel könnte man die benötigte Stichprobengröße $n$ berechnen, um eine bestimmte Teststärke (z.B. $1-\beta = 0{,}8$) zu erreichen?
+\item[(b)] Erkläre qualitativ: Was passiert mit der Teststärke, wenn man die Stichprobengröße verdreifacht?
+\item[(c)] Ein Kollege schlägt vor, nur $n = 25$ Probanden zu testen. Berechnen Sie die Teststatistik, wenn tatsächlich $\bar{x} = 6$ Punkte Reduktion gemessen wird (Test gegen $H_0: \mu = 0$).
+\end{enumerate}
+
+\vspace{8cm}
+
+\subsection*{Aufgabe 8: Konfidenzintervall und Hypothesentest}
+
+Ein Ernährungswissenschaftler untersucht den durchschnittlichen täglichen Zuckerkonsum von Erwachsenen. Aus einer Stichprobe von $n = 50$ Personen berechnet er ein 95\%-Konfidenzintervall für den mittleren Konsum: $[58{,}2; 67{,}4]$ Gramm pro Tag.
+
+\begin{enumerate}
+\item[(a)] Ohne weitere Berechnungen: Würde ein Test von $H_0: \mu = 70$ g bei $\alpha = 0{,}05$ verworfen werden?
+\item[(b)] Würde ein Test von $H_0: \mu = 60$ g bei $\alpha = 0{,}05$ verworfen werden?
+\item[(c)] Erkläre den Zusammenhang zwischen Konfidenzintervallen und Hypothesentests.
+\end{enumerate}
+
+\vspace{8cm}
+
+\section*{Hinweise zur Bearbeitung}
+
+\begin{itemize}
+\item Nutzen Sie die z-Tabelle und t-Tabelle aus dem Hauptdokument
+\item Arbeiten Sie schrittweise nach dem Schema: Hypothesen aufstellen $\rightarrow$ Teststatistik berechnen $\rightarrow$ Kritischen Wert bestimmen $\rightarrow$ Entscheidung treffen $\rightarrow$ Interpretieren
+\item Achten Sie auf die Unterschiede zwischen einseitigen und zweiseitigen Tests
+\item Bei t-Tests: Vergessen Sie nicht die Freiheitsgrade korrekt zu berechnen
+\item Überprüfen Sie immer, ob die Voraussetzungen des Tests erfüllt sind
+\end{itemize}
+
+\end{document}

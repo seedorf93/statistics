@@ -1,0 +1,90 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\title{Analysis für Informatiker – Blatt 9\\Aufgabe 1: Logarithmengesetze}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Aufgabe 1 (8 Punkte)}
+
+\subsection*{Wichtige Grundlagen aus dem Skript:}
+\begin{itemize}
+    \item Definition 8.8: $\exp_a(x) = \exp(\ln(a) \cdot x)$, auch $a^x$ geschrieben
+    \item $\log_a$ ist die Umkehrfunktion von $\exp_a$, d.h. $\exp_a(\log_a(x)) = x$ und $\log_a(\exp_a(z)) = z$
+    \item Funktionalgleichung (Satz 6.31): $\exp(x+y) = \exp(x) \cdot \exp(y)$
+    \item Korollar 6.32(i): $\exp(-x) = \frac{1}{\exp(x)}$
+\end{itemize}
+
+\subsection*{a) $\log_a(x \cdot y) = \log_a(x) + \log_a(y)$}
+
+\textbf{Beweis:}
+Wir betrachten $\exp_a(\log_a(x) + \log_a(y))$ und zeigen, dass dies gleich $x \cdot y$ ist:
+
+\begin{align*}
+\exp_a(\log_a(x) + \log_a(y)) 
+&= \exp\big(\ln(a) \cdot (\log_a(x) + \log_a(y))\big) \\
+&= \exp\big(\ln(a) \cdot \log_a(x) + \ln(a) \cdot \log_a(y)\big) \\
+&\stackrel{\text{Satz 6.31}}{=} \exp(\ln(a) \cdot \log_a(x)) \cdot \exp(\ln(a) \cdot \log_a(y)) \\
+&= \exp_a(\log_a(x)) \cdot \exp_a(\log_a(y)) \\
+&= x \cdot y
+\end{align*}
+
+Da $\exp_a$ streng monoton und damit bijektiv ist, und $\exp_a(\log_a(x \cdot y)) = x \cdot y$, folgt:
+$$\log_a(x) + \log_a(y) = \log_a(x \cdot y) \qquad \checkmark$$
+
+\subsection*{b) $\log_a\left(\frac{x}{y}\right) = \log_a(x) - \log_a(y)$}
+
+\textbf{Beweis:}
+Analog zu Teil a) betrachten wir:
+
+\begin{align*}
+\exp_a(\log_a(x) - \log_a(y)) 
+&= \exp\big(\ln(a) \cdot (\log_a(x) - \log_a(y))\big) \\
+&= \exp(\ln(a) \cdot \log_a(x)) \cdot \exp(-\ln(a) \cdot \log_a(y)) \\
+&= \exp_a(\log_a(x)) \cdot \exp_a(-\log_a(y)) \\
+&\stackrel{\text{Kor. 6.32}}{=} x \cdot \frac{1}{\exp_a(\log_a(y))} \\
+&= \frac{x}{y}
+\end{align*}
+
+Da $\exp_a$ bijektiv ist, folgt:
+$$\log_a(x) - \log_a(y) = \log_a\left(\frac{x}{y}\right) \qquad \checkmark$$
+
+\subsection*{c) $\log_a(x) = \frac{\ln(x)}{\ln(a)}$}
+
+\textbf{Beweis:}
+Aus der Definition wissen wir, dass für alle $x \in \mathbb{R}_{>0}$ gilt:
+$$\exp_a(\log_a(x)) = x$$
+
+Das bedeutet:
+$$\exp(\ln(a) \cdot \log_a(x)) = x$$
+
+Wenden wir $\ln$ (die Umkehrfunktion von $\exp$, siehe Satz 8.6) auf beide Seiten an:
+\begin{align*}
+\ln(\exp(\ln(a) \cdot \log_a(x))) &= \ln(x)\\
+\ln(a) \cdot \log_a(x) &= \ln(x)
+\end{align*}
+
+Division durch $\ln(a)$ (beachte: $\ln(a) \neq 0$, da $a \neq 1$):
+$$\log_a(x) = \frac{\ln(x)}{\ln(a)} \qquad \checkmark$$
+
+\subsection*{d) $\log_a(x^y) = y \cdot \log_a(x)$}
+
+\textbf{Beweis:}
+Mit Teil c) haben wir:
+$$\log_a(x^y) = \frac{\ln(x^y)}{\ln(a)}$$
+
+Nach Bemerkung 8.10 ist $x^y = \exp(y \cdot \ln(x))$. Wenden wir $\ln$ an:
+$$\ln(x^y) = \ln(\exp(y \cdot \ln(x))) = y \cdot \ln(x)$$
+
+Somit:
+$$\log_a(x^y) = \frac{y \cdot \ln(x)}{\ln(a)} = y \cdot \frac{\ln(x)}{\ln(a)} \stackrel{\text{Teil c)}}{=} y \cdot \log_a(x) \qquad \checkmark$$
+
+\end{document}

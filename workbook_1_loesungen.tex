@@ -1,0 +1,664 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{xcolor}
+\geometry{margin=2.5cm}
+
+% Kopf- und Fußzeile
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Workbook 1: Lösungen}
+\fancyhead[R]{Seite \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Lösungsumgebung
+\newenvironment{loesung}{\par\medskip\noindent\textcolor{blue}{\textbf{Lösung:}}\par\nopagebreak}{\par\medskip}
+
+\begin{document}
+
+\begin{center}
+{\Huge\bfseries Lösungen zu Workbook 1}\\[0.5cm]
+{\LARGE Grundlagen \& Deskriptive Statistik}\\[1cm]
+{\large Dozenten-Exemplar}
+\end{center}
+
+\vspace{1cm}
+
+\section*{Teil A: Grundbegriffe (9 Punkte)}
+
+\subsection*{Aufgabe 1: Merkmale und Merkmalsausprägungen (4 Punkte)}
+
+\begin{loesung}
+\begin{enumerate}
+\item[(a)] \textbf{Statistisches Merkmal:} Kundenzufriedenheit (1 Punkt)
+\item[(b)] \textbf{Merkmalsausprägungen:} $\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\}$ (1 Punkt)
+\item[(c)] \textbf{Merkmalsträger:} Max Müller (oder: ein Kunde, einer der 500 befragten Kunden) (1 Punkt)
+\item[(d)] \textbf{Beobachteter Wert:} 8 (1 Punkt)
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Aufgabe 2: Skalenniveaus identifizieren (5 Punkte)}
+
+\begin{loesung}
+\begin{enumerate}
+\item[(a)] \textbf{Postleitzahlen:} Nominal. Die Zahlen dienen nur zur Identifikation, haben keine natürliche Ordnung. (1 Punkt)
+
+\item[(b)] \textbf{Schulnoten (1-6):} Ordinal. Es gibt eine klare Rangordnung (1 besser als 2 besser als 3...), aber die Abstände sind nicht gleich groß bzw. nicht interpretierbar. (1 Punkt)
+
+\item[(c)] \textbf{Körpergewicht in kg:} Metrisch (Verhältnisskala). Es gibt einen natürlichen Nullpunkt und Abstände/Verhältnisse sind interpretierbar (80 kg ist doppelt so schwer wie 40 kg). (1 Punkt)
+
+\item[(d)] \textbf{Bildungsabschluss:} Ordinal. Es gibt eine Rangordnung (Studium > Abitur > Realschule > Hauptschule), aber keine gleichen Abstände. (1 Punkt)
+
+\item[(e)] \textbf{Temperatur in Kelvin:} Metrisch (Verhältnisskala). Es gibt einen absoluten Nullpunkt (0 K = absoluter Nullpunkt), Verhältnisse sind interpretierbar. (1 Punkt)
+\end{enumerate}
+\end{loesung}
+
+\newpage
+
+\section*{Teil B: Häufigkeiten und Häufigkeitstabellen (11 Punkte)}
+
+\subsection*{Aufgabe 3: Häufigkeitstabelle erstellen (6 Punkte)}
+
+\begin{loesung}
+\textbf{a)} Häufigkeitstabelle (4 Punkte):
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Verkehrsmittel} & $n_i$ & $f_i$ & \textbf{Prozent} \\
+\midrule
+Auto & 48 & 0,40 & 40\% \\
+Öffentliche Verkehrsmittel & 35 & 0,292 & 29,2\% \\
+Fahrrad & 22 & 0,183 & 18,3\% \\
+Zu Fuß & 15 & 0,125 & 12,5\% \\
+\midrule
+\textbf{Summe} & 120 & 1,00 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textit{Bewertung: 1 Punkt für korrekte Struktur, 3 Punkte für korrekte Berechnung aller Werte}
+
+\bigskip
+
+\textbf{b)} Anteil ohne Auto: $1 - 0,40 = 0,60 = 60\%$
+
+Alternativ: $\frac{35+22+15}{120} = \frac{72}{120} = 0,6 = 60\%$ (1 Punkt)
+
+\bigskip
+
+\textbf{c)} Nein, kumulative Häufigkeiten sind nicht sinnvoll, da es sich um nominale Daten handelt (Verkehrsmittel haben keine natürliche Ordnung). Kumulative Häufigkeiten sind nur bei ordinalen oder metrischen Daten sinnvoll. (1 Punkt)
+\end{loesung}
+
+\subsection*{Aufgabe 4: Relative und kumulative Häufigkeiten (5 Punkte)}
+
+\begin{loesung}
+\textbf{a)} Relative Häufigkeiten (2 Punkte):
+
+\begin{center}
+\begin{tabular}{c|c|c}
+Bewertung & Absolute Häufigkeit $n_i$ & Relative Häufigkeit $f_i$ \\
+\hline
+1 & 8 & $\frac{8}{80} = 0,10$ \\
+2 & 22 & $\frac{22}{80} = 0,275$ \\
+3 & 28 & $\frac{28}{80} = 0,35$ \\
+4 & 15 & $\frac{15}{80} = 0,1875$ \\
+5 & 7 & $\frac{7}{80} = 0,0875$ \\
+\hline
+Summe & 80 & 1,00
+\end{tabular}
+\end{center}
+
+\bigskip
+
+\textbf{b)} Kumulative relative Häufigkeiten (2 Punkte):
+
+\begin{center}
+\begin{tabular}{c|c|c}
+Bewertung & $f_i$ & Kumulative $F_i$ \\
+\hline
+1 & 0,10 & 0,10 \\
+2 & 0,275 & 0,375 \\
+3 & 0,35 & 0,725 \\
+4 & 0,1875 & 0,9125 \\
+5 & 0,0875 & 1,00
+\end{tabular}
+\end{center}
+
+\bigskip
+
+\textbf{c)} 72,5\% der Studierenden fanden die Klausur höchstens mittelschwer.
+
+Begründung: $F_3 = 0,725 = 72,5\%$ (1 Punkt)
+\end{loesung}
+
+\newpage
+
+\section*{Teil C: Lageparameter (15 Punkte)}
+
+\subsection*{Aufgabe 5: Modus, Median und arithmetisches Mittel (6 Punkte)}
+
+Daten: 45, 52, 58, 62, 62, 65, 68, 75, 92
+
+\begin{loesung}
+\textbf{a)} \textbf{Modus:} 62 (kommt zweimal vor, alle anderen nur einmal) (1 Punkt)
+
+\bigskip
+
+\textbf{b)} \textbf{Median:} Bei $n=9$ (ungerade) ist der Median der mittlere Wert an Position $\frac{n+1}{2} = \frac{10}{2} = 5$.
+
+Die Daten sind bereits sortiert: 45, 52, 58, 62, \underline{62}, 65, 68, 75, 92
+
+$\Rightarrow$ Median = 62 (2 Punkte)
+
+\bigskip
+
+\textbf{c)} \textbf{Arithmetisches Mittel:}
+\[\bar{x} = \frac{1}{9}(45+52+58+62+62+65+68+75+92) = \frac{579}{9} = 64,33\]
+(2 Punkte)
+
+\bigskip
+
+\textbf{d)} Der Median (62) oder der Modus (62) beschreiben die typische Leistung am besten, da der Mittelwert (64,33) durch den Ausreißer 92 nach oben gezogen wird. Der Median ist robust gegenüber Ausreißern. (1 Punkt)
+\end{loesung}
+
+\subsection*{Aufgabe 6: Einfluss von Ausreißern (5 Punkte)}
+
+Daten: 2900, 3100, 3200, 3300, 3400, 9500
+
+\begin{loesung}
+\textbf{a)} \textbf{Arithmetisches Mittel:}
+\[\bar{x} = \frac{2900+3100+3200+3300+3400+9500}{6} = \frac{25400}{6} = 4233,33 \text{ Euro}\]
+(2 Punkte)
+
+\bigskip
+
+\textbf{b)} \textbf{Median:} Bei $n=6$ (gerade) ist der Median der Durchschnitt der beiden mittleren Werte an Position 3 und 4:
+\[\text{Median} = \frac{3200 + 3300}{2} = \frac{6500}{2} = 3250 \text{ Euro}\]
+(2 Punkte)
+
+\bigskip
+
+\textbf{c)} Der Median ist robuster gegenüber Ausreißern.
+
+\textit{Begründung:} Der Median (3250 Euro) repräsentiert das „typische" Gehalt viel besser als der Mittelwert (4233,33 Euro), der stark durch das Ausreißer-Gehalt von 9500 Euro nach oben verzerrt wird. Der Median wird nur von der Position, nicht vom Wert des Ausreißers beeinflusst. (1 Punkt)
+\end{loesung}
+
+\newpage
+
+\subsection*{Aufgabe 7: Varianz und Standardabweichung (6 Punkte)}
+
+Daten: 10, 12, 15, 18, 20
+
+\begin{loesung}
+\textbf{a)} \textbf{Arithmetisches Mittel:}
+\[\bar{x} = \frac{10+12+15+18+20}{5} = \frac{75}{5} = 15\]
+(1 Punkt)
+
+\bigskip
+
+\textbf{b)} \textbf{Empirische Varianz:}
+\begin{align*}
+s^2 &= \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2 \\
+&= \frac{1}{4}[(10-15)^2 + (12-15)^2 + (15-15)^2 + (18-15)^2 + (20-15)^2] \\
+&= \frac{1}{4}[(-5)^2 + (-3)^2 + 0^2 + 3^2 + 5^2] \\
+&= \frac{1}{4}[25 + 9 + 0 + 9 + 25] \\
+&= \frac{68}{4} = 17
+\end{align*}
+(3 Punkte: 1 Punkt für Formel, 2 Punkte für korrekte Berechnung)
+
+\bigskip
+
+\textbf{c)} \textbf{Standardabweichung:}
+\[s = \sqrt{s^2} = \sqrt{17} \approx 4,12\]
+(1 Punkt)
+
+\bigskip
+
+\textbf{d)} Die Standardabweichung von ca. 4,12 gibt an, wie stark die Werte im Durchschnitt vom Mittelwert (15) abweichen. Sie ist ein Maß für die Streuung der Daten. (1 Punkt)
+\end{loesung}
+
+\newpage
+
+\section*{Teil D: Quartile und Boxplot (6 Punkte)}
+
+\subsection*{Aufgabe 8: Quartile und Boxplot (6 Punkte)}
+
+Daten: 15, 18, 22, 25, 28, 30, 35, 38, 42, 48, 55
+
+\begin{loesung}
+\textbf{a)} \textbf{Median ($Q_2$):} Bei $n=11$ (ungerade) ist der Median an Position $\frac{n+1}{2} = 6$:
+
+15, 18, 22, 25, 28, \underline{30}, 35, 38, 42, 48, 55
+
+$\Rightarrow Q_2 = 30$ (1 Punkt)
+
+\bigskip
+
+\textbf{b)} \textbf{1. Quartil ($Q_1$):}
+Untere Hälfte (ohne Median): 15, 18, 22, 25, 28
+
+Bei 5 Werten ist $Q_1$ der mittlere Wert (Position 3): $Q_1 = 22$ (2 Punkte)
+
+\bigskip
+
+\textbf{c)} \textbf{3. Quartil ($Q_3$):}
+Obere Hälfte (ohne Median): 35, 38, 42, 48, 55
+
+Bei 5 Werten ist $Q_3$ der mittlere Wert (Position 3): $Q_3 = 42$ (2 Punkte)
+
+\bigskip
+
+\textbf{d)} \textbf{Interquartilsabstand:}
+\[\text{IQR} = Q_3 - Q_1 = 42 - 22 = 20\]
+(1 Punkt)
+
+\textit{Interpretation: 50\% der Werte liegen in einem Bereich von 20 Einheiten.}
+\end{loesung}
+
+\newpage
+
+\section*{Teil E: Anwendung und Interpretation (13 Punkte)}
+
+\subsection*{Aufgabe 9: Skalenniveau und geeignete Parameter (4 Punkte)}
+
+\begin{loesung}
+\begin{enumerate}
+\item[(a)] \textbf{Haarfarbe (nominal):} Nur Modus sinnvoll (1 Punkt)
+
+\item[(b)] \textbf{Schulnoten (ordinal):} Modus und Median sinnvoll. Arithmetisches Mittel wird oft berechnet, ist aber eigentlich nicht korrekt, da Abstände nicht gleich sind. (1 Punkt)
+
+\item[(c)] \textbf{Körpergröße (metrisch):} Alle drei Parameter (Modus, Median, arithmetisches Mittel) sind sinnvoll (1 Punkt)
+
+\item[(d)] \textbf{Studiengang (nominal):} Nur Modus sinnvoll (1 Punkt)
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Aufgabe 10: Interpretation von Kennzahlen (5 Punkte)}
+
+\begin{loesung}
+\textbf{a)} Kurs A hat homogenere Leistungen.
+
+\textit{Begründung:} Die Standardabweichung in Kurs A (8 Punkte) ist viel kleiner als in Kurs B (18 Punkte). Das bedeutet, dass die Leistungen in Kurs A enger um den Mittelwert streuen, während in Kurs B die Leistungen stark variieren. (2 Punkte)
+
+\bigskip
+
+\textbf{b)} In Kurs B ist der Median (70) größer als der Mittelwert (65).
+
+\textit{Interpretation:} Dies deutet auf eine linkschiefe Verteilung hin, d.h. es gibt einige schwache Ausreißer nach unten, die den Mittelwert nach unten ziehen, während die Mehrheit der Studierenden besser abschneidet. (2 Punkte)
+
+\bigskip
+
+\textbf{c)} In Kurs B, weil dort die obere Hälfte deutlich besser ist (Median 70 > Mittelwert 65), während in Kurs A die Verteilung symmetrischer ist (Median ≈ Mittelwert). (1 Punkt)
+\end{loesung}
+
+\newpage
+
+\subsection*{Aufgabe 11: Geometrisches Mittel (4 Punkte)}
+
+\begin{loesung}
+\textbf{a)} \textbf{Geometrisches Mittel:}
+\begin{align*}
+\bar{x}_{geom} &= \sqrt[3]{1,10 \cdot 0,95 \cdot 1,08} \\
+&= \sqrt[3]{1,1286} \\
+&= 1,0411
+\end{align*}
+
+Die durchschnittliche jährliche Rendite beträgt etwa 4,11\%. (3 Punkte)
+
+\bigskip
+
+\textbf{b)} Das geometrische Mittel ist hier angemessen, weil:
+\begin{itemize}
+\item Die Renditen multiplikativ wirken (nicht additiv)
+\item Das geometrische Mittel die tatsächliche durchschnittliche Wachstumsrate angibt
+\item Es berücksichtigt, dass Verluste und Gewinne nicht symmetrisch wirken
+\end{itemize}
+
+Das arithmetische Mittel $\frac{10\% + (-5\%) + 8\%}{3} = 4,33\%$ würde die tatsächliche Performance überschätzen. (1 Punkt)
+
+\textit{Kontrolle: $1000 \cdot 1,10 \cdot 0,95 \cdot 1,08 = 1128,60$ Euro}
+
+\textit{Mit geometrischem Mittel: $1000 \cdot 1,0411^3 = 1128,60$ Euro ✓}
+\end{loesung}
+
+\subsection*{Aufgabe 12: Histogramm interpretieren (4 Punkte)}
+
+\begin{loesung}
+\textbf{a)} Die meisten Teilnehmer befinden sich in der Altersklasse 20-30 Jahre (28 Personen). (1 Punkt)
+
+\bigskip
+
+\textbf{b)} Zwischen 30 und 50 Jahre alt:
+\begin{itemize}
+\item Altersklasse 30-40: 22 Personen
+\item Altersklasse 40-50: 18 Personen
+\item \textbf{Summe: 40 Personen}
+\end{itemize}
+(2 Punkte)
+
+\bigskip
+
+\textbf{c)} Die Verteilung ist \textbf{rechtsschief} (oder: positiv schief, linkssteil).
+
+\textit{Begründung:} Die meisten Werte liegen im unteren/mittleren Bereich (jüngere Teilnehmer), während die Verteilung nach rechts (höheres Alter) einen langen „Schwanz" aufweist. (1 Punkt)
+\end{loesung}
+
+\newpage
+
+\section*{Teil F: Zweidimensionale Statistik (16 Punkte)}
+
+\subsection*{Aufgabe 13: Kovarianz und Korrelation (6 Punkte)}
+
+\begin{loesung}
+Daten: $x$: 5, 8, 10, 12, 15 und $y$: 60, 70, 75, 85, 90
+
+\bigskip
+
+\textbf{a)} Mittelwerte:
+\[\bar{x} = \frac{5+8+10+12+15}{5} = \frac{50}{5} = 10\]
+\[\bar{y} = \frac{60+70+75+85+90}{5} = \frac{380}{5} = 76\]
+(1 Punkt)
+
+\bigskip
+
+\textbf{b)} Kovarianz:
+\begin{align*}
+s_{xy} &= \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y}) \\
+&= \frac{1}{4}[(5-10)(60-76) + (8-10)(70-76) + (10-10)(75-76) \\
+&\quad + (12-10)(85-76) + (15-10)(90-76)] \\
+&= \frac{1}{4}[(-5)(-16) + (-2)(-6) + (0)(-1) + (2)(9) + (5)(14)] \\
+&= \frac{1}{4}[80 + 12 + 0 + 18 + 70] \\
+&= \frac{180}{4} = 45
+\end{align*}
+(3 Punkte: 1 Punkt für Formel, 2 Punkte für Berechnung)
+
+\bigskip
+
+\textbf{c)} Das Vorzeichen ist positiv ($s_{xy} = 45 > 0$).
+
+\textit{Interpretation:} Es liegt ein positiver Zusammenhang vor: Wenn die Lernstunden steigen, steigen tendenziell auch die Klausurpunkte. (1 Punkt)
+
+\bigskip
+
+\textbf{d)} Die Kovarianz ist von den Einheiten der Variablen abhängig und daher schwer interpretierbar. Man kann nicht sagen, ob $s_{xy} = 45$ ein „starker" oder „schwacher" Zusammenhang ist. Deshalb standardisiert man die Kovarianz zum Korrelationskoeffizienten. (1 Punkt)
+\end{loesung}
+
+\newpage
+
+\subsection*{Aufgabe 14: Korrelationskoeffizient (5 Punkte)}
+
+\begin{loesung}
+Gegeben: $s_{xy} = 45$, $s_x = 3,81$, $s_y = 12,25$
+
+\bigskip
+
+\textbf{a)} Korrelationskoeffizient:
+\[r = \frac{s_{xy}}{s_x \cdot s_y} = \frac{45}{3,81 \cdot 12,25} = \frac{45}{46,67} \approx 0,96\]
+(2 Punkte)
+
+\bigskip
+
+\textbf{b)} \textit{Interpretation:}
+\begin{itemize}
+\item $r \approx 0,96$ ist sehr nah an +1
+\item Es besteht ein stark positiver linearer Zusammenhang
+\item Wenn Lernstunden steigen, steigen die Klausurpunkte nahezu linear
+\item Der Korrelationskoeffizient ist dimensionslos und liegt zwischen -1 und +1
+\end{itemize}
+(2 Punkte)
+
+\bigskip
+
+\textbf{c)} Es liegt ein \textbf{sehr starker} positiver linearer Zusammenhang vor.
+
+\textit{Faustregeln:} $|r| > 0,8$ = stark, $0,5 < |r| < 0,8$ = mittel, $|r| < 0,5$ = schwach
+
+(1 Punkt)
+\end{loesung}
+
+\subsection*{Aufgabe 15: Einfache lineare Regression (5 Punkte)}
+
+\begin{loesung}
+Gegeben: $\bar{x} = 10$, $\bar{y} = 76$, $s_{xy} = 45$, $s_x = 3,81$
+
+\bigskip
+
+\textbf{a)} Steigung der Regressionsgeraden:
+\[\hat{\beta}_1 = \frac{s_{xy}}{s_x^2} = \frac{45}{(3,81)^2} = \frac{45}{14,52} \approx 3,10\]
+
+\textit{Interpretation:} Pro zusätzlicher Lernstunde steigen die Klausurpunkte im Durchschnitt um etwa 3,1 Punkte. (2 Punkte)
+
+\bigskip
+
+\textbf{b)} y-Achsenabschnitt:
+\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x} = 76 - 3,10 \cdot 10 = 76 - 31 = 45\]
+
+\textit{Interpretation:} Bei 0 Lernstunden würde man etwa 45 Punkte erwarten (theoretischer Wert). (2 Punkte)
+
+\bigskip
+
+\textbf{c)} Prognose für 20 Lernstunden:
+\[\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 \cdot x = 45 + 3,10 \cdot 20 = 45 + 62 = 107 \text{ Punkte}\]
+
+\textit{Anmerkung:} Diese Prognose ist eine Extrapolation (außerhalb der Daten) und sollte mit Vorsicht interpretiert werden. (1 Punkt)
+\end{loesung}
+
+\newpage
+
+\section*{Teil G: Klassenbildung (6 Punkte)}
+
+\subsection*{Aufgabe 16: Klassenbildung (6 Punkte)}
+
+\begin{loesung}
+\textbf{a)} Arithmetisches Mittel mit klassierten Daten:
+\begin{align*}
+\bar{x} &= \frac{1}{n}\sum_{i=1}^{k} n_i \cdot x_i^* \\
+&= \frac{1}{50}[8 \cdot 1750 + 15 \cdot 2250 + 18 \cdot 2750 + 6 \cdot 3250 + 3 \cdot 3750] \\
+&= \frac{1}{50}[14000 + 33750 + 49500 + 19500 + 11250] \\
+&= \frac{128000}{50} \\
+&= 2560 \text{ Euro}
+\end{align*}
+(3 Punkte)
+
+\bigskip
+
+\textbf{b)} Relative Häufigkeiten:
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\textbf{Klasse} & $n_i$ & $f_i$ \\
+\hline
+1500-2000 & 8 & $\frac{8}{50} = 0,16$ \\
+2000-2500 & 15 & $\frac{15}{50} = 0,30$ \\
+2500-3000 & 18 & $\frac{18}{50} = 0,36$ \\
+3000-3500 & 6 & $\frac{6}{50} = 0,12$ \\
+3500-4000 & 3 & $\frac{3}{50} = 0,06$
+\end{tabular}
+\end{center}
+(2 Punkte)
+
+\bigskip
+
+\textbf{c)} Der Median liegt in der Klasse \textbf{2500-3000 Euro}.
+
+\textit{Begründung:}
+\begin{itemize}
+\item Bei 50 Personen liegt der Median zwischen Person 25 und 26
+\item Kumulative Häufigkeiten: 8 (bis 2000€), 23 (bis 2500€), 41 (bis 3000€)
+\item Die 25. und 26. Person liegen in der Klasse 2500-3000€
+\end{itemize}
+(1 Punkt)
+\end{loesung}
+
+\vfill
+
+\begin{center}
+\rule{10cm}{0.4pt}
+
+\bigskip
+
+\textbf{Punkteverteilung}
+
+\begin{tabular}{ll}
+Teil A (Grundbegriffe): & 9 Punkte \\
+Teil B (Häufigkeiten): & 11 Punkte \\
+Teil C (Lageparameter): & 15 Punkte \\
+Teil D (Quartile/Boxplot): & 6 Punkte \\
+Teil E (Anwendung): & 13 Punkte \\
+Teil F (Zweidimensionale Statistik): & 16 Punkte \\
+Teil G (Klassenbildung): & 6 Punkte \\
+Teil H (Histogramm \& Perzentile): & 12 Punkte \\
+\hline
+\textbf{Gesamt:} & \textbf{94 Punkte}
+\end{tabular}
+\end{center}
+
+\newpage
+
+\section*{Teil H: Histogramm und Perzentile (12 Punkte)}
+
+\subsection*{Aufgabe 17: Histogramm zeichnen (6 Punkte)}
+
+\begin{loesung}
+Daten: $n = 64$, $x_{min} = 155$, $x_{max} = 200$
+
+\bigskip
+
+\textbf{a)} Anzahl der Klassen mit Sturges-Regel:
+\[k = \lceil 1 + \log_2(64) \rceil = \lceil 1 + 6 \rceil = \lceil 7 \rceil = 7\]
+
+(2 Punkte)
+
+\bigskip
+
+\textbf{b)} Klassenbreite und Häufigkeitstabelle:
+
+Klassenbreite: $b = \frac{200 - 155}{7} = \frac{45}{7} \approx 6,43$ cm
+
+Gerundet auf: $b = 6$ cm (oder $b = 7$ cm für sinnvolle Grenzen)
+
+Mit $b = 7$ cm und Start bei 154 (damit erste Klasse 155 enthält):
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\textbf{Klasse (cm)} & \textbf{Absolute Häufigkeit} & \textbf{Häufigkeitsdichte} \\
+\hline
+154-161 & 3 & 0,43 \\
+161-168 & 6 & 0,86 \\
+168-175 & 14 & 2,00 \\
+175-182 & 17 & 2,43 \\
+182-189 & 14 & 2,00 \\
+189-196 & 8 & 1,14 \\
+196-203 & 2 & 0,29
+\end{tabular}
+\end{center}
+
+(2 Punkte)
+
+\bigskip
+
+\textbf{c)} Histogramm:
+
+Das Histogramm sollte 7 Balken mit den oben berechneten Höhen (Häufigkeitsdichten) zeigen. Die Verteilung ist annähernd symmetrisch mit dem Maximum bei 175-182 cm.
+
+\textit{Bewertung:}
+\begin{itemize}
+\item Korrekte Beschriftung und Klassengrenzen (1 Punkt)
+\item Korrekte Darstellung der Häufigkeitsdichten (1 Punkt)
+\end{itemize}
+
+(2 Punkte)
+\end{loesung}
+
+\newpage
+
+\subsection*{Aufgabe 18: Perzentile berechnen (6 Punkte)}
+
+\begin{loesung}
+Daten (sortiert, $n = 20$):
+\begin{center}
+$x_1 = 1{,}0$, $x_2 = 1{,}3$, $x_3 = 1{,}7$, $x_4 = 2{,}0$, $x_5 = 2{,}0$, \\
+$x_6 = 2{,}3$, $x_7 = 2{,}3$, $x_8 = 2{,}7$, $x_9 = 2{,}7$, $x_{10} = 3{,}0$, \\
+$x_{11} = 3{,}0$, $x_{12} = 3{,}3$, $x_{13} = 3{,}3$, $x_{14} = 3{,}7$, $x_{15} = 4{,}0$, \\
+$x_{16} = 4{,}0$, $x_{17} = 4{,}3$, $x_{18} = 4{,}3$, $x_{19} = 4{,}7$, $x_{20} = 5{,}0$
+\end{center}
+
+\textbf{Methode: Lineare Interpolation}
+
+\bigskip
+
+\textbf{a)} 90. Perzentil ($P_{90}$):
+
+Position: $k = \frac{90}{100} \times (20 + 1) = 0{,}90 \times 21 = 18{,}9$
+
+Da $k = 18{,}9$ nicht ganzzahlig ist: $\lfloor k \rfloor = 18$, $\lceil k \rceil = 19$
+
+Lineare Interpolation:
+\begin{align*}
+P_{90} &= x_{18} + (18{,}9 - 18) \times (x_{19} - x_{18}) \\
+&= 4{,}3 + 0{,}9 \times (4{,}7 - 4{,}3) \\
+&= 4{,}3 + 0{,}9 \times 0{,}4 \\
+&= 4{,}3 + 0{,}36 \\
+&= 4{,}66
+\end{align*}
+
+(2 Punkte)
+
+\bigskip
+
+\textbf{b)} 25. Perzentil ($P_{25} = Q_1$):
+
+Position: $k = \frac{25}{100} \times (20 + 1) = 0{,}25 \times 21 = 5{,}25$
+
+Da $k = 5{,}25$ nicht ganzzahlig ist: $\lfloor k \rfloor = 5$, $\lceil k \rceil = 6$
+
+Lineare Interpolation:
+\begin{align*}
+P_{25} &= x_5 + (5{,}25 - 5) \times (x_6 - x_5) \\
+&= 2{,}0 + 0{,}25 \times (2{,}3 - 2{,}0) \\
+&= 2{,}0 + 0{,}25 \times 0{,}3 \\
+&= 2{,}0 + 0{,}075 \\
+&= 2{,}075
+\end{align*}
+
+(2 Punkte)
+
+\bigskip
+
+\textbf{c)} \textbf{Interpretation des 90. Perzentils:}
+
+Das 90. Perzentil beträgt 4,66. Das bedeutet:
+\begin{itemize}
+\item 90\% der Studierenden haben eine Note von 4,66 oder besser
+\item Nur 10\% der Studierenden haben eine schlechtere Note als 4,66
+\item Das 90. Perzentil trennt die besten 90\% von den schlechtesten 10\%
+\item Anders formuliert: 18 von 20 Studierenden (90\%) haben maximal die Note 4,66
+\end{itemize}
+
+(2 Punkte)
+\end{loesung}
+
+\vfill
+
+\begin{center}
+\rule{10cm}{0.4pt}
+
+\bigskip
+
+\textbf{Notenschlüssel (Vorschlag):}
+
+\begin{tabular}{ll}
+94-85 Punkte & Sehr gut (1,0-1,3) \\
+84-75 Punkte & Gut (1,7-2,3) \\
+74-65 Punkte & Befriedigend (2,7-3,3) \\
+64-47 Punkte & Ausreichend (3,7-4,0) \\
+$<$ 47 Punkte & Nicht bestanden (5,0)
+\end{tabular}
+\end{center}
+
+\end{document}

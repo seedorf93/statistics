@@ -1,0 +1,499 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{float}
+\usepackage{hyperref}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Satz}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{remark}
+\newtheorem{bemerkung}{Bemerkung}[section]
+
+% Custom boxes
+\newtcolorbox{proofbox}{
+  colback=green!5!white,
+  colframe=green!75!black,
+  fonttitle=\bfseries,
+  title={Beweis},
+  breakable
+}
+
+\newtcolorbox{intuitionbox}{
+  colback=yellow!5!white,
+  colframe=orange!75!black,
+  fonttitle=\bfseries,
+  title={Intuition},
+  breakable
+}
+
+\title{Mathematische Herleitung von Duration und Convexity}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Einführung}
+
+Duration und Convexity sind fundamentale Risikomaße für festverzinsliche Wertpapiere. Dieses Dokument liefert die präzisen mathematischen Definitionen, Herleitungen und Beweise für diese Konzepte.
+
+\section{Grundlegende Definitionen}
+
+\subsection{Anleihenbewertung}
+
+\begin{definition}[Barwert einer Anleihe]
+Der Barwert (Present Value) einer Anleihe mit Cash Flows $CF_t$ zu Zeitpunkten $t = 1, 2, \ldots, T$ und Yield to Maturity $y$ ist:
+\[
+P(y) = \sum_{t=1}^{T} \frac{CF_t}{(1+y)^t}
+\]
+\end{definition}
+
+\begin{intuitionbox}
+Der Barwert ist die Summe aller zukünftigen Zahlungen, diskontiert auf den heutigen Zeitpunkt. Je höher die Rendite $y$, desto geringer ist der Barwert der Anleihe.
+\end{intuitionbox}
+
+\section{Macaulay Duration}
+
+\subsection{Motivation und Definition}
+
+Die zentrale Frage lautet: \textbf{Wie reagiert der Anleihenpreis auf Zinsänderungen?}
+
+\begin{definition}[Macaulay Duration]
+Die Macaulay Duration ist definiert als der gewichtete Durchschnitt der Zeitpunkte, zu denen Cash Flows anfallen, wobei die Gewichte die Barwerte der Cash Flows sind:
+\[
+D_{\text{mac}} = \frac{1}{P} \sum_{t=1}^{T} t \cdot \frac{CF_t}{(1+y)^t}
+\]
+\end{definition}
+
+\begin{intuitionbox}
+Die Macaulay Duration ist der "Schwerpunkt" der Cash Flows, gewichtet nach ihren Barwerten. Sie misst die durchschnittliche Zeit bis zum Erhalt der Cash Flows.
+\end{intuitionbox}
+
+\subsection{Herleitung der Duration}
+
+\begin{theorem}[Duration als Preissensitivität]
+Die Macaulay Duration misst die relative Zinsempfindlichkeit des Anleihenpreises:
+\[
+D_{\text{mac}} = -\frac{1}{P} \cdot \frac{dP}{dy} \cdot (1+y)
+\]
+\end{theorem}
+
+\begin{proofbox}
+Wir beginnen mit der Preisfunktion:
+\[
+P(y) = \sum_{t=1}^{T} CF_t \cdot (1+y)^{-t}
+\]
+
+\textbf{Schritt 1: Ableitung nach $y$}
+
+Wir bilden die erste Ableitung:
+\[
+\frac{dP}{dy} = \sum_{t=1}^{T} CF_t \cdot \frac{d}{dy}\left[(1+y)^{-t}\right]
+\]
+
+Mit der Kettenregel:
+\[
+\frac{d}{dy}\left[(1+y)^{-t}\right] = -t \cdot (1+y)^{-t-1}
+\]
+
+Also:
+\[
+\frac{dP}{dy} = \sum_{t=1}^{T} CF_t \cdot (-t) \cdot (1+y)^{-t-1}
+\]
+
+\[
+\frac{dP}{dy} = -\sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t-1}
+\]
+
+\textbf{Schritt 2: Umformung}
+
+Wir können $(1+y)^{-t-1}$ aufteilen:
+\[
+(1+y)^{-t-1} = (1+y)^{-t} \cdot (1+y)^{-1} = \frac{1}{1+y} \cdot (1+y)^{-t}
+\]
+
+Einsetzen:
+\[
+\frac{dP}{dy} = -\frac{1}{1+y} \sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+\textbf{Schritt 3: Umstellung nach Duration}
+
+Division durch $P$ und Multiplikation mit $(1+y)$:
+\[
+-\frac{1}{P} \cdot \frac{dP}{dy} \cdot (1+y) = \frac{1}{P} \sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+Die rechte Seite ist genau die Definition der Macaulay Duration:
+\[
+D_{\text{mac}} = \frac{1}{P} \sum_{t=1}^{T} t \cdot \frac{CF_t}{(1+y)^t}
+\]
+
+Also gilt:
+\[
+D_{\text{mac}} = -\frac{1}{P} \cdot \frac{dP}{dy} \cdot (1+y) \quad \square
+\]
+\end{proofbox}
+
+\subsection{Interpretation}
+
+\begin{bemerkung}[Elastizität]
+Die Macaulay Duration kann als modifizierte Elastizität interpretiert werden:
+\[
+\frac{dP/P}{dy/(1+y)} = -D_{\text{mac}}
+\]
+
+Dies zeigt: Eine Duration von 5 Jahren bedeutet, dass bei einer Zinsänderung von 1\% der Preis um ca. 5\% in die entgegengesetzte Richtung ändert (unter Berücksichtigung von $(1+y)$).
+\end{bemerkung}
+
+\section{Modified Duration}
+
+\subsection{Definition und Herleitung}
+
+\begin{definition}[Modified Duration]
+Die Modified Duration ist definiert als:
+\[
+D_{\text{mod}} = \frac{D_{\text{mac}}}{1+y}
+\]
+\end{definition}
+
+\begin{theorem}[Modified Duration als Preissensitivität]
+Die Modified Duration misst die direkte relative Preisänderung:
+\[
+D_{\text{mod}} = -\frac{1}{P} \cdot \frac{dP}{dy}
+\]
+\end{theorem}
+
+\begin{proofbox}
+Aus dem vorherigen Theorem wissen wir:
+\[
+D_{\text{mac}} = -\frac{1}{P} \cdot \frac{dP}{dy} \cdot (1+y)
+\]
+
+Division durch $(1+y)$:
+\[
+\frac{D_{\text{mac}}}{1+y} = -\frac{1}{P} \cdot \frac{dP}{dy}
+\]
+
+Per Definition ist $D_{\text{mod}} = \frac{D_{\text{mac}}}{1+y}$, also:
+\[
+D_{\text{mod}} = -\frac{1}{P} \cdot \frac{dP}{dy} \quad \square
+\]
+\end{proofbox}
+
+\subsection{Praktische Bedeutung}
+
+\begin{bemerkung}[Preisänderungsapproximation]
+Für kleine Zinsänderungen $\Delta y$ gilt die lineare Approximation:
+\[
+\frac{\Delta P}{P} \approx -D_{\text{mod}} \cdot \Delta y
+\]
+
+\textbf{Beispiel:} Wenn $D_{\text{mod}} = 4{,}5$ und $\Delta y = 0{,}01$ (1\% Zinsanstieg), dann:
+\[
+\frac{\Delta P}{P} \approx -4{,}5 \cdot 0{,}01 = -0{,}045 = -4{,}5\%
+\]
+Der Preis fällt um ca. 4,5\%.
+\end{bemerkung}
+
+\section{Convexity}
+
+\subsection{Warum Convexity?}
+
+Die Duration liefert nur eine lineare Approximation der Preis-Zins-Beziehung. Für größere Zinsänderungen benötigen wir einen Korrekturterm zweiter Ordnung.
+
+\begin{definition}[Convexity]
+Die Convexity ist definiert als:
+\[
+C = \frac{1}{P} \cdot \frac{d^2P}{dy^2}
+\]
+\end{definition}
+
+\subsection{Herleitung der Convexity-Formel}
+
+\begin{theorem}[Convexity-Formel]
+Die Convexity einer Anleihe lässt sich berechnen als:
+\[
+C = \frac{1}{P} \cdot \frac{1}{(1+y)^2} \cdot \sum_{t=1}^{T} t \cdot (t+1) \cdot CF_t \cdot (1+y)^{-t}
+\]
+\end{theorem}
+
+\begin{proofbox}
+\textbf{Schritt 1: Erste Ableitung}
+
+Wir hatten bereits:
+\[
+\frac{dP}{dy} = -\frac{1}{1+y} \sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+\textbf{Schritt 2: Zweite Ableitung}
+
+Wir bilden die zweite Ableitung:
+\[
+\frac{d^2P}{dy^2} = \frac{d}{dy}\left[-\frac{1}{1+y} \sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t}\right]
+\]
+
+Mit der Produktregel:
+\[
+\frac{d^2P}{dy^2} = \frac{d}{dy}\left[-\frac{1}{1+y}\right] \cdot \sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t}
+\]
+\[
++ \left[-\frac{1}{1+y}\right] \cdot \frac{d}{dy}\left[\sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t}\right]
+\]
+
+\textbf{Schritt 2a: Erster Term}
+
+\[
+\frac{d}{dy}\left[-\frac{1}{1+y}\right] = \frac{1}{(1+y)^2}
+\]
+
+Also:
+\[
+\text{Term 1} = \frac{1}{(1+y)^2} \sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+\textbf{Schritt 2b: Zweiter Term}
+
+\[
+\frac{d}{dy}\left[\sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t}\right] = \sum_{t=1}^{T} t \cdot CF_t \cdot (-t) \cdot (1+y)^{-t-1}
+\]
+\[
+= -\frac{1}{1+y} \sum_{t=1}^{T} t^2 \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+Also:
+\[
+\text{Term 2} = -\frac{1}{1+y} \cdot \left[-\frac{1}{1+y} \sum_{t=1}^{T} t^2 \cdot CF_t \cdot (1+y)^{-t}\right]
+\]
+\[
+= \frac{1}{(1+y)^2} \sum_{t=1}^{T} t^2 \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+\textbf{Schritt 3: Kombination}
+
+\[
+\frac{d^2P}{dy^2} = \frac{1}{(1+y)^2} \sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t} + \frac{1}{(1+y)^2} \sum_{t=1}^{T} t^2 \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+\[
+= \frac{1}{(1+y)^2} \sum_{t=1}^{T} (t + t^2) \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+\[
+= \frac{1}{(1+y)^2} \sum_{t=1}^{T} t(1 + t) \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+\textbf{Schritt 4: Division durch $P$}
+
+Per Definition ist $C = \frac{1}{P} \cdot \frac{d^2P}{dy^2}$, also:
+
+\[
+C = \frac{1}{P} \cdot \frac{1}{(1+y)^2} \cdot \sum_{t=1}^{T} t(t+1) \cdot CF_t \cdot (1+y)^{-t} \quad \square
+\]
+\end{proofbox}
+
+\section{Taylor-Approximation}
+
+\subsection{Vollständige Preisänderungsformel}
+
+\begin{theorem}[Taylor-Approximation zweiter Ordnung]
+Für eine Zinsänderung $\Delta y$ lässt sich die Preisänderung approximieren durch:
+\[
+\frac{\Delta P}{P} \approx -D_{\text{mod}} \cdot \Delta y + \frac{1}{2} \cdot C \cdot (\Delta y)^2
+\]
+\end{theorem}
+
+\begin{proofbox}
+Wir verwenden die Taylor-Entwicklung von $P(y + \Delta y)$ um $y$:
+\[
+P(y + \Delta y) = P(y) + \frac{dP}{dy}\Delta y + \frac{1}{2}\frac{d^2P}{dy^2}(\Delta y)^2 + O((\Delta y)^3)
+\]
+
+Umformen:
+\[
+P(y + \Delta y) - P(y) = \frac{dP}{dy}\Delta y + \frac{1}{2}\frac{d^2P}{dy^2}(\Delta y)^2
+\]
+
+Division durch $P(y)$:
+\[
+\frac{\Delta P}{P} = \frac{1}{P}\frac{dP}{dy}\Delta y + \frac{1}{2P}\frac{d^2P}{dy^2}(\Delta y)^2
+\]
+
+Mit $D_{\text{mod}} = -\frac{1}{P}\frac{dP}{dy}$ und $C = \frac{1}{P}\frac{d^2P}{dy^2}$:
+\[
+\frac{\Delta P}{P} = -D_{\text{mod}} \cdot \Delta y + \frac{1}{2} \cdot C \cdot (\Delta y)^2 \quad \square
+\]
+\end{proofbox}
+
+\subsection{Interpretation der Convexity}
+
+\begin{bemerkung}[Positive Convexity als Vorteil]
+Da $C > 0$ für normale Anleihen (ohne eingebettete Optionen), wirkt der Convexity-Term immer positiv -- egal ob die Zinsen steigen oder fallen.
+
+\textbf{Intuition:}
+\begin{itemize}
+    \item Bei Zinssteigerung: Der Preis fällt weniger stark als durch Duration vorhergesagt
+    \item Bei Zinssenkung: Der Preis steigt stärker als durch Duration vorhergesagt
+\end{itemize}
+
+Dies ist der "Convexity-Vorteil": Die Preis-Zins-Beziehung ist konvex, nicht linear.
+\end{bemerkung}
+
+\section{Spezialfall: Zero-Coupon Bond}
+
+\subsection{Vereinfachte Formeln}
+
+\begin{theorem}[Duration eines Zero-Coupon Bonds]
+Für einen Zero-Coupon Bond mit Laufzeit $T$ gilt:
+\[
+D_{\text{mac}} = T
+\]
+\[
+D_{\text{mod}} = \frac{T}{1+y}
+\]
+\end{theorem}
+
+\begin{proofbox}
+Ein Zero-Coupon Bond hat nur einen Cash Flow zur Zeit $T$:
+\[
+P = \frac{CF_T}{(1+y)^T}
+\]
+
+Die Macaulay Duration ist:
+\[
+D_{\text{mac}} = \frac{1}{P} \cdot T \cdot \frac{CF_T}{(1+y)^T} = \frac{1}{P} \cdot T \cdot P = T
+\]
+
+Die Modified Duration:
+\[
+D_{\text{mod}} = \frac{D_{\text{mac}}}{1+y} = \frac{T}{1+y} \quad \square
+\]
+\end{proofbox}
+
+\begin{theorem}[Convexity eines Zero-Coupon Bonds]
+Für einen Zero-Coupon Bond mit Laufzeit $T$ gilt:
+\[
+C = \frac{T(T+1)}{(1+y)^2}
+\]
+\end{theorem}
+
+\begin{proofbox}
+Mit der Convexity-Formel:
+\[
+C = \frac{1}{P} \cdot \frac{1}{(1+y)^2} \cdot T(T+1) \cdot \frac{CF_T}{(1+y)^T}
+\]
+
+\[
+= \frac{1}{P} \cdot \frac{1}{(1+y)^2} \cdot T(T+1) \cdot P
+\]
+
+\[
+= \frac{T(T+1)}{(1+y)^2} \quad \square
+\]
+\end{proofbox}
+
+\section{Eigenschaften und praktische Implikationen}
+
+\subsection{Wichtige Eigenschaften}
+
+\begin{theorem}[Eigenschaften der Duration]
+\begin{enumerate}
+    \item $D_{\text{mac}} \leq T$ (Duration höchstens gleich Laufzeit)
+    \item $D_{\text{mac}} = T$ nur für Zero-Coupon Bonds
+    \item Je höher der Coupon, desto niedriger die Duration
+    \item Je höher die Yield, desto niedriger die Duration
+    \item Duration ist additiv für Portfolios (gewichtet nach Marktwerten)
+\end{enumerate}
+\end{theorem}
+
+\subsection{Portfolio-Duration}
+
+\begin{definition}[Portfolio-Duration]
+Für ein Portfolio mit Gewichten $w_i$ und Einzel-Durations $D_i$ gilt:
+\[
+D_{\text{Portfolio}} = \sum_{i=1}^{n} w_i \cdot D_i
+\]
+wobei $\sum_{i=1}^{n} w_i = 1$.
+\end{definition}
+
+\begin{proofbox}
+Der Portfolio-Wert ist:
+\[
+P_{\text{Portfolio}} = \sum_{i=1}^{n} P_i
+\]
+
+Die Ableitung:
+\[
+\frac{dP_{\text{Portfolio}}}{dy} = \sum_{i=1}^{n} \frac{dP_i}{dy}
+\]
+
+Mit $\frac{dP_i}{dy} = -D_{\text{mod},i} \cdot P_i$:
+\[
+\frac{dP_{\text{Portfolio}}}{dy} = -\sum_{i=1}^{n} D_{\text{mod},i} \cdot P_i
+\]
+
+Also:
+\[
+D_{\text{mod, Portfolio}} = -\frac{1}{P_{\text{Portfolio}}} \frac{dP_{\text{Portfolio}}}{dy} = \sum_{i=1}^{n} \frac{P_i}{P_{\text{Portfolio}}} \cdot D_{\text{mod},i}
+\]
+
+Mit $w_i = \frac{P_i}{P_{\text{Portfolio}}}$:
+\[
+D_{\text{mod, Portfolio}} = \sum_{i=1}^{n} w_i \cdot D_{\text{mod},i} \quad \square
+\]
+\end{proofbox}
+
+\section{Zusammenfassung}
+
+\subsection{Die wichtigsten Formeln}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Konzept} & \textbf{Formel} \\
+\midrule
+Barwert & $P = \sum_{t=1}^{T} \frac{CF_t}{(1+y)^t}$ \\[0.3cm]
+Macaulay Duration & $D_{\text{mac}} = \frac{1}{P} \sum_{t=1}^{T} t \cdot \frac{CF_t}{(1+y)^t}$ \\[0.3cm]
+Modified Duration & $D_{\text{mod}} = \frac{D_{\text{mac}}}{1+y} = -\frac{1}{P} \frac{dP}{dy}$ \\[0.3cm]
+Convexity & $C = \frac{1}{P(1+y)^2} \sum_{t=1}^{T} t(t+1) \cdot \frac{CF_t}{(1+y)^t}$ \\[0.3cm]
+Preisänderung & $\frac{\Delta P}{P} \approx -D_{\text{mod}} \cdot \Delta y + \frac{1}{2} C \cdot (\Delta y)^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mathematische Fundierung}
+
+Die Duration und Convexity sind nicht nur heuristische Risikomaße, sondern haben eine solide mathematische Grundlage:
+
+\begin{itemize}
+    \item \textbf{Duration} ist die erste Ableitung des Preises nach dem Zins (normiert)
+    \item \textbf{Convexity} ist die zweite Ableitung des Preises nach dem Zins (normiert)
+    \item Die Preisänderungsformel ist eine \textbf{Taylor-Approximation zweiter Ordnung}
+\end{itemize}
+
+Diese Konzepte sind fundamental für das Zinsrisikomanagement und Portfolio-Immunisierung in der Finanzwirtschaft.
+
+\end{document}

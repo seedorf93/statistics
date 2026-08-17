@@ -1,0 +1,942 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\geometry{margin=2.5cm}
+
+\newtheorem{aufgabe}{Aufgabe}
+\newenvironment{loesung}{\par\noindent\textbf{Lösung:}\par\nopagebreak}{\par\medskip}
+
+% Erwartungswert-Operator
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+
+\title{Übungsaufgaben: Wahrscheinlichkeitsverteilungen\\(Grundlagen)}
+\author{Tafelaufgaben und Studentenaufgaben}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Hinweis zur Struktur}
+
+Jedes Aufgabenpaar besteht aus:
+\begin{itemize}
+\item \textbf{Tafelaufgabe}: Wird vom Dozenten an der Tafel vorgerechnet
+\item \textbf{Studentenaufgabe}: Wird danach von den Studierenden selbstständig gelöst
+\end{itemize}
+
+\newpage
+\section*{Aufgabenpaar 1: Grundlagen der Wahrscheinlichkeit}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Grundlagen der Wahrscheinlichkeit -- Tafel]
+Ein fairer Würfel wird einmal geworfen. Betrachten Sie das Ereignis $A$: ``Die Augenzahl ist gerade''.
+
+\begin{enumerate}[label=\alph*)]
+\item Schreiben Sie $A$ als Teilmenge des Ergebnisraums $\Omega = \{1,2,3,4,5,6\}$.
+\item Berechnen Sie $P(A)$.
+\item Überprüfen Sie für diesen Würfel, ob $P(\Omega) = 1$ gilt (Normierungsaxiom).
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $A = \{2, 4, 6\}$
+\item Da der Würfel fair ist, hat jede Augenzahl die Wahrscheinlichkeit $\frac{1}{6}$.\\
+$P(A) = P(\{2\}) + P(\{4\}) + P(\{6\}) = \frac{1}{6} + \frac{1}{6} + \frac{1}{6} = \frac{3}{6} = \frac{1}{2}$
+\item $P(\Omega) = P(\{1,2,3,4,5,6\}) = \sum_{i=1}^{6} P(\{i\}) = 6 \cdot \frac{1}{6} = 1$ \checkmark
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Grundlagen der Wahrscheinlichkeit -- Studenten]
+Ein fairer Würfel wird einmal geworfen. Betrachten Sie das Ereignis $B$: ``Die Augenzahl ist größer als 4''.
+
+\begin{enumerate}[label=\alph*)]
+\item Schreiben Sie $B$ als Teilmenge des Ergebnisraums $\Omega = \{1,2,3,4,5,6\}$.
+\item Berechnen Sie $P(B)$.
+\item Berechnen Sie außerdem $P(B^c)$, wobei $B^c$ das Komplementärereignis zu $B$ ist.
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $B = \{5, 6\}$
+\item $P(B) = P(\{5\}) + P(\{6\}) = \frac{1}{6} + \frac{1}{6} = \frac{2}{6} = \frac{1}{3}$
+\item $B^c = \{1,2,3,4\}$ (Augenzahl ist $\leq 4$)\\
+$P(B^c) = 1 - P(B) = 1 - \frac{1}{3} = \frac{2}{3}$
+
+Alternativ: $P(B^c) = P(\{1\}) + P(\{2\}) + P(\{3\}) + P(\{4\}) = 4 \cdot \frac{1}{6} = \frac{4}{6} = \frac{2}{3}$ \checkmark
+\end{enumerate}
+\end{loesung}
+
+\newpage
+\section*{Aufgabenpaar 2: Relative Häufigkeiten}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Relative Häufigkeiten -- Tafel]
+Eine Münze wird 50-mal geworfen. ``Kopf'' erscheint 32-mal.
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie die relative Häufigkeit für ``Kopf''.
+\item Würden Sie vermuten, dass es sich um eine faire Münze handelt? Warum (nicht)?
+\item Was besagt das Gesetz der großen Zahlen für dieses Experiment?
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item Relative Häufigkeit: $f(\text{Kopf}) = \frac{32}{50} = 0{,}64 = 64\%$
+\item Die relative Häufigkeit weicht deutlich von 0,5 ab. Bei nur 50 Würfen sind solche Abweichungen aber durchaus möglich (Zufall). Eine sichere Aussage ist nicht möglich -- man könnte die Münze aber für ``vermutlich nicht fair'' halten oder weitere Tests durchführen.
+\item Das Gesetz der großen Zahlen besagt: Wenn die Anzahl der Würfe $n \to \infty$ geht, konvergiert die relative Häufigkeit gegen die wahre Wahrscheinlichkeit $P(\text{Kopf})$. Bei einer fairen Münze würde gelten: $f_n(\text{Kopf}) \to 0{,}5$ für $n \to \infty$.
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Relative Häufigkeiten -- Studenten]
+Eine Münze wird 80-mal geworfen. ``Kopf'' erscheint 38-mal.
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie die relative Häufigkeit für ``Kopf''.
+\item Würden Sie vermuten, dass es sich um eine faire Münze handelt? Warum (nicht)?
+\item Wenn die Münze tatsächlich fair ist ($P(\text{Kopf}) = 0{,}5$), gegen welchen Wert würde die relative Häufigkeit bei sehr vielen Würfen konvergieren?
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item Relative Häufigkeit: $f(\text{Kopf}) = \frac{38}{80} = 0{,}475 = 47{,}5\%$
+\item Die relative Häufigkeit liegt sehr nah an 0,5. Dies spricht dafür, dass die Münze fair sein könnte. Die kleine Abweichung von 2,5\% ist bei 80 Würfen durchaus zu erwarten.
+\item Bei einer fairen Münze würde die relative Häufigkeit gegen $P(\text{Kopf}) = 0{,}5$ konvergieren:
+$$f_n(\text{Kopf}) \to 0{,}5 \text{ für } n \to \infty$$
+Dies ist die Aussage des Gesetzes der großen Zahlen.
+\end{enumerate}
+\end{loesung}
+
+\newpage
+\section*{Aufgabenpaar 3: Wahrscheinlichkeitsfunktion}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Wahrscheinlichkeitsfunktion -- Tafel]
+Ein unfairer Würfel hat folgende Wahrscheinlichkeitsfunktion:
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+$x$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+$p(x)$ & 0,1 & 0,1 & 0,2 & 0,2 & 0,2 & 0,2
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+\item Überprüfen Sie, ob es sich um eine gültige Wahrscheinlichkeitsfunktion handelt.
+\item Skizzieren Sie die Wahrscheinlichkeitsfunktion als Balkendiagramm.
+\item Berechnen Sie $P(X \geq 4)$.
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item Eine gültige Wahrscheinlichkeitsfunktion muss erfüllen:
+\begin{itemize}
+\item $p(x) \geq 0$ für alle $x$ \checkmark (alle Werte sind nicht-negativ)
+\item $\sum_{x} p(x) = 1$
+\end{itemize}
+Prüfung: $0{,}1 + 0{,}1 + 0{,}2 + 0{,}2 + 0{,}2 + 0{,}2 = 1{,}0$ \checkmark
+
+Es handelt sich um eine gültige Wahrscheinlichkeitsfunktion.
+
+\item Balkendiagramm (hier textuell dargestellt):
+\begin{verbatim}
+0,2 |              ----  ----  ----  ----
+0,1 |  ----  ----
+    |____________________________________
+        1     2     3     4     5     6
+\end{verbatim}
+
+Die Balken für $x=1$ und $x=2$ haben die Höhe 0,1.\\
+Die Balken für $x=3,4,5,6$ haben die Höhe 0,2.
+
+\item $P(X \geq 4) = P(X = 4) + P(X = 5) + P(X = 6)$\\
+$= 0{,}2 + 0{,}2 + 0{,}2 = 0{,}6$
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Wahrscheinlichkeitsfunktion -- Studenten]
+Ein anderer unfairer Würfel hat folgende Wahrscheinlichkeitsfunktion:
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+$x$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+$p(x)$ & 0,15 & 0,15 & 0,15 & 0,15 & 0,2 & 0,2
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+\item Überprüfen Sie, ob es sich um eine gültige Wahrscheinlichkeitsfunktion handelt.
+\item Skizzieren Sie die Wahrscheinlichkeitsfunktion als Balkendiagramm.
+\item Berechnen Sie $P(X \leq 3)$.
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item Prüfung der Bedingungen:
+\begin{itemize}
+\item $p(x) \geq 0$ für alle $x$ \checkmark
+\item $\sum_{x} p(x) = 0{,}15 + 0{,}15 + 0{,}15 + 0{,}15 + 0{,}2 + 0{,}2 = 1{,}0$ \checkmark
+\end{itemize}
+
+Es handelt sich um eine gültige Wahrscheinlichkeitsfunktion.
+
+\item Balkendiagramm:
+\begin{verbatim}
+0,20 |                              ----  ----
+0,15 |  ----  ----  ----  ----
+     |________________________________________
+         1     2     3     4     5     6
+\end{verbatim}
+
+Die Balken für $x=1,2,3,4$ haben die Höhe 0,15.\\
+Die Balken für $x=5,6$ haben die Höhe 0,2.
+
+\item $P(X \leq 3) = P(X = 1) + P(X = 2) + P(X = 3)$\\
+$= 0{,}15 + 0{,}15 + 0{,}15 = 0{,}45$
+\end{enumerate}
+\end{loesung}
+
+\newpage
+\section*{Aufgabenpaar 4: Verteilungsfunktion}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Verteilungsfunktion -- Tafel]
+Gegeben ist die Wahrscheinlichkeitsfunktion aus Aufgabe 3 (Tafel):
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+$x$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+$p(x)$ & 0,1 & 0,1 & 0,2 & 0,2 & 0,2 & 0,2
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie die Verteilungsfunktion $F(3) = P(X \leq 3)$.
+\item Berechnen Sie $F(5)$.
+\item Nutzen Sie die Verteilungsfunktion, um $P(3 < X \leq 5)$ zu berechnen.\\
+(Hinweis: $P(3 < X \leq 5) = F(5) - F(3)$)
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $F(3) = P(X \leq 3) = P(X = 1) + P(X = 2) + P(X = 3)$\\
+$= 0{,}1 + 0{,}1 + 0{,}2 = 0{,}4$
+
+\item $F(5) = P(X \leq 5) = P(X = 1) + P(X = 2) + P(X = 3) + P(X = 4) + P(X = 5)$\\
+$= 0{,}1 + 0{,}1 + 0{,}2 + 0{,}2 + 0{,}2 = 0{,}8$
+
+\item $P(3 < X \leq 5) = F(5) - F(3) = 0{,}8 - 0{,}4 = 0{,}4$
+
+Kontrolle: $P(3 < X \leq 5) = P(X = 4) + P(X = 5) = 0{,}2 + 0{,}2 = 0{,}4$ \checkmark
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Verteilungsfunktion -- Studenten]
+Gegeben ist die Wahrscheinlichkeitsfunktion aus Aufgabe 3 (Studenten):
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+$x$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+$p(x)$ & 0,15 & 0,15 & 0,15 & 0,15 & 0,2 & 0,2
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie die Verteilungsfunktion $F(4) = P(X \leq 4)$.
+\item Berechnen Sie $F(6)$.
+\item Nutzen Sie die Verteilungsfunktion, um $P(2 \leq X \leq 5)$ zu berechnen.\\
+(Hinweis: $P(2 \leq X \leq 5) = F(5) - F(1)$)
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $F(4) = P(X \leq 4) = P(X = 1) + P(X = 2) + P(X = 3) + P(X = 4)$\\
+$= 0{,}15 + 0{,}15 + 0{,}15 + 0{,}15 = 0{,}6$
+
+\item $F(6) = P(X \leq 6) = \sum_{i=1}^{6} P(X = i)$\\
+$= 0{,}15 + 0{,}15 + 0{,}15 + 0{,}15 + 0{,}2 + 0{,}2 = 1{,}0$\\
+(Das ist erwartbar, da 6 der maximale Wert ist!)
+
+\item Zuerst: $F(5) = 0{,}15 + 0{,}15 + 0{,}15 + 0{,}15 + 0{,}2 = 0{,}8$\\
+Und: $F(1) = P(X \leq 1) = 0{,}15$
+
+$P(2 \leq X \leq 5) = F(5) - F(1) = 0{,}8 - 0{,}15 = 0{,}65$
+
+Kontrolle: $P(2 \leq X \leq 5) = 0{,}15 + 0{,}15 + 0{,}15 + 0{,}2 = 0{,}65$ \checkmark
+\end{enumerate}
+\end{loesung}
+
+\newpage
+\section*{Aufgabenpaar 5: Gleichverteilung (stetig)}
+
+\begin{center}
+\fbox{\begin{minipage}{0.9\textwidth}
+\textbf{Stetige Gleichverteilung $X \sim U(a,b)$}
+
+Eine Zufallsvariable $X$ ist gleichverteilt auf dem Intervall $[a,b]$, wenn ihre Dichtefunktion:
+\[
+f(x) = \begin{cases}
+\frac{1}{b-a} & \text{falls } a \leq x \leq b \\
+0 & \text{sonst}
+\end{cases}
+\]
+
+\textbf{Erwartungswert}: $\E[X] = \frac{a+b}{2}$ \quad
+\textbf{Varianz}: $\Var(X) = \frac{(b-a)^2}{12}$
+
+\textbf{Verteilungsfunktion}: $F(x) = \frac{x-a}{b-a}$ für $a \leq x \leq b$
+\end{minipage}}
+\end{center}
+
+\bigskip
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Gleichverteilung -- Tafel]
+Die Wartezeit auf einen Bus ist gleichverteilt zwischen 0 und 10 Minuten. Die Dichtefunktion lautet:
+\[f(x) = \begin{cases}
+\frac{1}{10} & \text{für } 0 \leq x \leq 10 \\
+0 & \text{sonst}
+\end{cases}\]
+
+\begin{enumerate}[label=\alph*)]
+\item Überprüfen Sie, dass $\int_{0}^{10} f(x) \, dx = 1$ gilt.
+\item Berechnen Sie die Wahrscheinlichkeit, dass Sie höchstens 4 Minuten warten:
+\[P(X \leq 4) = \int_{0}^{4} \frac{1}{10} \, dx\]
+\item Wie groß ist $P(X = 5)$? Warum?
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $\int_{0}^{10} f(x) \, dx = \int_{0}^{10} \frac{1}{10} \, dx = \frac{1}{10} \cdot [x]_{0}^{10} = \frac{1}{10} \cdot (10 - 0) = 1$ \checkmark
+
+\item $P(X \leq 4) = \int_{0}^{4} \frac{1}{10} \, dx = \frac{1}{10} \cdot [x]_{0}^{4} = \frac{1}{10} \cdot 4 = \frac{4}{10} = 0{,}4$
+
+Die Wahrscheinlichkeit beträgt 40\%.
+
+\item $P(X = 5) = 0$
+
+\textbf{Begründung:} Bei stetigen Zufallsvariablen ist die Wahrscheinlichkeit für jeden einzelnen Punkt immer 0. Nur Intervalle haben positive Wahrscheinlichkeiten. Mathematisch: $P(X = 5) = \int_{5}^{5} f(x) \, dx = 0$
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Gleichverteilung -- Studenten]
+Die Ankunftszeit eines Zuges ist gleichverteilt zwischen 0 und 8 Minuten nach der geplanten Zeit. Die Dichtefunktion lautet:
+\[f(x) = \begin{cases}
+\frac{1}{8} & \text{für } 0 \leq x \leq 8 \\
+0 & \text{sonst}
+\end{cases}\]
+
+\begin{enumerate}[label=\alph*)]
+\item Überprüfen Sie, dass $\int_{0}^{8} f(x) \, dx = 1$ gilt.
+\item Berechnen Sie die Wahrscheinlichkeit, dass der Zug höchstens 3 Minuten verspätet ist:
+\[P(X \leq 3) = \int_{0}^{3} \frac{1}{8} \, dx\]
+\item Berechnen Sie $P(2 \leq X \leq 6)$.
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $\int_{0}^{8} f(x) \, dx = \int_{0}^{8} \frac{1}{8} \, dx = \frac{1}{8} \cdot [x]_{0}^{8} = \frac{1}{8} \cdot 8 = 1$ \checkmark
+
+\item $P(X \leq 3) = \int_{0}^{3} \frac{1}{8} \, dx = \frac{1}{8} \cdot [x]_{0}^{3} = \frac{1}{8} \cdot 3 = \frac{3}{8} = 0{,}375$
+
+Die Wahrscheinlichkeit beträgt 37,5\%.
+
+\item $P(2 \leq X \leq 6) = \int_{2}^{6} \frac{1}{8} \, dx = \frac{1}{8} \cdot [x]_{2}^{6} = \frac{1}{8} \cdot (6-2) = \frac{4}{8} = 0{,}5$
+
+Die Wahrscheinlichkeit beträgt 50\%.
+\end{enumerate}
+\end{loesung}
+
+\newpage
+\section*{Aufgabenpaar 6: Bernoulli-Verteilung}
+
+\begin{center}
+\fbox{\begin{minipage}{0.9\textwidth}
+\textbf{Bernoulli-Verteilung $X \sim \text{Ber}(p)$}
+
+Eine Zufallsvariable $X$ folgt einer Bernoulli-Verteilung mit Parameter $p$, wenn:
+\[
+P(X = x) = \begin{cases}
+p & \text{falls } x = 1 \\
+1-p & \text{falls } x = 0
+\end{cases}
+\]
+
+\textbf{Erwartungswert}: $\E[X] = p$ \quad
+\textbf{Varianz}: $\Var(X) = p(1-p)$
+
+\textbf{Interpretation}: Modelliert ein einzelnes Experiment mit zwei Ausgängen (Erfolg/Misserfolg)
+\end{minipage}}
+\end{center}
+
+\bigskip
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Bernoulli-Verteilung -- Tafel]
+Ein Bauteil wird produziert. Mit Wahrscheinlichkeit $p = 0{,}1$ ist es defekt (Wert 1), sonst ist es funktionsfähig (Wert 0). Sei $X$ die Zufallsvariable für den Zustand eines zufällig gewählten Bauteils.
+
+\begin{enumerate}[label=\alph*)]
+\item Geben Sie die Wahrscheinlichkeitsfunktion von $X$ an.
+\item Berechnen Sie $\E[X]$ und interpretieren Sie das Ergebnis.
+\item Berechnen Sie $\Var(X)$.
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item Wahrscheinlichkeitsfunktion: $X \sim \text{Ber}(0{,}1)$
+\[P(X = 1) = 0{,}1 \quad \text{und} \quad P(X = 0) = 0{,}9\]
+
+\item $\E[X] = p = 0{,}1$
+
+\textbf{Interpretation:} Im Durchschnitt ist jedes 10. Bauteil defekt. Bei 100 Bauteilen erwarten wir 10 defekte.
+
+\item $\Var(X) = p(1-p) = 0{,}1 \cdot 0{,}9 = 0{,}09$
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Bernoulli-Verteilung -- Studenten]
+Eine Behandlung heilt eine Krankheit mit Wahrscheinlichkeit $p = 0{,}75$. Sei $X = 1$, wenn ein Patient geheilt wird, und $X = 0$ sonst.
+
+\begin{enumerate}[label=\alph*)]
+\item Welcher Verteilung folgt $X$? Geben Sie die Wahrscheinlichkeitsfunktion an.
+\item Berechnen Sie $\E[X]$ und interpretieren Sie das Ergebnis.
+\item Berechnen Sie $\Var(X)$.
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $X \sim \text{Ber}(0{,}75)$
+\[P(X = 1) = 0{,}75 \quad \text{und} \quad P(X = 0) = 0{,}25\]
+
+\item $\E[X] = p = 0{,}75$
+
+\textbf{Interpretation:} Im Durchschnitt werden 75\% der Patienten geheilt. Von 100 behandelten Patienten erwarten wir 75 Heilungen.
+
+\item $\Var(X) = 0{,}75 \cdot 0{,}25 = 0{,}1875$
+\end{enumerate}
+\end{loesung}
+
+\newpage
+\section*{Aufgabenpaar 7: Binomialverteilung}
+
+\begin{center}
+\fbox{\begin{minipage}{0.9\textwidth}
+\textbf{Binomialverteilung $X \sim B(n,p)$}
+
+Eine Zufallsvariable $X$ folgt einer Binomialverteilung mit Parametern $n$ und $p$, wenn:
+\[
+P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}, \quad k = 0, 1, 2, \ldots, n
+\]
+
+\textbf{Erwartungswert}: $\E[X] = np$ \quad
+\textbf{Varianz}: $\Var(X) = np(1-p)$
+
+\textbf{Interpretation}: Anzahl Erfolge in $n$ unabhängigen Bernoulli-Experimenten mit Erfolgswahrscheinlichkeit $p$
+\end{minipage}}
+\end{center}
+
+\bigskip
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Binomialverteilung -- Tafel]
+Ein fairer Würfel wird 10-mal geworfen. Sei $X$ die Anzahl der Sechsen.
+
+\begin{enumerate}[label=\alph*)]
+\item Welche Verteilung hat $X$? Geben Sie die Parameter an.
+\item Berechnen Sie $\E[X]$ und $\Var(X)$.
+\item Berechnen Sie die Wahrscheinlichkeit, dass genau 2 Sechsen erscheinen:
+\[P(X = 2) = \binom{10}{2} \left(\frac{1}{6}\right)^2 \left(\frac{5}{6}\right)^8\]
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $X \sim B(10, \frac{1}{6})$
+
+Parameter: $n = 10$ Würfe, $p = \frac{1}{6}$ (Wahrscheinlichkeit für eine Sechs)
+
+\item $\E[X] = np = 10 \cdot \frac{1}{6} = \frac{10}{6} \approx 1{,}67$ Sechsen
+
+$\Var(X) = np(1-p) = 10 \cdot \frac{1}{6} \cdot \frac{5}{6} = \frac{50}{36} \approx 1{,}39$
+
+\item $P(X = 2) = \binom{10}{2} \left(\frac{1}{6}\right)^2 \left(\frac{5}{6}\right)^8$
+
+$= 45 \cdot \frac{1}{36} \cdot \left(\frac{5}{6}\right)^8$
+
+$= 45 \cdot \frac{1}{36} \cdot 0{,}2326 = 0{,}291$
+
+Die Wahrscheinlichkeit beträgt etwa 29,1\%.
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Binomialverteilung -- Studenten]
+Eine Münze wird 8-mal geworfen. Sei $X$ die Anzahl der Male, dass ``Kopf'' erscheint.
+
+\begin{enumerate}[label=\alph*)]
+\item Welche Verteilung hat $X$? Geben Sie die Parameter an.
+\item Berechnen Sie $\E[X]$ und $\Var(X)$.
+\item Berechnen Sie die Wahrscheinlichkeit, dass genau 3-mal ``Kopf'' erscheint.
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $X \sim B(8, 0{,}5)$
+
+Parameter: $n = 8$ Würfe, $p = 0{,}5$ (faire Münze)
+
+\item $\E[X] = np = 8 \cdot 0{,}5 = 4$
+
+$\Var(X) = np(1-p) = 8 \cdot 0{,}5 \cdot 0{,}5 = 2$
+
+\item $P(X = 3) = \binom{8}{3} (0{,}5)^3 (0{,}5)^5 = \binom{8}{3} (0{,}5)^8$
+
+$= \frac{8!}{3! \cdot 5!} \cdot \frac{1}{256} = 56 \cdot \frac{1}{256} = \frac{56}{256} = 0{,}21875$
+
+Die Wahrscheinlichkeit beträgt etwa 21,9\%.
+\end{enumerate}
+\end{loesung}
+
+\newpage
+\section*{Aufgabenpaar 8: Poisson-Verteilung}
+
+\begin{center}
+\fbox{\begin{minipage}{0.9\textwidth}
+\textbf{Poisson-Verteilung $X \sim \text{Pois}(\lambda)$}
+
+Eine Zufallsvariable $X$ folgt einer Poisson-Verteilung mit Parameter $\lambda$, wenn:
+\[
+P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}, \quad k = 0, 1, 2, \ldots
+\]
+
+\textbf{Erwartungswert}: $\E[X] = \lambda$ \quad
+\textbf{Varianz}: $\Var(X) = \lambda$
+
+\textbf{Interpretation}: Modelliert die Anzahl seltener Ereignisse in einem festen Zeitintervall oder Raumbereich
+\end{minipage}}
+\end{center}
+
+\bigskip
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Poisson-Verteilung -- Tafel]
+In einem Call-Center gehen durchschnittlich 4 Anrufe pro Minute ein. Sei $X$ die Anzahl der Anrufe in einer zufällig gewählten Minute.
+
+\begin{enumerate}[label=\alph*)]
+\item Welche Verteilung hat $X$? Geben Sie den Parameter an.
+\item Berechnen Sie $\E[X]$ und $\Var(X)$.
+\item Berechnen Sie die Wahrscheinlichkeit, dass in einer Minute genau 2 Anrufe eingehen:
+\[P(X = 2) = \frac{4^2 e^{-4}}{2!}\]
+\item Berechnen Sie $P(X = 0)$ (keine Anrufe).
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $X \sim \text{Pois}(4)$
+
+Parameter: $\lambda = 4$ Anrufe pro Minute
+
+\item $\E[X] = \lambda = 4$ Anrufe
+
+$\Var(X) = \lambda = 4$
+
+\item $P(X = 2) = \frac{4^2 e^{-4}}{2!} = \frac{16 \cdot e^{-4}}{2} = 8 \cdot e^{-4}$
+
+$\approx 8 \cdot 0{,}0183 = 0{,}1465$
+
+Die Wahrscheinlichkeit beträgt etwa 14,7\%.
+
+\item $P(X = 0) = \frac{4^0 e^{-4}}{0!} = e^{-4} \approx 0{,}0183$
+
+Die Wahrscheinlichkeit beträgt etwa 1,8\%.
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Poisson-Verteilung -- Studenten]
+Auf einer Website kommen durchschnittlich 3 Besucher pro Stunde an. Sei $X$ die Anzahl der Besucher in einer zufällig gewählten Stunde.
+
+\begin{enumerate}[label=\alph*)]
+\item Welche Verteilung hat $X$? Geben Sie den Parameter an.
+\item Berechnen Sie $\E[X]$ und $\Var(X)$.
+\item Berechnen Sie die Wahrscheinlichkeit, dass in einer Stunde genau 5 Besucher kommen.
+\item Berechnen Sie $P(X = 1)$ (genau ein Besucher).
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $X \sim \text{Pois}(3)$
+
+Parameter: $\lambda = 3$ Besucher pro Stunde
+
+\item $\E[X] = \lambda = 3$ Besucher
+
+$\Var(X) = \lambda = 3$
+
+\item $P(X = 5) = \frac{3^5 e^{-3}}{5!} = \frac{243 \cdot e^{-3}}{120}$
+
+$\approx \frac{243 \cdot 0{,}0498}{120} = \frac{12{,}10}{120} = 0{,}101$
+
+Die Wahrscheinlichkeit beträgt etwa 10,1\%.
+
+\item $P(X = 1) = \frac{3^1 e^{-3}}{1!} = 3 \cdot e^{-3} \approx 3 \cdot 0{,}0498 = 0{,}1494$
+
+Die Wahrscheinlichkeit beträgt etwa 14,9\%.
+\end{enumerate}
+\end{loesung}
+
+\newpage
+\section*{Aufgabenpaar 9: Hypergeometrische Verteilung}
+
+\begin{center}
+\fbox{\begin{minipage}{0.9\textwidth}
+\textbf{Hypergeometrische Verteilung $X \sim \text{Hyp}(N,K,n)$}
+
+Eine Zufallsvariable $X$ folgt einer hypergeometrischen Verteilung mit Parametern $N$, $K$, $n$, wenn:
+\[
+P(X = k) = \frac{\binom{K}{k} \binom{N-K}{n-k}}{\binom{N}{n}}
+\]
+
+\textbf{Erwartungswert}: $\E[X] = n \cdot \frac{K}{N}$ \quad
+\textbf{Varianz}: $\Var(X) = n \cdot \frac{K}{N} \cdot \frac{N-K}{N} \cdot \frac{N-n}{N-1}$
+
+\textbf{Interpretation}: Anzahl Erfolge beim Ziehen von $n$ Objekten \textit{ohne Zurücklegen} aus $N$ Objekten, von denen $K$ als Erfolg gelten
+\end{minipage}}
+\end{center}
+
+\bigskip
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Hypergeometrische Verteilung -- Tafel]
+Eine Lieferung von 50 Bauteilen enthält 5 defekte Teile. Es werden 10 Bauteile zufällig \textit{ohne Zurücklegen} zur Prüfung entnommen. Sei $X$ die Anzahl defekter Teile in der Stichprobe.
+
+\begin{enumerate}[label=\alph*)]
+\item Welche Verteilung hat $X$? Geben Sie die Parameter an.
+\item Berechnen Sie $\E[X]$.
+\item Berechnen Sie die Wahrscheinlichkeit, dass genau 1 defektes Teil in der Stichprobe ist:
+\[P(X = 1) = \frac{\binom{5}{1} \binom{45}{9}}{\binom{50}{10}}\]
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $X \sim \text{Hyp}(50, 5, 10)$
+
+Parameter:
+\begin{itemize}
+\item $N = 50$ (Gesamtanzahl Bauteile)
+\item $K = 5$ (Anzahl defekter Bauteile)
+\item $n = 10$ (Stichprobengröße)
+\end{itemize}
+
+\item $\E[X] = n \cdot \frac{K}{N} = 10 \cdot \frac{5}{50} = 10 \cdot 0{,}1 = 1$
+
+Im Durchschnitt erwarten wir 1 defektes Teil in der Stichprobe.
+
+\item $P(X = 1) = \frac{\binom{5}{1} \binom{45}{9}}{\binom{50}{10}}$
+
+$= \frac{5 \cdot 886163135}{10272278170} = \frac{4430815675}{10272278170} \approx 0{,}431$
+
+Die Wahrscheinlichkeit beträgt etwa 43,1\%.
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Hypergeometrische Verteilung -- Studenten]
+In einem Kartendeck von 52 Karten sind 4 Asse. Es werden 5 Karten zufällig \textit{ohne Zurücklegen} gezogen. Sei $X$ die Anzahl der Asse in der Hand.
+
+\begin{enumerate}[label=\alph*)]
+\item Welche Verteilung hat $X$? Geben Sie die Parameter an.
+\item Berechnen Sie $\E[X]$.
+\item Berechnen Sie die Wahrscheinlichkeit, dass genau 2 Asse gezogen werden:
+\[P(X = 2) = \frac{\binom{4}{2} \binom{48}{3}}{\binom{52}{5}}\]
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $X \sim \text{Hyp}(52, 4, 5)$
+
+Parameter:
+\begin{itemize}
+\item $N = 52$ (Gesamtanzahl Karten)
+\item $K = 4$ (Anzahl Asse)
+\item $n = 5$ (gezogene Karten)
+\end{itemize}
+
+\item $\E[X] = n \cdot \frac{K}{N} = 5 \cdot \frac{4}{52} = \frac{20}{52} = \frac{5}{13} \approx 0{,}385$
+
+Im Durchschnitt erwarten wir etwa 0,385 Asse in 5 gezogenen Karten.
+
+\item $P(X = 2) = \frac{\binom{4}{2} \binom{48}{3}}{\binom{52}{5}}$
+
+$= \frac{6 \cdot 17296}{2598960} = \frac{103776}{2598960} \approx 0{,}0399$
+
+Die Wahrscheinlichkeit beträgt etwa 4,0\%.
+\end{enumerate}
+\end{loesung}
+
+\section*{Aufgabenpaar 10: Verteilungsfunktion (stetig)}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Verteilungsfunktion stetig -- Tafel]
+Für die Gleichverteilung aus Aufgabe 5 (Tafel) gilt:
+\[F(x) = P(X \leq x) = \int_{0}^{x} \frac{1}{10} \, dt\]
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie $F(x)$ für $x \in [0, 10]$.
+\item Berechnen Sie $F(7)$ und interpretieren Sie das Ergebnis.
+\item Berechnen Sie $P(3 \leq X \leq 7)$ mithilfe von $F(x)$.
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item Für $x \in [0, 10]$:
+\[F(x) = \int_{0}^{x} \frac{1}{10} \, dt = \frac{1}{10} \cdot [t]_{0}^{x} = \frac{1}{10} \cdot x = \frac{x}{10}\]
+
+Vollständig:
+\[F(x) = \begin{cases}
+0 & \text{für } x < 0 \\
+\frac{x}{10} & \text{für } 0 \leq x \leq 10 \\
+1 & \text{für } x > 10
+\end{cases}\]
+
+\item $F(7) = \frac{7}{10} = 0{,}7$
+
+\textbf{Interpretation:} Die Wahrscheinlichkeit, höchstens 7 Minuten zu warten, beträgt 70\%. Anders formuliert: In 70\% der Fälle wartet man 7 Minuten oder weniger.
+
+\item $P(3 \leq X \leq 7) = F(7) - F(3) = \frac{7}{10} - \frac{3}{10} = \frac{4}{10} = 0{,}4$
+
+Die Wahrscheinlichkeit, zwischen 3 und 7 Minuten zu warten, beträgt 40\%.
+
+\textbf{Kontrolle durch Integration:}\\
+$P(3 \leq X \leq 7) = \int_{3}^{7} \frac{1}{10} \, dx = \frac{1}{10} \cdot (7-3) = \frac{4}{10} = 0{,}4$ \checkmark
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Verteilungsfunktion stetig -- Studenten]
+Für die Gleichverteilung aus Aufgabe 5 (Studenten) gilt:
+\[F(x) = P(X \leq x) = \int_{0}^{x} \frac{1}{8} \, dt\]
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie $F(x)$ für $x \in [0, 8]$.
+\item Berechnen Sie $F(5)$ und interpretieren Sie das Ergebnis.
+\item Berechnen Sie $P(2 \leq X \leq 6)$ mithilfe von $F(x)$.
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item Für $x \in [0, 8]$:
+\[F(x) = \int_{0}^{x} \frac{1}{8} \, dt = \frac{1}{8} \cdot [t]_{0}^{x} = \frac{1}{8} \cdot x = \frac{x}{8}\]
+
+Vollständig:
+\[F(x) = \begin{cases}
+0 & \text{für } x < 0 \\
+\frac{x}{8} & \text{für } 0 \leq x \leq 8 \\
+1 & \text{für } x > 8
+\end{cases}\]
+
+\item $F(5) = \frac{5}{8} = 0{,}625$
+
+\textbf{Interpretation:} Die Wahrscheinlichkeit, dass der Zug höchstens 5 Minuten verspätet ist, beträgt 62,5\%.
+
+\item $P(2 \leq X \leq 6) = F(6) - F(2) = \frac{6}{8} - \frac{2}{8} = \frac{4}{8} = 0{,}5$
+
+Die Wahrscheinlichkeit, dass die Verspätung zwischen 2 und 6 Minuten liegt, beträgt 50\%.
+
+\textbf{Kontrolle:} Wir hatten in Aufgabe 5 (Studenten) bereits direkt berechnet:\\
+$P(2 \leq X \leq 6) = \int_{2}^{6} \frac{1}{8} \, dx = 0{,}5$ \checkmark
+\end{enumerate}
+\end{loesung}
+
+\newpage
+\section*{Aufgabenpaar 11: Erwartungswert (stetig)}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Erwartungswert stetig -- Tafel]
+Die Wartezeit aus Aufgabe 5 (Tafel) ist gleichverteilt auf $[0, 10]$ mit $f(x) = \frac{1}{10}$.
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie den Erwartungswert:
+\[\E[X] = \int_{0}^{10} x \cdot \frac{1}{10} \, dx\]
+\item Ist das Ergebnis plausibel? Begründen Sie intuitiv.
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $\E[X] = \int_{0}^{10} x \cdot \frac{1}{10} \, dx = \frac{1}{10} \int_{0}^{10} x \, dx = \frac{1}{10} \left[\frac{x^2}{2}\right]_{0}^{10}$\\
+$= \frac{1}{10} \cdot \frac{100}{2} = \frac{1}{10} \cdot 50 = 5$ Minuten
+
+\item \textbf{Ja, sehr plausibel!}
+\begin{itemize}
+\item Bei einer Gleichverteilung auf $[0, 10]$ liegt der Erwartungswert genau in der Mitte des Intervalls.
+\item Intuitiv: Im Durchschnitt wartet man die halbe maximale Wartezeit.
+\item Der Erwartungswert entspricht dem ``Schwerpunkt'' der Verteilung.
+\end{itemize}
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Erwartungswert stetig -- Studenten]
+Die Ankunftszeit aus Aufgabe 5 (Studenten) ist gleichverteilt auf $[0, 8]$ mit $f(x) = \frac{1}{8}$.
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie den Erwartungswert:
+\[\E[X] = \int_{0}^{8} x \cdot \frac{1}{8} \, dx\]
+\item Vergleichen Sie das Ergebnis mit dem Erwartungswert der Gleichverteilung auf $[0, 10]$ aus der Tafelaufgabe. Was fällt auf?
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item $\E[X] = \int_{0}^{8} x \cdot \frac{1}{8} \, dx = \frac{1}{8} \int_{0}^{8} x \, dx = \frac{1}{8} \left[\frac{x^2}{2}\right]_{0}^{8}$\\
+$= \frac{1}{8} \cdot \frac{64}{2} = \frac{1}{8} \cdot 32 = 4$ Minuten
+
+\item \textbf{Beobachtung:}
+\begin{itemize}
+\item Gleichverteilung auf $[0, 10]$: $\E[X] = 5$ (Mitte des Intervalls)
+\item Gleichverteilung auf $[0, 8]$: $\E[X] = 4$ (Mitte des Intervalls)
+\item Allgemein gilt für Gleichverteilung auf $[a, b]$: $\E[X] = \frac{a+b}{2}$
+\item In beiden Fällen liegt der Erwartungswert genau in der Mitte!
+\end{itemize}
+\end{enumerate}
+\end{loesung}
+
+\newpage
+\section*{Aufgabenpaar 12: Empirie vs. Theorie}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Empirie vs. Theorie -- Tafel]
+In einer Vorlesung wurden 100 Studierende nach ihrer Körpergröße befragt. Das arithmetische Mittel beträgt $\bar{x} = 174$ cm, die empirische Standardabweichung $s = 8$ cm.
+
+\begin{enumerate}[label=\alph*)]
+\item Welche theoretischen Parameter der Grundgesamtheit schätzen $\bar{x}$ und $s$?
+\item Welche bekannte Verteilung könnte ein Modell für Körpergrößen sein?
+\item Was würden Sie bei $n = 10.000$ Befragten erwarten?
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item
+\begin{itemize}
+\item $\bar{x} = 174$ cm schätzt den \textbf{Erwartungswert} $\mu$ (bzw. $\E[X]$) der Grundgesamtheit
+\item $s = 8$ cm schätzt die \textbf{Standardabweichung} $\sigma$ der Grundgesamtheit
+\end{itemize}
+
+\item Die \textbf{Normalverteilung} $N(\mu, \sigma^2)$ ist ein geeignetes Modell für Körpergrößen, da:
+\begin{itemize}
+\item Körpergrößen stetig sind
+\item Die meisten Werte um einen Mittelwert gruppiert sind
+\item Extreme Werte (sehr klein/groß) seltener sind
+\item Die Verteilung symmetrisch und glockenförmig ist
+\end{itemize}
+
+\item Bei $n = 10.000$ erwarte ich:
+\begin{itemize}
+\item Die Schätzwerte $\bar{x}$ und $s$ werden genauer (näher an $\mu$ und $\sigma$)
+\item Nach dem Gesetz der großen Zahlen: $\bar{x} \to \mu$ für $n \to \infty$
+\item Die Werte könnten z.B. $\bar{x} \approx 173{,}8$ cm und $s \approx 7{,}9$ cm sein (kleine Änderungen, da die wahren Parameter besser approximiert werden)
+\end{itemize}
+\end{enumerate}
+\end{loesung}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Empirie vs. Theorie -- Studenten]
+Bei einer Qualitätskontrolle wurden 200 Schrauben gemessen. Die durchschnittliche Länge beträgt $\bar{x} = 50{,}2$ mm, die empirische Standardabweichung $s = 0{,}3$ mm.
+
+\begin{enumerate}[label=\alph*)]
+\item Welche theoretischen Parameter der Grundgesamtheit schätzen $\bar{x}$ und $s$?
+\item Angenommen, die Schraubenlängen folgen einer Normalverteilung $N(\mu, \sigma^2)$. Schätzen Sie die Parameter $\mu$ und $\sigma$ basierend auf den Daten.
+\item Was würden Sie bei $n = 5.000$ gemessenen Schrauben erwarten?
+\end{enumerate}
+\end{aufgabe}
+
+\begin{loesung}
+\begin{enumerate}[label=\alph*)]
+\item
+\begin{itemize}
+\item $\bar{x} = 50{,}2$ mm schätzt den \textbf{Erwartungswert} $\mu$ der Grundgesamtheit
+\item $s = 0{,}3$ mm schätzt die \textbf{Standardabweichung} $\sigma$ der Grundgesamtheit
+\end{itemize}
+
+\item Basierend auf den Stichprobendaten schätzen wir:
+\begin{itemize}
+\item $\hat{\mu} = \bar{x} = 50{,}2$ mm
+\item $\hat{\sigma} = s = 0{,}3$ mm
+\end{itemize}
+Das vermutete Modell wäre also $N(50{,}2; \, 0{,}09)$ (Varianz $\sigma^2 = 0{,}09$).
+
+\item Bei $n = 5.000$ erwarte ich:
+\begin{itemize}
+\item Die Schätzungen werden präziser und liegen näher an den wahren Werten
+\item Das Gesetz der großen Zahlen garantiert: $\bar{x} \to \mu$
+\item Die Werte könnten minimal variieren, z.B. $\bar{x} \approx 50{,}18$ mm, $s \approx 0{,}29$ mm
+\item Bei einer großen Stichprobe kann man dem Modell mehr vertrauen
+\end{itemize}
+\end{enumerate}
+\end{loesung}
+
+\newpage
+\end{document}

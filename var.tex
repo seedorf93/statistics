@@ -1,0 +1,705 @@
+\documentclass[8pt,a4paper,twoside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{math}
+\usepackage{pgf-pie}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{statistics}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15.34767pt}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Define theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{example}{Example}[chapter]
+\newtheorem{statexample}{Statexample}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[chapter]
+\newtheorem{note}{Note}[chapter]
+
+\theoremstyle{definition}
+\newtheorem{exercise}{Exercise}[chapter]
+
+\definecolor{ProbBack}{RGB}{232,246,245} % heller Hintergrund im Kasten
+\definecolor{ProbBackLight}{RGB}{248,252,251} % sehr heller Hintergrund für Beispiele
+\definecolor{ProbLine}{RGB}{0,110,120}   % dunkles Grün (Rahmen + Titelbalken)
+
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+
+% ==== Styles ====
+\tcbset{
+  probstyle/.style={
+    colback=Teal!6, colframe=Teal!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{probnote}[1][]{probstyle, title={#1}}
+
+% Text-inline (für normale Wörter/Sätze)
+\newcommand{\probtext}[1]{\textcolor{Teal!70!black}{#1}}
+
+% Mathe-inline (funktioniert im Textmodus UND im Mathemodus)
+\newcommand{\prob}[1]{\ensuremath{\color{Teal!70!black}{#1}}}
+
+% Abschnittstitel-Variante
+\newcommand{\probsection}[1]{%
+  \section{\textcolor{Teal!80!black}{#1}\,\textcolor{Teal!70}{\small\,(W-Theorie)}}}
+
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\newtcbtheorem[number within=chapter]{probdef}{Definition}{%
+  enhanced, breakable,
+  colback=ProbBack,       % Hintergrund im Textteil
+  colframe=ProbLine,      % Rahmenfarbe
+  colbacktitle=ProbLine,  % Hintergrund der Titelleiste = dunkelgrün
+  coltitle=white,         % Schrift im Titel = weiß
+  fonttitle=\bfseries,    % fett
+  title filled            % Titelleiste als Balken
+}{probdef}
+
+
+% Lemma
+\newtcbtheorem[number within=chapter]{problemma}{Lemma}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{lem}
+
+% Probability Theorem
+\newtcbtheorem[number within=chapter]{probtheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probthm}
+
+% ==== STATISTICS (BLUE) STYLES ====
+\definecolor{StatBack}{RGB}{232,242,254} % heller blauer Hintergrund im Kasten
+\definecolor{StatBackLight}{RGB}{248,251,254} % sehr heller blauer Hintergrund für Beispiele
+\definecolor{StatLine}{RGB}{0,84,164}     % dunkles Blau (Rahmen + Titelbalken)
+
+\tcbset{
+  statstyle/.style={
+    colback=Blue!6, colframe=Blue!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{statnote}[1][]{statstyle, title={#1}}
+\newtcolorbox{statbox}[1][]{statstyle, title={#1}}
+
+% Text-inline für Statistik (für normale Wörter/Sätze)
+\newcommand{\stattext}[1]{\textcolor{Blue!70!black}{#1}}
+
+% Mathe-inline für Statistik (funktioniert im Textmodus UND im Mathemodus)
+\newcommand{\stat}[1]{\ensuremath{\color{Blue!70!black}{#1}}}
+
+% Abschnittstitel-Variante für Statistik
+\newcommand{\statsection}[1]{%
+  \section{\textcolor{Blue!80!black}{#1}\,\textcolor{Blue!70}{\small\,(Statistik)}}}
+
+% Statistics Definition
+\newtcbtheorem[number within=chapter]{statdef}{Definition}{%
+  enhanced, breakable,
+  colback=StatBack,       % Hintergrund im Textteil
+  colframe=StatLine,      % Rahmenfarbe
+  colbacktitle=StatLine,  % Hintergrund der Titelleiste = dunkelblau
+  coltitle=white,         % Schrift im Titel = weiß
+  fonttitle=\bfseries,    % fett
+  title filled            % Titelleiste als Balken
+}{statdef}
+
+% Statistics Theorem
+\newtcbtheorem[number within=chapter]{stattheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statthm}
+
+% Statistics Lemma
+\newtcbtheorem[number within=chapter]{statlemma}{Lemma}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statlem}
+
+% Statistics Example
+\newtcbtheorem[number within=chapter]{statbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbsp}
+
+% Statistics Remark
+\newtcbtheorem[number within=chapter]{statbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbem}
+
+% Statistics Overview/Summary
+\newtcbtheorem[number within=chapter]{statübersicht}{Übersicht}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statüber}
+
+% Probability Example
+\newtcbtheorem[number within=chapter]{probbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probbsp}
+
+% Statistics Remark
+\newtcbtheorem[number within=chapter]{probbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probbem}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Title page information
+\title{Value at Risk (VaR)\\[1em]
+\large Von den wahrscheinlichkeitstheoretischen Grundlagen zur Anwendung}
+\author{Jan Daumann}
+\date{\today}
+\begin{document}
+\frontmatter
+
+\maketitle
+
+\chapter*{Vorwort}
+
+Dieses Kursskript bietet eine umfassende Einführung in die Statistik auf Bachelor-Niveau. 
+Es behandelt grundlegende Konzepte von der deskriptiven Statistik bis zur Inferenzstatistik, 
+einschließlich Wahrscheinlichkeitstheorie, Schätzung und Hypothesentests.
+
+Das Material ist darauf ausgelegt, den Studierenden eine solide Grundlage in statistischem 
+Denken und Methoden zu vermitteln und sie sowohl für praktische Anwendungen als auch für 
+weiterführende Studien in der Statistik oder verwandten Bereichen zu qualifizieren.
+
+\tableofcontents
+
+\mainmatter
+\chapter{Einführung}\label{chap:einfuehrung}
+
+Dieses Skript erklärt den VaR.
+
+\begin{remark}[Farbliche Kennzeichnung]
+In diesem Skript werden zwei farbliche Systeme verwendet, um die Zuordnung der Inhalte zu verdeutlichen:
+\begin{itemize}
+    \item \textcolor{Teal!70!black}{\textbf{Grüne Kästen}} kennzeichnen Inhalte der \textbf{Wahrscheinlichkeitstheorie} (W-Theorie)
+    \item \textcolor{Blue!70!black}{\textbf{Blaue Kästen}} kennzeichnen Inhalte der \textbf{Statistik}
+\end{itemize}
+Diese Unterscheidung hilft dabei, die mathematischen Grundlagen (Wahrscheinlichkeitstheorie) von deren Anwendung (Statistik) zu trennen.
+\end{remark}
+
+\section{Grundlegende statistische Terminologie}\label{sec:terminologie}
+
+Bevor wir mit der Wahrscheinlichkeitstheorie und Zufallsexperimenten beginnen, klären wir 
+einige fundamentale Begriffe, die in der gesamten Statistik verwendet werden:
+
+\subsection{Daten}
+
+\begin{statdef}{Daten}{}
+\textbf{Daten} sind Informationen, die aus Beobachtungen oder Messungen gesammelt wurden. Sie sind das Rohmaterial der Statistik – Zahlen, Kategorien oder Werte, die aus der realen Welt gesammelt wurden.
+\end{statdef}
+
+\begin{statbeispiel}{Daten}{}
+Wenn Sie die Körpergröße von 100 Menschen messen, sind diese 100 Messwerte Ihre Daten (z.B. 175\,cm, 182\,cm, 168\,cm, \ldots).
+\end{statbeispiel}
+
+\subsection{Merkmale und das präzise Messrahmenwerk}\label{subsec:merkmale}
+
+\textbf{Merkmale} (auch Variablen oder Attribute genannt) sind die spezifischen 
+Eigenschaften, die gemessen oder beobachtet werden. Bei der Untersuchung von Studierenden 
+könnten Merkmale sein: Alter, Testergebnis, Lernstunden, Studiengang.
+
+\begin{statdef}{Statistisches Merkmal}{}
+Ein \emph{statistisches Merkmal} (das Merkmal selbst) ist jede messbare oder beobachtbare 
+Eigenschaft, die für die Datensammlung relevant ist und statistisch ausgewertet werden 
+soll. Es definiert \emph{was} wir messen.
+\end{statdef}
+
+\begin{statdef}{Merkmalsausprägungen}{}
+\emph{Merkmalsausprägungen} sind die verschiedenen Werte oder Kategorien, die ein 
+statistisches Merkmal annehmen kann. Sie definieren den Wertebereich oder das 
+„Universum der Möglichkeiten" für ein Merkmal.
+\end{statdef}
+
+\begin{statdef}{Merkmalsträger*in}{}
+Ein \emph{Merkmalsträger} ist die spezifische Einheit oder das Objekt, an dem das Merkmal 
+gemessen wird. Es ist das „Wer" oder „Was", das die Eigenschaft besitzt.
+\end{statdef}
+
+\begin{statdef}{Beobachteter Wert}{}
+Ein \emph{beobachteter Wert} ist die tatsächliche Messung oder Beobachtung eines Merkmals 
+bei einem bestimmten Merkmalsträger. Es ist das konkrete Ergebnis der Messung.
+\end{statdef}
+
+\begin{statbeispiel}{Präzise Terminologie in Aktion}{prezterminmerk}
+Betrachten Sie eine Studie über Testergebnisse von Studierenden:
+\begin{itemize}
+    \item \textbf{Statistisches Merkmal}: Testergebnis (was wir messen)
+    \item \textbf{Merkmalsausprägungen}: Alle möglichen Punktzahlen 0-100 (mögliche Werte)
+    \item \textbf{Merkmalsträger}: John Smith (die spezifische Person)
+    \item \textbf{Beobachteter Wert}: 87 (Johns tatsächliche Punktzahl)
+\end{itemize}
+\end{statbeispiel}
+Bitte beachte, dass folgende Synonyme für die oben genannten Begriffe oft verwendet werden:
+\begin{center}
+\begin{tabular}{|p{4cm}|p{10cm}|}
+\hline
+\textbf{Begriffe} & \textbf{Synonyme} \\
+\hline
+Statistisches Merkmal & Variablen, Attribute, Features, Eigenschaften, Charakteristika \\ \hline
+Merkmalsausprägungen & Werte, Kategorien, Wertebereich \\ \hline
+Merkmalsträger & Einheit, Objekt, Statistische Einheit \\ \hline
+Beobachteter Wert & Messung, Beobachtung, Merkmalswert \\ \hline
+\end{tabular}
+\end{center}
+
+
+\subsection{Grundgesamtheit und Stichprobe}\label{subsec:grundgesamtheit-stichprobe}
+Wir beginnen zwar erst mit der deskriptiven Statistik, diese ist jedoch mit der inferenziellen Statistik verzahnt,
+weswegen wir deren zwei wichtigsten Begriffe hier schon einmal vorstellen, um zu verstehen, worauf sich ein Datensatz bezieht:
+\begin{statdef}{Grundgesamtheit (Population)}{}
+Die \emph{Grundgesamtheit} ist die vollständige Sammlung aller Individuen, Objekte oder 
+Messungen, die für eine Studie von Interesse sind. Sie repräsentiert die gesamte Gruppe, 
+über die wir Schlussfolgerungen ziehen möchten.
+\end{statdef}
+
+\begin{statdef}{Stichprobe}{}
+Eine \emph{Stichprobe,} oder auch \emph{Sample} genannt, ist eine Teilmenge der Grundgesamtheit, die tatsächlich beobachtet
+oder gemessen wird. Sie ist die Gruppe, die wir studieren, um Rückschlüsse auf die
+gesamte Population zu ziehen.
+\end{statdef}
+
+\begin{statbemerkung}{Kriterien einer guten Stichprobe}{}
+Eine gute Stichprobe sollte folgende Eigenschaften erfüllen:
+\begin{itemize}
+    \item \textbf{Repräsentativität}: Die Stichprobe sollte die Grundgesamtheit in allen relevanten Merkmalen widerspiegeln, sodass Rückschlüsse auf die Population zulässig sind.
+    \item \textbf{Zufälligkeit}: Jedes Element der Grundgesamtheit sollte die gleiche Chance haben, in die Stichprobe aufgenommen zu werden (Vermeidung von Verzerrungen/Bias).
+    \item \textbf{Ausreichende Größe}: Die Stichprobe sollte groß genug sein, um statistisch belastbare Aussagen zu ermöglichen und den Einfluss von Zufallsschwankungen zu reduzieren.
+    \item \textbf{Unabhängigkeit}: Die Auswahl eines Elements sollte die Auswahlwahrscheinlichkeit anderer Elemente nicht beeinflussen (außer bei bewusst gewählten abhängigen Stichprobenverfahren).
+\end{itemize}
+\end{statbemerkung}
+
+\section{Was ist ein Zufallsexperiment?}\label{sec:zufallsexperiment}
+
+Bevor wir Statistik verstehen können, müssen wir ein grundlegendes Verständnis der Wahrscheinlichkeitstheorie entwickeln. Der Ausgangspunkt ist das Konzept des Zufallsexperiments. In diesem Abschnitt definieren wir die fundamentalen Begriffe \emph{Zufallsexperiment} und \emph{Zufallsvariable}, die als Grundlage für alle weiteren wahrscheinlichkeitstheoretischen Überlegungen dienen.
+
+\begin{probdef}{Zufallsexperiment}{}
+Ein \emph{Zufallsexperiment} (oder Zufallsversuch) ist ein Vorgang, der mehrere mögliche Ergebnisse (sogenannte Realisationen) haben kann, dessen genaues Ergebnis aber nicht vorhersagbar ist.
+\end{probdef}
+
+\begin{probbeispiel}{Zufallsexperiment}{}
+Ein einmaliges Werfen eines fairen Würfels.
+\end{probbeispiel}
+
+\begin{probdef}{Ergebnisraum}{}
+Die Menge aller möglichen Ergebnisse eines Zufallsexperiments wird als \emph{Ergebnisraum} $\Omega$ bezeichnet.
+\end{probdef}
+
+\begin{probdef}{Ergebnis, Elementarereignis und Ereignis}{}
+\begin{itemize}
+    \item Jedes Element $\omega \in \Omega$ heißt \emph{Ergebnis} (oder \emph{Elementarergebnis}).
+    \item Eine einelementige Teilmenge $\{\omega\} \subseteq \Omega$ heißt \emph{Elementarereignis}.
+    \item Eine beliebige Teilmenge $A \subseteq \Omega$ heißt \emph{Ereignis}.
+\end{itemize}
+\end{probdef}
+
+\begin{probbemerkung}{Ergebnisse vs. Ereignisse}{}
+\textbf{Wichtige Unterscheidung:}
+\begin{itemize}
+    \item \textbf{Ergebnisse} sind Elemente der Menge $\Omega$ und können \emph{keine} Wahrscheinlichkeit erhalten. Beim Würfeln ist $6$ ein Ergebnis.
+    \item \textbf{Ereignisse} sind Teilmengen von $\Omega$ und enthalten Ergebnisse als Elemente. Beim Würfeln ist $\{6\}$ ein Ereignis (Elementarereignis), aber kein Ergebnis.
+    \item Wahrscheinlichkeiten werden nur Ereignissen zugeordnet, d.h. $P: \mathcal{F} \to [0,1]$, wobei $\mathcal{F}$ die Menge aller Ereignisse ist.
+    \item In der Praxis schreibt man oft $P(6)$ statt $P(\{6\})$ als Kurzschreibweise.
+\end{itemize}
+\end{probbemerkung}
+
+\begin{probbeispiel}{Drehrad mit drei Farben}{}
+Betrachten wir das zweimalige Drehen eines Kinderdrehrades mit drei verschiedenen Farben (Rot, Gelb, Blau).
+Der Ergebnisraum ist dann
+\[
+\Omega = \{BB, RG, RB, GR, GG, RR, GB, BR, BG\}
+\]
+mit neun möglichen Ausgängen (Elementarereignissen) $\{\omega_1\}, \ldots, \{\omega_9\}$.
+Das Ereignis $A$ könnte beispielsweise „beim ersten Dreh Rot" sein und würde dann die Elemente $\omega_2$, $\omega_3$ und $\omega_6$ umfassen.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    scale=1,
+    node distance=1.2cm,
+    every node/.style={font=\small},
+    set/.style={circle, draw, minimum size=3.5cm, thick, line width=1pt},
+    element/.style={circle, fill=black, inner sep=2pt},
+    arrow/.style={->, thick, >=stealth, line width=0.8pt}
+]
+    % Stichprobenraum (links)
+    \node[set, label={[font=\normalsize]above:{\textbf{Ergebnisraum} $\Omega$}}] (omega) at (0,0) {};
+    
+    % Elemente im Stichprobenraum - positioniert innerhalb des Kreises (Radius ~1.75cm)
+    \node[element] (e1) at (-0.8, 0.8) {};
+    \node[element] (e2) at (0, 1.2) {};
+    \node[element] (e3) at (0.8, 0.8) {};
+    \node[element] (e4) at (-1, 0) {};
+    \node[element] (e5) at (0, 0) {};
+    \node[element] (e6) at (1, 0) {};
+    \node[element] (e7) at (-0.8, -0.8) {};
+    \node[element] (e8) at (0, -1.2) {};
+    \node[element] (e9) at (0.8, -0.8) {};
+    
+    % Labels für Elemente
+    \node[font=\tiny] at (-0.6, 1) {$\omega_1$};
+    \node[font=\tiny] at (0.2, 1.4) {$\omega_2$};
+    \node[font=\tiny] at (1, 1) {$\omega_3$};
+    \node[font=\tiny] at (-0.8, 0.2) {$\omega_4$};
+    \node[font=\tiny] at (0.2, 0.2) {$\omega_5$};
+    \node[font=\tiny] at (1.2, 0.2) {$\omega_6$};
+    \node[font=\tiny] at (-0.6, -0.6) {$\omega_7$};
+    \node[font=\tiny] at (0.2, -1) {$\omega_8$};
+    \node[font=\tiny] at (1, -0.6) {$\omega_9$};
+    
+    % Ergebnisraum (rechts)
+    \node[set, color=black, label={[font=\normalsize]above:{\textbf{Ergebnisraum} $\Omega$ mit \textbf{Ereignis} $A$}}] (eventA) at (6,0) {};
+    
+    % Alle Elemente im rechten Ergebnisraum - gleiche Positionen wie links, nur verschoben um 6 nach rechts
+    \node[element] (r1) at (5.2, 0.8) {};
+    \node[element, color=blue] (r2) at (6, 1.2) {};  % Element von A
+    \node[element, color=blue] (r3) at (6.8, 0.8) {};  % Element von A
+    \node[element] (r4) at (5, 0) {};
+    \node[element] (r5) at (6, 0) {};
+    \node[element, color=blue] (r6) at (7, 0) {};
+    \node[element] (r7) at (5.2, -0.8) {};
+    \node[element] (r8) at (6, -1.2) {};
+    \node[element] (r9) at (6.8, -0.8) {};
+    
+    % Labels für alle Elemente im rechten Ergebnisraum
+    \node[font=\tiny] at (5.4, 1) {$\omega_1$};
+    \node[font=\tiny, color=blue] at (6.2, 1.4) {$\omega_2$};
+    \node[font=\tiny, color=blue] at (7, 1) {$\omega_3$};
+    \node[font=\tiny] at (4.8, 0.2) {$\omega_4$};
+    \node[font=\tiny] at (6.2, 0.2) {$\omega_5$};
+    \node[font=\tiny, color=blue] at (7.2, 0.2) {$\omega_6$};
+    \node[font=\tiny] at (5.4, -0.6) {$\omega_7$};
+    \node[font=\tiny] at (6.2, -1) {$\omega_8$};
+    \node[font=\tiny] at (7, -0.6) {$\omega_9$};
+    
+    % Kreis um Ereignis A (umschließt nur ω₂ und ω₃)
+    \draw[blue, thick, rotate around={-52:(6.4, 0.3)}] (6.4, 0.7) ellipse (1.4cm and 0.5cm);
+    
+\end{tikzpicture}
+\end{figure}
+
+\end{probbeispiel}
+
+\subsection{Zufallsexperimente mathemisch analysierbar machen -- mit Zufallsvariablen}
+
+\begin{probdef}{Zufallsvariable}{}
+Eine \emph{Zufallsvariable} ist eine (messbare) Funktion
+\[
+X : \Omega \to E,
+\]
+die jedem Ergebnis $\omega \in \Omega$ einen Wert aus einem messbaren Raum $E$ zuordnet. Häufig ist $E = \mathbb{R}$ (reellwertige Zufallsvariable), aber $E$ kann auch andere Räume wie $\mathbb{N}$, $\{0,1\}$ oder diskrete Mengen sein.
+\end{probdef}
+\begin{statbemerkung}{}{}
+Die Zielmenge $E$ ist der Raum der Merkmalsausprägungen, siehe \ref{statbsp:prezterminmerk}. $\Omega$ enthält beispielsweise Personen, $E$ aber ihre Eigenschaften wie ihr Alter.
+\end{statbemerkung}
+Der Ergebnisraum $\Omega$ kann beispielsweise ein Tupel von menschlichen Eigenschaften haben, also (groß, blaue Augenfarbe, 2000EUR Nettogehalt pro Monat, angestellt), aber $E$ isoliert genau die Eigenschaft, die wir aus diesen möglichen Eigenschaften. untersuchen möchten.\\
+\textbf{Notiz}: Wir werden das Wort "messbar" im weiteren Verlauf nicht mehr verwenden. Es ist nur für die mathematische Korrektheit hier.
+\begin{probbeispiel}{Zufallsvariablen beim Würfelwurf}{}
+Wir betrachten den Würfelwurf mit $\Omega = \{1,2,3,4,5,6\}$ und bilden unsere gewünschten Zufallsvariablen mit Zielraum $E$.
+    \begin{enumerate}
+    \item Die Identität: $X(\omega) = \omega$ liefert direkt die Augenzahl.
+    \item Indikatorvariable: 
+    \[
+    Y(\omega) = 
+    \begin{cases}
+        1, & \omega \in \{2,4,6\} \\
+        0, & \omega \in \{1,3,5\}
+    \end{cases}
+    \]
+    $Y$ zeigt an, ob eine gerade Zahl geworfen wurde.
+    \item Weitere Zufallsvariable:
+    \[
+    Z(\omega) = 
+    \begin{cases}
+        1, & \omega>3 \\
+        0, & \omega \leq 3
+    \end{cases}
+    \]
+    $Z$ zeigt an, ob die Augenzahl größer als 3 ist.
+\end{enumerate}
+
+\textbf{Wichtige Bemerkung:} Zu einem Zufallsexperiment können mehrere Zufallsvariablen existieren. Alle drei Zufallsvariablen $X$, $Y$ und $Z$ beziehen sich auf dasselbe Zufallsexperiment (den Würfelwurf), messen aber unterschiedliche Aspekte des Ergebnisses.
+\end{probbeispiel}
+
+\begin{probbeispiel}{Zufallsvariable bei einer Wahl}{}
+Wir betrachten eine Wahl mit drei Parteien bei 100 Wählern.
+
+\textbf{Situation 1: Extraktion eines Merkmals}
+
+Wir wählen zufällig einen Wähler aus. Jeder Wähler wird durch ein Tupel $(\textit{Person}_i, \text{Wahlentscheidung})$ beschrieben. Der Ergebnisraum ist
+\[
+\Omega = \{\textit{Person}_i \mid i = 1, \dots, 100\} \times \{\text{Partei A}, \text{Partei B}, \text{Partei C}\}.
+\]
+Wir definieren verschiedene Zufallsvariablen:
+\begin{itemize}
+    \item $X(\omega) =$ Alter des Wählers (erste Komponente von $\omega$), mit Wertebereich $E_X = \{18, 19, \ldots, 99\}$.
+    \item $Y(\omega) =$ Wahlentscheidung (zweite Komponente von $\omega$), mit Wertebereich $E_Y = \{\text{Partei A}, \text{Partei B}, \text{Partei C}\}$.
+    \item $Z(\omega) = 1$, falls das Alter $\geq 60$ ist und Partei~A gewählt wurde, sonst $0$; Wertebereich $E_Z = \{0,1\}$.
+\end{itemize}
+
+Dies zeigt: Der Ergebnisraum~$\Omega$ kann komplex sein (er enthält alle Informationen), 
+während Zufallsvariablen gezielt einzelne Aspekte extrahieren oder transformieren.
+
+\textbf{Situation 2: Gesamtzahl der Stimmen}
+
+Wir zählen, wie viele der 100 Wähler Partei A wählen. Der Ergebnisraum $\Omega$ besteht aus allen möglichen Kombinationen von 100 Wahlentscheidungen (ein sehr großer Raum!). Die Zufallsvariable
+\[
+Y: \Omega \to \{0, 1, 2, \ldots, 100\}
+\]
+zählt für jede Kombination $\omega \in \Omega$, wie viele Stimmen Partei A erhält. Hier ist $E = \{0, 1, 2, \ldots, 100\}$ der Raum der Merkmalsausprägungen (mögliche Stimmenzahlen).
+
+\textbf{Wichtig:}
+\begin{itemize}
+    \item $\Omega$ enthält die elementaren Ergebnisse des Zufallsexperiments (Wahlentscheidungen)
+    \item $E$ enthält die Werte, die die Zufallsvariable annehmen kann (Codes oder Anzahlen)
+    \item Die Merkmalsausprägungen (z.B. "57 Stimmen") liegen in $E$, nicht in $\Omega$
+\end{itemize}
+\end{probbeispiel}
+
+
+\subsection{Wahrscheinlichkeitsraum}
+
+\begin{probdef}{Wahrscheinlichkeitsraum}{}
+Formal beschreibt man ein Zufallsexperiment durch einen \emph{Wahrscheinlichkeitsraum}
+\[
+(\Omega, \mathcal{F}, P),
+\]
+wobei gilt:
+\begin{itemize}
+    \item $\Omega$ = Ergebnisraum
+    \item $\mathcal{F}$ = Ereignisalgebra (zulässige Teilmengen von $\Omega$)
+    \item $P$ = Wahrscheinlichkeitsmaß mit $P(\Omega) = 1$
+\end{itemize}
+Eine Zufallsvariable $X$ ist dann eine messbare Abbildung $X : \Omega \to \mathbb{R}$.
+\end{probdef}
+
+\begin{probbemerkung}{Die Rolle der Ereignisalgebra $\mathcal{F}$}{}
+\textbf{Der zentrale Zweck von $\mathcal{F}$:}
+
+Die Ereignisalgebra $\mathcal{F}$ existiert genau dazu, um festzulegen, \emph{welchen} Teilmengen von $\Omega$ das Wahrscheinlichkeitsmaß $P$ überhaupt eine Wahrscheinlichkeit zuordnen kann.
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\textwidth}
+\textbf{Kernaussage}: Nur Mengen $A \in \mathcal{F}$ sind "messbar" und haben eine definierte Wahrscheinlichkeit $P(A)$. Die Ereignisalgebra ist die "Domäne" (der Definitionsbereich) von $P$.
+\end{minipage}
+}
+\end{center}
+
+Ohne $\mathcal{F}$ könnten wir nicht präzise sagen, welche Ereignisse eine Wahrscheinlichkeit haben. $\mathcal{F}$ ist also die technische Voraussetzung dafür, dass $P$ als mathematische Funktion wohldefiniert ist.
+
+\textbf{In der Praxis -- wann ist $\mathcal{F}$ welche Menge?}
+\begin{itemize}
+    \item Bei \textbf{endlichem} oder \textbf{abzählbarem} $\Omega$ (z.B. Würfelwurf, Münzwurf):
+
+    Meist $\mathcal{F} = \mathcal{P}(\Omega)$ (die Potenzmenge). Das bedeutet: \emph{Alle} Teilmengen von $\Omega$ sind zulässig und bekommen eine Wahrscheinlichkeit.
+
+    \textbf{Beispiel Würfel}: $\Omega = \{1,2,3,4,5,6\}$, dann ist $\mathcal{F}$ die Menge aller $2^6 = 64$ möglichen Teilmengen (inklusive $\emptyset$, $\{1\}$, $\{1,2\}$, $\{2,4,6\}$, $\Omega$, etc.).
+
+    \item Bei \textbf{$\Omega = \mathbb{R}$ oder $\mathbb{R}^n$} (z.B. stetige Verteilungen wie Normalverteilung):
+
+    $\mathcal{F} = \mathcal{B}(\mathbb{R})$ bzw. $\mathcal{B}(\mathbb{R}^n)$ (die Borel-$\sigma$-Algebra).
+
+    \textbf{Warum nicht die Potenzmenge?} Es gibt mathematisch pathologische Teilmengen von $\mathbb{R}$ (sogenannte nicht-messbare Mengen, z.B. Vitali-Mengen), denen man keine sinnvolle/konsistente Wahrscheinlichkeit zuordnen kann. Die Borel-$\sigma$-Algebra enthält alle "vernünftigen" Mengen (alle Intervalle, abzählbare Vereinigungen, Durchschnitte, Komplemente davon, etc.) und schließt nur diese pathologischen Fälle aus.
+\end{itemize}
+
+\textbf{Technische Anforderung an $\mathcal{F}$:}
+
+$\mathcal{F}$ muss eine $\sigma$-Algebra sein, d.h.:
+\begin{enumerate}
+    \item $\Omega \in \mathcal{F}$ (der gesamte Ergebnisraum ist ein Ereignis)
+    \item Wenn $A \in \mathcal{F}$, dann auch $A^c \in \mathcal{F}$ (abgeschlossen unter Komplementbildung)
+    \item Wenn $A_1, A_2, A_3, \ldots \in \mathcal{F}$, dann auch $\bigcup_{i=1}^\infty A_i \in \mathcal{F}$ (abgeschlossen unter abzählbaren Vereinigungen)
+\end{enumerate}
+
+Diese Struktur garantiert, dass $P$ konsistent definiert werden kann und dass alle "natürlichen" Rechenoperationen mit Ereignissen (Vereinigung, Durchschnitt, Komplement) innerhalb von $\mathcal{F}$ bleiben.
+
+\textbf{In diesem Kurs:}
+
+Wir arbeiten meist mit diskreten oder stetigen Standardverteilungen, bei denen die technischen Details von $\mathcal{F}$ im Hintergrund bleiben. Die Ereignisalgebra wird im weiteren Verlauf nicht mehr explizit erwähnt -- sie ist aber implizit immer da, um sicherzustellen, dass $P$ wohldefiniert ist.
+
+\textbf{Zusammenfassung}: Das Wahrscheinlichkeitsmaß $P$ kann man sich als die "echte" oder "wahre" Wahrscheinlichkeit in einem Zufallsexperiment vorstellen. Beim Würfelwurf würde $P$ dem Ereignis $\{6\} \in \mathcal{F}$ die Wahrscheinlichkeit $\frac{1}{6}$ zuordnen -- aber nur, weil $\{6\}$ ein Element der Ereignisalgebra $\mathcal{F}$ ist.
+\end{probbemerkung}
+
+\begin{probbemerkung}{Takeaways -- Zufallsvariablen und Statistik}{}
+Mithilfe von Zufallsexperimenten und Zufallsvariablen (ZV) lassen sich erhobene Daten als Realisierungen von Zufallsvariablen auffassen. Da Zufallsvariablen mathematisch gesehen Funktionen sind, lassen diese sich nach Gesetzmäßigkeiten analysieren. Dies ist die Hauptaufgabe der Wahrscheinlichkeitstheorie. Wenn nach dieser letztendlich bestimmte Arten von Zufallsvariablen bestimmten Wahrscheinlichkeitsgesetzen folgen, können wir Methoden der Wahrscheinlichkeitstheorie nutzen, um zusätzliche Schlussfolgerungen aus unserer Datenanalyse zu ziehen. Die wichtigsten Gesetze, die wir uns zu Nutze machen werden, sind das Gesetz der großen Zahlen \ref{probdef:sggz} und der zentrale Grenzwertsatz \ref{sec:zentraler-grenzwertsatz}. Diese gelten sogar für eine sehr breite Klasse an Zufallsvariablen und sind somit universelle Werkzeuge. Später dazu mehr.
+\end{probbemerkung} 
+
+\subsection{Univariate und multivariate Zufallsvariablen}
+Zunächst möchten wir die Terminologie dafür einleiten, wenn man genau eine oder mehrere Zufallsvariablen einem zugehörigen Zufallsexperimentes analysiert.
+\begin{probdef}{Univariate Zufallsvariable}{}
+Eine univariate Zufallsvariable ist eine Abbildung
+\[
+X : \Omega \to E,
+\]
+die ein einzelnes statistisches Merkmal modelliert. Dabei ist $E$ der Raum der Merkmalsausprägungen und ist \emph{kein} Produktraum. $E$ ist also eindimensional. Häufig ist $E = \mathbb{R}$, aber $E$ kann auch andere Räume wie $\mathbb{N}$, $\{0,1\}$ oder diskrete/kategoriale Mengen sein.
+\end{probdef}
+
+\begin{probbeispiel}{Univariat}{}
+Beim Würfelwurf mit $\Omega = \{1,2,3,4,5,6\}$ sei $X(\omega) = \omega$. 
+\end{probbeispiel}
+
+\begin{probdef}{Multivariate Zufallsvariablen}{}
+Werden mehrere Merkmale gleichzeitig betrachtet, so definiert man mehrere Zufallsvariablen
+\[
+X_1 : \Omega \to E_1, \quad X_2 : \Omega \to E_2, \quad \dots, \quad X_n : \Omega \to E_n,
+\]
+die gemeinsam als \emph{Zufallsvektor}
+\[
+(X_1, X_2, \dots, X_n) : \Omega \to E_1 \times E_2 \times \cdots \times E_n
+\]
+bezeichnet werden. Häufig ist $E_i = \mathbb{R}$ für alle $i$, sodass $(X_1, \ldots, X_n) : \Omega \to \mathbb{R}^n$.
+\end{probdef}
+
+\begin{probbeispiel}{Multivariat: Würfelwurf}{}
+Beim gleichzeitigen Werfen zweier Würfel sei $X_1(\omega) = $ Augenzahl des ersten Würfels und $X_2(\omega) = $ Augenzahl des zweiten Würfels. Dann ist $(X_1, X_2) : \Omega \to \{1,2,3,4,5,6\} \times \{1,2,3,4,5,6\}$ eine zweidimensionale Zufallsvariable (ein Zufallsvektor).
+\end{probbeispiel}
+
+\begin{probbeispiel}{Multivariat: Wahlanalyse}{}
+Bei einer Wahl mit 100 Wählern betrachten wir drei Merkmale gleichzeitig:
+\begin{itemize}
+    \item $X_1$: Anzahl der Stimmen für Partei A im ersten Wahlgang
+    \item $X_2$: Anzahl der Stimmen für Partei A im zweiten Wahlgang
+    \item $X_3$: Prozentsatz für Partei A in der letzten Sonntagsumfrage
+\end{itemize}
+Der Zufallsvektor ist
+\[
+(X_1, X_2, X_3) : \Omega \to E_1 \times E_2 \times E_3
+\]
+mit $E_1 = \{0, 1, \ldots, 100\}$, $E_2 = \{0, 1, \ldots, 100\}$ und $E_3 = [0, 100]$. Dies ist eine dreidimensionale multivariate Zufallsvariable, da wir drei Merkmale gleichzeitig analysieren.
+\end{probbeispiel}
+
+\subsection{Univariate und Multivariate Analyse in der Statistik}
+Vorliegende erhobene Daten können nun bezüglich auf ihre Merkmale ebenfalls als univariat oder multivariat eingeteilt werden. Es hängt nur davon ab, ob man genau ein oder mehrere Merkmale gleichzeitig analysiert.
+
+\begin{statdef}{Univariate Analyse}{}
+\emph{Univariate Analyse} bedeutet die Analyse eines einzelnen statistischen Merkmals bei Merkmalsträgern. Diese Merkmale werden in der Statistik als Realisation einer einzelnen Zufallsvariablen, also ein einziges Merkmal pro Individuum (z.\,B.\ Körpergröße), verstanden. Die Analyse betrifft an erster Stelle der Verteilung der beobachteten Werte.
+\end{statdef}
+
+\begin{statdef}{Multivariate Analyse}{}
+\emph{Multivariate Analyse} bedeutet die gleichzeitige Analyse mehrerer Merkmale bei Merkmalsträgern, um Beziehungen zwischen diesen Merkmalen zu verstehen. Die Merkmale werden dabei als Realisationen \emph{jeweils einer} Zufallsvariablen verstanden. Ziel ist es, Interaktionen und Korrelationen zwischen den verschiedenen Variablen zu untersuchen.
+\end{statdef}
+Zwischen uni- oder multivariater Analyse und uni- oder multivariater Zufallsvariablen aus der Wahrscheinlichkeit gibt es also eine Verbindung -- nämlich mit dem Verständnis, Observationen als Ergebnisse von Zufallsexperimenten mit dazugehörigen Zufallsvariablen zu verstehen.
+
+\begin{statbeispiel}{Univariate Analyse}{}
+Sei $\Omega$ die Menge aller betrachteten Individuen, z.\,B.\ alle Studierenden in einem Kurs. Eine Zufallsvariable
+\[
+X : \Omega \to \mathbb{R}, \quad X(\omega) = \text{Körpergröße der Person } \omega,
+\]
+ordnet jeder Person genau ein Merkmal (die Körpergröße) zu. In der Statistik entspricht dies der univariaten Analyse eines einzelnen Merkmals (der Körpergröße) von Proband*innen.
+\end{statbeispiel}
+
+\begin{statbeispiel}{Multivariate Analyse}{}
+Sei wieder $\Omega$ die Menge aller betrachteten Individuen. Mehrere Zufallsvariablen
+\[
+X_1(\omega) = \text{Körpergröße}, \quad
+X_2(\omega) = \text{Gewicht}, \quad
+X_3(\omega) = \text{Alter der Person } \omega
+\]
+beschreiben gemeinsam einen Zufallsvektor
+\[
+(X_1, X_2, X_3) : \Omega \to \mathbb{R}^3.
+\]
+In der Statistik entspricht dies der multivariaten Analyse mehrerer Merkmale (Körpergröße, Gewicht, Alter) von Proband*innen gleichzeitig.
+\end{statbeispiel}
+
+\end{document}

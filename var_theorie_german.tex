@@ -429,6 +429,8 @@ l_{(k)} & \text{falls } n(1-\alpha) \text{ ganzzahlig} \\
 l_{(\lfloor k \rfloor)} + (k - \lfloor k \rfloor) \cdot (l_{(\lfloor k \rfloor + 1)} - l_{(\lfloor k \rfloor)}) & \text{sonst}
 \end{cases}
 \]
+
+\textbf{Hinweis}: Dies ist nur der letzte Schritt der historischen Simulation. Das vollständige Verfahren -- Szenariokonstruktion, Gewichtungsvarianten und die statistischen Eigenschaften des Quantilschätzers -- wird in Abschnitt~\ref{sec:histsim-detail} vertieft.
 \end{statdef}
 
 \begin{statbeispiel}{Berechnung des empirischen VaR}{}
@@ -613,7 +615,144 @@ Rechenintensiv, Modellrisiko \\
 \end{center}
 
 \textbf{Das FRM-Beispiel verwendet historische Simulation}: 1000 monatliche Renditen $\rightarrow$ empirisches 5\%-Quantil.
+
+Die historische Simulation wird im folgenden Abschnitt~\ref{sec:histsim-detail} als eigenständiges Verfahren vertieft.
 \end{statübersicht}
+
+\section{Historische Simulation im Detail}
+\label{sec:histsim-detail}
+
+\subsection{Das Verfahren: Szenarien statt Verteilungsannahme}
+
+Die Definition des empirischen VaR (Abschnitt zur empirischen Schätzung) reduziert die historische Simulation auf das Ziehen eines Quantils aus vergangenen Verlusten. Das vollständige Verfahren enthält jedoch einen entscheidenden Zwischenschritt: Die historischen Marktbewegungen werden als \textbf{Szenarien} auf das \textbf{heutige} Portfolio angewendet.
+
+\begin{statdef}{Historische Simulation (vollständiges Verfahren)}{}
+Gegeben sei ein Portfolio mit aktuellem Wert $V_0$, dessen Wert von $m$ Risikofaktoren $f_1, \ldots, f_m$ abhängt (z.B. Aktienkurse, Zinssätze, Wechselkurse).
+
+\textbf{Vorgehen}:
+\begin{enumerate}
+    \item \textbf{Historische Risikofaktor-Änderungen sammeln}: Beobachte über $n$ Perioden (z.B. 250 Handelstage) die relativen Änderungen jedes Risikofaktors:
+    \[
+    r_{i,j} = \frac{f_{j}(t_i)}{f_{j}(t_{i-1})} - 1, \qquad i = 1, \ldots, n
+    \]
+    \item \textbf{Szenarien konstruieren}: Wende jede historische Änderung auf die \textbf{heutigen} Werte der Risikofaktoren an:
+    \[
+    f_j^{(i)} = f_j(\text{heute}) \cdot (1 + r_{i,j})
+    \]
+    \item \textbf{Portfolio neu bewerten}: Berechne den hypothetischen Portfoliowert $V^{(i)}$ unter jedem Szenario $i$ und daraus die hypothetische P\&L:
+    \[
+    \Delta V^{(i)} = V^{(i)} - V_0
+    \]
+    \item \textbf{Quantil ziehen}: Der VaR ist das empirische $(1-\alpha)$-Quantil der Verluste $L^{(i)} = -\Delta V^{(i)}$ (wie in der Definition des empirischen VaR).
+\end{enumerate}
+\end{statdef}
+
+\begin{statbemerkung}{Simulation vs. bloßes Quantil vergangener Verluste}{}
+Der Unterschied zwischen beiden Sichtweisen ist konzeptionell wichtig:
+
+\begin{itemize}
+    \item \textbf{Naives Quantil}: Quantil der \textbf{tatsächlich realisierten} P\&L der Vergangenheit. Problematisch, wenn sich das Portfolio verändert hat -- die alte P\&L beschreibt ein Portfolio, das es so nicht mehr gibt.
+    \item \textbf{Historische Simulation}: Quantil der \textbf{hypothetischen} P\&L des \textbf{heutigen} Portfolios unter vergangenen Marktbewegungen. Nur die Risikofaktor-Änderungen stammen aus der Vergangenheit, die Portfoliozusammensetzung ist aktuell.
+\end{itemize}
+
+Für ein einzelnes, unverändertes Asset (wie im FRM-Beispiel mit 1000 Monatsrenditen) fallen beide Sichtweisen zusammen -- deshalb ist der Unterschied dort unsichtbar. Für ein aktiv gemanagtes Portfolio ist nur die zweite Sichtweise korrekt.
+\end{statbemerkung}
+
+\subsection{Gewichtungsvarianten}
+
+Die Standardvariante gewichtet alle $n$ Beobachtungen gleich ($w_i = 1/n$). Das impliziert: Eine Marktbewegung von vor einem Jahr ist genauso repräsentativ für morgen wie die von gestern. Zwei klassische Erweiterungen lockern diese Annahme.
+
+\begin{statübersicht}{Gewichtungsvarianten der historischen Simulation}{}
+\begin{center}
+\begin{tabular}{p{3.2cm}p{5.2cm}p{5.2cm}}
+\toprule
+\textbf{Variante} & \textbf{Idee} & \textbf{Gewichtung} \\
+\midrule
+\textbf{Gleichgewichtet} (Standard) &
+Alle Beobachtungen gleich relevant &
+$w_i = \dfrac{1}{n}$ \\
+\midrule
+\textbf{Altersgewichtet} (Boudoukh--Richardson--Whitelaw) &
+Jüngere Beobachtungen erhalten exponentiell höheres Gewicht &
+$w_i = \dfrac{\lambda^{i-1}(1-\lambda)}{1-\lambda^n}$, \newline $i = 1$ jüngste Beobachtung, typisch $\lambda \approx 0{,}98$ \\
+\midrule
+\textbf{Volatilitätsgewichtet} (Hull--White) &
+Renditen werden auf das aktuelle Volatilitätsniveau skaliert &
+$r_i^* = r_i \cdot \dfrac{\sigma_{\text{heute}}}{\sigma_i}$, \newline $\sigma_i$ z.B. aus GARCH/EWMA geschätzt \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Anwendung der Gewichte}: Beim altersgewichteten Ansatz wird das Quantil nicht bei der Position $k = \lceil n(1-\alpha)\rceil$ abgelesen, sondern dort, wo die \textbf{kumulierten Gewichte} der sortierten Verluste den Wert $1-\alpha$ überschreiten (gewichtete empirische Verteilungsfunktion).
+
+\textbf{Filtered Historical Simulation (FHS)} kombiniert die Volatilitätsgewichtung mit einem Zeitreihenmodell: Standardisierte Residuen aus einem GARCH-Modell werden gezogen und mit der aktuellen bedingten Volatilität reskaliert -- eine Brücke zwischen historischer Simulation und Monte Carlo.
+\end{statübersicht}
+
+\begin{statbemerkung}{Warum gewichten?}{}
+Die Gleichgewichtung erzeugt zwei bekannte Artefakte:
+
+\begin{itemize}
+    \item \textbf{Ghost Effects}: Ein extremer Verlusttag beeinflusst den VaR exakt $n$ Tage lang -- und fällt dann schlagartig aus dem Fenster, obwohl sich am Markt nichts geändert hat. Der VaR ``springt'' ohne ökonomischen Grund.
+    \item \textbf{Träge Reaktion auf Volatilitätswechsel}: Steigt die Marktvolatilität abrupt (Krisenbeginn), enthält das Fenster noch überwiegend ruhige Tage -- der VaR unterschätzt das aktuelle Risiko. Die Volatilitätsgewichtung nach Hull--White behebt genau dieses Problem.
+\end{itemize}
+\end{statbemerkung}
+
+\subsection{Statistische Eigenschaften des Quantilschätzers}
+
+Der empirische VaR ist ein \textbf{Schätzer} -- er hat einen Standardfehler, genau wie ein Stichprobenmittelwert. Dieser Abschnitt verbindet die historische Simulation mit der Schätztheorie aus dem Hauptskript.
+
+\begin{stattheorem}{Asymptotische Verteilung des empirischen Quantils}{}
+Seien $L_1, \ldots, L_n$ i.i.d. Verluste mit Verteilungsfunktion $F$ und Dichte $f$, und sei $q_{1-\alpha} = F^{-1}(1-\alpha)$ das wahre Quantil mit $f(q_{1-\alpha}) > 0$. Dann gilt für das empirische Quantil $\hat{q}_{1-\alpha}$:
+\[
+\sqrt{n}\left(\hat{q}_{1-\alpha} - q_{1-\alpha}\right) \xrightarrow{d} \mathcal{N}\!\left(0,\; \frac{\alpha(1-\alpha)}{f(q_{1-\alpha})^2}\right)
+\]
+
+Der Standardfehler des empirischen VaR ist also näherungsweise:
+\[
+\text{SE}\left(\widehat{\text{VaR}}_\alpha\right) \approx \frac{1}{f(q_{1-\alpha})}\sqrt{\frac{\alpha(1-\alpha)}{n}}
+\]
+
+\textbf{Interpretation}: Der Standardfehler ist umso größer, je \textbf{kleiner die Dichte im Tail} ist. Genau dort, wo der VaR gemessen wird (weit im Tail, hohe Konfidenzniveaus), sind die Daten dünn und der Schätzer unpräzise -- ein fundamentaler Zielkonflikt der historischen Simulation.
+\end{stattheorem}
+
+\begin{statbeispiel}{Konfidenzintervall für den VaR über Ordnungsstatistiken}{}
+Zurück zum FRM-Beispiel: $n = 1000$ Renditen, VaR bei $95\%$ als 50. schlechteste Beobachtung $l_{(50)}$.
+
+\textbf{Idee}: Die Anzahl der Beobachtungen oberhalb des wahren VaR ist binomialverteilt:
+\[
+K \sim \text{Bin}(n, \alpha) = \text{Bin}(1000;\ 0{,}05)
+\]
+
+\textbf{Schritt 1}: Erwartungswert und Standardabweichung von $K$
+\[
+\E[K] = n\alpha = 50, \qquad \sigma_K = \sqrt{n\alpha(1-\alpha)} = \sqrt{1000 \times 0{,}05 \times 0{,}95} \approx 6{,}89
+\]
+
+\textbf{Schritt 2}: Approximatives 95\%-Intervall für die Position (Normalapproximation der Binomialverteilung, vgl. Zentraler Grenzwertsatz im Hauptskript)
+\[
+k \in [50 - 1{,}96 \times 6{,}89;\ 50 + 1{,}96 \times 6{,}89] \approx [36{,}5;\ 63{,}5]
+\]
+
+\textbf{Schritt 3}: Konfidenzintervall für den VaR über die Ordnungsstatistiken
+\[
+\text{VaR}_{0.95} \in \left[l_{(36)};\ l_{(64)}\right] \quad \text{mit ca. 95\% Konfidenz}
+\]
+
+\textbf{Interpretation}: Obwohl 1000 Beobachtungen vorliegen, stützt sich der VaR effektiv nur auf die $\sim 50$ Beobachtungen im Tail. Das Konfidenzintervall umfasst 28 Ordnungsstatistiken -- der Punktschätzer $l_{(50)} = -15{,}5\%$ ist deutlich unsicherer, als die einzelne Zahl suggeriert. Bei einem 99\%-VaR ($\E[K] = 10$) wäre die relative Unsicherheit noch dramatisch größer.
+\end{statbeispiel}
+
+\subsection{Wahl der Fensterlänge}
+
+\begin{statbemerkung}{Fensterlänge als Bias-Varianz-Trade-off}{}
+Die Wahl der Anzahl $n$ historischer Beobachtungen ist ein klassischer \textbf{Bias-Varianz-Trade-off}:
+
+\begin{itemize}
+    \item \textbf{Langes Fenster} (z.B. 10 Jahre): Viele Tail-Beobachtungen $\Rightarrow$ kleiner Standardfehler des Quantilschätzers (geringe Varianz). Aber: Alte Marktregimes (andere Volatilität, andere Korrelationen) verzerren die Schätzung für heute (hoher Bias).
+    \item \textbf{Kurzes Fenster} (z.B. 1 Jahr): Daten repräsentieren das aktuelle Regime (geringer Bias). Aber: Bei $n = 250$ und $\alpha = 0{,}01$ liegen nur $\sim 2{,}5$ Beobachtungen im Tail -- der Schätzer ist extrem verrauscht (hohe Varianz).
+\end{itemize}
+
+\textbf{Praxis}: Regulatorische Vorgaben (Basel) verlangen mindestens ein Jahr; üblich sind 1--5 Jahre. Die Gewichtungsvarianten aus dem vorigen Abschnitt sind der Versuch, beides zu bekommen: ein langes Fenster für die Varianz, eine Übergewichtung der jüngeren Daten gegen den Bias.
+\end{statbemerkung}
 
 \section{Konfidenzniveau und Zeithorizont}
 

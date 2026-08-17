@@ -1,0 +1,605 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\geometry{margin=2.5cm}
+
+% Kopf- und Fußzeile
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Workbook 1: Grundlagen \& Deskriptive Statistik}
+\fancyhead[R]{Seite \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% Deckblatt
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+
+{\Huge\bfseries Workbook 1\par}
+\vspace{0.5cm}
+{\LARGE Grundlagen \& Deskriptive Statistik\par}
+
+\vspace{2cm}
+
+{\Large Prüfungsvorbereitung Statistik\par}
+
+\vfill
+
+% Informationsbox
+\begin{center}
+\fbox{\begin{minipage}{0.8\textwidth}
+\centering
+\textbf{Informationen zur Bearbeitung}
+
+\bigskip
+
+\begin{tabular}{ll}
+\textbf{Gesamtpunktzahl:} & 46 Punkte \\
+\textbf{Hilfsmittel:} & Taschenrechner (nicht programmierbar) \\
+\textbf{Aufgabenanzahl:} & 18 Aufgaben
+\end{tabular}
+
+\bigskip
+
+\textit{Bitte tragen Sie Ihre Daten ein:}
+
+\bigskip
+
+\begin{tabular}{p{4cm}p{8cm}}
+\textbf{Name:} & \hrulefill \\[1em]
+\textbf{Matrikelnummer:} & \hrulefill \\[1em]
+\textbf{Datum:} & \hrulefill \\
+\end{tabular}
+\end{minipage}}
+\end{center}
+
+\vfill
+
+{\large \today\par}
+\end{titlepage}
+
+% Anweisungen
+\section*{Anweisungen}
+
+\begin{itemize}
+\item Alle Aufgaben sind zu bearbeiten.
+\item Schreiben Sie alle Rechenwege auf. Ergebnisse ohne Rechenweg werden nicht gewertet.
+\item Fügen Sie gerne digital eine neue Seite hinzu, wenn sie diese benötigen.
+\item Verwenden Sie bei Bedarf die Rückseiten der Blätter.
+\item Achten Sie auf eine übersichtliche und saubere Darstellung.
+\item Die Punkteverteilung ist bei jeder Aufgabe angegeben.
+\item Viel Erfolg!
+\end{itemize}
+
+\vspace{1cm}
+
+\section*{Punkteübersicht}
+
+\begin{center}
+\begin{tabular}{|c|l|c|c|}
+\hline
+\textbf{Aufgabe} & \textbf{Thema} & \textbf{Punkte} & \textbf{Erreicht} \\
+\hline
+1 & Merkmale \& Merkmalsausprägungen & 3 & \\
+\hline
+2 & Skalenniveaus identifizieren & 3 & \\
+\hline
+3 & Häufigkeitstabelle erstellen & 4 & \\
+\hline
+4 & Relative \& kumulative Häufigkeiten & 3 & \\
+\hline
+5 & Lageparameter (Modus, Median, Mittelwert) & 4 & \\
+\hline
+6 & Einfluss von Ausreißern & 2 & \\
+\hline
+7 & Varianz \& Standardabweichung & 3 & \\
+\hline
+8 & Quartile \& Boxplot & 3 & \\
+\hline
+9 & Skalenniveau \& geeignete Parameter & 2 & \\
+\hline
+10 & Interpretation von Kennzahlen & 2 & \\
+\hline
+11 & Geometrisches Mittel & 2 & \\
+\hline
+12 & Histogramm interpretieren & 2 & \\
+\hline
+13 & Kovarianz und Korrelation & 3 & \\
+\hline
+14 & Korrelationskoeffizient & 2 & \\
+\hline
+15 & Einfache lineare Regression & 2 & \\
+\hline
+16 & Klassenbildung & 2 & \\
+\hline
+17 & Histogramm zeichnen & 2 & \\
+\hline
+18 & Perzentile berechnen & 2 & \\
+\hline
+\hline
+& \textbf{GESAMT} & \textbf{46} & \\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+% Aufgaben
+\section*{Teil A: Grundbegriffe (9 Punkte)}
+
+\subsection*{Aufgabe 1: Merkmale und Merkmalsausprägungen (4 Punkte)}
+
+Ein Automobilhersteller untersucht die Kundenzufriedenheit. Dazu werden 500 Kunden befragt. Die Zufriedenheit wird auf einer Skala von 1 (sehr unzufrieden) bis 10 (sehr zufrieden) gemessen. Kunde Max Müller bewertete mit einer 8.
+
+\textbf{Identifizieren Sie:}
+
+\begin{enumerate}
+\item[(a)] Das statistische Merkmal (1 Punkt)
+\item[(b)] Die Menge der Merkmalsausprägungen (1 Punkt)
+\item[(c)] Einen Merkmalsträger (1 Punkt)
+\item[(d)] Einen beobachteten Wert (1 Punkt)
+\end{enumerate}
+
+\vspace{4cm}
+
+\subsection*{Aufgabe 2: Skalenniveaus identifizieren (5 Punkte)}
+
+Bestimmen Sie für jedes der folgenden Merkmale das Skalenniveau (nominal, ordinal, metrisch) und begründen Sie Ihre Antwort kurz (jeweils 1 Punkt):
+
+\begin{enumerate}
+\item[(a)] Postleitzahlen
+\item[(b)] Schulnoten (1 bis 6)
+\item[(c)] Körpergewicht in kg
+\item[(d)] Bildungsabschluss (Hauptschule, Realschule, Abitur, Studium)
+\item[(e)] Temperatur in Kelvin
+\end{enumerate}
+
+\vspace{5cm}
+
+\newpage
+
+\section*{Teil B: Häufigkeiten und Häufigkeitstabellen (11 Punkte)}
+
+\subsection*{Aufgabe 3: Häufigkeitstabelle erstellen (6 Punkte)}
+
+In einer Befragung von 120 Personen wurden die genutzten Verkehrsmittel erfasst:
+\begin{itemize}
+\item Auto: 48 Personen
+\item Öffentliche Verkehrsmittel: 35 Personen
+\item Fahrrad: 22 Personen
+\item Zu Fuß: 15 Personen
+\end{itemize}
+
+\textbf{a)} Erstellen Sie eine vollständige Häufigkeitstabelle mit absoluten Häufigkeiten $n_i$, relativen Häufigkeiten $f_i$ und Prozentwerten. (4 Punkte)
+
+\vspace{6cm}
+
+\textbf{b)} Wie groß ist der Anteil der Personen, die \textit{nicht} mit dem Auto zur Arbeit kommen? (1 Punkt)
+
+\vspace{2cm}
+
+\textbf{c)} Ist es sinnvoll, kumulative Häufigkeiten für diese Daten zu berechnen? Begründen Sie. (1 Punkt)
+
+\vspace{2cm}
+
+\newpage
+
+\subsection*{Aufgabe 4: Relative und kumulative Häufigkeiten (5 Punkte)}
+
+80 Studierende bewerten die Schwierigkeit einer Klausur auf einer Skala von 1 (sehr leicht) bis 5 (sehr schwer). Die absoluten Häufigkeiten sind:
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c}
+Bewertung & 1 & 2 & 3 & 4 & 5 \\
+\hline
+Absolute Häufigkeit & 8 & 22 & 28 & 15 & 7
+\end{tabular}
+\end{center}
+
+\textbf{a)} Berechnen Sie die relativen Häufigkeiten. (2 Punkte)
+
+\vspace{3cm}
+
+\textbf{b)} Berechnen Sie die kumulativen relativen Häufigkeiten. (2 Punkte)
+
+\vspace{3cm}
+
+\textbf{c)} Wie viel Prozent der Studierenden fanden die Klausur höchstens mittelschwer (Bewertung $\leq$ 3)? (1 Punkt)
+
+\vspace{2cm}
+
+\newpage
+
+\section*{Teil C: Lageparameter (15 Punkte)}
+
+\subsection*{Aufgabe 5: Modus, Median und arithmetisches Mittel (6 Punkte)}
+
+Die Testergebnisse von 9 Studierenden (in Punkten) sind:
+\begin{center}
+45, 52, 58, 62, 62, 65, 68, 75, 92
+\end{center}
+
+\textbf{a)} Bestimmen Sie den Modus. (1 Punkt)
+
+\vspace{2cm}
+
+\textbf{b)} Berechnen Sie den Median. (2 Punkte)
+
+\vspace{3cm}
+
+\textbf{c)} Berechnen Sie das arithmetische Mittel $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$. (2 Punkte)
+
+\vspace{4cm}
+
+\textbf{d)} Welcher Parameter beschreibt die „typische" Leistung am besten? Begründen Sie. (1 Punkt)
+
+\vspace{2cm}
+
+\newpage
+
+\subsection*{Aufgabe 6: Einfluss von Ausreißern (5 Punkte)}
+
+Die monatlichen Gehälter von 6 Angestellten betragen (in Euro):
+\begin{center}
+2900, 3100, 3200, 3300, 3400, 9500
+\end{center}
+
+\textbf{a)} Berechnen Sie das arithmetische Mittel. (2 Punkte)
+
+\vspace{3cm}
+
+\textbf{b)} Berechnen Sie den Median. (2 Punkte)
+
+\vspace{3cm}
+
+\textbf{c)} Welcher Parameter ist robuster gegenüber Ausreißern? Begründen Sie anhand dieses Beispiels. (1 Punkt)
+
+\vspace{3cm}
+
+\newpage
+
+\subsection*{Aufgabe 7: Varianz und Standardabweichung (6 Punkte)}
+
+Gegeben sind die folgenden 5 Messwerte:
+\begin{center}
+10, 12, 15, 18, 20
+\end{center}
+
+\textbf{a)} Berechnen Sie das arithmetische Mittel $\bar{x}$. (1 Punkt)
+
+\vspace{3cm}
+
+\textbf{b)} Berechnen Sie die empirische Varianz $s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2$. (3 Punkte)
+
+\vspace{5cm}
+
+\textbf{c)} Berechnen Sie die Standardabweichung $s = \sqrt{s^2}$. (1 Punkt)
+
+\vspace{2cm}
+
+\textbf{d)} Was sagt die Standardabweichung über die Daten aus? (1 Punkt)
+
+\vspace{2cm}
+
+\newpage
+
+\section*{Teil D: Quartile und Boxplot (6 Punkte)}
+
+\subsection*{Aufgabe 8: Quartile und Boxplot (6 Punkte)}
+
+Gegeben sind die folgenden 11 sortierten Werte:
+\begin{center}
+15, 18, 22, 25, 28, 30, 35, 38, 42, 48, 55
+\end{center}
+
+\textbf{a)} Bestimmen Sie den Median (2. Quartil $Q_2$). (1 Punkt)
+
+\vspace{2cm}
+
+\textbf{b)} Bestimmen Sie das 1. Quartil $Q_1$ (untere 25\%). (2 Punkte)
+
+\vspace{3cm}
+
+\textbf{c)} Bestimmen Sie das 3. Quartil $Q_3$ (obere 25\%). (2 Punkte)
+
+\vspace{3cm}
+
+\textbf{d)} Berechnen Sie den Interquartilsabstand IQR = $Q_3 - Q_1$. (1 Punkt)
+
+\vspace{2cm}
+
+\newpage
+
+\section*{Teil E: Anwendung und Interpretation (13 Punkte)}
+
+\subsection*{Aufgabe 9: Skalenniveau und geeignete Parameter (4 Punkte)}
+
+Für jedes Merkmal: Geben Sie an, welche Lageparameter (Modus, Median, arithmetisches Mittel) sinnvoll berechnet werden können.
+
+\begin{enumerate}
+\item[(a)] Haarfarbe (blond, braun, schwarz, rot) (1 Punkt)
+\item[(b)] Schulnoten (1 bis 6) (1 Punkt)
+\item[(c)] Körpergröße in cm (1 Punkt)
+\item[(d)] Studiengang (Informatik, BWL, Medizin, ...) (1 Punkt)
+\end{enumerate}
+
+\vspace{5cm}
+
+\subsection*{Aufgabe 10: Interpretation von Kennzahlen (5 Punkte)}
+
+Zwei Kurse schreiben die gleiche Klausur. Die Ergebnisse sind:
+
+\begin{center}
+\begin{tabular}{lcc}
+& \textbf{Kurs A} & \textbf{Kurs B} \\
+\hline
+Arithmetisches Mittel & 65 Punkte & 65 Punkte \\
+Standardabweichung & 8 Punkte & 18 Punkte \\
+Median & 66 Punkte & 70 Punkte
+\end{tabular}
+\end{center}
+
+\textbf{a)} Welcher Kurs hat homogenere Leistungen? Begründen Sie. (2 Punkte)
+
+\vspace{3cm}
+
+\textbf{b)} Was sagt der Unterschied zwischen Mittelwert und Median in Kurs B aus? (2 Punkte)
+
+\vspace{3cm}
+
+\textbf{c)} In welchem Kurs würden Sie lieber sein, wenn Sie zur oberen Hälfte gehören? (1 Punkt)
+
+\vspace{2cm}
+
+\newpage
+
+\subsection*{Aufgabe 11: Geometrisches Mittel (4 Punkte)}
+
+Ein Investment hat in 3 Jahren folgende jährliche Renditen erzielt:
+\begin{itemize}
+\item Jahr 1: +10\% (Faktor 1,10)
+\item Jahr 2: -5\% (Faktor 0,95)
+\item Jahr 3: +8\% (Faktor 1,08)
+\end{itemize}
+
+\textbf{a)} Berechnen Sie die durchschnittliche jährliche Rendite mit dem geometrischen Mittel:
+\[\bar{x}_{geom} = \sqrt[n]{\prod_{i=1}^{n} x_i}\]
+(3 Punkte)
+
+\vspace{5cm}
+
+\textbf{b)} Warum ist das geometrische Mittel hier angemessener als das arithmetische Mittel? (1 Punkt)
+
+\vspace{3cm}
+
+\newpage
+
+\subsection*{Aufgabe 12: Histogramm interpretieren (4 Punkte)}
+
+Das folgende Histogramm zeigt die Altersverteilung von 100 Teilnehmern eines Sportvereins:
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar interval,
+    width=12cm,
+    height=6cm,
+    xlabel={Alter},
+    ylabel={Absolute Häufigkeit},
+    xtick={10,20,30,40,50,60,70},
+    xticklabels={10,20,30,40,50,60,70},
+    ymin=0, ymax=35,
+    area style,
+]
+\addplot coordinates {(10,15) (20,28) (30,22) (40,18) (50,12) (60,5) (70,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\textbf{a)} In welcher Altersklasse befinden sich die meisten Teilnehmer? (1 Punkt)
+
+\vspace{2cm}
+
+\textbf{b)} Wie viele Teilnehmer sind zwischen 30 und 50 Jahre alt? (2 Punkte)
+
+\vspace{3cm}
+
+\textbf{c)} Beschreiben Sie die Form der Verteilung (symmetrisch, linksschief, rechtsschief). (1 Punkt)
+
+\vspace{3cm}
+
+\newpage
+
+\section*{Teil F: Zweidimensionale Statistik (16 Punkte)}
+
+\subsection*{Aufgabe 13: Kovarianz und Korrelation (6 Punkte)}
+
+Für 5 Studierende wurden die wöchentlichen Lernstunden ($x$) und die Klausurpunkte ($y$) erfasst:
+
+\begin{center}
+\begin{tabular}{c|ccccc}
+Student & A & B & C & D & E \\
+\hline
+Lernstunden ($x$) & 5 & 8 & 10 & 12 & 15 \\
+Punkte ($y$) & 60 & 70 & 75 & 85 & 90
+\end{tabular}
+\end{center}
+
+\textbf{a)} Berechnen Sie die Mittelwerte $\bar{x}$ und $\bar{y}$. (1 Punkt)
+
+\vspace{3cm}
+
+\textbf{b)} Berechnen Sie die Kovarianz $s_{xy} = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})$. (3 Punkte)
+
+\vspace{5cm}
+
+\textbf{c)} Interpretieren Sie das Vorzeichen der Kovarianz. (1 Punkt)
+
+\vspace{2cm}
+
+\textbf{d)} Warum ist die Kovarianz allein nicht gut interpretierbar? (1 Punkt)
+
+\vspace{2cm}
+
+\newpage
+
+\subsection*{Aufgabe 14: Korrelationskoeffizient (5 Punkte)}
+
+Verwenden Sie die Daten aus Aufgabe 13. Gegeben sind die Standardabweichungen:
+\begin{itemize}
+\item $s_x = 3,81$
+\item $s_y = 12,25$
+\end{itemize}
+
+\textbf{a)} Berechnen Sie den Korrelationskoeffizienten nach Pearson:
+\[r = \frac{s_{xy}}{s_x \cdot s_y}\]
+(2 Punkte)
+
+\vspace{4cm}
+
+\textbf{b)} Interpretieren Sie den Wert von $r$. Was sagt er über den Zusammenhang aus? (2 Punkte)
+
+\vspace{3cm}
+
+\textbf{c)} Liegt ein starker, mittlerer oder schwacher linearer Zusammenhang vor? (1 Punkt)
+
+\vspace{2cm}
+
+\newpage
+
+\subsection*{Aufgabe 15: Einfache lineare Regression (5 Punkte)}
+
+Verwenden Sie die Daten und Ergebnisse aus Aufgabe 13 und 14.
+
+\textbf{a)} Berechnen Sie die Steigung der Regressionsgeraden:
+\[\hat{\beta}_1 = \frac{s_{xy}}{s_x^2}\]
+(2 Punkte)
+
+\vspace{4cm}
+
+\textbf{b)} Berechnen Sie den y-Achsenabschnitt:
+\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x}\]
+(2 Punkte)
+
+\vspace{4cm}
+
+\textbf{c)} Wie viele Klausurpunkte prognostizieren Sie für einen Studenten mit 20 Lernstunden? (1 Punkt)
+
+\vspace{3cm}
+
+\newpage
+
+\section*{Teil G: Klassenbildung und Verteilungsfunktion (6 Punkte)}
+
+\subsection*{Aufgabe 16: Klassenbildung (6 Punkte)}
+
+50 Personen wurden nach ihrem monatlichen Einkommen (in €) befragt. Die Rohdaten wurden in Klassen eingeteilt:
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\textbf{Einkommensklasse} & \textbf{Klassenmitte} $x_i^*$ & \textbf{Absolute Häufigkeit} $n_i$ \\
+\hline
+1500-2000 & 1750 & 8 \\
+2000-2500 & 2250 & 15 \\
+2500-3000 & 2750 & 18 \\
+3000-3500 & 3250 & 6 \\
+3500-4000 & 3750 & 3
+\end{tabular}
+\end{center}
+
+\textbf{a)} Berechnen Sie das arithmetische Mittel mit klassierten Daten:
+\[\bar{x} = \frac{1}{n}\sum_{i=1}^{k} n_i \cdot x_i^*\]
+(3 Punkte)
+
+\vspace{5cm}
+
+\textbf{b)} Berechnen Sie die relativen Häufigkeiten für jede Klasse. (2 Punkte)
+
+\vspace{4cm}
+
+\textbf{c)} In welcher Einkommensklasse liegt der Median? Begründen Sie. (1 Punkt)
+
+\vspace{3cm}
+
+\newpage
+
+\section*{Teil H: Histogramm und Perzentile (12 Punkte)}
+
+\subsection*{Aufgabe 17: Histogramm zeichnen (6 Punkte)}
+
+Die Körpergröße (in cm) von 64 Studierenden wurde gemessen:
+
+\begin{center}
+\small
+155, 158, 161, 163, 165, 166, 167, 168, 169, 170, 171, 172, 172, 173, 173, 174, \\
+174, 175, 175, 175, 176, 176, 176, 177, 177, 177, 178, 178, 178, 179, 179, 180, \\
+180, 180, 181, 181, 182, 182, 182, 183, 183, 184, 184, 185, 185, 186, 186, 187, \\
+187, 188, 188, 189, 189, 190, 190, 191, 192, 192, 193, 194, 195, 196, 198, 200
+\end{center}
+
+\textbf{a)} Bestimmen Sie die Anzahl der Klassen mit der \textbf{Sturges-Regel}:
+\[k = \lceil 1 + \log_2(n) \rceil\]
+(2 Punkte)
+
+\vspace{3cm}
+
+\textbf{b)} Bestimmen Sie die Klassenbreite $b = \frac{x_{max} - x_{min}}{k}$ und erstellen Sie eine Häufigkeitstabelle mit sinnvoll gerundeten Klassengrenzen. (2 Punkte)
+
+\vspace{4cm}
+
+\textbf{c)} Zeichnen Sie das Histogramm mit den berechneten Klassen. (2 Punkte)
+
+\vspace{10cm}
+
+\newpage
+
+\subsection*{Aufgabe 18: Perzentile berechnen (6 Punkte)}
+
+Gegeben sind die sortierten Noten von 20 Studierenden einer Klausur (Notenskala 1,0 bis 5,0):
+
+\begin{center}
+1,0 \quad 1,3 \quad 1,7 \quad 2,0 \quad 2,0 \quad 2,3 \quad 2,3 \quad 2,7 \quad 2,7 \quad 3,0 \\
+3,0 \quad 3,3 \quad 3,3 \quad 3,7 \quad 4,0 \quad 4,0 \quad 4,3 \quad 4,3 \quad 4,7 \quad 5,0
+\end{center}
+
+\textbf{Verwenden Sie die Methode mit linearer Interpolation:}
+
+\textit{Position berechnen:} $k = \frac{p}{100} \times (n + 1)$
+
+\textit{Falls $k$ nicht ganzzahlig:} $P_p = x_{\lfloor k \rfloor} + (k - \lfloor k \rfloor) \times (x_{\lceil k \rceil} - x_{\lfloor k \rfloor})$
+
+\bigskip
+
+\textbf{a)} Berechnen Sie das 90. Perzentil ($P_{90}$). (2 Punkte)
+
+\vspace{4cm}
+
+\textbf{b)} Berechnen Sie das 25. Perzentil ($P_{25} = Q_1$). (2 Punkte)
+
+\vspace{4cm}
+
+\textbf{c)} Interpretieren Sie das 90. Perzentil: Was bedeutet dieser Wert praktisch? (2 Punkte)
+
+\vspace{4cm}
+
+\vfill
+
+\begin{center}
+\textbf{--- Ende des Workbooks ---}
+
+\bigskip
+
+Bitte überprüfen Sie, ob Sie alle Aufgaben bearbeitet haben!
+\end{center}
+
+\end{document}

@@ -1,0 +1,286 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{float}
+
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\title{Beispiel: Duration als Zinsempfindlichkeit}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Konkrete Anleihe}
+
+Wir betrachten eine 5-jährige Anleihe mit folgenden Eigenschaften:
+
+\begin{itemize}
+    \item \textbf{Nominal}: 100 EUR
+    \item \textbf{Coupon}: 4\% jährlich (= 4 EUR pro Jahr)
+    \item \textbf{Aktuelle YTM}: 5\%
+    \item \textbf{Cash Flows}: 4 EUR in Jahr 1-4, 104 EUR in Jahr 5
+\end{itemize}
+
+\section{Schritt 1: Aktueller Preis berechnen}
+
+Bei YTM = 5\%:
+
+\[
+P(5\%) = \frac{4}{1{,}05} + \frac{4}{1{,}05^2} + \frac{4}{1{,}05^3} + \frac{4}{1{,}05^4} + \frac{104}{1{,}05^5}
+\]
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ccc}
+\toprule
+Jahr & Cash Flow & Barwert \\
+\midrule
+1 & 4 EUR & 3,810 EUR \\
+2 & 4 EUR & 3,628 EUR \\
+3 & 4 EUR & 3,455 EUR \\
+4 & 4 EUR & 3,290 EUR \\
+5 & 104 EUR & 81,405 EUR \\
+\midrule
+\textbf{Summe} & & \textbf{95,588 EUR} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Aktueller Preis}: $P = 95{,}588$ EUR
+
+\textit{Die Anleihe handelt unter Pari (< 100), weil der Coupon (4\%) niedriger ist als die YTM (5\%).}
+
+\section{Schritt 2: Macaulay Duration berechnen}
+
+\[
+D_{\text{mac}} = \frac{1}{P} \sum_{t=1}^{5} t \cdot \frac{CF_t}{(1{,}05)^t}
+\]
+
+\begin{table}[H]
+\centering
+\begin{tabular}{cccc}
+\toprule
+Jahr ($t$) & Cash Flow & Barwert & $t \times$ Barwert \\
+\midrule
+1 & 4 EUR & 3,810 EUR & 3,810 EUR \\
+2 & 4 EUR & 3,628 EUR & 7,256 EUR \\
+3 & 4 EUR & 3,455 EUR & 10,365 EUR \\
+4 & 4 EUR & 3,290 EUR & 13,160 EUR \\
+5 & 104 EUR & 81,405 EUR & 407,025 EUR \\
+\midrule
+\textbf{Summe} & & 95,588 EUR & \textbf{441,616 EUR} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\[
+D_{\text{mac}} = \frac{441{,}616}{95{,}588} = 4{,}62 \text{ Jahre}
+\]
+
+\section{Schritt 3: Was bedeutet $D_{\text{mac}} = 4{,}62$ Jahre?}
+
+Die Duration von 4,62 Jahren sagt uns:
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{
+\textbf{Der gewichtete Durchschnitt aller Zahlungszeitpunkte liegt bei 4,62 Jahren.}
+
+Anders gesagt: Im Durchschnitt erhält der Investor sein Geld nach 4,62 Jahren zurück (gewichtet nach Barwerten).
+}}
+\end{center}
+
+\textbf{Aber wichtiger}: Duration misst die Zinsempfindlichkeit!
+
+\section{Schritt 4: Modified Duration berechnen}
+
+\[
+D_{\text{mod}} = \frac{D_{\text{mac}}}{1+y} = \frac{4{,}62}{1{,}05} = 4{,}40
+\]
+
+\section{Schritt 5: Zinsempfindlichkeit -- Das Kernresultat!}
+
+Die Modified Duration $D_{\text{mod}} = 4{,}40$ bedeutet:
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{
+\textbf{Approximative Preisänderung bei Zinsänderung}:
+\[
+\frac{\Delta P}{P} \approx -D_{\text{mod}} \cdot \Delta y
+\]
+}}
+\end{center}
+
+\subsection{Szenario 1: Zinsen steigen um 1\%}
+
+Zinsen steigen von 5\% auf 6\% ($\Delta y = +0{,}01$):
+
+\[
+\frac{\Delta P}{P} \approx -4{,}40 \times 0{,}01 = -0{,}044 = -4{,}4\%
+\]
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item Alter Preis: 95,588 EUR
+    \item Preisänderung: $95{,}588 \times (-0{,}044) = -4{,}21$ EUR
+    \item Neuer Preis (ca.): $95{,}588 - 4{,}21 = 91{,}38$ EUR
+\end{itemize}
+
+\textbf{Exakte Berechnung} bei YTM = 6\%:
+
+\[
+P(6\%) = \frac{4}{1{,}06} + \frac{4}{1{,}06^2} + \frac{4}{1{,}06^3} + \frac{4}{1{,}06^4} + \frac{104}{1{,}06^5}
+\]
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ccc}
+\toprule
+Jahr & Cash Flow & Barwert (bei 6\%) \\
+\midrule
+1 & 4 EUR & 3,774 EUR \\
+2 & 4 EUR & 3,560 EUR \\
+3 & 4 EUR & 3,358 EUR \\
+4 & 4 EUR & 3,169 EUR \\
+5 & 104 EUR & 77,717 EUR \\
+\midrule
+\textbf{Summe} & & \textbf{91,578 EUR} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Exakter neuer Preis}: 91,578 EUR
+
+\textbf{Vergleich}:
+\begin{itemize}
+    \item Approximation (mit Duration): 91,38 EUR
+    \item Exakter Wert: 91,578 EUR
+    \item Fehler: 0,20 EUR (sehr klein!)
+\end{itemize}
+
+\subsection{Szenario 2: Zinsen sinken um 1\%}
+
+Zinsen fallen von 5\% auf 4\% ($\Delta y = -0{,}01$):
+
+\[
+\frac{\Delta P}{P} \approx -4{,}40 \times (-0{,}01) = +0{,}044 = +4{,}4\%
+\]
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item Alter Preis: 95,588 EUR
+    \item Preisänderung: $95{,}588 \times 0{,}044 = +4{,}21$ EUR
+    \item Neuer Preis (ca.): $95{,}588 + 4{,}21 = 99{,}80$ EUR
+\end{itemize}
+
+\textbf{Exakte Berechnung} bei YTM = 4\%:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ccc}
+\toprule
+Jahr & Cash Flow & Barwert (bei 4\%) \\
+\midrule
+1 & 4 EUR & 3,846 EUR \\
+2 & 4 EUR & 3,698 EUR \\
+3 & 4 EUR & 3,556 EUR \\
+4 & 4 EUR & 3,419 EUR \\
+5 & 104 EUR & 85,480 EUR \\
+\midrule
+\textbf{Summe} & & \textbf{100,000 EUR} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Exakter neuer Preis}: 100,000 EUR (Preis = Pari, weil YTM = Coupon!)
+
+\textbf{Vergleich}:
+\begin{itemize}
+    \item Approximation (mit Duration): 99,80 EUR
+    \item Exakter Wert: 100,00 EUR
+    \item Fehler: 0,20 EUR (wieder sehr klein!)
+\end{itemize}
+
+\section{Zusammenfassung: Was Duration uns sagt}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Szenario} & \textbf{YTM} & \textbf{Preis} & \textbf{Änderung} \\
+\midrule
+Ausgang & 5\% & 95,588 EUR & -- \\
+Zinsen $+1\%$ & 6\% & 91,578 EUR & $-4{,}01$ EUR ($-4{,}2\%$) \\
+Zinsen $-1\%$ & 4\% & 100,000 EUR & $+4{,}41$ EUR ($+4{,}6\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+
+\begin{center}
+\fbox{\parbox{0.95\textwidth}{
+\textbf{Die Kernaussage}:
+
+\vspace{0.3cm}
+
+Mit $D_{\text{mod}} = 4{,}40$ können wir die Preisänderung bei Zinsänderungen vorhersagen:
+
+\begin{itemize}
+    \item \textbf{Zinsen steigen 1\%} $\Rightarrow$ Preis fällt ca. 4,4\%
+    \item \textbf{Zinsen fallen 1\%} $\Rightarrow$ Preis steigt ca. 4,4\%
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Duration ist also ein Maß für das Zinsrisiko}:
+\begin{itemize}
+    \item Hohe Duration = hohe Zinsempfindlichkeit = hohes Risiko
+    \item Niedrige Duration = niedrige Zinsempfindlichkeit = niedriges Risiko
+\end{itemize}
+}}
+\end{center}
+
+\section{Mathematische Verbindung}
+
+Die Aussage \textit{"Duration misst die relative Zinsempfindlichkeit"} bedeutet mathematisch:
+
+\[
+D_{\text{mod}} = -\frac{1}{P} \cdot \frac{dP}{dy}
+\]
+
+In Worten:
+\begin{itemize}
+    \item $\frac{dP}{dy}$ = Wie stark ändert sich der Preis, wenn sich der Zins ändert? (Ableitung)
+    \item $\frac{1}{P} \cdot \frac{dP}{dy}$ = Relative (prozentuale) Preisänderung
+    \item Das Minuszeichen: Zinsen steigen $\Rightarrow$ Preis fällt (inverse Beziehung)
+\end{itemize}
+
+\textbf{Die Duration ist die erste Ableitung des Preises nach dem Zins, normiert auf den aktuellen Preis.}
+
+\section{Praktische Anwendung}
+
+Portfolio-Manager nutzen Duration für:
+
+\begin{enumerate}
+    \item \textbf{Risikomanagement}: "Mein Anleihen-Portfolio hat eine Duration von 6 Jahren. Bei 1\% Zinsanstieg verliere ich ca. 6\%."
+
+    \item \textbf{Hedging}: "Ich muss Duration 100 Mio. EUR absichern. Ich verkaufe Zins-Futures mit entsprechender Duration."
+
+    \item \textbf{Positionierung}: "Ich erwarte fallende Zinsen $\Rightarrow$ Ich kaufe Anleihen mit hoher Duration, um zu profitieren."
+\end{enumerate}
+
+\end{document}

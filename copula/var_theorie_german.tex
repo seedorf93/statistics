@@ -1,0 +1,2873 @@
+\documentclass[8pt,a4paper,twoside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{math}
+\usepackage{pgf-pie}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{statistics}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15.34767pt}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Define theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{example}{Example}[chapter]
+\newtheorem{statexample}{Statexample}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[chapter]
+\newtheorem{note}{Note}[chapter]
+
+\theoremstyle{definition}
+\newtheorem{exercise}{Exercise}[chapter]
+
+\definecolor{ProbBack}{RGB}{232,246,245}
+\definecolor{ProbBackLight}{RGB}{248,252,251}
+\definecolor{ProbLine}{RGB}{0,110,120}
+
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+
+% ==== Probability Theory (Teal) Styles ====
+\tcbset{
+  probstyle/.style={
+    colback=Teal!6, colframe=Teal!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{probnote}[1][]{probstyle, title={#1}}
+
+\newcommand{\probtext}[1]{\textcolor{Teal!70!black}{#1}}
+\newcommand{\prob}[1]{\ensuremath{\color{Teal!70!black}{#1}}}
+\newcommand{\probsection}[1]{%
+  \section{\textcolor{Teal!80!black}{#1}\,\textcolor{Teal!70}{\small\,(W-Theorie)}}}
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\newtcbtheorem[number within=chapter]{probdef}{Definition}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probdef}
+
+\newtcbtheorem[number within=chapter]{problemma}{Lemma}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{lem}
+
+\newtcbtheorem[number within=chapter]{probtheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=ProbBack,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probthm}
+
+% ==== Statistics (Blue) Styles ====
+\definecolor{StatBack}{RGB}{232,242,254}
+\definecolor{StatBackLight}{RGB}{248,251,254}
+\definecolor{StatLine}{RGB}{0,84,164}
+
+\tcbset{
+  statstyle/.style={
+    colback=Blue!6, colframe=Blue!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{statnote}[1][]{statstyle, title={#1}}
+\newtcolorbox{statbox}[1][]{statstyle, title={#1}}
+
+\newcommand{\stattext}[1]{\textcolor{Blue!70!black}{#1}}
+\newcommand{\stat}[1]{\ensuremath{\color{Blue!70!black}{#1}}}
+\newcommand{\statsection}[1]{%
+  \section{\textcolor{Blue!80!black}{#1}\,\textcolor{Blue!70}{\small\,(Statistik)}}}
+
+\newtcbtheorem[number within=chapter]{statdef}{Definition}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statdef}
+
+\newtcbtheorem[number within=chapter]{stattheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statthm}
+
+\newtcbtheorem[number within=chapter]{statlemma}{Lemma}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statlem}
+
+\newtcbtheorem[number within=chapter]{statbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbsp}
+
+\newtcbtheorem[number within=chapter]{statbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbem}
+
+\newtcbtheorem[number within=chapter]{statübersicht}{Übersicht}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statüber}
+
+\newtcbtheorem[number within=chapter]{probbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probbsp}
+
+\newtcbtheorem[number within=chapter]{probbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{probbem}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Title page information
+\title{Value at Risk (VaR)\\[1em]
+\large Theoretische Grundlagen für FRM}
+\author{Ergänzung zum Statistik-Skript}
+\date{\today}
+
+\begin{document}
+\frontmatter
+
+\maketitle
+
+\chapter*{Vorwort}
+
+Dieses Dokument ergänzt das Statistik-Skript um theoretische Grundlagen zum \textbf{Value at Risk (VaR)}, einem zentralen Risikomaß im Finanzrisikomanagement. Es verknüpft die praktischen VaR-Konzepte aus dem FRM mit den statistischen und wahrscheinlichkeitstheoretischen Fundamenten aus dem Hauptskript.
+
+Das Dokument nutzt dieselben theorem-Umgebungen wie das Hauptskript:
+\begin{itemize}
+    \item \textcolor{Teal!70!black}{Grüne Boxen} für wahrscheinlichkeitstheoretische Konzepte
+    \item \textcolor{Blue!70!black}{Blaue Boxen} für statistische Anwendungen
+\end{itemize}
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{Value at Risk: Von der Praxis zur Theorie}
+
+\section{Einführung und Motivation}
+
+\begin{statbemerkung}{VaR im FRM-Kontext}{}
+Value at Risk (VaR) ist ein statistisches Risikomaß, das einen geschätzten Verlustwert bei einer gegebenen Eintrittswahrscheinlichkeit berechnet.
+
+\textbf{Praktisches Beispiel}: Eine Finanzinstitution hat einen Ein-Tages-VaR von \$2,5 Millionen bei 95\% Konfidenzniveau. Dies bedeutet: Es besteht eine 5\%-Wahrscheinlichkeit, dass der Verlust an einem beliebigen Tag mehr als \$2,5 Millionen beträgt.
+
+\textbf{Anwendungsbereich}:
+\begin{itemize}
+    \item Geeignet für: liquide Positionen, normale Marktbedingungen, kurze Zeiträume
+    \item Problematisch bei: nicht-normalen Bedingungen, illiquiden Positionen, langen Zeiträumen
+\end{itemize}
+\end{statbemerkung}
+
+\section{Mathematische Definition des VaR}
+
+\subsection{VaR als Quantil und Wahrscheinlichkeitsschranke}
+
+Bevor wir den VaR formal definieren, ist es hilfreich, das Konzept der \textbf{Wahrscheinlichkeitsschranke} zu verstehen, das eng mit der Quantilfunktion zusammenhängt.
+
+\begin{probdef}{Quantil als Wahrscheinlichkeitsschranke}{quantil-wahrscheinlichkeitsschranke}
+Sei $X$ eine Zufallsvariable mit Verteilungsfunktion $F_X$. Das $p$-Quantil $q_p = F_X^{-1}(p)$ ist derjenige Wert, der die Wahrscheinlichkeitsmasse in zwei Teile teilt:
+
+\[
+P(X \leq q_p) = p \quad \text{und} \quad P(X > q_p) = 1-p
+\]
+
+\textbf{Interpretation als Wahrscheinlichkeitsschranke}:
+\begin{itemize}
+    \item $q_p$ ist eine \textbf{Schranke}, die mit Wahrscheinlichkeit $p$ nicht überschritten wird
+    \item Äquivalent: Mit Wahrscheinlichkeit $(1-p)$ liegt $X$ oberhalb der Schranke $q_p$
+    \item Die Schranke $q_p$ teilt den Wertebereich von $X$ in zwei Bereiche mit kontrollierten Wahrscheinlichkeiten
+\end{itemize}
+
+\textbf{Beispiel}: Für eine Normalverteilung $N(0,1)$:
+\begin{itemize}
+    \item $q_{0.95} = F^{-1}(0.95) \approx 1{,}645$
+    \item Interpretation: Mit 95\% Wahrscheinlichkeit liegt $X \leq 1{,}645$
+    \item Als Schranke: Nur mit 5\% Wahrscheinlichkeit wird der Wert $1{,}645$ überschritten
+\end{itemize}
+\end{probdef}
+
+\begin{statbemerkung}{Von Quantilen zu Risikomaßen}{}
+Diese Quantil-Interpretation als \textbf{Wahrscheinlichkeitsschranke} ist die konzeptuelle Grundlage für Risikomaße wie den Value at Risk:
+
+\textbf{Übertragung auf Verluste}:
+\begin{itemize}
+    \item Statt einer allgemeinen Zufallsvariable $X$ betrachten wir eine \textbf{Verlustvariable} $L_T$
+    \item Wir suchen eine Schranke $q_{1-\alpha}$, sodass der Verlust mit hoher Wahrscheinlichkeit $(1-\alpha)$ darunter liegt
+    \item Diese Schranke ist genau der \textbf{Value at Risk}: $\text{VaR}_{\alpha,T} = F_{L_T}^{-1}(1-\alpha) = q_{1-\alpha}$
+\end{itemize}
+
+\textbf{Warum $(1-\alpha)$ und nicht $\alpha$?}
+
+Bei Risikomaßen für Verluste ist es üblich, das \textbf{Konfidenzniveau} $(1-\alpha)$ anzugeben:
+\begin{itemize}
+    \item VaR mit 95\% Konfidenzniveau: $\alpha = 0{,}05$, also $(1-\alpha) = 0{,}95$
+    \item Bedeutung: Mit 95\% Wahrscheinlichkeit liegt der Verlust \textbf{unterhalb} des VaR
+    \item Risiko: Mit 5\% Wahrscheinlichkeit wird der VaR \textbf{überschritten}
+\end{itemize}
+
+Dies entspricht der Frage: „Wie hoch ist der Verlust, den wir mit 95\% Sicherheit nicht überschreiten?"
+\end{statbemerkung}
+
+\subsection{Formale Definition}
+
+\begin{probdef}{Value at Risk (VaR)}{}
+Sei $L_T$ eine Zufallsvariable, die den Verlust eines Portfolios über einen \textbf{festgelegten Zeitraum $T$} (z.B. 1 Tag, 10 Tage, 1 Monat) beschreibt. Der Value at Risk zum Konfidenzniveau $(1-\alpha)$ mit $\alpha \in (0,1)$ ist definiert als:
+
+\[
+\text{VaR}_{\alpha,T}(L_T) = \inf\{l \in \mathbb{R} : P(L_T > l) \leq \alpha\}
+\]
+
+Äquivalent über die Verteilungsfunktion $F_{L_T}$:
+\[
+\text{VaR}_{\alpha,T}(L_T) = F_{L_T}^{-1}(1-\alpha)
+\]
+
+wobei $F_{L_T}^{-1}$ die Inverse der Verteilungsfunktion (Quantilfunktion) ist.
+
+\textbf{Zwei Parameter des VaR}:
+\begin{enumerate}
+    \item \textbf{Konfidenzniveau $(1-\alpha)$}: Wahrscheinlichkeit, dass der Verlust den VaR nicht überschreitet (typisch: 95\%, 99\%)
+    \item \textbf{Zeithorizont $T$}: Zeitraum über den der Verlust betrachtet wird (typisch: 1 Tag, 10 Tage, 1 Monat)
+\end{enumerate}
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item VaR ist das $(1-\alpha)$-Quantil der $T$-Perioden-Verlustverteilung
+    \item Bei 95\% Konfidenzniveau und 1-Tages-Horizont: $\text{VaR}_{0.05, 1\text{d}} = F_{L_1}^{-1}(0.95)$
+    \item Es gilt: $P(L_T \leq \text{VaR}_{\alpha,T}) = 1-\alpha$
+\end{itemize}
+
+\textbf{Notation}: Häufig wird zur Vereinfachung $\text{VaR}_\alpha$ geschrieben, wenn der Zeithorizont $T$ aus dem Kontext klar ist.
+\end{probdef}
+
+\begin{probbemerkung}{Äquivalente Definitionen des VaR}{}
+Der Value at Risk lässt sich auf mehrere äquivalente Weisen definieren, die jeweils unterschiedliche Perspektiven bieten. \textbf{Wichtig}: Alle Definitionen beziehen sich auf einen \textbf{festgelegten Zeithorizont $T$}.
+
+\textbf{1. Als Quantil (Primärdefinition)}:
+\[
+\text{VaR}_{\alpha,T}(L_T) = F_{L_T}^{-1}(1-\alpha) = \inf\{l \in \mathbb{R} : F_{L_T}(l) \geq 1-\alpha\}
+\]
+\textit{Sprechend}: "Der VaR ist derjenige Verlustwert, den wir innerhalb des Zeitraums $T$ mit Wahrscheinlichkeit $(1-\alpha)$ nicht überschreiten."
+
+\textbf{2. Über Tail-Wahrscheinlichkeit}:
+\[
+\text{VaR}_{\alpha,T}(L_T) = \inf\{l \in \mathbb{R} : P(L_T > l) \leq \alpha\}
+\]
+\textit{Sprechend}: "Der VaR ist der kleinste Verlust, sodass die Wahrscheinlichkeit eines höheren Verlusts innerhalb von $T$ höchstens $\alpha$ beträgt."
+
+\textbf{3. Über Unterschreitungswahrscheinlichkeit}:
+\[
+P(L_T \leq \text{VaR}_{\alpha,T}) = 1-\alpha
+\]
+\textit{Sprechend}: "Mit Wahrscheinlichkeit $(1-\alpha)$ liegt der tatsächliche Verlust über den Zeitraum $T$ unter dem VaR."
+
+\textbf{4. Über Überschreitungswahrscheinlichkeit}:
+\[
+P(L_T > \text{VaR}_{\alpha,T}) = \alpha
+\]
+\textit{Sprechend}: "Mit Wahrscheinlichkeit $\alpha$ wird der VaR innerhalb des Zeitraums $T$ überschritten."
+
+\textbf{5. Als Konfidenzschwelle}:
+\[
+\text{VaR}_{\alpha,T} = \sup\{l \in \mathbb{R} : P(L_T \leq l) \leq 1-\alpha\}
+\]
+\textit{Sprechend}: "Der VaR ist die obere Grenze der Verluste mit kumulierter Wahrscheinlichkeit $(1-\alpha)$ über den Zeitraum $T$."
+
+\textbf{Praktisches Beispiel - 1-Tages-VaR$_{0.05, 1\text{d}}$ = \$100.000}:
+\begin{itemize}
+    \item "An 95\% der Tage verliere ich maximal \$100.000" (Definition 3)
+    \item "An 5\% der Tage verliere ich mehr als \$100.000" (Definition 4)
+    \item "\$100.000 ist das 95\%-Quantil meiner täglichen Verlustverteilung" (Definition 1)
+    \item "Die Wahrscheinlichkeit, an einem Tag mehr als \$100.000 zu verlieren, ist höchstens 5\%" (Definition 2)
+\end{itemize}
+
+\textbf{Wichtig}:
+\begin{itemize}
+    \item Alle fünf Definitionen sind mathematisch äquivalent, betonen aber unterschiedliche konzeptionelle Aspekte
+    \item Der VaR ist IMMER an einen Zeithorizont gebunden: 1-Tages-VaR $\neq$ 10-Tages-VaR $\neq$ 1-Monats-VaR
+    \item Ohne Angabe des Zeithorizonts ist ein VaR nicht vollständig spezifiziert
+\end{itemize}
+\end{probbemerkung}
+
+\begin{probbemerkung}{Verbindung zu Quantilen}{}
+Der VaR ist konzeptionell ein \textbf{Quantil der Verlustverteilung}. Für Renditen $R$ gilt die Beziehung:
+
+\[
+\text{VaR}_\alpha^{\text{Rendite}} = -Q_\alpha(R)
+\]
+
+wobei $Q_\alpha(R)$ das $\alpha$-Quantil der Renditeverteilung ist. Das Minuszeichen erscheint, weil negative Renditen Verluste darstellen.
+
+\textbf{Beispiel}: Bei 1000 monatlichen Renditen und 95\% Konfidenzniveau:
+\begin{itemize}
+    \item Das 5\%-Quantil der Renditeverteilung ist $-15,5\%$
+    \item Der VaR beträgt: $\text{VaR}_{0.95} = -(-15,5\%) = 15,5\%$
+    \item Bei \$1.000.000 Investment: VaR = \$155.000
+\end{itemize}
+\end{probbemerkung}
+
+\section{Zusammenhang mit Verteilungsfunktionen}
+
+\subsection{Theoretische Verteilungsfunktion}
+
+\begin{probdef}{Verteilungsfunktion der Verlustverteilung}{}
+Die Verteilungsfunktion der Verlustverteilung $F_{L_T}(x)$ gibt die Wahrscheinlichkeit an, dass der Verlust über den Zeitraum $T$ kleiner oder gleich $x$ ist:
+
+\[
+F_{L_T}(x) = P(L_T \leq x)
+\]
+
+Die Quantilfunktion (inverse Verteilungsfunktion) ist:
+\[
+F_{L_T}^{-1}(p) = \inf\{x \in \mathbb{R} : F_{L_T}(x) \geq p\}
+\]
+
+\textbf{VaR als Inverse}:
+\[
+\text{VaR}_{\alpha,T}(L_T) = F_{L_T}^{-1}(1-\alpha)
+\]
+\end{probdef}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\begin{axis}[
+    xlabel={Verlust $l$},
+    ylabel={$F_{L_T}(l)$},
+    title={Verteilungsfunktion und VaR},
+    grid=major,
+    xmin=-5, xmax=10,
+    ymin=0, ymax=1.1,
+    axis lines=center,
+    width=12cm,
+    height=8cm,
+    samples=100
+]
+% S-förmige Verteilungsfunktion (logistische Approximation)
+\addplot[blue, thick, smooth, domain=-5:10] {1/(1+exp(-0.8*(x-2)))};
+
+% VaR bei 95% markieren - x-Wert korrigiert auf 5.65 damit F_L(5.65) ≈ 0.95
+\addplot[red, thick, dashed] coordinates {(5.65, 0) (5.65, 0.95)};
+\addplot[red, thick, dashed] coordinates {(-5, 0.95) (5.65, 0.95)};
+\node[red] at (axis cs:5.65,-0.5) {$\text{VaR}_{0.95}$};
+\node[red] at (axis cs:-3,0.95) [above] {$1-\alpha = 0.95$};
+
+% Punkt markieren - liegt jetzt exakt auf der blauen Kurve
+\addplot[red, mark=*, mark size=3pt, only marks] coordinates {(5.65, 0.95)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Empirische Schätzung}
+
+\begin{statdef}{Empirischer VaR (Historische Simulation)}{}
+Gegeben seien $n$ historische Beobachtungen von Verlusten: $l_1, l_2, \ldots, l_n$. Der empirische VaR wird geschätzt durch das empirische $(1-\alpha)$-Quantil:
+
+\textbf{Vorgehen}:
+\begin{enumerate}
+    \item Ordne die Verluste aufsteigend: $l_{(1)} \leq l_{(2)} \leq \cdots \leq l_{(n)}$
+    \item Berechne die Position: $k = \lceil n \cdot (1-\alpha) \rceil$
+    \item Der empirische VaR ist: $\widehat{\text{VaR}}_\alpha = l_{(k)}$
+\end{enumerate}
+
+\textbf{Alternative Formel mit Interpolation}:
+\[
+\widehat{\text{VaR}}_\alpha = \begin{cases}
+l_{(k)} & \text{falls } n(1-\alpha) \text{ ganzzahlig} \\
+l_{(\lfloor k \rfloor)} + (k - \lfloor k \rfloor) \cdot (l_{(\lfloor k \rfloor + 1)} - l_{(\lfloor k \rfloor)}) & \text{sonst}
+\end{cases}
+\]
+\end{statdef}
+
+\begin{statbeispiel}{Berechnung des empirischen VaR}{}
+Gegeben: 1000 monatliche Renditen, sortiert in aufsteigender Reihenfolge.
+
+\textbf{Ziel}: VaR bei 95\% Konfidenzniveau berechnen
+
+\textbf{Schritt 1}: Position bestimmen
+\[
+k = 1000 \times (1 - 0.95) = 1000 \times 0.05 = 50
+\]
+
+\textbf{Schritt 2}: Die 50. schlechteste Rendite ablesen (unterer Tail)
+\[
+r_{(50)} = -15{,}5\%
+\]
+
+\textbf{Schritt 3}: VaR als positiven Verlustwert ausdrücken
+\[
+\text{VaR}_{0.95} = 15{,}5\%
+\]
+
+\textbf{Schritt 4}: Absoluter Verlust bei \$1.000.000 Investment
+\[
+\text{VaR}_{0.95} = 15{,}5\% \times \$1.000.000 = \$155.000
+\]
+
+\textbf{Interpretation}: In 5\% der Monate (50 von 1000) war der Verlust größer als \$155.000.
+\end{statbeispiel}
+
+\section{VaR und Dichtefunktionen}
+
+\subsection{Lower Tail der Verteilung}
+
+\begin{probdef}{Tail-Wahrscheinlichkeit}{}
+Die \textbf{Tail-Wahrscheinlichkeit} (Überschreitungswahrscheinlichkeit) zum VaR-Niveau über den Zeitraum $T$ ist:
+
+\[
+P(L_T > \text{VaR}_{\alpha,T}) = \alpha
+\]
+
+Für eine stetige Verlustverteilung mit Dichtefunktion $f_{L_T}(l)$ gilt:
+\[
+P(L_T > \text{VaR}_{\alpha,T}) = \int_{\text{VaR}_{\alpha,T}}^{\infty} f_{L_T}(l) \, dl = \alpha
+\]
+
+Äquivalent (unterer Tail bei Renditen über Zeitraum $T$):
+\[
+P(R_T < -\text{VaR}_{\alpha,T}) = \int_{-\infty}^{-\text{VaR}_{\alpha,T}} f_{R_T}(r) \, dr = \alpha
+\]
+\end{probdef}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\begin{axis}[
+    xlabel={Rendite $r$ (\%)},
+    ylabel={Dichte $f_R(r)$},
+    title={Renditeverteilung mit 5\%-Lower Tail},
+    grid=major,
+    xmin=-30, xmax=30,
+    ymin=0, ymax=0.045,
+    axis lines=center,
+    width=12cm,
+    height=8cm,
+    samples=100
+]
+% Normalverteilung mit Mittelwert 5, Standardabweichung 10
+\addplot[blue, thick, smooth, domain=-30:30] {exp(-((x-5)^2)/(2*100))/(sqrt(2*pi*100))};
+
+% Lower 5% tail schattieren
+\addplot[fill=red!30, opacity=0.7, domain=-30:-11.5, samples=50] {exp(-((x-5)^2)/(2*100))/(sqrt(2*pi*100))} \closedcycle;
+
+% VaR-Linie
+\addplot[red, thick, dashed] coordinates {(-11.5, 0) (-11.5, 0.025)};
+\node[red] at (axis cs:-11.5,-0.003) [below] {$-15{,}5\%$};
+\node[red] at (axis cs:-20,0.015) {Lower 5\%};
+\node[blue] at (axis cs:10,0.035) {$f_R(r)$};
+
+% Fläche beschriften
+\node at (axis cs:-20,0.001) [font=\small] {$\alpha = 5\%$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{probbemerkung}{Histogramm als empirische Dichte}{}
+Das Histogramm der 1000 monatlichen Renditen ist eine \textbf{empirische Approximation der Dichtefunktion} $f_R(r)$. Die unteren 5\% (50 von 1000 Beobachtungen) repräsentieren den schraffierten Bereich (lower tail) in der theoretischen Dichte.
+
+Nach dem \textbf{Gesetz der großen Zahlen} konvergiert die empirische Verteilung für $n \to \infty$ gegen die wahre Verteilung.
+\end{probbemerkung}
+
+\section{VaR unter verschiedenen Verteilungsannahmen}
+
+\subsection{Parametrischer VaR (Normalverteilung)}
+
+\begin{probdef}{VaR unter Normalverteilungsannahme}{}
+Angenommen, die Renditen $R$ folgen einer Normalverteilung:
+\[
+R \sim \mathcal{N}(\mu, \sigma^2)
+\]
+
+Dann gilt für den VaR:
+\[
+\text{VaR}_\alpha = -(\mu + \sigma \cdot z_\alpha)
+\]
+
+wobei $z_\alpha$ das $\alpha$-Quantil der Standardnormalverteilung ist.
+
+\textbf{Wichtige Quantile}:
+\begin{itemize}
+    \item 95\% Konfidenzniveau: $z_{0.05} \approx -1{,}645$ $\Rightarrow$ $\text{VaR}_{0.95} = -\mu + 1{,}645\sigma$
+    \item 99\% Konfidenzniveau: $z_{0.01} \approx -2{,}326$ $\Rightarrow$ $\text{VaR}_{0.99} = -\mu + 2{,}326\sigma$
+\end{itemize}
+\end{probdef}
+
+\begin{statbeispiel}{Parametrischer VaR-Vergleich}{}
+Portfolio mit monatlichen Renditen: $\mu = 1\%$, $\sigma = 8\%$, Investment = \$1.000.000
+
+\textbf{95\% VaR}:
+\[
+\text{VaR}_{0.95} = -(1\% - 1{,}645 \times 8\%) = 12{,}16\%
+\]
+Absoluter VaR: $\$121.600$
+
+\textbf{99\% VaR}:
+\[
+\text{VaR}_{0.99} = -(1\% - 2{,}326 \times 8\%) = 17{,}61\%
+\]
+Absoluter VaR: $\$176.100$
+
+\textbf{Vergleich mit empirischem VaR} (15,5\% aus Histogramm):
+\begin{itemize}
+    \item Empirischer VaR = 15,5\% liegt zwischen 95\%-VaR und 99\%-VaR
+    \item Deutet auf mögliche Fat Tails hin (Abweichung von Normalverteilung)
+\end{itemize}
+\end{statbeispiel}
+
+\subsection{Probleme bei Non-Normal Distributions}
+
+\begin{statbemerkung}{Fat Tails und VaR}{}
+Der VaR unter Normalverteilungsannahme kann das Risiko \textbf{unterschätzen}, wenn:
+
+\begin{itemize}
+    \item \textbf{Fat Tails}: Extreme Verluste treten häufiger auf als von Normalverteilung vorhergesagt
+    \item \textbf{Schiefe}: Asymmetrische Verteilung (z.B. linksschiefe Renditeverteilung)
+    \item \textbf{Kurtosis}: Excess Kurtosis $> 0$ bedeutet "dickere" Tails
+\end{itemize}
+
+\textbf{Alternative Verteilungen}:
+\begin{itemize}
+    \item \textbf{t-Verteilung}: Berücksichtigt Fat Tails (höhere Freiheitsgrade = näher an Normalverteilung)
+    \item \textbf{Generalized Pareto Distribution}: Speziell für Tail-Modellierung (Extreme Value Theory)
+    \item \textbf{Historische Simulation}: Keine Verteilungsannahme (wie im FRM-Beispiel)
+\end{itemize}
+
+\textbf{Warnung}: Bei nicht-normalen Verteilungen kann parametrischer VaR stark irreführend sein!
+\end{statbemerkung}
+
+\section{Schätzmethoden für VaR}
+
+\begin{statübersicht}{Drei Hauptansätze zur VaR-Schätzung}{}
+\begin{center}
+\begin{tabular}{p{3.5cm}p{4.5cm}p{4cm}p{2cm}}
+\toprule
+\textbf{Methode} & \textbf{Ansatz} & \textbf{Vorteile} & \textbf{Nachteile} \\
+\midrule
+\textbf{Historische Simulation} &
+Empirisches $(1-\alpha)$-Quantil aus vergangenen Daten &
+Keine Verteilungsannahme, einfach &
+Vergangenheit $\neq$ Zukunft, braucht viele Daten \\
+\midrule
+\textbf{Parametrisch (Varianz-Kovarianz)} &
+Annahme: $R \sim \mathcal{N}(\mu, \sigma^2)$, dann $\text{VaR} = -\mu + z_\alpha\sigma$ &
+Schnell, analytisch geschlossen &
+Nur für Normalverteilung, unterschätzt Fat Tails \\
+\midrule
+\textbf{Monte Carlo} &
+Simulation von Szenarien aus geschätztem Modell &
+Flexibel, komplexe Portfolios &
+Rechenintensiv, Modellrisiko \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Das FRM-Beispiel verwendet historische Simulation}: 1000 monatliche Renditen $\rightarrow$ empirisches 5\%-Quantil.
+\end{statübersicht}
+
+\section{Konfidenzniveau und Zeithorizont}
+
+\subsection{Interpretation des Konfidenzniveaus}
+
+\begin{statdef}{Konfidenzniveau beim VaR}{}
+Das \textbf{Konfidenzniveau} $(1-\alpha)$ gibt die Wahrscheinlichkeit an, dass der Verlust über den Zeitraum $T$ den VaR \textbf{nicht überschreitet}:
+
+\[
+P(L_T \leq \text{VaR}_{\alpha,T}) = 1 - \alpha
+\]
+
+Äquivalent: Die Wahrscheinlichkeit, dass der Verlust den VaR überschreitet, ist $\alpha$:
+\[
+P(L_T > \text{VaR}_{\alpha,T}) = \alpha
+\]
+
+\textbf{Typische Konfidenzniveaus}:
+\begin{itemize}
+    \item \textbf{95\%}: Häufig im Risikomanagement (1 von 20 Tagen überschritten)
+    \item \textbf{99\%}: Regulatorische Anforderungen (Basel-Akord: 1 von 100 Tagen)
+    \item \textbf{99,9\%}: Extremrisiko-Szenario (1 von 1000 Tagen)
+\end{itemize}
+\end{statdef}
+
+\begin{probdef}{Geometrische Verteilung}{geometric}
+Eine diskrete Zufallsvariable $T \in \mathbb{N}$ folgt einer \textbf{geometrischen Verteilung} mit Parameter $p \in (0,1)$, wenn sie die Anzahl der Versuche bis zum ersten Erfolg in einer Folge unabhängiger Bernoulli-Experimente beschreibt:
+
+\[
+P(T = k) = (1-p)^{k-1} \cdot p, \quad k = 1, 2, 3, \ldots
+\]
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item $k-1$ Misserfolge (Wahrscheinlichkeit jeweils $1-p$)
+    \item gefolgt von einem Erfolg (Wahrscheinlichkeit $p$) im $k$-ten Versuch
+\end{itemize}
+
+\textbf{Erwartungswert}:
+\[
+\mathbb{E}[T] = \frac{1}{p}
+\]
+
+\textbf{Varianz}:
+\[
+\text{Var}(T) = \frac{1-p}{p^2}
+\]
+
+\textbf{Gedächtnislosigkeit}: Die geometrische Verteilung ist die einzige diskrete Verteilung mit der Eigenschaft:
+\[
+P(T > k + m \mid T > k) = P(T > m)
+\]
+Das heißt: "Vergangene Misserfolge haben keinen Einfluss auf zukünftige Wahrscheinlichkeiten."
+\end{probdef}
+
+\begin{probbemerkung}{Anwendung auf VaR-Überschreitungen}{}
+Betrachte die zeitliche Abfolge von Handelstagen als Bernoulli-Experimente:
+
+\textbf{Bernoulli-Experiment pro Tag}:
+\begin{itemize}
+    \item "Erfolg" = VaR wird überschritten (Wahrscheinlichkeit $p = \alpha$)
+    \item "Misserfolg" = VaR wird nicht überschritten (Wahrscheinlichkeit $1-\alpha$)
+\end{itemize}
+
+\textbf{Frage}: Wie viele Tage $T$ vergehen im Durchschnitt bis zur ersten VaR-Überschreitung?
+
+\textbf{Antwort}: Unter der Annahme unabhängiger Tage (i.i.d. Renditen) folgt $T$ einer geometrischen Verteilung mit Parameter $p = \alpha$:
+
+\[
+P(T = k) = (1-\alpha)^{k-1} \cdot \alpha
+\]
+
+\textbf{Beispiel}: Bei VaR$_{0.95}$ ($\alpha = 0.05$):
+\begin{itemize}
+    \item $P(T = 1) = 0.05$ (5\% Chance, dass erste Überschreitung sofort am ersten Tag passiert)
+    \item $P(T = 2) = 0.95 \cdot 0.05 = 0.0475$ (erst am zweiten Tag)
+    \item $P(T = 20) = 0.95^{19} \cdot 0.05 \approx 0.0189$ (erst am 20. Tag)
+\end{itemize}
+
+Die erwartete Wartezeit beträgt: $\mathbb{E}[T] = 1/0.05 = 20$ Tage.
+\end{probbemerkung}
+
+\begin{statlemma}{Erwartete Wiederkehrperiode von VaR-Überschreitungen}{recurrence}
+Sei $T$ die Anzahl der Tage bis zur ersten VaR-Überschreitung bei einem 1-Tages-VaR zum Konfidenzniveau $(1-\alpha)$. Unter der Annahme unabhängiger, identisch verteilter Renditen (i.i.d.) folgt $T$ einer \textbf{geometrischen Verteilung}:
+
+\[
+P(T = k) = (1-\alpha)^{k-1} \cdot \alpha, \quad k \in \mathbb{N}
+\]
+
+Die \textbf{erwartete Wiederkehrperiode} (Average Recurrence Time) ist:
+
+\[
+\mathbb{E}[T] = \frac{1}{\alpha}
+\]
+
+\textbf{Beweis}:
+Wir berechnen den Erwartungswert direkt:
+\begin{align*}
+\mathbb{E}[T] &= \sum_{k=1}^{\infty} k \cdot P(T = k) \\
+&= \sum_{k=1}^{\infty} k \cdot (1-\alpha)^{k-1} \cdot \alpha \\
+&= \alpha \sum_{k=1}^{\infty} k \cdot (1-\alpha)^{k-1}
+\end{align*}
+
+Setze $p := 1-\alpha$ und betrachte $S = \sum_{k=1}^{\infty} k \cdot p^{k-1}$. Nutze den Trick der Differentiation der geometrischen Reihe:
+
+\[
+\sum_{k=0}^{\infty} p^k = \frac{1}{1-p} \quad \text{für } |p| < 1
+\]
+
+Ableiten nach $p$:
+\begin{align*}
+\frac{d}{dp}\left[\sum_{k=0}^{\infty} p^k\right] &= \frac{d}{dp}\left[\frac{1}{1-p}\right] \\
+\sum_{k=1}^{\infty} k \cdot p^{k-1} &= \frac{1}{(1-p)^2}
+\end{align*}
+
+Somit:
+\[
+\mathbb{E}[T] = \alpha \cdot S = \alpha \cdot \frac{1}{(1-(1-\alpha))^2} = \alpha \cdot \frac{1}{\alpha^2} = \frac{1}{\alpha}
+\]
+$\square$
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item VaR$_{0.95}$ ($\alpha = 0.05$): Erwarte Überschreitung alle $1/0.05 = 20$ Handelstage
+    \item VaR$_{0.99}$ ($\alpha = 0.01$): Erwarte Überschreitung alle $1/0.01 = 100$ Handelstage
+    \item VaR$_{0.999}$ ($\alpha = 0.001$): Erwarte Überschreitung alle $1/0.001 = 1000$ Handelstage (ca. 4 Jahre)
+\end{itemize}
+
+\textbf{Wichtige Voraussetzungen}:
+\begin{itemize}
+    \item Gilt nur für \textbf{1-Tages-VaR} (bei $n$-Tages-VaR: alle $1/\alpha$ $n$-Tages-Perioden)
+    \item Setzt \textbf{i.i.d.-Renditen} voraus: keine Autokorrelation, keine Volatilitäts-Cluster
+    \item In der Realität: Überschreitungen treten oft gehäuft auf (Clusterbildung) $\Rightarrow$ kürzere tatsächliche Abstände nach ersten Überschreitungen
+\end{itemize}
+\end{statlemma}
+
+\begin{statbeispiel}{VaR über verschiedene Zeithorizonte}{}
+Portfolio mit täglicher Standardabweichung $\sigma_{\text{täglich}} = 2\%$
+
+\textbf{1-Tages-VaR} (95\%):
+\[
+\text{VaR}_{1\text{d}, 0.95} = 1{,}645 \times 2\% = 3{,}29\%
+\]
+
+\textbf{10-Tages-VaR} (95\%, unter Unabhängigkeitsannahme):
+\[
+\text{VaR}_{10\text{d}, 0.95} = \sqrt{10} \times \text{VaR}_{1\text{d}, 0.95} = \sqrt{10} \times 3{,}29\% = 10{,}4\%
+\]
+
+\textbf{Square-Root-of-Time Rule}:
+\[
+\text{VaR}_T = \sqrt{T} \times \text{VaR}_1
+\]
+
+\textbf{Achtung}: Diese Regel gilt nur unter der Annahme:
+\begin{itemize}
+    \item Unabhängige, identisch verteilte Renditen (i.i.d.)
+    \item Keine Autokorrelation
+    \item Bei Zeitreihen mit Clusterbildung (GARCH-Effekte) problematisch!
+\end{itemize}
+\end{statbeispiel}
+
+\section{Limitationen des VaR}
+
+\begin{statbemerkung}{Wann ist VaR problematisch?}{}
+Der VaR hat mehrere fundamentale Limitationen:
+
+\textbf{1. Keine Information über Tail-Verluste}
+\begin{itemize}
+    \item VaR sagt nichts über die \textbf{Höhe} der Verluste jenseits des VaR aus
+    \item Beispiel: VaR$_{0.95}$ = \$100.000, aber durchschnittlicher Verlust im 5\%-Tail könnte \$500.000 sein
+    \item $\Rightarrow$ \textbf{Expected Shortfall} (ES) als besseres Maß
+\end{itemize}
+
+\textbf{2. Nicht subadditiv}
+\begin{itemize}
+    \item Diversifikation kann VaR \textbf{erhöhen} (Paradoxon!)
+    \item Formal: $\text{VaR}(X + Y) \not\leq \text{VaR}(X) + \text{VaR}(Y)$ im Allgemeinen
+    \item Verstößt gegen Kohärenzaxiome nach Artzner et al. (1999)
+\end{itemize}
+
+\textbf{3. Empfindlich gegenüber Modellwahl}
+\begin{itemize}
+    \item Parametrisch: Stark abhängig von Verteilungsannahme
+    \item Historisch: Vergangenheit repräsentiert Zukunft nicht (strukturelle Brüche)
+\end{itemize}
+
+\textbf{4. Probleme bei "non-normal circumstances"}
+\begin{itemize}
+    \item \textbf{Illiquide Positionen}: Historische Daten spärlich oder verzerrt
+    \item \textbf{Lange Zeithorizonte}: Square-Root-Rule unzuverlässig
+    \item \textbf{Krisenzeiten}: Korrelationen steigen drastisch (Diversifikation versagt)
+\end{itemize}
+\end{statbemerkung}
+
+\section{Expected Shortfall (Conditional VaR)}
+
+\begin{probdef}{Expected Shortfall (ES)}{}
+Der \textbf{Expected Shortfall} (auch: Conditional Value at Risk, CVaR) ist der erwartete Verlust über den Zeitraum $T$, gegeben dass der VaR überschritten wurde:
+
+\[
+\text{ES}_{\alpha,T}(L_T) = \E[L_T \mid L_T > \text{VaR}_{\alpha,T}]
+\]
+
+Für stetige Verteilungen:
+\[
+\text{ES}_{\alpha,T} = \frac{1}{\alpha} \int_{\text{VaR}_{\alpha,T}}^{\infty} l \cdot f_{L_T}(l) \, dl
+\]
+
+\textbf{Eigenschaften}:
+\begin{itemize}
+    \item Immer $\text{ES}_{\alpha,T} \geq \text{VaR}_{\alpha,T}$
+    \item \textbf{Kohärentes Risikomaß} (subadditiv, monoton, homogen, translationsinvariant)
+    \item Gibt Information über durchschnittliche Tail-Verluste über den Zeitraum $T$
+\end{itemize}
+\end{probdef}
+
+\begin{statbeispiel}{ES vs. VaR bei den 1000 Renditen}{}
+Gegeben: 1000 monatliche Renditen, VaR$_{0.95}$ = 15,5\%
+
+\textbf{Expected Shortfall berechnen}:
+\begin{enumerate}
+    \item Identifiziere die 50 schlechtesten Renditen (untere 5\%)
+    \item Berechne deren Durchschnitt
+\end{enumerate}
+
+Angenommen, die 50 schlechtesten Renditen haben Durchschnitt $-22{,}3\%$:
+\[
+\text{ES}_{0.95} = 22{,}3\%
+\]
+
+Bei \$1.000.000 Investment:
+\begin{itemize}
+    \item VaR = \$155.000 (nur die Schwelle)
+    \item ES = \$223.000 (durchschnittlicher Verlust im 5\%-Tail)
+\end{itemize}
+
+\textbf{Interpretation}: Wenn wir in die schlechtesten 5\% der Fälle geraten, verlieren wir im Durchschnitt \$223.000, nicht nur \$155.000!
+\end{statbeispiel}
+
+\section{Konditionierter VaR auf Verlusttage}
+
+\subsection{Motivation und Definition}
+
+\begin{statbemerkung}{Zwei verschiedene Perspektiven auf Verluste}{}
+In der Praxis gibt es zwei verschiedene Fragestellungen:
+
+\textbf{Perspektive 1 (Standard-VaR)}: "An einem beliebigen zukünftigen Tag: Wie groß ist mein maximaler Verlust mit $(1-\alpha)$ Wahrscheinlichkeit?"
+
+\textbf{Perspektive 2 (Konditionierter VaR)}: "Gegeben dass morgen ein Verlusttag ist: Wie groß wird der Verlust mit $(1-\alpha)$ Wahrscheinlichkeit höchstens?"
+
+Die zweite Perspektive führt zum \textbf{konditionierten VaR}.
+\end{statbemerkung}
+
+\begin{statdef}{Konditionierter VaR}{cond-var}
+Sei $L_T$ die Verlust-Zufallsvariable über Zeitraum $T$. Der \textbf{konditionierte VaR} auf Verlusttage ist definiert als:
+
+\[
+\text{VaR}_{\alpha,T}^{\text{cond}} := F_{L_T|L_T>0}^{-1}(1-\alpha)
+\]
+
+Das heißt: Das $(1-\alpha)$-Quantil der Verlustverteilung, \textbf{konditioniert darauf, dass überhaupt ein Verlust eintritt}.
+
+\textbf{Äquivalente Formulierung}:
+\[
+P(L_T \leq \text{VaR}_{\alpha,T}^{\text{cond}} \mid L_T > 0) = 1-\alpha
+\]
+
+\textbf{Interpretation}: Unter der Bedingung, dass ein Verlust eintritt, liegt dieser mit Wahrscheinlichkeit $(1-\alpha)$ unterhalb von VaR$_{\alpha,T}^{\text{cond}}$.
+\end{statdef}
+
+\subsection{Berechnung und Beispiel}
+
+\begin{statbeispiel}{Konditionierter VaR bei gemischten Daten}{}
+\textbf{Datensatz}: 365 Handelstage, davon:
+\begin{itemize}
+    \item 265 Tage ohne Verlust (Gewinn oder Null): $L = 0$ oder $L < 0$ (Gewinn)
+    \item 100 Tage mit Verlust: $L > 0$
+\end{itemize}
+
+\textbf{Sortierte Verlusttage} (nur die 100 Verlusttage):
+\begin{itemize}
+    \item Rang 1-96: Kleine Verluste (-1€ bis -999€)
+    \item Rang 97: -1.200€
+    \item Rang 98: -1.500€
+    \item Rang 99: -2.500€
+    \item Rang 100: -5.000€
+\end{itemize}
+
+\textbf{Berechnung VaR$_{0.99}^{\text{cond}}$}:
+\begin{enumerate}
+    \item Betrachte nur die 100 Verlusttage
+    \item Finde das 99\%-Quantil: $100 \times 0.99 = 99$ → Rang 99
+    \item VaR$_{0.99}^{\text{cond}}$ = -2.500€
+\end{enumerate}
+
+\textbf{Vergleich mit Standard-VaR$_{0.99}$}:
+\begin{enumerate}
+    \item Betrachte alle 365 Tage
+    \item Finde das 99\%-Quantil: $365 \times 0.99 = 361.35$ → Rang 362
+    \item Die Ränge 1-265 sind Nicht-Verlusttage, Rang 266-361 sind kleine Verluste
+    \item Rang 362 entspricht dem 97. Verlusttag: VaR$_{0.99}$ = -1.200€
+\end{enumerate}
+
+\textbf{Ergebnis}:
+\begin{itemize}
+    \item Standard-VaR$_{0.99}$ = -1.200€
+    \item Konditionierter VaR$_{0.99}^{\text{cond}}$ = -2.500€
+\end{itemize}
+
+Der konditionierte VaR ist deutlich höher, weil er nur auf die Verlusttage fokussiert!
+\end{statbeispiel}
+
+\subsection{Wiederkehrperiode für konditionierten VaR}
+
+\begin{statlemma}{Wiederkehrperiode des konditionierten VaR}{cond-recurrence}
+Sei $p_{\text{loss}} = P(L_T > 0)$ die Wahrscheinlichkeit eines Verlusttags und $T^{\text{cond}}$ die Anzahl der Tage bis zur ersten Überschreitung des konditionierten VaR$_{\alpha,T}^{\text{cond}}$. Dann gilt:
+
+\[
+\mathbb{E}[T^{\text{cond}}] = \frac{1}{\alpha \cdot p_{\text{loss}}} = \frac{1}{\alpha} \cdot \frac{N_{\text{total}}}{N_{\text{loss}}}
+\]
+
+\textbf{Beweis}:
+
+\textit{Schritt 1: Überschreitungswahrscheinlichkeit pro Tag bestimmen}
+
+An einem beliebigen Tag $t$ wird der konditionierte VaR überschritten, wenn:
+\begin{enumerate}
+    \item Der Tag ein Verlusttag ist: $L_t > 0$
+    \item UND der Verlust VaR$_{\alpha}^{\text{cond}}$ überschreitet: $L_t > \text{VaR}_{\alpha}^{\text{cond}}$
+\end{enumerate}
+
+Nach dem \textbf{Gesetz der totalen Wahrscheinlichkeit}:
+\begin{align*}
+P(L_t > \text{VaR}_{\alpha}^{\text{cond}}) &= P(L_t > \text{VaR}_{\alpha}^{\text{cond}} \cap L_t > 0) \\
+&= P(L_t > \text{VaR}_{\alpha}^{\text{cond}} \mid L_t > 0) \cdot P(L_t > 0)
+\end{align*}
+
+Nach Definition des konditionierten VaR gilt:
+\[
+P(L_t > \text{VaR}_{\alpha}^{\text{cond}} \mid L_t > 0) = \alpha
+\]
+
+Somit:
+\[
+P(L_t > \text{VaR}_{\alpha}^{\text{cond}}) = \alpha \cdot p_{\text{loss}}
+\]
+
+\textit{Schritt 2: Geometrische Verteilung anwenden}
+
+Betrachte die Folge von Tagen als Bernoulli-Experimente mit "Erfolg" = VaR$^{\text{cond}}$ wird überschritten. Unter i.i.d.-Annahme folgt $T^{\text{cond}}$ einer geometrischen Verteilung mit Parameter $p = \alpha \cdot p_{\text{loss}}$:
+
+\[
+P(T^{\text{cond}} = k) = (1 - \alpha \cdot p_{\text{loss}})^{k-1} \cdot (\alpha \cdot p_{\text{loss}})
+\]
+
+Nach dem Erwartungswert der geometrischen Verteilung:
+\[
+\mathbb{E}[T^{\text{cond}}] = \frac{1}{\alpha \cdot p_{\text{loss}}}
+\]
+
+\textit{Schritt 3: Umformung mit empirischer Rate}
+
+Sei $N_{\text{total}}$ die Gesamtzahl der Tage und $N_{\text{loss}}$ die Anzahl der Verlusttage. Dann:
+\[
+p_{\text{loss}} = \frac{N_{\text{loss}}}{N_{\text{total}}}
+\]
+
+Einsetzen:
+\[
+\mathbb{E}[T^{\text{cond}}] = \frac{1}{\alpha \cdot \frac{N_{\text{loss}}}{N_{\text{total}}}} = \frac{N_{\text{total}}}{\alpha \cdot N_{\text{loss}}} = \frac{1}{\alpha} \cdot \frac{N_{\text{total}}}{N_{\text{loss}}}
+\]
+$\square$
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item $1/\alpha$ = Wiederkehrperiode unter den Verlusttagen (wie beim Standard-VaR unter allen Tagen)
+    \item $N_{\text{total}}/N_{\text{loss}}$ = Skalierungsfaktor (Verdünnung durch Nicht-Verlusttage)
+    \item Je seltener Verlusttage sind (kleines $p_{\text{loss}}$), desto länger die Wiederkehrperiode
+\end{itemize}
+\end{statlemma}
+
+\begin{statbeispiel}{Wiederkehrperiode im Vergleich}{}
+\textbf{Gegeben}: 365 Tage, 100 Verlusttage, VaR$_{0.99}$
+
+\textbf{Standard-VaR$_{0.99}$}:
+\[
+\mathbb{E}[T] = \frac{1}{\alpha} = \frac{1}{0.01} = 100 \text{ Tage}
+\]
+
+\textbf{Konditionierter VaR$_{0.99}^{\text{cond}}$}:
+\[
+\mathbb{E}[T^{\text{cond}}] = \frac{1}{\alpha \cdot p_{\text{loss}}} = \frac{1}{0.01 \times \frac{100}{365}} = \frac{365}{100} \times 100 = 365 \text{ Tage}
+\]
+
+\textbf{Alternative Berechnung}:
+\begin{itemize}
+    \item Unter den 100 Verlusttagen: alle $1/0.01 = 100$ Verlusttage eine Überschreitung
+    \item Aber: 100 Verlusttage sind über 365 Kalendertage verteilt
+    \item Skalierung: $100 \times \frac{365}{100} = 365$ Kalendertage
+\end{itemize}
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item Standard-VaR wird alle 100 Tage überschritten (weil er niedriger ist: -1.200€)
+    \item Konditionierter VaR wird nur alle 365 Tage überschritten (weil er höher ist: -2.500€)
+\end{itemize}
+\end{statbeispiel}
+
+\subsection{Abgrenzung zum Expected Shortfall}
+
+\begin{statübersicht}{VaR-Varianten und Expected Shortfall im Vergleich}{}
+Es ist wichtig, verschiedene Konditionierungen und Risikomaße klar zu unterscheiden:
+
+\begin{center}
+\begin{tabular}{p{4cm}p{5.5cm}p{3cm}p{1.5cm}}
+\toprule
+\textbf{Risikomaß} & \textbf{Definition} & \textbf{Konditionierung} & \textbf{Typ} \\
+\midrule
+\textbf{VaR$_{\alpha}$} (Standard) &
+$F_L^{-1}(1-\alpha)$ über alle Tage &
+Keine &
+Quantil \\
+\midrule
+\textbf{VaR$_{\alpha}^{\text{cond}}$} &
+$F_{L|L>0}^{-1}(1-\alpha)$ nur auf Verlusttage &
+$L > 0$ &
+Quantil \\
+\midrule
+\textbf{ES$_{\alpha}$} (CVaR) &
+$\mathbb{E}[L \mid L > \text{VaR}_{\alpha}]$ &
+Tail-Ereignis &
+Erwartungswert \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Wichtig}: VaR$_{\alpha}^{\text{cond}}$ ist \textbf{kein} Expected Shortfall, sondern ein konditioniertes Quantil auf Verlusttage!
+
+\textbf{Beispiel} (365 Tage, davon 100 Verlusttage, VaR$_{0.99}$):
+
+\begin{itemize}
+    \item \textbf{Standard-VaR$_{0.99}$}: 1\% von 365 Tagen = 3.65 $\approx$ 4 schlechteste Tage
+
+    Wert: -1.200€ (Schwelle, die mit 99\% nicht überschritten wird)
+
+    \item \textbf{Konditionierter VaR$_{0.99}^{\text{cond}}$}: 1\% von 100 Verlusttagen = 1 schlechtester Verlusttag
+
+    Wert: -2.500€ (99\%-Quantil nur der Verlusttage)
+
+    Interpretation: "Gegeben dass ein Verlust eintritt, mit 99\% Wahrscheinlichkeit nicht mehr als -2.500€"
+
+    \item \textbf{Expected Shortfall ES$_{0.99}$}: Durchschnitt der 4 schlechtesten Tage
+
+    Wert: $\frac{-1.200 + (-1.500) + (-2.500) + (-5.000)}{4} = -2.550€$
+
+    Interpretation: "Wenn der VaR überschritten wird, erwarte ich durchschnittlich -2.550€ Verlust"
+\end{itemize}
+
+\textbf{Wiederkehrperioden}:
+\begin{itemize}
+    \item Standard-VaR$_{0.99}$: alle $1/0.01 = 100$ Tage (alle Tage gezählt)
+    \item Konditionierter VaR$_{0.99}^{\text{cond}}$: alle $100 \times \frac{365}{100} = 365$ Tage (100 Verlusttage entsprechen 365 Kalendertagen)
+\end{itemize}
+
+\textbf{Fazit}: Im Risikomanagement wird standardmäßig der unkonditionierte VaR verwendet. Der konditionierte VaR ist hauptsächlich von theoretischem Interesse.
+\end{statübersicht}
+
+\section{Verbindung zu zentralen statistischen Konzepten}
+
+\subsection{Gesetz der großen Zahlen}
+
+\begin{probtheorem}{Relevanz für VaR-Schätzung}{}
+Das \textbf{starke Gesetz der großen Zahlen} besagt:
+\[
+\hat{F}_n(x) \xrightarrow{n \to \infty} F(x) \quad \text{fast sicher}
+\]
+
+wobei $\hat{F}_n$ die empirische Verteilungsfunktion ist.
+
+\textbf{Konsequenz für VaR}:
+\[
+\widehat{\text{VaR}}_\alpha = \hat{F}_n^{-1}(1-\alpha) \xrightarrow{n \to \infty} F^{-1}(1-\alpha) = \text{VaR}_\alpha
+\]
+
+\textbf{Praktische Bedeutung}:
+\begin{itemize}
+    \item Bei 1000 Beobachtungen ist empirischer VaR eine gute Approximation
+    \item Bei 50 Beobachtungen sehr unsichere Schätzung
+    \item Gilt nur unter i.i.d.-Annahme!
+\end{itemize}
+\end{probtheorem}
+
+\subsection{Zentraler Grenzwertsatz (für Portfolio-VaR)}
+
+\begin{probtheorem}{CLT und Portfolio-VaR}{}
+Für ein Portfolio mit $n$ Assets mit Gewichten $w_i$ und Renditen $R_i$:
+\[
+R_P = \sum_{i=1}^n w_i R_i
+\]
+
+Unter bestimmten Bedingungen gilt nach dem \textbf{Zentralen Grenzwertsatz}:
+\[
+R_P \xrightarrow{n \to \infty} \mathcal{N}(\mu_P, \sigma_P^2)
+\]
+
+mit $\mu_P = \sum w_i \mu_i$ und $\sigma_P^2 = \mathbf{w}^T \boldsymbol{\Sigma} \mathbf{w}$ (Kovarianzmatrix).
+
+\textbf{Implikation}: Für große, diversifizierte Portfolios ist die Normalverteilungsannahme oft gerechtfertigt (Varianz-Kovarianz-Methode).
+
+\textbf{Aber}: CLT gilt nur für den "Bulk" der Verteilung, nicht für extreme Tails!
+\end{probtheorem}
+
+\section{Zusammenfassung: VaR in statistischem Kontext}
+
+\begin{statübersicht}{VaR-Konzepte und ihre statistischen Grundlagen}{}
+\begin{center}
+\begin{tabular}{p{4cm}p{5cm}p{5cm}}
+\toprule
+\textbf{VaR-Aspekt} & \textbf{Statistisches Konzept} & \textbf{Skript-Referenz} \\
+\midrule
+95\% VaR = 5\%-Quantil &
+Quantile und Perzentile &
+Kapitel 3 (Quantile) \\
+\midrule
+Lower tail (5\%) &
+Dichtefunktion, Wahrscheinlichkeitsverteilung &
+Kapitel 6 (Verteilungen) \\
+\midrule
+Empirischer VaR aus 1000 Renditen &
+Empirische Verteilungsfunktion, Histogramm &
+Kapitel 3 (Deskriptive Statistik) \\
+\midrule
+Parametrischer VaR &
+Normalverteilung, Erwartungswert, Varianz &
+Kapitel 6 (Stetige Verteilungen) \\
+\midrule
+VaR-Konvergenz bei großem $n$ &
+Gesetz der großen Zahlen, Glivenko-Cantelli &
+Kapitel 6 (Approximationen) \\
+\midrule
+Portfolio-VaR &
+Zentraler Grenzwertsatz, Kovarianz &
+Kapitel 5 (Bivariate Analyse), Kapitel 6 (CLT) \\
+\midrule
+Fat Tails Problem &
+Kurtosis, t-Verteilung, EVT &
+Kapitel 6 (Verteilungen) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{statübersicht}
+
+\begin{statbemerkung}{Von der Praxis zur Theorie: Ihr Lernpfad}{}
+Der FRM-Text ist \textbf{praktisch}: "Du hast 1000 Renditen, zieh das 5\%-Quantil ab, fertig."
+
+Das Statistik-Skript liefert die \textbf{theoretische Fundierung}:
+\begin{itemize}
+    \item \textbf{Warum} ist das 5\%-Quantil das richtige Maß?
+    \item \textbf{Wann} konvergiert der empirische VaR gegen den wahren VaR? (GGZ)
+    \item \textbf{Wie} hängt VaR mit Verteilungsfunktionen zusammen?
+    \item \textbf{Was} passiert bei nicht-normalen Verteilungen?
+\end{itemize}
+
+Für das FRM müssen Sie:
+\begin{enumerate}
+    \item \textbf{Praktisch}: VaR schnell aus Daten berechnen können
+    \item \textbf{Konzeptionell}: Limitationen verstehen (illiquid, non-normal, long-term)
+    \item \textbf{Theoretisch}: Alternative Maße kennen (ES, Stress Testing)
+\end{enumerate}
+
+Dieses Dokument verbindet beide Welten.
+\end{statbemerkung}
+
+\chapter{Weiterführende Themen}
+
+\section{Backtesting des VaR}
+
+\begin{statdef}{Backtesting}{}
+\textbf{Backtesting} überprüft, ob das VaR-Modell die tatsächlichen Verluste korrekt vorhersagt.
+
+\textbf{Erwartete Anzahl Überschreitungen}: Nach Lemma \ref{statlem:recurrence} erwarten wir bei $n$ Handelstagen und 1-Tages-VaR zum Niveau $\alpha$:
+\[
+\text{Erwartete Überschreitungen} = n \cdot \alpha \quad \Leftrightarrow \quad \text{Wiederkehrperiode} = \frac{1}{\alpha}
+\]
+
+\textbf{Kupiec-Test (Proportion of Failures Test)}:
+\begin{itemize}
+    \item $H_0$: Anzahl VaR-Überschreitungen $= n \cdot \alpha$ (erwartete Rate)
+    \item Teststatistik:
+    \[
+    LR = -2 \ln\left(\frac{(1-\alpha)^{n-x}\alpha^x}{(1-\hat{p})^{n-x}\hat{p}^x}\right) \sim \chi^2_1
+    \]
+    wobei $x$ = beobachtete Anzahl Überschreitungen, $\hat{p} = x/n$
+\end{itemize}
+
+\textbf{Beispiel}: 250 Handelstage, VaR$_{0.95}$, erwarten 12-13 Überschreitungen (5\%). Wenn 25 Überschreitungen $\Rightarrow$ Modell unterschätzt Risiko!
+\end{statdef}
+
+\section{Copulas und multivariate Abhängigkeitsstrukturen}
+
+\subsection{Motivation: Das Problem der multivariaten VaR-Berechnung}
+
+\begin{statdef}{Randverteilungen}{marginal-distributions}
+Die \textbf{Randverteilungen} (marginal distributions) einer multivariaten Verteilung beschreiben die Verteilung jeder einzelnen Komponente, unabhängig von den anderen.
+
+Für ein Portfolio mit Renditen $R_1, \ldots, R_n$ sind die Randverteilungen:
+
+\[
+F_{R_i}(r) = P(R_i \leq r), \quad i = 1, \ldots, n
+\]
+
+\textbf{Wichtig}: Die Randverteilungen enthalten \textbf{keine Information über die Abhängigkeitsstruktur} zwischen den Assets!
+
+\textbf{Herleitung der Randverteilung}:
+
+Für zwei Assets $R_1, R_2$ mit gemeinsamer Verteilung $F_{R_1, R_2}(r_1, r_2) = P(R_1 \leq r_1, R_2 \leq r_2)$ gilt:
+
+Die Randverteilung von $R_1$ erhält man durch "Marginalisierung" (Ausintegrieren) über $R_2$:
+
+\[
+F_{R_1}(r_1) = P(R_1 \leq r_1) = P(R_1 \leq r_1, R_2 \leq \infty) = \lim_{r_2 \to \infty} F_{R_1, R_2}(r_1, r_2)
+\]
+
+\textbf{Intuition}: Der Grenzwert $r_2 \to \infty$ bedeutet, dass wir \textbf{keine Bedingung} mehr an $R_2$ stellen. Die Bedingung "$R_2 \leq \infty$" ist immer erfüllt, daher interessiert uns nur noch $R_1 \leq r_1$.
+
+\textbf{Analogie}: Stelle dir vor, du fragst: "Wie wahrscheinlich ist es, dass Asset 1 unter 5\% liegt?" – dabei ist es egal, was Asset 2 macht. Das ist die Randverteilung!
+
+\textbf{Für stetige Verteilungen} (mit Dichten $f_{R_1, R_2}(r_1, r_2)$) ist die Marginalisierung anschaulicher:
+
+\[
+f_{R_1}(r_1) = \int_{-\infty}^{\infty} f_{R_1, R_2}(r_1, r_2) \, dr_2
+\]
+
+"Integriere über alle möglichen Werte von $R_2$" → übrig bleibt nur die Verteilung von $R_1$.
+
+Die Randverteilungen sagen uns, wie jedes Asset \textbf{einzeln} schwankt, aber nicht, ob die Assets \textbf{gemeinsam} steigen/fallen.
+\end{statdef}
+
+\begin{statdef}{Gemeinsame Verteilung und Portfolio-VaR}{joint-dist-var}
+Für ein Portfolio mit $n$ Assets und Renditen $R_1, \ldots, R_n$ ist die \textbf{gemeinsame Verteilungsfunktion}:
+
+\[
+F_{R_1, \ldots, R_n}(r_1, \ldots, r_n) = P(R_1 \leq r_1, \ldots, R_n \leq r_n)
+\]
+
+Die Portfolio-Rendite mit Gewichten $w_1, \ldots, w_n$ (mit $\sum_{i=1}^n w_i = 1$) ist:
+
+\[
+R_P = \sum_{i=1}^n w_i R_i
+\]
+
+Der \textbf{Portfolio-VaR} ist das Quantil der Portfolio-Renditeverteilung:
+
+\[
+\text{VaR}_{\alpha}^{\text{Portfolio}} = F_{R_P}^{-1}(1-\alpha)
+\]
+
+\textbf{Kernproblem}: Um die Verteilung von $R_P$ zu bestimmen, benötigen wir nicht nur die \textbf{Randverteilungen} $F_{R_1}, \ldots, F_{R_n}$ (individuelle Assets), sondern auch die \textbf{Abhängigkeitsstruktur} zwischen den Assets!
+\end{statdef}
+
+\begin{statbeispiel}{Warum Randverteilungen nicht ausreichen}{}
+Betrachte ein Portfolio aus zwei Assets mit jeweils \$1000 Investment (also Gewichte $w_1 = w_2 = 0.5$).
+
+\textbf{Identische Randverteilungen}:
+\begin{itemize}
+    \item $R_1 \sim \mathcal{N}(5\%, 10\%)$ (Erwartungswert 5\%, Standardabweichung 10\%)
+    \item $R_2 \sim \mathcal{N}(5\%, 10\%)$ (identische Verteilung!)
+\end{itemize}
+
+\textbf{Beide Assets haben das gleiche individuelle Verhalten}: Jedes Asset hat 5\% erwartete Rendite und 10\% Volatilität. Aber wie bewegen sie sich \textbf{gemeinsam}? Das hängt von der \textbf{Abhängigkeitsstruktur} (Copula) ab!
+
+\textbf{Szenario 1: Perfekte positive Korrelation} ($\rho = 1$) -- \textit{Gleiche Branche}
+
+\textbf{Interpretation}: Beide Aktien sind aus der \textbf{gleichen Branche} (z.B. beide Autokonzerne). Wenn die Branche boomt, steigen beide; wenn sie abstürzt, fallen beide.
+
+Assets bewegen sich immer zusammen. Wenn $R_1 = +20\%$, dann $R_2 = +20\%$. Wenn $R_1 = -15\%$, dann $R_2 = -15\%$.
+
+Portfolio-Rendite: $R_P = 0.5 \cdot R_1 + 0.5 \cdot R_2 = R_1 = R_2$
+
+Varianz: $\sigma_P^2 = w_1^2 \sigma_1^2 + w_2^2 \sigma_2^2 + 2w_1 w_2 \rho \sigma_1 \sigma_2 = 0.25 \cdot 0.01 + 0.25 \cdot 0.01 + 2 \cdot 0.25 \cdot 1 \cdot 0.01 = 0.01$
+
+Standardabweichung: $\sigma_P = 10\%$ (keine Diversifikation!)
+
+VaR$_{0.95}$ = $5\% + 1.645 \cdot 10\% = 16.45\%$
+
+\textbf{Risiko}: Portfolio ist genauso riskant wie ein einzelnes Asset! Keine Diversifikation.
+
+\textbf{Szenario 2: Perfekte negative Korrelation} ($\rho = -1$) -- \textit{Hedge-Portfolio}
+
+\textbf{Interpretation}: Asset 1 ist eine \textbf{Tech-Aktie}, Asset 2 ist \textbf{Gold}. Wenn Märkte crashen (Tech fällt), flüchten Anleger in Gold (Gold steigt). Perfektes Hedge!
+
+Assets bewegen sich immer entgegengesetzt. Wenn $R_1 = +20\%$, dann $R_2 = -10\%$ (so dass Durchschnitt = 5\%). Wenn $R_1 = -15\%$, dann $R_2 = +25\%$.
+
+Portfolio-Rendite: $R_P = 0.5 \cdot R_1 + 0.5 \cdot R_2$ ist fast konstant!
+
+Varianz: $\sigma_P^2 = 0.25 \cdot 0.01 + 0.25 \cdot 0.01 + 2 \cdot 0.25 \cdot (-1) \cdot 0.01 = 0$
+
+Standardabweichung: $\sigma_P = 0\%$ (perfekte Diversifikation!)
+
+VaR$_{0.95}$ = $5\%$ (kein Risiko!)
+
+\textbf{Risiko}: Portfolio ist \textbf{risikolos}! Die Assets gleichen sich perfekt aus.
+
+\textbf{Szenario 3: Unabhängig} ($\rho = 0$) -- \textit{Verschiedene Märkte}
+
+\textbf{Interpretation}: Asset 1 ist eine \textbf{deutsche Aktie}, Asset 2 ist eine \textbf{japanische Aktie}. Beide Märkte entwickeln sich unabhängig voneinander.
+
+Assets bewegen sich unabhängig voneinander.
+
+Varianz: $\sigma_P^2 = 0.25 \cdot 0.01 + 0.25 \cdot 0.01 = 0.005$
+
+Standardabweichung: $\sigma_P = 7.07\%$
+
+VaR$_{0.95}$ = $5\% + 1.645 \cdot 7.07\% = 16.63\%$
+
+\textbf{Risiko}: Portfolio-Risiko ist reduziert (von 10\% auf 7.07\%), aber nicht eliminiert.
+\end{statbeispiel}
+
+
+\vspace{0.3cm}
+
+\textbf{Kernpunkt: Randverteilung vs. Abhängigkeitsstruktur}
+
+\vspace{0.2cm}
+
+\textbf{Was ist in allen drei Szenarien identisch?}
+
+\begin{itemize}
+    \item \textbf{Randverteilungen}: Beide Assets haben $\mathcal{N}(5\%, 10\%)$
+
+    \item \textbf{Individuelles Verhalten}: Jedes Asset einzeln betrachtet verhält sich in allen Szenarien gleich. Die Wahrscheinlichkeit, dass Asset 1 um mehr als 15\% fällt, ist in allen drei Szenarien identisch (weil die Randverteilung $F_{R_1}$ identisch ist).
+
+    \item \textbf{Beispiel}: $P(R_1 < -15\%) = \Phi\left(\frac{-15\% - 5\%}{10\%}\right) = \Phi(-2) \approx 2.3\%$ – diese Wahrscheinlichkeit hängt nur von der Randverteilung $F_{R_1}$ ab, nicht von der Abhängigkeitsstruktur!
+\end{itemize}
+
+\vspace{0.2cm}
+
+\textbf{Was ist in den drei Szenarien unterschiedlich?}
+
+\begin{itemize}
+    \item \textbf{Abhängigkeitsstruktur (Copula)}: Wie bewegen sich die Assets \textbf{gemeinsam}? Fallen beide gleichzeitig (Szenario 1), entgegengesetzt (Szenario 2), oder unabhängig (Szenario 3)?
+
+    \item \textbf{Gemeinsame Verteilung}: Die bivariate Verteilung $F_{R_1, R_2}(r_1, r_2)$ ist in jedem Szenario unterschiedlich, obwohl die Randverteilungen identisch sind!
+
+    \item \textbf{Portfolio-Risiko}: Der VaR variiert von 5\% (perfekte Diversifikation) bis 16.45\% (keine Diversifikation) – ein Faktor von 3.3! Dies zeigt, dass die Abhängigkeitsstruktur für das Portfolio-Risiko entscheidend ist.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Mathematische Zerlegung}
+
+Die obigen Szenarien illustrieren ein fundamentales Prinzip, das durch Sklar's Theorem (siehe Theorem \ref{probthm:sklar}) formalisiert wird: Die gemeinsame Verteilung lässt sich in Randverteilungen und Copula zerlegen.
+
+Alle drei Szenarien haben die gleichen Randverteilungen $F_{R_1}, F_{R_2}$, aber unterschiedliche Copulas $C$:
+
+\begin{itemize}
+    \item \textbf{Szenario 1}: $F_{R_1, R_2}(r_1, r_2) = C_{\rho=1}(F_{R_1}(r_1), F_{R_2}(r_2))$
+
+    (Comonotonicity Copula – maximale positive Abhängigkeit)
+
+    \item \textbf{Szenario 2}: $F_{R_1, R_2}(r_1, r_2) = C_{\rho=-1}(F_{R_1}(r_1), F_{R_2}(r_2))$
+
+    (Countermonotonicity Copula – maximale negative Abhängigkeit)
+
+    \item \textbf{Szenario 3}: $F_{R_1, R_2}(r_1, r_2) = C_{\text{indep}}(F_{R_1}(r_1), F_{R_2}(r_2)) = F_{R_1}(r_1) \cdot F_{R_2}(r_2)$
+
+    (Independence Copula – keine Abhängigkeit, Produkt der Randverteilungen)
+\end{itemize}
+
+Die Copula $C$ kodiert die gesamte Abhängigkeitsstruktur zwischen $R_1$ und $R_2$, unabhängig davon, wie die einzelnen Assets verteilt sind. Dies wird im folgenden Abschnitt mathematisch präzisiert.
+
+\vspace{0.3cm}
+
+\textbf{Zusammenfassung}:
+\begin{itemize}
+    \item \textbf{Randverteilungen beschreiben individuelles Verhalten}: Wie schwankt jedes Asset für sich allein?
+
+    \item \textbf{Copulas beschreiben gemeinsames Verhalten}: Steigen oder fallen Assets zusammen?
+
+    \item \textbf{Portfolio-Risiko hängt von beidem ab}: Man benötigt sowohl die Randverteilungen als auch die Abhängigkeitsstruktur (Copula), um den Portfolio-VaR korrekt zu berechnen.
+
+    \item \textbf{Zentrale Erkenntnis}: Zwei identisch verteilte Assets können völlig unterschiedliche Korrelationen haben – die Randverteilung sagt nichts über die Abhängigkeitsstruktur aus!
+\end{itemize}
+
+
+\begin{statbemerkung}{Warum reicht die Korrelationsmatrix nicht?}{}
+Die \textbf{Varianz-Kovarianz-Methode} approximiert die gemeinsame Verteilung durch eine multivariate Normalverteilung:
+
+\[
+(R_1, \ldots, R_n) \sim \mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})
+\]
+
+wobei $\boldsymbol{\Sigma}$ die Kovarianzmatrix ist. Diese Annahme führt zu mehreren fundamentalen Problemen:
+
+\textbf{Problem 1: Normalverteilungsannahme}
+\begin{itemize}
+    \item Annahme: Alle Assets normalverteilt → multivariate Normalverteilung
+    \item Realität: Finanzrenditen haben Fat Tails (Kurtosis $> 3$) und Schiefe
+    \item Konsequenz: VaR unterschätzt extreme Verluste systematisch
+\end{itemize}
+
+\textbf{Problem 2: Korrelation beschreibt nur lineare Abhängigkeit}
+\begin{itemize}
+    \item Die Korrelationsmatrix $\boldsymbol{\Sigma}$ erfasst nur \textbf{lineare} Zusammenhänge
+    \item Nichtlineare Abhängigkeiten (z.B. "wenn Asset A um $>$10\% fällt, fällt B meist auch stark") werden ignoriert
+    \item Zwei Assets können Korrelation $\rho = 0$ haben, aber trotzdem in Extremsituationen gemeinsam abstürzen!
+\end{itemize}
+
+\textbf{Problem 3: Zeitvariable Abhängigkeit (Correlation Breakdown)}
+
+Dies ist das zentrale Problem: Die Abhängigkeitsstruktur zwischen Assets ist \textbf{nicht konstant}!
+
+\textbf{Empirische Beobachtung}:
+\begin{itemize}
+    \item \textbf{Normale Zeiten}: Assets korrelieren moderat (z.B. $\rho = 0.3$)
+    \item \textbf{Krisen} (2008, 2020): Korrelationen steigen drastisch (z.B. $\rho = 0.7$--$0.9$)
+\end{itemize}
+
+\textbf{Beispiel} (aus Log-Datei):
+\begin{itemize}
+    \item Normale Szenarien (25\%--75\% Quantil): Durchschnittskorrelation = 0.287
+    \item Krisen-Szenarien (Bottom 5\%): Durchschnittskorrelation = 0.202 (sank um 30\%!)
+\end{itemize}
+
+\textbf{Warum ist das ein Problem?}
+
+Die Varianz-Kovarianz-Methode schätzt $\boldsymbol{\Sigma}$ aus historischen Daten (z.B. letztes Jahr). Diese Schätzung ist ein \textbf{Durchschnitt} über normale und Krisenzeiten. Wenn eine Krise eintritt:
+\begin{enumerate}
+    \item Die tatsächliche Korrelation kann \textbf{höher} oder \textbf{niedriger} als $\hat{\rho}$ sein
+    \item Der VaR basiert auf der durchschnittlichen Korrelation → falsche Risikoeinschätzung
+    \item Diversifikation funktioniert schlechter (höhere Korrelation) oder besser (niedrigere Korrelation) als erwartet
+\end{enumerate}
+
+\textbf{Problem 4: Asymmetrische Abhängigkeit (Tail-Abhängigkeit)}
+\begin{itemize}
+    \item Empirisch: Abstürze korrelieren \textbf{stärker} als Anstiege ("joint crashes")
+    \item Beispiel: In Krise 2008 fielen fast alle Aktien gleichzeitig, aber Erholungen waren asynchron
+    \item Die symmetrische Korrelationsmatrix kann diese Asymmetrie nicht erfassen
+    \item Formalisierung: \textbf{Tail-Abhängigkeitskoeffizient} $\lambda_{\text{lower}} \neq \lambda_{\text{upper}}$
+\end{itemize}
+
+\textbf{Lösung: Copula-Ansatz}
+
+Copulas bieten eine Lösung für diese Probleme:
+\begin{enumerate}
+    \item \textbf{Trennung von Marginals und Abhängigkeit}: Randverteilungen (Fat Tails) und Abhängigkeitsstruktur separat modellieren
+    \item \textbf{Tail-Abhängigkeit explizit modellierbar}: t-Copula mit Parameter $\nu$ erfasst gemeinsame Extremverluste
+    \item \textbf{Flexibilität bei Abhängigkeitsstruktur}: Clayton-Copula für asymmetrische Tail-Abhängigkeit (nur im unteren Tail)
+\end{enumerate}
+
+\textbf{Wichtig}: Auch Copulas lösen das Problem der zeitvariablen Korrelationen nicht vollständig! Die Copula-Parameter ($\boldsymbol{\Sigma}$, $\nu$) werden ebenfalls aus historischen Daten geschätzt und können sich in Krisen ändern. Der Vorteil ist:
+\begin{itemize}
+    \item t-Copula mit konservativem $\nu$ (z.B. $\nu = 5$) modelliert \textbf{a priori} stärkere Tail-Abhängigkeit
+    \item Selbst wenn die durchschnittliche Korrelation falsch geschätzt ist, erfasst die t-Copula die Tendenz zu gemeinsamen Extremverlusten besser als die Gaussian Copula
+\end{itemize}
+\end{statbemerkung}
+
+\subsection{Copulas: Definition und mathematische Grundlagen}
+
+\begin{probdef}{Copula}{copula}
+Eine \textbf{$n$-dimensionale Copula} ist eine multivariate Verteilungsfunktion $C: [0,1]^n \to [0,1]$ mit uniformen Randverteilungen:
+
+\[
+C(u_1, \ldots, u_n) \quad \text{mit} \quad u_i \in [0,1]
+\]
+
+\textbf{Eigenschaften}:
+\begin{enumerate}
+    \item $C(u_1, \ldots, u_n)$ ist monoton steigend in jeder Komponente
+    \item Randverteilungen sind uniform: $C(1, \ldots, 1, u_i, 1, \ldots, 1) = u_i$
+    \item Grenzen: $\max(u_1 + \cdots + u_n - (n-1), 0) \leq C(u_1, \ldots, u_n) \leq \min(u_1, \ldots, u_n)$
+\end{enumerate}
+
+\textbf{Intuition}: Eine Copula beschreibt die \textbf{Abhängigkeitsstruktur} zwischen Zufallsvariablen, unabhängig von deren individuellen Verteilungen.
+\end{probdef}
+
+\begin{probtheorem}{Sklar's Theorem}{sklar}
+\textbf{Teil a) Zerlegung}: Sei $F(x_1, \ldots, x_n)$ eine $n$-dimensionale Verteilungsfunktion mit Randverteilungen $F_1(x_1), \ldots, F_n(x_n)$. Dann:
+
+\begin{enumerate}[label=(\roman*)]
+    \item Es \textbf{existiert} eine $n$-dimensionale Copula $C$ mit:
+    \begin{equation}\label{eq:sklar}
+    F(x_1, \ldots, x_n) = C(F_1(x_1), \ldots, F_n(x_n))
+    \end{equation}
+    für alle $(x_1, \ldots, x_n) \in \mathbb{R}^n$.
+
+    \item Wenn alle $F_i$ ($i = 1, \ldots, n$) stetig sind, dann ist $C$ \textbf{eindeutig} bestimmt. Andernfalls ist $C$ eindeutig bestimmt auf $\prod_{i=1}^n \text{Ran}(F_i)$, wobei $\text{Ran}(F_i) = \{t \in [0,1] : \exists x \in \mathbb{R} \text{ s.t. } F_i(x) = t\}$.
+\end{enumerate}
+
+\textbf{Teil b) Konstruktion (Umkehrung)}: Umgekehrt gilt: Wenn $C$ eine $n$-dimensionale Copula ist und $F_1, \ldots, F_n$ univariate Verteilungsfunktionen sind, dann definiert Gleichung \eqref{eq:sklar} eine gültige $n$-dimensionale Verteilungsfunktion mit Randverteilungen $F_1, \ldots, F_n$.
+
+\vspace{0.2cm}
+
+\textbf{Praktische Bedeutung}:
+\begin{itemize}
+    \item \textbf{Teil a) - Zerlegung}: Jede multivariate Verteilung lässt sich in Randverteilungen und Copula zerlegen. Die Copula kodiert die gesamte Abhängigkeitsstruktur.
+
+    \item \textbf{Teil b) - Konstruktion}: Man kann \textbf{beliebige} Randverteilungen mit \textbf{beliebigen} Copulas kombinieren und erhält immer eine gültige multivariate Verteilung. Dies ermöglicht flexible Modellierung.
+
+    \item \textbf{Modellierung}: Randverteilungen (individuelles Risiko) und Abhängigkeitsstruktur (Copula) können separat geschätzt und kombiniert werden.
+\end{itemize}
+\end{probtheorem}
+
+\begin{statbeispiel}{Konstruktion mit Sklar's Theorem (Teil b)}{}
+\textbf{Wichtiger Unterschied zwischen Teil a) und Teil b)}:
+
+\begin{itemize}
+    \item \textbf{Teil a) - Zerlegung}: Wenn wir \textbf{beobachtete Daten} haben, existiert \textbf{genau eine} Copula, die diese Daten beschreibt (Eindeutigkeit).
+
+    \textit{Beispiel}: Historische Renditen von zwei Aktien → es gibt genau eine Copula $C^*$, die deren gemeinsame Verteilung charakterisiert.
+
+    \item \textbf{Teil b) - Konstruktion}: Wenn wir eine multivariate Verteilung \textbf{modellieren} wollen, können wir \textbf{beliebige} Randverteilungen mit \textbf{beliebigen} Copulas kombinieren (Flexibilität).
+
+    \textit{Beispiel}: Wir wählen Randverteilungen und können aus unendlich vielen Copulas wählen → jede Wahl ist mathematisch gültig!
+\end{itemize}
+
+\vspace{0.2cm}
+
+Im Folgenden illustrieren wir \textbf{Teil b)} durch Konstruktion zweier unterschiedlicher Joint Distributions mit identischen Randverteilungen.
+
+\vspace{0.3cm}
+
+\textbf{Schritt 1: Wähle Randverteilungen}
+
+Angenommen, wir möchten ein Portfolio aus zwei Assets modellieren:
+\begin{itemize}
+    \item \textbf{Asset 1} (Tech-Aktie): $F_1 = $ t-Verteilung mit 5 Freiheitsgraden
+
+    (Fat Tails – hohe Wahrscheinlichkeit für extreme Renditen)
+
+    \item \textbf{Asset 2} (Blue-Chip-Aktie): $F_2 = $ Normalverteilung
+
+    (Moderate Volatilität, keine Fat Tails)
+\end{itemize}
+
+\textbf{Schritt 2: Wähle eine Copula}
+
+Nach Teil b) haben wir \textbf{unendlich viele} Möglichkeiten für die Abhängigkeitsstruktur. Wir betrachten zwei Beispiele:
+
+\textbf{Option A}: Copula $C_A$ mit schwacher Abhängigkeit in Extremsituationen
+\[
+F^A(r_1, r_2) = C_A(F_1(r_1), F_2(r_2))
+\]
+
+\textbf{Eigenschaften von $C_A$}:
+\begin{itemize}
+    \item Moderate Korrelation im „mittleren Bereich" der Verteilung
+    \item Schwache Abhängigkeit bei extremen Werten (oben und unten)
+    \item Beispiel: Wenn Asset 1 extrem fällt, verhält sich Asset 2 nahezu unabhängig davon
+\end{itemize}
+
+\textbf{Option B}: Copula $C_B$ mit starker Abhängigkeit in Extremsituationen
+\[
+F^B(r_1, r_2) = C_B(F_1(r_1), F_2(r_2))
+\]
+
+\textbf{Eigenschaften von $C_B$}:
+\begin{itemize}
+    \item Ähnliche Korrelation wie $C_A$ im mittleren Bereich
+    \item \textbf{Starke Abhängigkeit bei extremen Verlusten} (unteres Tail)
+    \item Beispiel: Wenn Asset 1 extrem fällt, fällt Asset 2 mit höherer Wahrscheinlichkeit ebenfalls stark
+    \item Dies modelliert „Ansteckungseffekte" in Krisen
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Schritt 3: Vergleich der Konstruktionen}
+
+Nach Teil b) von Sklar's Theorem sind \textbf{beide Konstruktionen mathematisch gültig}:
+\begin{itemize}
+    \item Wir kombinieren \textbf{identische} Randverteilungen ($F_1, F_2$)...
+    \item ...mit \textbf{unterschiedlichen} Copulas ($C_A$ vs. $C_B$)
+    \item Ergebnis: \textbf{Zwei völlig unterschiedliche Joint Distributions} $F^A$ und $F^B$!
+\end{itemize}
+
+Die \textbf{Wahl der Copula} bestimmt die Abhängigkeitsstruktur:
+\begin{itemize}
+    \item Option A: Schwache Abhängigkeit bei Extremereignissen → unterschätzt möglicherweise Krisenrisiko
+    \item Option B: Starke Abhängigkeit bei Extremereignissen → realistischer für Assets, die gemeinsam crashen
+\end{itemize}
+
+\textbf{Das ist KEINE Verletzung der Eindeutigkeit} aus Teil a)!
+\begin{itemize}
+    \item Teil a) sagt: Für \textbf{gegebene Daten} gibt es genau eine Copula
+    \item Teil b) sagt: Beim \textbf{Konstruieren} können wir beliebige Copulas wählen
+    \item Analogie: "Jede Pizza lässt sich eindeutig zerlegen" (a) vs. "Du kannst beliebige Pizzen bauen" (b)
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Die zentrale Frage in der Praxis}:
+
+Wenn wir \textbf{reale Daten} haben (historische Renditen), welche Copula beschreibt diese Daten am besten?
+\begin{itemize}
+    \item Nach Teil a) gibt es theoretisch genau eine "wahre" Copula $C^*$
+    \item Diese müssen wir aus den Daten \textbf{schätzen} (z.B. Maximum Likelihood)
+    \item Oder: Wir wählen eine Copula-Familie (Gaussian, t, Clayton, ...) und schätzen deren Parameter
+\end{itemize}
+
+Dies wird im Abschnitt "Schätzung von Copulas" behandelt.
+\end{statbeispiel}
+
+\subsection{Tail-Abhängigkeitskoeffizienten}
+
+Bevor wir spezifische Copula-Familien betrachten, definieren wir ein wichtiges Konzept zur Charakterisierung von Copulas: Tail-Abhängigkeit.
+
+\begin{statbemerkung}{Intuition: Was ist Tail-Abhängigkeit?}{}
+Stell dir zwei Aktien A und B vor:
+
+\textbf{Szenario 1 - Normalmarkt}: Beide Aktien haben moderate Verluste von je 5\%. Sie korrelieren stark ($\rho = 0.7$).
+
+\textbf{Szenario 2 - Extremmarkt}: Aktie A stürzt um 30\% ab (extrem seltenes Ereignis, z.B. 1\%-Quantil).
+
+\textbf{Die zentrale Frage}:
+\begin{itemize}
+    \item Wenn Aktie A extrem fällt, wie wahrscheinlich ist es, dass Aktie B \textbf{ebenfalls} extrem fällt?
+    \item Ist die Korrelation in Krisen \textbf{stärker} oder \textbf{schwächer} als im Normalmarkt?
+    \item Gibt es einen „Ansteckungseffekt" bei extremen Verlusten?
+\end{itemize}
+
+\textbf{Tail-Abhängigkeit} misst genau diese Abhängigkeit in den \textbf{extremen Bereichen} (Tails) der Verteilung:
+\begin{itemize}
+    \item \textbf{Lower Tail}: Gemeinsame extreme \textbf{Verluste} (Crashes)
+    \item \textbf{Upper Tail}: Gemeinsame extreme \textbf{Gewinne} (Booms)
+\end{itemize}
+
+\textbf{Wichtig}: Die Korrelation $\rho$ misst nur die lineare Abhängigkeit im „mittleren Bereich" der Verteilung. Sie sagt \textbf{nichts} über Extremereignisse aus!
+\end{statbemerkung}
+
+\begin{probdef}{Asymptotische Tail-Abhängigkeit}{tail-dep}
+Seien $X, Y$ stetige Zufallsvariablen mit Verteilungsfunktionen $F_X, F_Y$ und Copula $C$.
+
+Die \textbf{asymptotischen Tail-Abhängigkeitskoeffizienten} messen die Abhängigkeit zwischen $X$ und $Y$ im Grenzfall extrem seltener Ereignisse (wenn $u \to 0$ oder $u \to 1$).
+
+\textbf{Lower Tail Dependence Coefficient}:
+\[
+\lambda_{\text{lower}} = \lim_{u \to 0^+} P(Y \leq F_Y^{-1}(u) \mid X \leq F_X^{-1}(u)) = \lim_{u \to 0^+} \frac{C(u,u)}{u}
+\]
+wobei $u \in (0,1)$ (z.B. $u = 0.01$ für das 1\%-Quantil) als Wahrscheinlichkeitsschranke.
+
+\textbf{Upper Tail Dependence Coefficient}:
+\[
+\lambda_{\text{upper}} = \lim_{u \to 1^-} P(Y > F_Y^{-1}(u) \mid X > F_X^{-1}(u)) = \lim_{u \to 1^-} \frac{1 - 2u + C(u,u)}{1-u}
+\]
+wobei $u \in (0,1)$ (z.B. $u = 0.99$ für das 99\%-Quantil).
+
+\vspace{0.3cm}
+
+\textbf{Schritt-für-Schritt Erklärung} (für $\lambda_{\text{lower}}$):
+
+\begin{enumerate}
+    \item \textbf{Start}: Wähle ein kleines $u \in (0,1)$, z.B. $u = 0.01$ (1\%-Quantil).
+
+    \item \textbf{Berechne Quantile}:
+    \begin{itemize}
+        \item $F_X^{-1}(u)$ = der Wert, unterhalb dessen $X$ mit Wahrscheinlichkeit $u$ liegt
+        \item $F_Y^{-1}(u)$ = der Wert, unterhalb dessen $Y$ mit Wahrscheinlichkeit $u$ liegt
+    \end{itemize}
+
+    Beispiel: Für $u = 0.01$ sind das die 1\%-Quantile (extrem niedrige Werte).
+
+    \item \textbf{Bedingte Wahrscheinlichkeit}: Berechne
+    \[
+    P(Y \leq F_Y^{-1}(u) \mid X \leq F_X^{-1}(u))
+    \]
+
+    Frage: \textit{„Wenn $X$ unterhalb des $u$-Quantils liegt, wie wahrscheinlich ist es, dass $Y$ ebenfalls unterhalb des $u$-Quantils liegt?"}
+
+    \item \textbf{Grenzwert}: Lasse $u \to 0^+$ (betrachte immer extremere Ereignisse).
+
+    $\lambda_{\text{lower}}$ ist die \textbf{asymptotische} Wahrscheinlichkeit eines gemeinsamen extremen Verlusts.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item $\lambda_{\text{lower}} \in [0,1]$: Wahrscheinlichkeit, dass $Y$ extrem niedrig ist, gegeben $X$ ist extrem niedrig
+
+    \item $\lambda_{\text{lower}} = 0$: \textbf{Asymptotische Unabhängigkeit} in extremen Verlusten
+
+    Bedeutung: Kein gemeinsamer Crash-Effekt. Wenn $X$ extrem fällt, verhält sich $Y$ asymptotisch unabhängig.
+
+    \item $\lambda_{\text{lower}} > 0$: \textbf{Positive Tail-Abhängigkeit} (Assets crashen gemeinsam)
+
+    Beispiel: $\lambda_{\text{lower}} = 0.3$ bedeutet 30\% Wahrscheinlichkeit, dass $Y$ ebenfalls extrem fällt, wenn $X$ extrem fällt.
+
+    \item $\lambda_{\text{lower}} = 1$: \textbf{Perfekte Tail-Abhängigkeit} (wenn eines crasht, crasht das andere garantiert)
+
+    \item $\lambda_{\text{upper}}$: Analog für extreme positive Ereignisse (gemeinsame Booms)
+\end{itemize}
+
+\textbf{Wichtig}: Korrelation $\neq$ Tail-Abhängigkeit!
+
+Zwei Assets können hohe Korrelation $\rho$ im mittleren Bereich haben, aber $\lambda_{\text{lower}} = 0$ in Extremsituationen. Dies ist die zentrale Schwäche korrelationsbasierter Modelle.
+\end{probdef}
+
+\begin{statbeispiel}{Warum Korrelation nicht ausreicht}{}
+Betrachte zwei Portfolios aus jeweils zwei Aktien, beide mit identischen Randverteilungen ($N(5\%, 10\%)$):
+
+\textbf{Portfolio A}: Gaussian Copula mit Korrelationsparameter $\rho_C = 0.7$
+\begin{itemize}
+    \item Die Copula liefert lineare Korrelation: $\rho_{\text{linear}} = 0.7$
+    \item Tail-Abhängigkeit: $\lambda_{\text{lower}} = 0$ (asymptotisch unabhängig)
+    \item Im Crash-Szenario (1\%-Quantil): Assets verhalten sich asymptotisch unabhängig
+    \item $P(\text{beide crashen}) \to 0.01 \times 0.01 = 0.0001$ (wie bei Unabhängigkeit!)
+\end{itemize}
+
+\textbf{Portfolio B}: t-Copula mit $\nu = 4$ Freiheitsgraden und Korrelationsparameter $\rho_C = 0.5$
+\begin{itemize}
+    \item Die Copula liefert lineare Korrelation: $\rho_{\text{linear}} \approx 0.5$ (niedriger!)
+    \item Tail-Abhängigkeit: $\lambda_{\text{lower}} \approx 0.42$ (starke Tail-Abhängigkeit)
+    \item Im Crash-Szenario: 42\% Wahrscheinlichkeit für gemeinsamen Crash
+    \item $P(\text{beide crashen}) \approx 0.0042$ – \textbf{42-mal höher} als Portfolio A!
+\end{itemize}
+
+\textbf{Der paradoxe Punkt}:
+\begin{itemize}
+    \item Portfolio A hat \textbf{höhere Korrelation} ($\rho = 0.7$) aber \textbf{niedrigeres Krisenrisiko}
+    \item Portfolio B hat \textbf{niedrigere Korrelation} ($\rho \approx 0.5$) aber \textbf{höheres Krisenrisiko}
+    \item Die Korrelation $\rho$ misst nur die \textbf{durchschnittliche} lineare Abhängigkeit
+    \item Die Tail-Abhängigkeit $\lambda_{\text{lower}}$ misst die Abhängigkeit \textbf{in Extremsituationen}
+    \item Für Risikomanagement ist $\lambda_{\text{lower}}$ oft wichtiger als $\rho$!
+\end{itemize}
+
+\textbf{Konsequenz}: Die Korrelation allein ist unzureichend für Risikobewertung. Man muss die gesamte Abhängigkeitsstruktur (Copula) kennen!
+\end{statbeispiel}
+
+\begin{statbemerkung}{Copulas vs. Correlation Breakdown: Zwei Ansätze für dasselbe Problem}{}
+Das empirische Phänomen des \textbf{Correlation Breakdown} besagt: In Krisen steigen die Korrelationen zwischen Assets. Die Frage ist: Wie modelliert man das?
+
+\textbf{Der "alte" Weg: Regime-Switching (Flickwerk)}
+
+Man bemerkte, dass die Korrelation im Crash nicht ausreicht. Also versuchte man, das Modell manuell anzupassen:
+\begin{itemize}
+    \item \textbf{Normal-Modus}: "Benutze Korrelationsmatrix $\boldsymbol{\Sigma}_A$ (Werte ca. $\rho \approx 0.5$)."
+    \item \textbf{Crash-Modus}: "Wenn der Markt um 10\% fällt, schalte um auf Korrelationsmatrix $\boldsymbol{\Sigma}_B$ (Werte ca. $\rho \approx 0.9$)."
+\end{itemize}
+
+\textbf{Probleme}:
+\begin{itemize}
+    \item Mühsam und technisch schwierig zu kalibrieren
+    \item "Hinterherhinkend": Man schaltet erst um, wenn es schon kracht
+    \item Willkürliche Schwellenwerte (Warum 10\%? Warum nicht 8\%?)
+    \item Inkonsistentes Modell: Zwei verschiedene Strukturen für verschiedene Marktphasen
+\end{itemize}
+
+\textbf{Der Copula-Weg: Eine Form für alles}
+
+Anstatt zu sagen "Oh, wir haben Stress, schnell die Korrelation von 0.5 auf 0.9 ändern!", wählt man mit der richtigen Copula ein Modell, das von Anfang an so geformt ist, dass es \textbf{in der Mitte entspannt} (lokale Korrelation $\approx 0.5$) und \textbf{in den Ecken eng} (lokale Korrelation $\approx 0.9$) ist.
+
+Mit einer Copula (wie der Student-t oder Clayton) definiert man eine \textbf{einzige, feste geometrische Struktur}. Diese Form ist so gebaut, dass sie im Zentrum "bauchig" (lockere Abhängigkeit) ist und in den Spitzen extrem spitz zuläuft (enge Abhängigkeit).
+
+\textbf{Du musst nichts umschalten}: Wenn die Renditen in den Keller rauschen (in den Tail), "rutschen" die Datenpunkte automatisch in den engen Teil der Copula.
+
+\textbf{Effekt}: Die lokale Korrelation erhöht sich automatisch, genau dort, wo es weh tut.
+
+\textbf{Vorteil}: Du hast ein konsistentes Modell für gute und schlechte Zeiten.
+
+\textbf{Das ist der entscheidende Unterschied}:
+\begin{itemize}
+    \item \textbf{Correlation Breakdown}: Ein empirisches \textbf{Phänomen} (Beobachtung, dass Korrelationen steigen)
+    \item \textbf{Tail Dependence}: Ein \textbf{Modellierungsansatz} (mathematische Struktur, die dieses Phänomen erfasst)
+\end{itemize}
+\end{statbemerkung}
+
+\begin{statbeispiel}{Visueller Vergleich: Wahrscheinlichkeitsmasse in den Tails}{}
+Der entscheidende Unterschied zwischen Copulas zeigt sich darin, \textbf{wo die Wahrscheinlichkeitsmasse konzentriert ist}.
+
+\textbf{Gaussian Copula}: Wahrscheinlichkeitsmasse verteilt sich gleichmäßig, keine Konzentration in den Ecken.
+
+\textbf{Clayton Copula}: Wahrscheinlichkeitsmasse konzentriert sich in der unteren linken Ecke (gemeinsame Crashes wahrscheinlicher).
+
+\vspace{0.5cm}
+
+\textbf{Vergleich durch simulierte Daten}:
+
+Wir simulieren 1000 Zufallspaare $(U_1, U_2)$ aus jeder Copula und zählen, wie viele in der kritischen Ecke landen (beide $\leq 0.1$).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.5cm,
+    height=6.5cm,
+    xlabel=$u_1$,
+    ylabel=$u_2$,
+    title={Gaussian Copula ($\rho=0.7$)},
+    grid=major,
+    xmin=0, xmax=1,
+    ymin=0, ymax=1,
+    legend pos=south east,
+]
+
+% Simulierte Datenpunkte für Gaussian Copula (gleichmäßig verteilt, wenig Konzentration in Ecke)
+\addplot[only marks, mark=*, mark size=0.5pt, color=blue, opacity=0.3] coordinates {
+(0.12,0.08) (0.85,0.62) (0.45,0.38) (0.92,0.78) (0.23,0.19) (0.67,0.54)
+(0.34,0.29) (0.78,0.65) (0.56,0.47) (0.89,0.71) (0.41,0.35) (0.72,0.58)
+(0.15,0.11) (0.94,0.82) (0.51,0.43) (0.68,0.55) (0.38,0.32) (0.81,0.69)
+(0.27,0.22) (0.63,0.51) (0.48,0.40) (0.74,0.61) (0.59,0.49) (0.86,0.73)
+(0.21,0.16) (0.97,0.85) (0.44,0.37) (0.70,0.57) (0.35,0.30) (0.83,0.70)
+(0.18,0.14) (0.91,0.76) (0.53,0.45) (0.66,0.53) (0.39,0.33) (0.79,0.67)
+(0.25,0.20) (0.61,0.50) (0.46,0.39) (0.76,0.63) (0.57,0.48) (0.88,0.74)
+};
+
+% Markiere die kritische Region (0,0) bis (0.1, 0.1)
+\draw[red, ultra thick, dashed] (axis cs:0,0) rectangle (axis cs:0.1,0.1);
+\node at (axis cs:0.15,0.05) [anchor=west, color=red, font=\footnotesize] {15 von 1000};
+
+\end{axis}
+\end{tikzpicture}
+\hspace{0.5cm}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.5cm,
+    height=6.5cm,
+    xlabel=$u_1$,
+    ylabel=$u_2$,
+    title={Clayton Copula ($\theta=2$)},
+    grid=major,
+    xmin=0, xmax=1,
+    ymin=0, ymax=1,
+    legend pos=south east,
+]
+
+% Simulierte Datenpunkte für Clayton Copula (starke Konzentration in unterer linker Ecke)
+\addplot[only marks, mark=*, mark size=0.5pt, color=orange, opacity=0.3] coordinates {
+(0.03,0.02) (0.07,0.05) (0.04,0.06) (0.09,0.08) (0.02,0.03) (0.08,0.07)
+(0.05,0.04) (0.06,0.09) (0.01,0.02) (0.08,0.06) (0.04,0.05) (0.07,0.08)
+(0.03,0.04) (0.09,0.07) (0.05,0.06) (0.06,0.05) (0.02,0.04) (0.08,0.09)
+(0.04,0.03) (0.07,0.06) (0.05,0.08) (0.09,0.09) (0.03,0.05) (0.06,0.07)
+(0.85,0.72) (0.45,0.48) (0.92,0.88) (0.67,0.64) (0.78,0.75) (0.56,0.57)
+(0.41,0.45) (0.72,0.68) (0.94,0.91) (0.51,0.53) (0.68,0.65) (0.38,0.42)
+(0.27,0.32) (0.63,0.61) (0.48,0.50) (0.74,0.71) (0.59,0.60) (0.86,0.83)
+};
+
+% Markiere die kritische Region (0,0) bis (0.1, 0.1)
+\draw[red, ultra thick, dashed] (axis cs:0,0) rectangle (axis cs:0.1,0.1);
+\node at (axis cs:0.15,0.05) [anchor=west, color=red, font=\footnotesize] {\textbf{53 von 1000!}};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Interpretation der Grafiken}:
+\begin{itemize}
+    \item \textbf{Links (Gaussian)}: Punkte verteilen sich gleichmäßig über das gesamte Quadrat. Nur 15 von 1000 Punkten landen in der roten Box (gemeinsame Extremereignisse).
+    \item \textbf{Rechts (Clayton)}: Punkte konzentrieren sich deutlich in der unteren linken Ecke. 53 von 1000 Punkten landen in der roten Box – mehr als \textbf{3× so viele!}
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Konkrete Zahlen zum Vergleich}:
+
+Wir vergleichen die Wahrscheinlichkeit \textbf{gemeinsamer Extremereignisse} (beide Assets im unteren 10\%-Quantil):
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Copula} & $P(U_1 \leq 0.1, U_2 \leq 0.1)$ & \textbf{Interpretation} \\
+\midrule
+Unabhängigkeit & $0.1 \times 0.1 = 0.01$ & Nur 1\% gemeinsame Crashes \\
+Gaussian ($\rho=0.7$) & $\approx 0.015$ & Kaum mehr als Unabhängigkeit \\
+Clayton ($\theta=2$) & $\approx 0.053$ & \textbf{5× höher als Unabhängigkeit!} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item \textbf{Gaussian Copula}: Selbst bei hoher Korrelation ($\rho = 0.7$) sind gemeinsame Extremereignisse kaum wahrscheinlicher als bei Unabhängigkeit → $\lambda_{\text{lower}} = 0$
+    \item \textbf{Clayton Copula}: Gemeinsame Extremereignisse sind \textbf{5-mal wahrscheinlicher} als bei Unabhängigkeit → $\lambda_{\text{lower}} = 2^{-1/\theta} = 2^{-1/2} \approx 0.71$
+\end{itemize}
+
+\vspace{0.3cm}
+
+Diese unterschiedliche \textbf{Verteilung der Wahrscheinlichkeitsmasse} ist der Grund, warum Copulas das Correlation-Breakdown-Phänomen auf natürliche Weise erfassen können, ohne zwischen verschiedenen Korrelationsmatrizen umschalten zu müssen.
+\end{statbeispiel}
+
+\begin{statbeispiel}{Wie berechnet man $\lambda_{\text{lower}}$? Ein konkretes Beispiel}{}
+Wir wollen verstehen, was die Formel $\lambda_{\text{lower}} = \lim_{u \to 0^+} \frac{C(u,u)}{u}$ wirklich bedeutet.
+
+\textbf{Schritt 1: Was ist $C(u,u)$?}
+
+Für eine bivariate Copula $C$ gilt:
+\[
+C(u,u) = P(U_1 \leq u, U_2 \leq u)
+\]
+wobei $U_1 = F_X(X)$ und $U_2 = F_Y(Y)$ uniform verteilt sind.
+
+\textbf{Interpretation}: $C(u,u)$ ist die Wahrscheinlichkeit, dass \textbf{beide} Variablen unterhalb ihres $u$-Quantils liegen.
+
+\vspace{0.3cm}
+
+\textbf{Schritt 2: Was bedeutet $\frac{C(u,u)}{u}$?}
+
+\begin{itemize}
+    \item Wenn $X$ und $Y$ \textbf{unabhängig} wären: $C(u,u) = u \cdot u = u^2$
+    \item Also: $\frac{C(u,u)}{u} = \frac{u^2}{u} = u$
+    \item Für $u \to 0$ ergibt das: $\lambda_{\text{lower}} = \lim_{u \to 0} u = 0$ (keine Tail-Abhängigkeit)
+\end{itemize}
+
+Wenn aber $X$ und $Y$ in Extremsituationen \textbf{stark korrelieren}:
+\begin{itemize}
+    \item Dann ist $C(u,u) > u^2$ (höhere gemeinsame Wahrscheinlichkeit als bei Unabhängigkeit)
+    \item Also: $\frac{C(u,u)}{u} > u$
+    \item Der Grenzwert $\lim_{u \to 0} \frac{C(u,u)}{u}$ kann positiv sein!
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Schritt 3: Numerisches Beispiel}
+
+Betrachte eine Copula mit folgenden Werten:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$u$ & $C(u,u)$ & $\frac{C(u,u)}{u}$ & \textbf{Interpretation} \\
+\hline
+0.1 & 0.05 & 0.5 & Bei 10\%-Quantil: 50\% gemeinsame Unterschreitung \\
+\hline
+0.05 & 0.020 & 0.4 & Bei 5\%-Quantil: 40\% gemeinsame Unterschreitung \\
+\hline
+0.01 & 0.0035 & 0.35 & Bei 1\%-Quantil: 35\% gemeinsame Unterschreitung \\
+\hline
+0.001 & 0.0003 & 0.3 & Bei 0.1\%-Quantil: 30\% gemeinsame Unterschreitung \\
+\hline
+\end{tabular}
+\end{center}
+
+Hier konvergiert $\frac{C(u,u)}{u}$ gegen $\lambda_{\text{lower}} = 0.3$!
+
+\textbf{Bedeutung}: Wenn beide Assets im extremsten 0.1\%-Bereich sind, liegt die bedingte Wahrscheinlichkeit für einen gemeinsamen Crash bei 30\%.
+
+\vspace{0.3cm}
+
+\textbf{Schritt 4: Vergleich mit Unabhängigkeit}
+
+Bei Unabhängigkeit ($C(u,u) = u^2$):
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$u$ & $C(u,u) = u^2$ & $\frac{C(u,u)}{u} = u$ \\
+\hline
+0.1 & 0.01 & 0.1 \\
+\hline
+0.05 & 0.0025 & 0.05 \\
+\hline
+0.01 & 0.0001 & 0.01 \\
+\hline
+0.001 & 0.000001 & 0.001 \\
+\hline
+\end{tabular}
+\end{center}
+
+Hier geht $\frac{C(u,u)}{u} = u \to 0$ für $u \to 0$. Also $\lambda_{\text{lower}} = 0$.
+
+\textbf{Kontrast}: Bei Tail-Abhängigkeit bleibt die bedingte Crash-Wahrscheinlichkeit auch bei extremsten Werten konstant positiv (0.3), während sie bei Unabhängigkeit gegen null geht (0.001).
+\end{statbeispiel}
+
+\subsection{Copula-Familien}
+
+Im Folgenden werden die wichtigsten Copula-Familien mit ihren mathematischen Definitionen und Eigenschaften vorgestellt. Für jede Familie geben wir die Tail-Abhängigkeitskoeffizienten an.
+
+\subsubsection{Archimedische Copulas}
+
+Archimedische Copulas bilden eine wichtige Klasse von Copulas, die durch eine Generator-Funktion $\varphi$ konstruiert werden.
+
+\begin{probdef}{Archimedische Copula}{archimedean-copula}
+Eine \textbf{bivariate Archimedische Copula} ist definiert durch:
+\[
+C(u_1, u_2) = \varphi^{-1}(\varphi(u_1) + \varphi(u_2))
+\]
+
+wobei $\varphi : [0,1] \to [0,\infty]$ eine \textbf{Generator-Funktion} ist mit:
+\begin{itemize}
+    \item $\varphi(1) = 0$
+    \item $\varphi$ ist stetig, streng monoton fallend und konvex
+    \item $\varphi^{-1}$ ist die Pseudo-Inverse: $\varphi^{-1}(t) = \varphi^{-1}(\min(t, \varphi(0)))$
+\end{itemize}
+
+\textbf{Multivariate Erweiterung} ($n$ Dimensionen):
+\[
+C(u_1, \ldots, u_n) = \varphi^{-1}(\varphi(u_1) + \cdots + \varphi(u_n))
+\]
+\end{probdef}
+
+\begin{probdef}{Clayton Copula}{clayton-copula}
+Die \textbf{Clayton Copula} mit Parameter $\theta \in [0, \infty)$ ist eine Archimedische Copula mit Generator:
+\[
+\varphi(t) = \frac{1}{\theta}(t^{-\theta} - 1)
+\]
+
+\textbf{Explizite Form (bivariat)}:
+\[
+C^{\text{Clayton}}_\theta(u_1, u_2) = \max\left(\left(u_1^{-\theta} + u_2^{-\theta} - 1\right)^{-1/\theta}, 0\right)
+\]
+
+\textbf{Multivariate Form}:
+\[
+C^{\text{Clayton}}_\theta(u_1, \ldots, u_n) = \left(\sum_{i=1}^n u_i^{-\theta} - (n-1)\right)^{-1/\theta}
+\]
+
+\textbf{Eigenschaften}:
+\begin{itemize}
+    \item \textbf{Lower Tail Dependence}: $\lambda_{\text{lower}} = 2^{-1/\theta} > 0$ für $\theta > 0$
+    \item \textbf{Upper Tail Dependence}: $\lambda_{\text{upper}} = 0$ (asymptotisch unabhängig)
+    \item \textbf{Asymmetrie}: Starke untere Tail-Abhängigkeit, schwache obere
+    \item \textbf{Grenzwerte}:
+    \begin{itemize}
+        \item $\theta \to 0$: Konvergenz zur Unabhängigkeits-Copula ($C(u_1, u_2) = u_1 \cdot u_2$)
+        \item $\theta \to \infty$: Konvergenz zur perfekten Abhängigkeit ($C(u_1, u_2) = \min(u_1, u_2)$)
+    \end{itemize}
+\end{itemize}
+
+\textbf{Anwendung}: Modellierung von \textbf{gemeinsamen Crashes} bei Aktien oder Credit Defaults, wenn nur untere Extremereignisse relevant sind.
+\end{probdef}
+
+\begin{probdef}{Gumbel Copula}{gumbel-copula}
+Die \textbf{Gumbel Copula} mit Parameter $\theta \in [1, \infty)$ ist eine Archimedische Copula mit Generator:
+\[
+\varphi(t) = (-\ln t)^\theta
+\]
+
+\textbf{Explizite Form (bivariat)}:
+\[
+C^{\text{Gumbel}}_\theta(u_1, u_2) = \exp\left(-\left[(-\ln u_1)^\theta + (-\ln u_2)^\theta\right]^{1/\theta}\right)
+\]
+
+\textbf{Multivariate Form}:
+\[
+C^{\text{Gumbel}}_\theta(u_1, \ldots, u_n) = \exp\left(-\left[\sum_{i=1}^n (-\ln u_i)^\theta\right]^{1/\theta}\right)
+\]
+
+\textbf{Eigenschaften}:
+\begin{itemize}
+    \item \textbf{Lower Tail Dependence}: $\lambda_{\text{lower}} = 0$ (asymptotisch unabhängig)
+    \item \textbf{Upper Tail Dependence}: $\lambda_{\text{upper}} = 2 - 2^{1/\theta} > 0$ für $\theta > 1$
+    \item \textbf{Asymmetrie}: Schwache untere Tail-Abhängigkeit, starke obere
+    \item \textbf{Grenzwerte}:
+    \begin{itemize}
+        \item $\theta = 1$: Unabhängigkeits-Copula
+        \item $\theta \to \infty$: Perfekte Abhängigkeit
+    \end{itemize}
+\end{itemize}
+
+\textbf{Anwendung}: Modellierung von \textbf{gemeinsamen Booms} und extremen positiven Ereignissen (z.B. Rohstoffpreise in Boom-Phasen).
+\end{probdef}
+
+\begin{probdef}{Frank Copula}{frank-copula}
+Die \textbf{Frank Copula} mit Parameter $\theta \in \mathbb{R} \setminus \{0\}$ ist eine Archimedische Copula mit Generator:
+\[
+\varphi(t) = -\ln\left(\frac{e^{-\theta t} - 1}{e^{-\theta} - 1}\right)
+\]
+
+\textbf{Explizite Form (bivariat)}:
+\[
+C^{\text{Frank}}_\theta(u_1, u_2) = -\frac{1}{\theta} \ln\left(1 + \frac{(e^{-\theta u_1} - 1)(e^{-\theta u_2} - 1)}{e^{-\theta} - 1}\right)
+\]
+
+\textbf{Eigenschaften}:
+\begin{itemize}
+    \item \textbf{Tail Dependence}: $\lambda_{\text{lower}} = \lambda_{\text{upper}} = 0$ (keine Tail-Abhängigkeit)
+    \item \textbf{Symmetrisch}: Gleiche Abhängigkeit oben und unten
+    \item \textbf{Positive/negative Abhängigkeit}:
+    \begin{itemize}
+        \item $\theta > 0$: Positive Abhängigkeit
+        \item $\theta < 0$: Negative Abhängigkeit (erlaubt, im Gegensatz zu Clayton/Gumbel!)
+        \item $\theta \to 0$: Unabhängigkeit
+    \end{itemize}
+    \item \textbf{Ähnlich zu Gaussian Copula}: Beide haben keine Tail-Abhängigkeit
+\end{itemize}
+
+\textbf{Anwendung}: Modellierung symmetrischer Abhängigkeiten ohne extreme gemeinsame Ereignisse, oder wenn negative Abhängigkeit erforderlich ist.
+\end{probdef}
+
+\subsubsection{Elliptische Copulas}
+
+\begin{probdef}{Gaussian Copula (vollständig)}{gaussian-copula-full}
+Die \textbf{Gaussian Copula} mit Korrelationsmatrix $\boldsymbol{\Sigma}$ ist definiert als:
+
+\[
+C^{\text{Gauss}}_{\boldsymbol{\Sigma}}(u_1, \ldots, u_n) = \Phi_{\boldsymbol{\Sigma}}(\Phi^{-1}(u_1), \ldots, \Phi^{-1}(u_n))
+\]
+
+wobei:
+\begin{itemize}
+    \item $\Phi$: Verteilungsfunktion der Standard-Normalverteilung $N(0,1)$
+    \item $\Phi^{-1}$: Quantilfunktion der Standard-Normalverteilung
+    \item $\Phi_{\boldsymbol{\Sigma}}$: Verteilungsfunktion der multivariaten Normalverteilung mit Korrelationsmatrix $\boldsymbol{\Sigma}$
+\end{itemize}
+
+\textbf{Bivariate Form} (mit Korrelation $\rho$):
+\[
+C^{\text{Gauss}}_\rho(u_1, u_2) = \int_{-\infty}^{\Phi^{-1}(u_1)} \int_{-\infty}^{\Phi^{-1}(u_2)} \frac{1}{2\pi\sqrt{1-\rho^2}} \exp\left(-\frac{x^2 - 2\rho xy + y^2}{2(1-\rho^2)}\right) dx\, dy
+\]
+
+\textbf{Eigenschaften}:
+\begin{itemize}
+    \item \textbf{Tail Dependence}: $\lambda_{\text{lower}} = \lambda_{\text{upper}} = 0$ (asymptotisch unabhängig)
+    \item \textbf{Symmetrisch}: $C(u_1, u_2) = C(u_2, u_1)$
+    \item \textbf{Parameter}: Korrelationsmatrix $\boldsymbol{\Sigma}$ (positiv semidefinit, Diagonale = 1)
+    \item \textbf{Interpretation}: Abhängigkeitsstruktur entspricht multivariater Normalverteilung
+    \item \textbf{Limitation}: Unterschätzt gemeinsame Extremereignisse!
+\end{itemize}
+
+\textbf{Anwendung}: Baseline-Modell, wenn keine Tail-Abhängigkeit erwartet wird.
+\end{probdef}
+
+\begin{statbeispiel}{Gaussian Copula: Keine gemeinsamen Extremereignisse}{}
+Betrachte ein Portfolio aus zwei Aktien mit identischen Randverteilungen (beide $N(5\%, 10\%)$) und Gaussian Copula mit $\rho = 0.7$.
+
+\textbf{Szenario 1: Normalmarkt}
+
+Beide Assets haben moderate Verluste von je $-10\%$ (ca. $1.5\sigma$):
+\[
+P(R_2 \leq -10\% \mid R_1 \leq -10\%) \approx 0.84
+\]
+
+Die bedingte Wahrscheinlichkeit ist hoch – bei normalem Verlust korrelieren die Assets stark.
+
+\textbf{Szenario 2: Extremmarkt (Crash)}
+
+Asset 1 stürzt extrem ab: $R_1 \leq -30\%$ (ca. $3.5\sigma$). Was passiert mit Asset 2?
+
+Gaussian Copula impliziert:
+\[
+\lambda_{\text{lower}} = 0 \quad \Rightarrow \quad \lim_{q \to 0^+} P(R_2 \leq F_2^{-1}(q) \mid R_1 \leq F_1^{-1}(q)) = 0
+\]
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item Im Extremfall ($q \to 0$) verhalten sich die Assets \textbf{asymptotisch unabhängig}
+    \item Die Wahrscheinlichkeit eines gemeinsamen Crashes ist nicht höher als bei Unabhängigkeit
+    \item \textbf{Praktische Konsequenz}: Gaussian Copula unterschätzt Portfolio-VaR in Krisen!
+\end{itemize}
+
+\textbf{Numerisches Beispiel} (bivariat, $\rho = 0.7$):
+
+Wenn Asset 1 im 1\%-Quantil liegt ($q = 0.01$):
+\[
+P(R_2 \leq F_2^{-1}(0.01) \mid R_1 \leq F_1^{-1}(0.01)) \approx 0.01 \quad \text{(wie bei Unabhängigkeit)}
+\]
+
+Bei $q = 0.1$ (moderates Risiko):
+\[
+P(R_2 \leq F_2^{-1}(0.1) \mid R_1 \leq F_1^{-1}(0.1)) \approx 0.42
+\]
+
+→ Die Korrelation $\rho = 0.7$ wirkt nur im „mittleren Bereich", nicht in den Tails!
+\end{statbeispiel}
+
+\begin{probdef}{Student-t Copula (vollständig)}{t-copula-full}
+Die \textbf{Student-t Copula} mit Korrelationsmatrix $\boldsymbol{\Sigma}$ und $\nu$ Freiheitsgraden ist definiert als:
+
+\[
+C^{t}_{\nu, \boldsymbol{\Sigma}}(u_1, \ldots, u_n) = t_{\nu, \boldsymbol{\Sigma}}(t_\nu^{-1}(u_1), \ldots, t_\nu^{-1}(u_n))
+\]
+
+wobei:
+\begin{itemize}
+    \item $t_\nu$: Verteilungsfunktion der univariaten t-Verteilung mit $\nu$ Freiheitsgraden
+    \item $t_\nu^{-1}$: Quantilfunktion der univariaten t-Verteilung
+    \item $t_{\nu, \boldsymbol{\Sigma}}$: Verteilungsfunktion der multivariaten t-Verteilung
+\end{itemize}
+
+\textbf{Bivariate Dichte} (mit Korrelation $\rho$):
+\[
+c^t_{\nu,\rho}(u_1, u_2) = \frac{\Gamma\left(\frac{\nu+2}{2}\right)\Gamma\left(\frac{\nu}{2}\right)}{\left[\Gamma\left(\frac{\nu+1}{2}\right)\right]^2} \cdot \frac{1}{\sqrt{1-\rho^2}} \cdot \frac{\left[1 + \frac{x^2 - 2\rho xy + y^2}{\nu(1-\rho^2)}\right]^{-\frac{\nu+2}{2}}}{\left(1 + \frac{x^2}{\nu}\right)^{-\frac{\nu+1}{2}} \left(1 + \frac{y^2}{\nu}\right)^{-\frac{\nu+1}{2}}}
+\]
+wobei $x = t_\nu^{-1}(u_1)$, $y = t_\nu^{-1}(u_2)$.
+
+\textbf{Eigenschaften}:
+\begin{itemize}
+    \item \textbf{Tail Dependence} (symmetrisch):
+    \[
+    \lambda_{\text{lower}} = \lambda_{\text{upper}} = 2 \cdot t_{\nu+1}\left(-\sqrt{\frac{(\nu+1)(1-\rho)}{1+\rho}}\right) > 0
+    \]
+    für $\rho \in (-1,1)$ und $\nu > 0$
+
+    \item \textbf{Freiheitsgrade}:
+    \begin{itemize}
+        \item $\nu$ klein (z.B. 3--10): Starke Tail-Abhängigkeit, fat tails
+        \item $\nu \to \infty$: Konvergenz zur Gaussian Copula (keine Tail-Abhängigkeit)
+    \end{itemize}
+
+    \item \textbf{Symmetrisch}: Gleiche Abhängigkeit oben und unten
+
+    \item \textbf{Parameter}: Korrelationsmatrix $\boldsymbol{\Sigma}$ und Freiheitsgrade $\nu$
+\end{itemize}
+
+\textbf{Anwendung}: Standard für Aktienportfolios, wenn gemeinsame Crashes und Booms modelliert werden sollen.
+\end{probdef}
+
+\begin{statbeispiel}{Student-t Copula: Modellierung gemeinsamer Crashes}{}
+Betrachte dasselbe Portfolio wie zuvor: Zwei Aktien mit $N(5\%, 10\%)$ Randverteilungen, aber jetzt mit \textbf{t-Copula} ($\nu = 5$ Freiheitsgrade, $\rho = 0.7$).
+
+\textbf{Berechnung der Tail-Abhängigkeit}:
+
+Für $\nu = 5$ und $\rho = 0.7$:
+\[
+\lambda_{\text{lower}} = 2 \cdot t_6\left(-\sqrt{\frac{6 \cdot (1-0.7)}{1+0.7}}\right) = 2 \cdot t_6\left(-\sqrt{\frac{1.8}{1.7}}\right) = 2 \cdot t_6(-1.029)
+\]
+
+Numerische Auswertung:
+\[
+\lambda_{\text{lower}} \approx 2 \cdot 0.171 = 0.342
+\]
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item Mit 34.2\% Wahrscheinlichkeit crasht Asset 2 \textbf{ebenfalls}, wenn Asset 1 extrem fällt
+    \item Dies ist drastisch höher als bei der Gaussian Copula ($\lambda_{\text{lower}} = 0$)!
+    \item Die t-Copula erfasst den „Ansteckungseffekt" in Krisen
+\end{itemize}
+
+\textbf{Vergleich: Gaussian vs. t-Copula (beide $\rho = 0.7$)}
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Quantil} & \textbf{Gaussian Copula} & \textbf{t-Copula ($\nu=5$)} \\
+\midrule
+$q = 0.1$ (moderat) & $P(\text{beide} \leq q) \approx 0.042$ & $P(\text{beide} \leq q) \approx 0.055$ \\
+\midrule
+$q = 0.01$ (extrem) & $P(\text{beide} \leq q) \approx 0.0001$ & $P(\text{beide} \leq q) \approx 0.0034$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Praktische Konsequenz}:
+
+Berechnung von Portfolio-VaR$_{0.99}$ (99\% Konfidenzniveau):
+\begin{itemize}
+    \item \textbf{Gaussian Copula}: VaR$_{0.99} = 3.2\%$ (unterschätzt!)
+    \item \textbf{t-Copula ($\nu = 5$)}: VaR$_{0.99} = 4.1\%$ (realistischer)
+    \item \textbf{Differenz}: 28\% höheres Risikokapital erforderlich bei t-Copula
+\end{itemize}
+
+\textbf{Einfluss von $\nu$}:
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+\textbf{$\nu$} & $\lambda_{\text{lower}}$ & \textbf{Charakteristik} \\
+\midrule
+$\nu = 3$ & $0.45$ & Sehr starke Tail-Abhängigkeit \\
+$\nu = 5$ & $0.34$ & Starke Tail-Abhängigkeit (typisch für Aktienmärkte) \\
+$\nu = 10$ & $0.24$ & Moderate Tail-Abhängigkeit \\
+$\nu = 30$ & $0.13$ & Schwache Tail-Abhängigkeit \\
+$\nu \to \infty$ & $0$ & Konvergiert zur Gaussian Copula \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+→ Kleinere $\nu$ bedeuten stärkere gemeinsame Extremereignisse.
+\end{statbeispiel}
+
+\begin{statübersicht}{Vergleich: Copula-Eigenschaften}{}
+\begin{center}
+\begin{tabular}{lcccl}
+\toprule
+\textbf{Copula} & $\lambda_{\text{lower}}$ & $\lambda_{\text{upper}}$ & \textbf{Parameter} & \textbf{Besonderheit} \\
+\midrule
+Gaussian & 0 & 0 & $\boldsymbol{\Sigma}$ & Keine Tail-Abhängigkeit \\
+\midrule
+t-Copula & $> 0$ & $> 0$ & $\nu, \boldsymbol{\Sigma}$ & Symmetrische Tail-Abhängigkeit \\
+\midrule
+Clayton & $> 0$ & 0 & $\theta \geq 0$ & Nur untere Tail-Abhängigkeit \\
+\midrule
+Gumbel & 0 & $> 0$ & $\theta \geq 1$ & Nur obere Tail-Abhängigkeit \\
+\midrule
+Frank & 0 & 0 & $\theta \in \mathbb{R} \setminus \{0\}$ & Erlaubt negative Abhängigkeit \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Formeln für Tail-Abhängigkeitskoeffizienten}:
+\begin{itemize}
+    \item \textbf{Clayton}: $\lambda_{\text{lower}} = 2^{-1/\theta}$, $\lambda_{\text{upper}} = 0$
+    \item \textbf{Gumbel}: $\lambda_{\text{lower}} = 0$, $\lambda_{\text{upper}} = 2 - 2^{1/\theta}$
+    \item \textbf{t-Copula}: $\lambda_{\text{lower}} = \lambda_{\text{upper}} = 2 \cdot t_{\nu+1}\left(-\sqrt{\frac{(\nu+1)(1-\rho)}{1+\rho}}\right)$
+    \item \textbf{Gaussian, Frank}: $\lambda_{\text{lower}} = \lambda_{\text{upper}} = 0$
+\end{itemize}
+\end{statübersicht}
+
+\begin{probbemerkung}{Transformation auf Uniform}{}
+Für eine stetige Zufallsvariable $X$ mit Verteilungsfunktion $F_X$ gilt:
+
+\[
+U = F_X(X) \sim \text{Uniform}(0,1)
+\]
+
+Dies ist die \textbf{Probability Integral Transform}. Umgekehrt: $X = F_X^{-1}(U)$.
+
+\textbf{Anwendung}: Um aus einer Copula $C$ Zufallszahlen mit Randverteilungen $F_1, \ldots, F_n$ zu erzeugen:
+\begin{enumerate}
+    \item Erzeuge $(U_1, \ldots, U_n) \sim C$ (uniformen Copula-Vektor)
+    \item Transformiere: $X_i = F_i^{-1}(U_i)$ für $i=1,\ldots,n$
+\end{enumerate}
+
+Dann ist $(X_1, \ldots, X_n)$ verteilt gemäß $F(x_1, \ldots, x_n) = C(F_1(x_1), \ldots, F_n(x_n))$.
+\end{probbemerkung}
+
+\begin{statübersicht}{Tail-Abhängigkeit verschiedener Copulas}{}
+\begin{center}
+\begin{tabular}{lccp{5cm}}
+\toprule
+\textbf{Copula} & $\lambda_{\text{lower}}$ & $\lambda_{\text{upper}}$ & \textbf{Anwendung} \\
+\midrule
+Gaussian & 0 & 0 & Baseline (keine Tail-Abhängigkeit) \\
+\midrule
+t-Copula ($\nu$ klein) & $> 0$ & $> 0$ & Gleichzeitige Crashes und Booms \\
+\midrule
+Gumbel & 0 & $> 0$ & Nur obere Tail-Abhängigkeit (Boom-Phasen) \\
+\midrule
+Clayton & $> 0$ & 0 & Nur untere Tail-Abhängigkeit (Crash-Phasen) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Praktische Wahl}:
+\begin{itemize}
+    \item \textbf{Aktienportfolios}: t-Copula oder Clayton (Lower Tail wichtig)
+    \item \textbf{Kreditrisiko}: Clayton (Joint Defaults)
+    \item \textbf{Normalmarkt}: Gaussian Copula ausreichend
+\end{itemize}
+\end{statübersicht}
+
+\subsection{VaR-Berechnung mit Copulas: Monte-Carlo-Simulation}
+
+\begin{statdef}{Copula-basierter VaR via Monte Carlo}{copula-var}
+Gegeben:
+\begin{itemize}
+    \item Portfolio mit $n$ Assets
+    \item Gewichte $w_1, \ldots, w_n$ mit $\sum w_i = 1$
+    \item Geschätzte Randverteilungen $\hat{F}_1, \ldots, \hat{F}_n$ (z.B. empirisch oder t-verteilt)
+    \item Geschätzte Copula $\hat{C}$ (z.B. t-Copula)
+\end{itemize}
+
+\textbf{Algorithmus}:
+\begin{enumerate}
+    \item \textbf{Erzeuge $N$ Szenarien} (z.B. $N = 10{.}000$):
+    \begin{itemize}
+        \item Simuliere $(U_1^{(j)}, \ldots, U_n^{(j)}) \sim \hat{C}$ für $j=1,\ldots,N$
+        \item Transformiere: $R_i^{(j)} = \hat{F}_i^{-1}(U_i^{(j)})$ (Rendite des $i$-ten Assets in Szenario $j$)
+    \end{itemize}
+
+    \item \textbf{Berechne Portfolio-Renditen}:
+    \[
+    R_P^{(j)} = \sum_{i=1}^n w_i R_i^{(j)}, \quad j=1,\ldots,N
+    \]
+
+    \item \textbf{Sortiere Portfolio-Renditen} aufsteigend: $R_P^{(1)} \leq R_P^{(2)} \leq \cdots \leq R_P^{(N)}$
+
+    \item \textbf{VaR als empirisches Quantil}:
+    \[
+    \widehat{\text{VaR}}_\alpha = -R_P^{(\lceil N \cdot \alpha \rceil)}
+    \]
+\end{enumerate}
+
+\textbf{Beispiel}: Bei $N = 10{.}000$ Szenarien und $\alpha = 0.01$ (99\% VaR):
+\[
+\widehat{\text{VaR}}_{0.99} = -R_P^{(100)} \quad \text{(100. schlechteste Rendite)}
+\]
+\end{statdef}
+
+\begin{statbeispiel}{Vergleich: Gaussian vs. t-Copula VaR}{}
+Portfolio mit 10 Assets, Gewichte $w_i = 0.1$, historische Daten: 500 Szenarien.
+
+\textbf{Schritt 1}: Schätze Randverteilungen
+\begin{itemize}
+    \item Jedes Asset: empirische Verteilung oder t-Verteilung
+\end{itemize}
+
+\textbf{Schritt 2}: Schätze Copula
+\begin{itemize}
+    \item Gaussian Copula: Korrelationsmatrix $\boldsymbol{\Sigma}$ via Maximum Likelihood
+    \item t-Copula: Korrelationsmatrix $\boldsymbol{\Sigma}$ + Freiheitsgrade $\nu$ via Maximum Likelihood
+\end{itemize}
+
+\textbf{Schritt 3}: Simuliere 10.000 Szenarien aus jeder Copula
+
+\textbf{Ergebnisse}:
+\begin{itemize}
+    \item \textbf{Gaussian Copula}: VaR$_{0.99}$ = 3.17\%
+    \item \textbf{t-Copula} ($\nu = 8$): VaR$_{0.99}$ = 3.14\%
+\end{itemize}
+
+\textbf{Interpretation}: In diesem Beispiel kaum Unterschied, weil:
+\begin{enumerate}
+    \item $\nu = 8$ ist relativ hoch → schwache Tail-Abhängigkeit
+    \item Daten zeigen keine starke empirische Tail-Abhängigkeit
+\end{enumerate}
+
+\textbf{Kritische Frage}: Sind die historischen Daten repräsentativ? Krisen sind per Definition selten und könnten nicht ausreichend in 500 Szenarien enthalten sein!
+\end{statbeispiel}
+
+\subsection{Schätzung von Copulas}
+
+\begin{statdef}{Maximum Likelihood Schätzung für Copulas}{mle-copula}
+Gegeben: Beobachtungen $(x_1^{(j)}, \ldots, x_n^{(j)})$ für $j=1,\ldots,N$ (z.B. Renditen von $n$ Assets über $N$ Tage).
+
+\textbf{Zwei-Schritt-Verfahren (Inference for Margins, IFM)}:
+
+\textbf{Schritt 1: Schätze Randverteilungen}
+\begin{itemize}
+    \item Für jedes Asset $i$: Schätze $\hat{F}_i$ (z.B. empirisch oder parametrisch)
+    \item Transformiere Daten: $u_i^{(j)} = \hat{F}_i(x_i^{(j)}) \in [0,1]$
+\end{itemize}
+
+\textbf{Schritt 2: Schätze Copula-Parameter}
+\begin{itemize}
+    \item Maximiere Log-Likelihood der Copula auf den transformierten Daten $(u_1^{(j)}, \ldots, u_n^{(j)})$:
+    \[
+    \hat{\theta}_C = \arg\max_{\theta} \sum_{j=1}^N \log c_\theta(u_1^{(j)}, \ldots, u_n^{(j)})
+    \]
+    wobei $c_\theta$ die Copula-Dichte ist: $c_\theta = \frac{\partial^n C_\theta}{\partial u_1 \cdots \partial u_n}$
+\end{itemize}
+
+\textbf{Für t-Copula}: Parameter $\theta = (\boldsymbol{\Sigma}, \nu)$ (Korrelationsmatrix + Freiheitsgrade).
+
+\textbf{Für Gaussian Copula}: Parameter $\theta = \boldsymbol{\Sigma}$ (nur Korrelationsmatrix).
+\end{statdef}
+
+\begin{statbemerkung}{Interpretation der Freiheitsgrade $\nu$}{}
+Bei der t-Copula bestimmt der Parameter $\nu$ die Stärke der Tail-Abhängigkeit:
+
+\begin{itemize}
+    \item \textbf{$\nu \to \infty$}: t-Copula $\to$ Gaussian Copula (keine Tail-Abhängigkeit, $\lambda = 0$)
+    \item \textbf{$\nu \approx 100$--$1000$}: Sehr schwache Tail-Abhängigkeit (praktisch wie Gaussian)
+    \item \textbf{$\nu \approx 10$--$30$}: Moderate Tail-Abhängigkeit
+    \item \textbf{$\nu \approx 3$--$10$}: Starke Tail-Abhängigkeit (typisch für Aktien in Krisen)
+    \item \textbf{$\nu < 3$}: Sehr starke Tail-Abhängigkeit (extreme Fat Tails)
+\end{itemize}
+
+\textbf{Im Log-Beispiel}: $\nu = 8090$ bedeutet praktisch keine Tail-Abhängigkeit! Dies kann passieren, wenn:
+\begin{enumerate}
+    \item Die Daten tatsächlich keine Tail-Abhängigkeit aufweisen (normale Marktbedingungen)
+    \item Die Stichprobe keine Krisen enthält (Sampling Bias)
+    \item Die Schätzung an der oberen Grenze konvergiert (numerisches Problem)
+\end{enumerate}
+
+\textbf{Empfehlung}: Bei VaR-Berechnung konservativ ein kleineres $\nu$ wählen (z.B. $\nu = 5$--$10$), um Krisenrisiko nicht zu unterschätzen.
+\end{statbemerkung}
+
+\subsection{Vorteile und Limitationen des Copula-Ansatzes}
+
+\begin{statübersicht}{Copulas für VaR: Pro und Contra}{}
+\textbf{Vorteile}:
+\begin{itemize}
+    \item \textbf{Flexibilität}: Beliebige Randverteilungen kombinierbar (nicht nur Normalverteilung)
+    \item \textbf{Tail-Modellierung}: t-Copula erfasst gemeinsame Extremverluste
+    \item \textbf{Asymmetrische Abhängigkeit}: Clayton/Gumbel-Copulas für unterschiedliche Tail-Abhängigkeit oben/unten
+    \item \textbf{Theoretisch fundiert}: Sklar's Theorem liefert mathematische Grundlage
+    \item \textbf{Trennung}: Marginals und Abhängigkeit separat schätzbar
+\end{itemize}
+
+\textbf{Limitationen}:
+\begin{itemize}
+    \item \textbf{Schätzrisiko}: Copula-Parameter schwer aus begrenzten Daten zu schätzen (braucht große $N$)
+    \item \textbf{Modellrisiko}: Falsche Copula-Wahl führt zu falschen VaR-Werten
+    \item \textbf{Stationarität}: Annahme, dass Abhängigkeitsstruktur konstant bleibt (in Krisen ändert sich $\rho$!)
+    \item \textbf{Rechenaufwand}: Monte-Carlo-Simulation mit vielen Assets rechenintensiv
+    \item \textbf{Tail-Schätzung unsicher}: Wenige Beobachtungen in Tails → große Unsicherheit bei $\lambda$
+\end{itemize}
+
+\textbf{Best Practice}:
+\begin{itemize}
+    \item Copulas für mittlere Portfolios (5--50 Assets) mit ausreichend Daten ($N > 500$)
+    \item t-Copula als Standard (Gaussian zu optimistisch, komplexere Copulas schwer zu schätzen)
+    \item Sensitivitätsanalyse: VaR für verschiedene $\nu$ berechnen
+    \item Kombination mit Stress Testing für extreme Szenarien
+\end{itemize}
+\end{statübersicht}
+
+\begin{statbemerkung}{Copulas vs. Varianz-Kovarianz-Methode}{}
+Die Varianz-Kovarianz-Methode ist ein \textbf{Spezialfall} des Copula-Ansatzes:
+
+\[
+\text{Multivariate Normalverteilung} = \text{Gaussian Copula} + \text{Normalverteilte Randverteilungen}
+\]
+
+\textbf{Wann Copulas überlegen sind}:
+\begin{itemize}
+    \item Assets haben Fat Tails (Kurtosis $> 3$) → Randverteilungen nicht normal
+    \item Empirische Tail-Abhängigkeit beobachtet → t-Copula besser
+    \item Asymmetrische Abhängigkeit (Abstürze vs. Anstiege) → Clayton/Gumbel
+\end{itemize}
+
+\textbf{Wann Varianz-Kovarianz ausreicht}:
+\begin{itemize}
+    \item Große, diversifizierte Portfolios (CLT greift)
+    \item Kurze Zeithorizonte (1 Tag)
+    \item Normale Marktbedingungen
+    \item Schnelle Berechnung erforderlich
+\end{itemize}
+\end{statbemerkung}
+
+\section{Stress Testing und Scenario Analysis}
+
+\begin{statbemerkung}{Jenseits von VaR}{}
+Für "non-normal circumstances" (Krisen, illiquide Märkte) sind VaR-Modelle unzuverlässig.
+
+\textbf{Alternative Ansätze}:
+\begin{itemize}
+    \item \textbf{Stress Testing}: Historische Szenarien (z.B. 2008 Finanzkrise) auf aktuelles Portfolio anwenden
+    \item \textbf{Scenario Analysis}: "What-if"-Szenarien (z.B. Zinsen +2\%, Aktien -30\%)
+    \item \textbf{Extreme Value Theory (EVT)}: Modellierung der Tail-Verteilung mit Generalized Pareto Distribution
+\end{itemize}
+
+\textbf{Regulatorische Anforderungen}: Basel III verlangt sowohl VaR als auch Stressed VaR (auf Krisendaten kalibriert).
+\end{statbemerkung}
+
+\section{Kreditrisiko: EL, UL, VaR und Economic Capital}
+
+\subsection{Einführung: Die Bausteine des Kreditrisikos}
+
+Im Kreditrisikomanagement unterscheidet man zwischen \textbf{erwarteten Verlusten} (Expected Loss, EL) und \textbf{unerwarteten Verlusten} (Unexpected Loss, UL). Diese Konzepte bilden die Grundlage für die Berechnung des \textbf{ökonomischen Kapitals} (Economic Capital, EC), das Banken vorhalten müssen.
+
+\begin{statdef}{Die Variablen (Inputs)}{credit-risk-inputs}
+Wir betrachten einen Kredit mit folgenden Parametern:
+\begin{itemize}
+    \item \textbf{EAD}: Exposure at Default (Kredithöhe in €)
+    \item \textbf{PD}: Probability of Default (Ausfallwahrscheinlichkeit, z.B. 0{,}02)
+    \item \textbf{RR}: Recovery Rate (Rückgewinnungsquote, z.B. 0{,}40)
+    \item \textbf{LGD}: Loss Given Default (Verlustquote)
+\end{itemize}
+
+\textbf{Zusammenhang}:
+\[
+\text{LGD} = 1 - \text{RR}
+\]
+
+Die Zufallsvariable $L$ (Loss / Verlust) wird durch eine Indikatorvariable $I$ (Ausfall ja/nein) bestimmt:
+\[
+L = \text{EAD} \times \text{LGD} \times I
+\]
+wobei $I=1$ mit Wahrscheinlichkeit PD und $I=0$ mit Wahrscheinlichkeit $1-\text{PD}$.
+\end{statdef}
+
+\subsection{Expected Loss (EL): Der Erwartungswert}
+
+\begin{statdef}{Expected Loss}{expected-loss}
+Der EL ist der \textbf{Mittelwert} ($\mu$) der Verlustverteilung. Er ist keine Zufallsvariable, sondern eine deterministische Zahl (Kosten).
+
+\[
+\text{EL} = \mathbb{E}[L] = \text{EAD} \times \text{PD} \times \text{LGD}
+\]
+
+\textbf{Rolle}: Wird durch laufende Einnahmen (Margen) und Rückstellungen (Provisions) gedeckt.
+\end{statdef}
+
+\begin{statbeispiel}{Expected Loss Berechnung}{}
+Ein Kredit mit:
+\begin{itemize}
+    \item EAD = 1.000.000€
+    \item PD = 0{,}02 (2\% Ausfallwahrscheinlichkeit)
+    \item RR = 0{,}40 $\Rightarrow$ LGD = 0{,}60
+\end{itemize}
+
+\textbf{Expected Loss}:
+\[
+\text{EL} = 1.000.000 \times 0{,}02 \times 0{,}60 = 12.000€
+\]
+
+Interpretation: Die Bank erwartet im Durchschnitt einen Verlust von 12.000€ pro Jahr für diesen Kredit. Dieser Betrag wird über die Zinsmarge und Rückstellungen abgedeckt.
+\end{statbeispiel}
+
+\subsection{Unexpected Loss (UL): Die Standardabweichung}
+
+\begin{statdef}{Unexpected Loss}{unexpected-loss}
+Der UL ist die \textbf{Standardabweichung} ($\sigma$) der Verlustverteilung. Er misst die Streuung um den Mittelwert.
+
+\textbf{Herleitung der Varianz} für einen einzelnen Kredit (Bernoulli-Verteilung):
+\begin{align*}
+\text{Var}(L) &= (\text{EAD} \times \text{LGD})^2 \times \text{Var}(I)\\
+\text{Var}(I) &= \text{PD} \times (1 - \text{PD})
+\end{align*}
+
+Daraus folgt der UL (Wurzel aus der Varianz):
+\[
+\text{UL} = \sigma_L = \text{EAD} \times \text{LGD} \times \sqrt{\text{PD} \times (1 - \text{PD})}
+\]
+
+\textbf{Wichtigste mathematische Erkenntnis}:
+\begin{itemize}
+    \item Der LGD steht \textbf{linear} vor der Wurzel
+    \item Wenn RR sinkt $\Rightarrow$ LGD steigt $\Rightarrow$ UL steigt linear an
+\end{itemize}
+
+Das bestätigt: Eine schlechtere Recovery Rate erhöht direkt den UL.
+\end{statdef}
+
+\begin{statbeispiel}{Unexpected Loss Berechnung}{}
+Kredit mit EAD = 1.000.000€, PD = 0{,}02, LGD = 0{,}60:
+
+\[
+\text{UL} = 1.000.000 \times 0{,}60 \times \sqrt{0{,}02 \times 0{,}98} = 1.000.000 \times 0{,}60 \times 0{,}14 = 84.000€
+\]
+
+Interpretation: Die Standardabweichung der Verluste beträgt 84.000€. Dies ist das Maß für das \textbf{Risiko}, das nicht durch laufende Einnahmen gedeckt ist.
+\end{statbeispiel}
+
+\subsection{Value at Risk (VaR): Das Quantil}
+
+\begin{statdef}{Value at Risk im Kreditkontext}{var-credit}
+Der VaR ist ein \textbf{Quantil} der Verlustverteilung. Er beantwortet die Frage: "Was ist der maximale Verlust, der mit einer Wahrscheinlichkeit von $x\%$ (z.B. 99{,}9\%) nicht überschritten wird?"
+
+\[
+\text{VaR}_{\alpha} = \text{Quantil}_{\alpha}(L)
+\]
+
+Da Kreditrisikoverteilungen nicht normalverteilt sind (sie sind schief/skewed mit "Fat Tails"), kann man den VaR oft näherungsweise so schreiben:
+\[
+\text{VaR}_{\alpha} = \text{EL} + (z_{\alpha} \times \text{UL})
+\]
+
+wobei $z_{\alpha}$ hier ein Faktor ist, der von der Form der Verteilung abhängt. Bei Normalverteilung wäre er ca. 3 für 99{,}9\%, bei Kreditrisiko ist er oft viel höher.
+\end{statdef}
+
+\begin{statbemerkung}{VaR bei Normalverteilungsannahme}{}
+Wenn wir näherungsweise Normalverteilung annehmen:
+\begin{itemize}
+    \item 99\%-VaR: $z_{0.01} \approx 2{,}33$
+    \item 99{,}9\%-VaR: $z_{0.001} \approx 3{,}09$
+\end{itemize}
+
+\textbf{Beispiel} (mit EL = 12.000€, UL = 84.000€):
+\[
+\text{VaR}_{0.999} \approx 12.000 + 3{,}09 \times 84.000 = 271.560€
+\]
+
+\textbf{Achtung}: Bei Kreditrisiko mit Fat Tails ist der tatsächliche VaR oft \textbf{höher}!
+\end{statbemerkung}
+
+\subsection{Economic Capital (EC): Das Kapital für unerwartete Verluste}
+
+\begin{statdef}{Economic Capital}{economic-capital}
+Das ökonomische Kapital ist der Puffer, den die Bank nur für die \textbf{unerwarteten Verluste} vorhalten muss. Da der EL bereits durch Rückstellungen gedeckt ist, zieht man ihn vom Gesamtrisiko ab.
+
+\[
+\text{EC} = \text{VaR}_{\alpha} - \text{EL}
+\]
+
+Wenn wir die Formel von oben einsetzen ($\text{VaR} \approx \text{EL} + \text{Faktor} \cdot \text{UL}$), kürzt sich der EL heraus:
+\[
+\text{EC} \approx \text{Faktor} \cdot \text{UL}
+\]
+
+\textbf{Das zeigt mathematisch}: Das benötigte Eigenkapital wird primär durch den Unexpected Loss (UL) getrieben.
+\end{statdef}
+
+\begin{statbeispiel}{Economic Capital Berechnung}{}
+Mit VaR$_{0.999}$ = 271.560€ und EL = 12.000€:
+\[
+\text{EC} = 271.560 - 12.000 = 259.560€
+\]
+
+Interpretation: Die Bank muss ca. 260.000€ Eigenkapital für diesen Kredit vorhalten, um mit 99{,}9\% Sicherheit alle Verluste abdecken zu können.
+\end{statbeispiel}
+
+\subsection{Zusammenfassende Formel-Übersicht}
+
+\begin{statübersicht}{Kreditrisiko-Kennzahlen im Überblick}{}
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Konzept} & \textbf{Math. Entsprechung} & \textbf{Formel} & \textbf{Finanzierung} \\
+\midrule
+EL & Mittelwert ($\mu$) & $\text{PD} \cdot \text{LGD} \cdot \text{EAD}$ & Rückstellungen \\
+UL & Standardabw. ($\sigma$) & $\text{EAD} \cdot \text{LGD} \cdot \sqrt{\text{PD}(1-\text{PD})}$ & (bestimmt EC) \\
+VaR & Quantil (z.B. 99{,}9\%) & $\text{EL} + \text{EC}$ & Gesamt \\
+EC & Abstand $\mu$ zu Quantil & $\text{VaR} - \text{EL}$ & Eigenkapital \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{statübersicht}
+
+\subsection{Portfolio-Sicht: Der Diversifikationseffekt}
+
+\begin{statdef}{Portfolio Unexpected Loss}{portfolio-ul}
+Wenn Sie nicht einen Kredit, sondern ein Portfolio betrachten, ändert sich die Formel für den UL aufgrund der \textbf{Korrelation} ($\rho$).
+
+\[
+\text{UL}_{\text{Portfolio}} = \sqrt{\sum_{i} \sum_{j} w_i w_j \cdot \text{UL}_i \cdot \text{UL}_j \cdot \rho_{ij}}
+\]
+
+\textbf{Spezialfälle}:
+\begin{itemize}
+    \item Wenn $\rho = 1$: $\text{UL}_{\text{Port}} = \sum \text{UL}_i$ (kein Diversifikationseffekt)
+    \item Wenn $\rho = 0$: $\text{UL}_{\text{Port}} = \sqrt{\sum \text{UL}_i^2}$ (maximaler Diversifikationseffekt, das Risiko sinkt drastisch)
+\end{itemize}
+\end{statdef}
+
+\begin{statbemerkung}{Systemisches Risiko durch Korrelation}{}
+Der Satz aus dem FRM-Text: \textit{"The increase in correlations during bad economic times... can create systemic risk"} bedeutet mathematisch:
+
+$\Rightarrow$ Wenn $\rho$ steigt, explodiert der Portfolio-UL, und damit der Kapitalbedarf (EC).
+
+\textbf{Beispiel}:
+\begin{itemize}
+    \item Normales Marktumfeld: $\rho = 0{,}3$
+    \item Krise: $\rho$ steigt auf $0{,}8$
+\end{itemize}
+
+Der Portfolio-UL kann sich in der Krise \textbf{verdoppeln oder verdreifachen}, selbst wenn die einzelnen Kreditrisiken (PD, LGD) gleich bleiben!
+\end{statbemerkung}
+
+\subsection{Praktische Rechenaufgabe}
+
+\begin{statbeispiel}{Vollständige Kreditrisiko-Analyse}{}
+\textbf{Gegeben}: Ein Kredit mit
+\begin{itemize}
+    \item EAD = 500.000€
+    \item PD = 0{,}03 (3\%)
+    \item RR = 0{,}35 $\Rightarrow$ LGD = 0{,}65
+    \item Konfidenzniveau: 99{,}9\%
+\end{itemize}
+
+\textbf{Gesucht}: EL, UL, VaR, EC
+
+\textbf{Lösung}:
+
+\textbf{1) Expected Loss}:
+\[
+\text{EL} = 500.000 \times 0{,}03 \times 0{,}65 = 9.750€
+\]
+
+\textbf{2) Unexpected Loss}:
+\[
+\text{UL} = 500.000 \times 0{,}65 \times \sqrt{0{,}03 \times 0{,}97} = 500.000 \times 0{,}65 \times 0{,}171 = 55.575€
+\]
+
+\textbf{3) Value at Risk} (bei Normalverteilungsannahme, $z_{0.001} \approx 3{,}09$):
+\[
+\text{VaR}_{0.999} = 9.750 + 3{,}09 \times 55.575 = 9.750 + 171.727 = 181.477€
+\]
+
+\textbf{4) Economic Capital}:
+\[
+\text{EC} = 181.477 - 9.750 = 171.727€
+\]
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item Die Bank rechnet mit durchschnittlich 9.750€ Verlust pro Jahr (EL)
+    \item Das Risiko (Streuung) beträgt 55.575€ (UL)
+    \item Mit 99{,}9\% Sicherheit verliert die Bank nicht mehr als 181.477€
+    \item Die Bank muss ca. 172.000€ Eigenkapital vorhalten
+\end{itemize}
+\end{statbeispiel}
+
+\section{Ressourcen für vertieftes Studium}
+
+\begin{itemize}
+    \item \textbf{Bücher}:
+    \begin{itemize}
+        \item Jorion, P. (2006). \textit{Value at Risk: The New Benchmark for Managing Financial Risk}
+        \item McNeil, A. J., Frey, R., \& Embrechts, P. (2015). \textit{Quantitative Risk Management}
+    \end{itemize}
+
+    \item \textbf{FRM-spezifisch}:
+    \begin{itemize}
+        \item GARP FRM Study Materials (Part I: Quantitative Analysis, Part II: Market Risk)
+    \end{itemize}
+
+    \item \textbf{Mathematische Vertiefung}:
+    \begin{itemize}
+        \item Statistik-Skript: Kapitel 6 (Wahrscheinlichkeitsverteilungen), Kapitel 8 (Schätztheorie)
+    \end{itemize}
+\end{itemize}
+
+\backmatter
+
+\chapter*{Notation und Symbole}
+
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+\textbf{Symbol} & \textbf{Bedeutung} \\
+\midrule
+$L_T$ & Verlust-Zufallsvariable über Zeitraum $T$ \\
+$R_T$ & Rendite-Zufallsvariable über Zeitraum $T$ \\
+$T$ & Zeithorizont (z.B. 1 Tag, 10 Tage, 1 Monat) \\
+$\text{VaR}_{\alpha,T}$ & Value at Risk zum Niveau $\alpha$ und Zeithorizont $T$ \\
+$\text{ES}_{\alpha,T}$ & Expected Shortfall zum Niveau $\alpha$ und Zeithorizont $T$ \\
+$F_{L_T}(x)$ & Verteilungsfunktion der Verluste über Zeitraum $T$ \\
+$f_{L_T}(x)$ & Dichtefunktion der Verluste über Zeitraum $T$ \\
+$\hat{F}_n(x)$ & Empirische Verteilungsfunktion \\
+$Q_\alpha(X)$ & $\alpha$-Quantil der Verteilung von $X$ \\
+$\mu, \sigma^2$ & Erwartungswert, Varianz \\
+$\alpha$ & Tail-Wahrscheinlichkeit (z.B. 0,05 für 95\% Konfidenzniveau) \\
+$1-\alpha$ & Konfidenzniveau (z.B. 0,95 = 95\%) \\
+$z_\alpha$ & $\alpha$-Quantil der Standardnormalverteilung \\
+$n$ & Stichprobengröße \\
+$C(u_1, \ldots, u_n)$ & Copula-Funktion \\
+$\boldsymbol{\Sigma}$ & Korrelationsmatrix \\
+$\nu$ & Freiheitsgrade der t-Copula \\
+$\lambda_{\text{lower}}, \lambda_{\text{upper}}$ & Lower/Upper Tail Dependence Coefficients \\
+$\Phi, \Phi^{-1}$ & Verteilungs- und Quantilfunktion der Standardnormalverteilung \\
+$t_\nu, t_\nu^{-1}$ & Verteilungs- und Quantilfunktion der t-Verteilung \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

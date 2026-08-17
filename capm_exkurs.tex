@@ -1,0 +1,588 @@
+\documentclass[8pt,a4paper,twoside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{math}
+\usepackage{pgf-pie}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{statistics}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15.34767pt}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Define theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{example}{Example}[chapter]
+\newtheorem{statexample}{Statexample}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[chapter]
+\newtheorem{note}{Note}[chapter]
+
+\theoremstyle{definition}
+\newtheorem{exercise}{Exercise}[chapter]
+
+\definecolor{ProbBack}{RGB}{232,246,245} % heller Hintergrund im Kasten
+\definecolor{ProbBackLight}{RGB}{248,252,251} % sehr heller Hintergrund für Beispiele
+\definecolor{ProbLine}{RGB}{0,110,120}   % dunkles Grün (Rahmen + Titelbalken)
+
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+
+% ==== Styles ====
+\tcbset{
+  probstyle/.style={
+    colback=Teal!6, colframe=Teal!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+\newtcolorbox{probnote}[1][]{probstyle, title={#1}}
+
+% Text-inline (für normale Wörter/Sätze)
+\newcommand{\probtext}[1]{\textcolor{Teal!70!black}{#1}}
+
+% Mathe-inline (funktioniert im Textmodus UND im Mathemodus)
+\newcommand{\prob}[1]{\ensuremath{\color{Teal!70!black}{#1}}}
+
+% Abschnittstitel-Variante
+\newcommand{\probsection}[1]{%
+  \section{\textcolor{Teal!80!black}{#1}\,\textcolor{Teal!70}{\small\,(W-Theorie)}}}
+
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\normal}{\mathcal{N}}
+
+\newtcbtheorem[number within=chapter]{probdef}{Definition}{%
+  enhanced, breakable,
+  colback=ProbBack,       % Hintergrund im Textteil
+  colframe=ProbLine,      % Rahmenfarbe
+  colbacktitle=ProbLine,  % Hintergrund der Titelleiste = dunkelgrün
+  coltitle=white,         % Schrift im Titel = weiß
+  fonttitle=\bfseries,    % fett
+  title filled            % Titelleiste als Balken
+}{probdef}
+
+\newtcbtheorem[number within=chapter]{probbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=ProbBackLight,
+  colframe=ProbLine,
+  colbacktitle=ProbLine!30,
+  coltitle=black,
+  fonttitle=\bfseries,
+  title filled
+}{probbeispiel}
+
+\newtcbtheorem[number within=chapter]{statdef}{Definition}{%
+  enhanced, breakable,
+  colback=blue!5,
+  colframe=blue!60!black,
+  colbacktitle=blue!60!black,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statdef}
+
+\newtcbtheorem[number within=chapter]{statbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=orange!5,
+  colframe=orange!70!black,
+  colbacktitle=orange!30,
+  coltitle=black,
+  fonttitle=\bfseries,
+  title filled
+}{statbeispiel}
+
+\newtcbtheorem[number within=chapter]{statbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=yellow!10,
+  colframe=yellow!70!black,
+  colbacktitle=yellow!30,
+  coltitle=black,
+  fonttitle=\bfseries,
+  title filled
+}{statbemerkung}
+
+\newtcbtheorem[number within=chapter]{stattheorem}{Theorem}{%
+  enhanced, breakable,
+  colback=red!5,
+  colframe=red!60!black,
+  colbacktitle=red!60!black,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{stattheorem}
+
+\title{Exkurs: Das Capital Asset Pricing Model (CAPM)}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\chapter{Das Capital Asset Pricing Model (CAPM)}
+
+Die lineare Regression ist nicht nur ein theoretisches Werkzeug -- sie ist fundamental für eines der wichtigsten Modelle der Finanzwirtschaft: das \textbf{Capital Asset Pricing Model (CAPM)}. Dieses Modell nutzt die Regressionsanalyse, um das Risiko und die erwartete Rendite von Wertpapieren zu quantifizieren.
+
+\section{Die Grundidee des CAPM}
+
+Das CAPM beschreibt den Zusammenhang zwischen der Rendite einer einzelnen Aktie und der Rendite des Gesamtmarktes. Die zentrale Gleichung ist eine lineare Regression:
+
+\[
+R_i = \alpha + \beta \cdot R_M + \varepsilon
+\]
+
+wobei:
+\begin{itemize}
+    \item $R_i$ = Rendite der Aktie $i$ (abhängige Variable)
+    \item $R_M$ = Rendite des Marktportfolios (unabhängige Variable, z.B. DAX oder S\&P 500)
+    \item $\beta$ = \textbf{Beta-Koeffizient}: Maß für das systematische Risiko
+    \item $\alpha$ = \textbf{Alpha}: Überrendite der Aktie (Achsenabschnitt)
+    \item $\varepsilon$ = unsystematisches (diversifizierbares) Risiko
+\end{itemize}
+
+\section{Interpretation des Beta-Koeffizienten}
+
+Der Beta-Koeffizient ist die Steigung der Regressionsgeraden und misst die \textbf{Sensitivität} der Aktienrendite gegenüber Marktbewegungen:
+
+\begin{itemize}
+    \item $\beta = 1$: Die Aktie bewegt sich im Durchschnitt genau wie der Markt (gleiche Volatilität)
+    \item $\beta > 1$: Die Aktie ist \textbf{volatiler} als der Markt (höheres Risiko, z.B. Tech-Aktien)
+    \item $\beta < 1$: Die Aktie ist \textbf{weniger volatil} als der Markt (defensiv, z.B. Versorger)
+    \item $\beta \approx 0$: Die Aktie ist nahezu unabhängig vom Markt
+    \item $\beta < 0$: Die Aktie bewegt sich entgegengesetzt zum Markt (selten, z.B. Gold)
+\end{itemize}
+
+\textbf{Beispiel}: Hat eine Aktie $\beta = 1{,}5$ und der Markt steigt um 10\%, dann erwarten wir, dass die Aktie um $1{,}5 \times 10\% = 15\%$ steigt.
+
+\section{Interpretation von Alpha}
+
+Der Alpha-Koeffizient (Achsenabschnitt) misst die \textbf{Überrendite}:
+\begin{itemize}
+    \item $\alpha > 0$: Die Aktie erzielt eine höhere Rendite als durch ihr Beta gerechtfertigt wäre (positives Alpha -- Ziel aktiver Fondsmanager!)
+    \item $\alpha = 0$: Die Aktie liefert genau die durch ihr Risiko gerechtfertigte Rendite
+    \item $\alpha < 0$: Die Aktie underperformt relativ zu ihrem Risiko
+\end{itemize}
+
+\section{Praktisches Beispiel: Tesla vs. S\&P 500}
+
+Angenommen, wir haben monatliche Renditedaten für Tesla-Aktien und den S\&P 500 über 2 Jahre (24 Monate) gesammelt und führen eine lineare Regression durch:
+
+\[
+R_{\text{Tesla}} = \alpha + \beta \cdot R_{\text{S\&P 500}} + \varepsilon
+\]
+
+\textbf{Ergebnis der Regression}:
+\[
+\hat{R}_{\text{Tesla}} = 0{,}8\% + 1{,}6 \cdot R_{\text{S\&P 500}}
+\]
+
+mit $R^2 = 0{,}65$.
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item \textbf{Beta $= 1{,}6$}: Tesla ist deutlich volatiler als der Gesamtmarkt. Wenn der S\&P 500 um 10\% steigt, erwarten wir, dass Tesla um $1{,}6 \times 10\% = 16\%$ steigt. Umgekehrt: Bei einem Marktrückgang von 10\% fällt Tesla erwartungsgemäß um 16\%.
+
+    \item \textbf{Alpha $= 0{,}8\%$}: Tesla erzielt im Durchschnitt eine monatliche Überrendite von 0,8\% über das hinaus, was durch das Marktrisiko erklärt wird. Annualisiert wären das ca. $0{,}8\% \times 12 = 9{,}6\%$ Überrendite pro Jahr.
+
+    \item \textbf{$R^2 = 0{,}65$}: 65\% der Schwankungen in Tesla-Renditen werden durch Marktbewegungen erklärt. Die restlichen 35\% sind unternehmensspezifisches Risiko (z.B. Elon Musks Tweets, Produktionsprobleme, regulatorische Änderungen).
+\end{itemize}
+
+\section{CAPM und Portfoliotheorie}
+
+Das CAPM unterscheidet zwischen zwei Risikoarten:
+
+\begin{enumerate}
+    \item \textbf{Systematisches Risiko} (gemessen durch $\beta$): Risiko, das den gesamten Markt betrifft (Zinsen, Rezession, Inflation). Kann \emph{nicht} durch Diversifikation eliminiert werden.
+
+    \item \textbf{Unsystematisches Risiko} (gemessen durch $\varepsilon$ bzw. $1-R^2$): Unternehmensspezifisches Risiko. Kann durch Diversifikation (Anlage in viele verschiedene Aktien) weitgehend eliminiert werden.
+\end{enumerate}
+
+\textbf{Kernaussage}: Investoren werden nur für das systematische Risiko ($\beta$) entlohnt, da das unsystematische Risiko durch Diversifikation vermieden werden kann.
+
+\section{Berechnung von Beta}
+
+Mathematisch ist Beta nichts anderes als unser Regressionskoeffizient:
+
+\[
+\beta = \frac{\text{Cov}(R_i, R_M)}{\text{Var}(R_M)} = r_{i,M} \cdot \frac{s_i}{s_M}
+\]
+
+wobei:
+\begin{itemize}
+    \item $\text{Cov}(R_i, R_M)$ = Kovarianz zwischen Aktien- und Marktrendite
+    \item $\text{Var}(R_M)$ = Varianz der Marktrendite
+    \item $r_{i,M}$ = Korrelation zwischen Aktie und Markt
+    \item $s_i$ = Standardabweichung der Aktienrendite
+    \item $s_M$ = Standardabweichung der Marktrendite
+\end{itemize}
+
+Dies ist exakt die gleiche Formel wie $\hat{\beta}_1 = r \cdot \frac{s_y}{s_x}$ aus der linearen Regression!
+
+\section{Anwendungen in der Praxis}
+
+\begin{itemize}
+    \item \textbf{Portfoliomanagement}: Konstruktion von Portfolios mit gewünschtem Risikoprofil
+    \item \textbf{Performance-Messung}: Bewertung von Fondsmanagern anhand ihres Alphas
+    \item \textbf{Kapitalkostenberechnung}: Unternehmen nutzen Beta zur Bestimmung ihrer Eigenkapitalkosten
+    \item \textbf{Risikosteuerung}: Hedgefonds nutzen Beta zur Absicherung gegen Marktrisiken
+\end{itemize}
+
+\begin{statbemerkung}{CAPM = Angewandte lineare Regression}{}
+Das CAPM ist ein perfektes Beispiel dafür, wie die lineare Regression in der realen Welt eingesetzt wird. Alle Konzepte, die wir gelernt haben -- Steigung, Achsenabschnitt, Korrelation, Bestimmtheitsmaß -- finden direkte Anwendung:
+\begin{itemize}
+    \item Die \textbf{Steigung} ($\beta$) misst das systematische Risiko
+    \item Der \textbf{Achsenabschnitt} ($\alpha$) misst die Überrendite
+    \item Das \textbf{Bestimmtheitsmaß} ($R^2$) zeigt den Anteil des Marktrisikos
+    \item Die \textbf{Residuen} ($\varepsilon$) repräsentieren das diversifizierbare Risiko
+\end{itemize}
+
+Finanzanalysten führen täglich tausende solcher Regressionen durch, um Investitionsentscheidungen zu treffen!
+\end{statbemerkung}
+
+\section{Von der Regression zur Portfoliotheorie: SML, CML und Effizienzlinie}
+
+Das CAPM, das wir gerade als Regressionsanwendung kennengelernt haben, ist Teil eines größeren theoretischen Rahmens der modernen Portfoliotheorie. Drei zentrale Konzepte bauen aufeinander auf und zeigen, wie aus der einfachen linearen Regression ein komplettes Modell für optimale Investitionsentscheidungen wird.
+
+\subsection{Schritt 1: Die Effizienzlinie (Efficient Frontier)}
+
+Stellen wir uns vor, wir haben viele verschiedene Aktien zur Auswahl und wollen ein Portfolio zusammenstellen. Für jede mögliche Kombination von Aktien können wir:
+\begin{itemize}
+    \item Die erwartete Rendite $E(R_p)$ berechnen
+    \item Das Risiko (Standardabweichung $\sigma_p$) berechnen
+\end{itemize}
+
+Die \textbf{Effizienzlinie} ist die Menge aller Portfolios, die entweder:
+\begin{itemize}
+    \item Bei gegebenem Risiko die \emph{höchste} erwartete Rendite bieten, oder
+    \item Bei gegebener Rendite das \emph{geringste} Risiko aufweisen
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  height=10cm, width=12cm,
+  axis lines=center,
+  xlabel={Risiko (Standardabweichung $\sigma$)},
+  ylabel={Erwartete Rendite $\mu$},
+  xmin=0, xmax=40,
+  ymin=0, ymax=25,
+  enlargelimits=true,
+  grid=both,
+  legend style={draw=none, at={(0.02,0.85)}, anchor=north west}
+]
+
+% Beispiel-Assets
+\addplot[
+  scatter, only marks, mark=*, mark size=2.5pt,
+  fill=green!70!black
+] coordinates {
+(14, 8) (17, 6) (18, 12) (23, 15) (28, 10)
+(25, 7) (29, 20) (32, 18) (26, 14) (35, 22)
+(20, 11) (22, 9) (27, 16) (30, 13) (33, 19)
+};
+\addlegendentry{Einzelne Assets}
+
+% Ineffiziente Hälfte (cyan)
+\draw[cyan!70!black, very thick]
+  (axis cs:13.5,0)
+    to[out=135, in=-90, looseness=0.7] (axis cs:9.5,7);
+
+% Effiziente Frontier (rot)
+\draw[red, very thick]
+  (axis cs:9.5,7)
+    to[out=90, in=-136, looseness=0.7] (axis cs:15,16)
+    to[out=44, in=-140, looseness=0.7] (axis cs:37,27);
+
+% Minimum-Varianz-Portfolio (MVP)
+\addplot[mark=*, mark size=3pt, green!60!black] coordinates {(9.5,7)};
+\node[anchor=east] at (axis cs:9.5,7) {MVP};
+
+% Marktportfolio (Tangentialpunkt)
+\addplot[mark=*, mark size=3pt, red] coordinates {(15,16)};
+\node[anchor=south west] at (axis cs:15,16) {Marktportfolio};
+
+\addlegendentry{Effiziente Frontier}
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item Der \textbf{effizienter Rand} (rot) zeigt alle Portfolios, die bei gegebenem Risiko die höchste Rendite bieten
+    \item Der \textbf{ineffiziente Teil} (grün) zeigt Portfolios unterhalb des Minimum-Varianz-Portfolios (MVP) -- niemand würde diese wählen
+    \item \textbf{Einzelne Aktien} (braune Punkte) liegen meist rechts von der Effizienzlinie -- sie haben höheres Risiko bei gleicher Rendite
+    \item Der \textbf{MVP} ist das Portfolio mit dem geringsten Gesamtrisiko
+\end{itemize}
+
+\subsection{Schritt 2: Die Capital Market Line (CML)}
+
+Jetzt führen wir eine wichtige Neuerung ein: Angenommen, Investoren können zu einem \textbf{risikofreien Zinssatz $R_f$} Geld anlegen oder leihen (z.B. Staatsanleihen). Dies verändert alles!
+
+Ein Investor kann nun:
+\begin{itemize}
+    \item Einen Teil seines Kapitals risikofrei anlegen ($R_f$, $\sigma = 0$)
+    \item Den Rest in ein riskantes Portfolio auf der Effizienzlinie investieren
+\end{itemize}
+
+Die \textbf{Capital Market Line (CML)} ist die Gerade, die vom risikofreien Zinssatz ausgeht und die Effizienzlinie tangiert:
+
+\[
+E(R_p) = R_f + \frac{E(R_M) - R_f}{\sigma_M} \cdot \sigma_p
+\]
+
+wobei:
+\begin{itemize}
+    \item $R_f$ = Risikofreier Zinssatz (z.B. 2\% für Staatsanleihen)
+    \item $M$ = Marktportfolio (Tangentialpunkt)
+    \item $\sigma_p$ = Standardabweichung des Portfolios
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  height=10cm, width=12cm,
+  axis lines=center,
+  xlabel={Risiko (Standardabweichung $\sigma$)},
+  ylabel={Erwartete Rendite $\mu$},
+  xmin=0, xmax=40,
+  ymin=0, ymax=25,
+  enlargelimits=true,
+  grid=both,
+  legend style={draw=none, at={(0.02,0.85)}, anchor=north west}
+]
+
+% Frontier (grau, als Referenz)
+\draw[gray!60, very thick]
+  (axis cs:13.5,0)
+    to[out=135, in=-90, looseness=0.7] (axis cs:9.5,7)
+    to[out=90, in=-136, looseness=0.7] (axis cs:15,16)
+    to[out=44, in=-140, looseness=0.7] (axis cs:37,27);
+
+% Risk-free rate r_f
+\addplot[mark=*, only marks] coordinates {(0,2)};
+\node[anchor=east] at (axis cs:0,2) {$R_f$};
+
+% Markt-/Tangentialportfolio M
+\addplot[mark=*, only marks] coordinates {(15,16)};
+\node[anchor=south west] at (axis cs:15,16) {$M$};
+
+% CML: Gerade durch (0, r_f) und (15, 16)
+\addplot[black, very thick, domain=-5:45, samples=2] {2 + (14/15)*x};
+\addlegendentry{CML}
+
+% Leverage-Bereich (gestrichelt)
+\addplot[black, densely dashed, domain=15:45, samples=2] {2 + (14/15)*x};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Kernaussage der CML}:
+\begin{itemize}
+    \item Die CML \emph{dominiert} die Effizienzlinie! Jeder Punkt auf der CML bietet ein besseres Rendite-Risiko-Verhältnis als Portfolios auf der Effizienzlinie (außer $M$).
+
+    \item \textbf{Alle rationalen Investoren} sollten nur Kombinationen aus:
+    \begin{enumerate}
+        \item Risikofreier Anlage ($R_f$), und
+        \item Dem Marktportfolio $M$
+    \end{enumerate}
+    halten -- unabhängig von ihrer Risikopräferenz!
+
+    \item \textbf{Risikoarme Investoren}: Mehr Gewicht auf $R_f$ (links von $M$)
+    \item \textbf{Risikofreudige Investoren}: Kredit aufnehmen zum Zinssatz $R_f$ und mehr als 100\% in $M$ investieren (rechts von $M$, Hebel)
+\end{itemize}
+
+\textbf{Verbindung zur linearen Regression}: Die CML ist eine \emph{Gerade} mit:
+\begin{itemize}
+    \item Achsenabschnitt: $R_f$
+    \item Steigung: $\frac{E(R_M) - R_f}{\sigma_M}$ (Sharpe Ratio des Marktes)
+\end{itemize}
+
+\subsection{Schritt 3: Die Security Market Line (SML)}
+
+Während die CML nur für \emph{effiziente, diversifizierte Portfolios} gilt, gilt die \textbf{Security Market Line (SML)} für \emph{jede einzelne Aktie}!
+
+\subsubsection{Herleitung der SML aus der CML}
+
+Die CML beschreibt die erwartete Rendite eines effizienten Portfolios in Abhängigkeit vom Gesamtrisiko $\sigma_p$:
+\[
+E(R_p) = R_f + \frac{E(R_M) - R_f}{\sigma_M} \cdot \sigma_p
+\]
+
+Für eine \emph{einzelne Aktie} $i$ gilt diese Formel nicht direkt, da einzelne Aktien typischerweise nicht auf der CML liegen (sie haben unsystematisches Risiko). Aber wir können die relevante Risikokomponente isolieren:
+
+Das \textbf{systematische Risiko} einer Aktie $i$ ist der Teil, der mit dem Markt korreliert. Dies wird gemessen durch:
+\[
+\beta_i = \frac{\text{Cov}(R_i, R_M)}{\text{Var}(R_M)} = \rho_{i,M} \cdot \frac{\sigma_i}{\sigma_M}
+\]
+
+wobei $\rho_{i,M}$ die Korrelation zwischen Aktie $i$ und dem Markt ist.
+
+Wenn wir nur das systematische Risiko betrachten (das durch Diversifikation nicht eliminierbar ist), dann ist die „effektive" Standardabweichung bezüglich des Marktes:
+\[
+\sigma_{i,\text{sys}} = \beta_i \cdot \sigma_M
+\]
+
+Setzen wir dies in die CML-Formel ein:
+\[
+E(R_i) = R_f + \frac{E(R_M) - R_f}{\sigma_M} \cdot \sigma_{i,\text{sys}}
+\]
+\[
+E(R_i) = R_f + \frac{E(R_M) - R_f}{\sigma_M} \cdot \beta_i \cdot \sigma_M
+\]
+\[
+E(R_i) = R_f + \beta_i \cdot [E(R_M) - R_f]
+\]
+
+Dies ist die \textbf{Security Market Line (SML)}!
+
+\medskip
+\textbf{Kernunterschied CML vs. SML}:
+\begin{itemize}
+    \item \textbf{CML}: Verwendet Gesamtrisiko $\sigma_p$ → gilt nur für effiziente Portfolios
+    \item \textbf{SML}: Verwendet systematisches Risiko $\beta$ → gilt für \emph{alle} Wertpapiere
+\end{itemize}
+
+Die SML-Gleichung lautet also:
+\[
+E(R_i) = R_f + \beta_i \cdot [E(R_M) - R_f]
+\]
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  height=10cm, width=12cm,
+  axis lines=center,
+  xlabel={$\beta$},
+  ylabel={Erwartete Rendite $\mu$},
+  xmin=-0.2, xmax=1.8,
+  ymin=0, ymax=20,
+  grid=both,
+  legend style={draw=none, at={(0.02,0.85)}, anchor=north west}
+]
+
+\def\rf{2}   % risikofreier Zinssatz (%)
+\def\ERM{16}  % Marktrendite (%)
+
+% SML
+\addplot[red, very thick, domain=-0.1:1.7] {\rf + (\ERM-\rf)*x};
+\addlegendentry{SML}
+
+% Risikofreie Anlage
+\addplot[mark=*, only marks] coordinates {(0,\rf)};
+\node[anchor=east] at (axis cs:0,\rf) {$R_f$};
+
+% Marktportfolio
+\addplot[mark=*, only marks] coordinates {(1,\ERM)};
+\node[anchor=south west] at (axis cs:1,\ERM) {$M$};
+
+% Beispiel-Assets relativ zur SML
+\addplot[mark=*, only marks, mark size=3pt] coordinates {(0.6,10.4) (1.2,18.8) (0.8,13.2)};
+\node[anchor=south] at (axis cs:0.6,10.4) {Versorger};
+\node[anchor=south west] at (axis cs:1.2,18.8) {Tech (überbewertet)};
+\node[anchor=south west] at (axis cs:0.8,13.2) {Industrie};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Interpretation der SML}:
+\begin{itemize}
+    \item Die SML zeigt die \textbf{faire erwartete Rendite} für jedes $\beta$-Niveau
+    \item Aktien \emph{auf} der SML sind fair bewertet
+    \item Aktien \emph{über} der SML haben positives Alpha ($\alpha > 0$) -- unterbewertet, Kaufgelegenheit!
+    \item Aktien \emph{unter} der SML haben negatives Alpha ($\alpha < 0$) -- überbewertet, vermeiden!
+\end{itemize}
+
+\textbf{Verbindung zur Regression}: Wenn wir für eine Aktie $i$ die Regression durchführen:
+\[
+R_i = \alpha + \beta \cdot R_M + \varepsilon
+\]
+
+dann misst $\alpha$ den \emph{vertikalen Abstand zur SML}:
+\begin{itemize}
+    \item $\alpha = 0$: Aktie liegt auf der SML (fair bewertet)
+    \item $\alpha > 0$: Aktie liegt über der SML (outperformance)
+    \item $\alpha < 0$: Aktie liegt unter der SML (underperformance)
+\end{itemize}
+
+\subsection{Zusammenfassung: Wie hängen CML und SML zusammen?}
+
+\begin{center}
+\begin{tabular}{|l|p{5cm}|p{5cm}|}
+\hline
+\textbf{Aspekt} & \textbf{CML} & \textbf{SML} \\
+\hline
+\textbf{X-Achse} & Gesamtrisiko $\sigma_p$ & Systematisches Risiko $\beta$ \\
+\hline
+\textbf{Gilt für} & Nur effiziente, vollständig diversifizierte Portfolios & Alle Wertpapiere (auch einzelne Aktien) \\
+\hline
+\textbf{Gleichung} & $E(R_p) = R_f + \frac{E(R_M)-R_f}{\sigma_M} \cdot \sigma_p$ & $E(R_i) = R_f + \beta_i \cdot [E(R_M)-R_f]$ \\
+\hline
+\textbf{Steigung} & $\frac{E(R_M)-R_f}{\sigma_M}$ (Sharpe Ratio) & $E(R_M)-R_f$ (Marktrisikoprämie) \\
+\hline
+\textbf{Anwendung} & Asset Allocation (wie viel in $R_f$ vs. Markt?) & Aktienbewertung (fair/über-/unterbewertet?) \\
+\hline
+\textbf{Alpha} & Nicht relevant (alle Portfolios auf CML) & Misst Über-/Underperformance \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{statbemerkung}{Von der Regression zur Investmentstrategie}{}
+Wir haben eine beeindruckende Reise gemacht:
+
+\begin{enumerate}
+    \item \textbf{Lineare Regression}: $y = \beta_0 + \beta_1 x + \varepsilon$ -- ein statistisches Werkzeug
+
+    \item \textbf{CAPM-Regression}: $R_i = \alpha + \beta \cdot R_M + \varepsilon$ -- Beta misst Risiko, Alpha misst Performance
+
+    \item \textbf{Effizienzlinie}: Alle optimalen Portfolios im Rendite-Risiko-Raum
+
+    \item \textbf{CML}: Mit risikofreier Anlage wird die Tangente zur optimalen Strategie
+
+    \item \textbf{SML}: Zeigt die faire Bewertung jeder Aktie basierend auf ihrem Beta
+\end{enumerate}
+
+Dies zeigt die Macht der Statistik: Eine einfache lineare Regression wird zum Fundament milliardenschwerer Investmentstrategien. Hedge-Fonds, Pensionsfonds und Zentralbanken nutzen diese Konzepte täglich!
+\end{statbemerkung}
+
+\end{document}

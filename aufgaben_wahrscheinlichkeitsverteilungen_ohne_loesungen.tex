@@ -1,0 +1,383 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\geometry{margin=2.5cm}
+
+\newtheorem{aufgabe}{Aufgabe}
+
+% Erwartungswert-Operator
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+
+\title{Übungsaufgaben: Wahrscheinlichkeitsverteilungen\\(Grundlagen)}
+\author{Tafelaufgaben und Studentenaufgaben}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Hinweis zur Struktur}
+
+Jedes Aufgabenpaar besteht aus:
+\begin{itemize}
+\item \textbf{Tafelaufgabe}: Wird vom Dozenten an der Tafel vorgerechnet
+\item \textbf{Studentenaufgabe}: Wird danach von den Studierenden selbstständig gelöst
+\end{itemize}
+
+\newpage
+\section*{Aufgabenpaar 1: Grundlagen der Wahrscheinlichkeit}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Grundlagen der Wahrscheinlichkeit -- Tafel]
+Ein fairer Würfel wird einmal geworfen. Betrachten Sie das Ereignis $A$: ``Die Augenzahl ist gerade''.
+
+\begin{enumerate}[label=\alph*)]
+\item Schreiben Sie $A$ als Teilmenge des Ergebnisraums $\Omega = \{1,2,3,4,5,6\}$.
+\item Berechnen Sie $P(A)$.
+\item Überprüfen Sie für diesen Würfel, ob $P(\Omega) = 1$ gilt (Normierungsaxiom).
+\end{enumerate}
+\end{aufgabe}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Grundlagen der Wahrscheinlichkeit -- Studenten]
+Ein fairer Würfel wird einmal geworfen. Betrachten Sie das Ereignis $B$: ``Die Augenzahl ist größer als 4''.
+
+\begin{enumerate}[label=\alph*)]
+\item Schreiben Sie $B$ als Teilmenge des Ergebnisraums $\Omega = \{1,2,3,4,5,6\}$.
+\item Berechnen Sie $P(B)$.
+\item Berechnen Sie außerdem $P(B^c)$, wobei $B^c$ das Komplementärereignis zu $B$ ist.
+\end{enumerate}
+\end{aufgabe}
+
+\newpage
+\section*{Aufgabenpaar 2: Relative Häufigkeiten}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Relative Häufigkeiten -- Tafel]
+Eine Münze wird 50-mal geworfen. ``Kopf'' erscheint 32-mal.
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie die relative Häufigkeit für ``Kopf''.
+\item Würden Sie vermuten, dass es sich um eine faire Münze handelt? Warum (nicht)?
+\item Was besagt das Gesetz der großen Zahlen für dieses Experiment?
+\end{enumerate}
+\end{aufgabe}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Relative Häufigkeiten -- Studenten]
+Eine Münze wird 80-mal geworfen. ``Kopf'' erscheint 38-mal.
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie die relative Häufigkeit für ``Kopf''.
+\item Würden Sie vermuten, dass es sich um eine faire Münze handelt? Warum (nicht)?
+\item Wenn die Münze tatsächlich fair ist ($P(\text{Kopf}) = 0{,}5$), gegen welchen Wert würde die relative Häufigkeit bei sehr vielen Würfen konvergieren?
+\end{enumerate}
+\end{aufgabe}
+
+\newpage
+\section*{Aufgabenpaar 3: Wahrscheinlichkeitsfunktion}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Wahrscheinlichkeitsfunktion -- Tafel]
+Ein unfairer Würfel hat folgende Wahrscheinlichkeitsfunktion:
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+$x$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+$p(x)$ & 0,1 & 0,1 & 0,2 & 0,2 & 0,2 & 0,2
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+\item Überprüfen Sie, ob es sich um eine gültige Wahrscheinlichkeitsfunktion handelt.
+\item Skizzieren Sie die Wahrscheinlichkeitsfunktion als Balkendiagramm.
+\item Berechnen Sie $P(X \geq 4)$.
+\end{enumerate}
+\end{aufgabe}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Wahrscheinlichkeitsfunktion -- Studenten]
+Ein anderer unfairer Würfel hat folgende Wahrscheinlichkeitsfunktion:
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+$x$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+$p(x)$ & 0,15 & 0,15 & 0,15 & 0,15 & 0,2 & 0,2
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+\item Überprüfen Sie, ob es sich um eine gültige Wahrscheinlichkeitsfunktion handelt.
+\item Skizzieren Sie die Wahrscheinlichkeitsfunktion als Balkendiagramm.
+\item Berechnen Sie $P(X \leq 3)$.
+\end{enumerate}
+\end{aufgabe}
+
+\newpage
+\section*{Aufgabenpaar 4: Verteilungsfunktion}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Verteilungsfunktion -- Tafel]
+Gegeben ist die Wahrscheinlichkeitsfunktion aus Aufgabe 3 (Tafel):
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+$x$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+$p(x)$ & 0,1 & 0,1 & 0,2 & 0,2 & 0,2 & 0,2
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie die Verteilungsfunktion $F(3) = P(X \leq 3)$.
+\item Berechnen Sie $F(5)$.
+\item Nutzen Sie die Verteilungsfunktion, um $P(3 < X \leq 5)$ zu berechnen.\\
+(Hinweis: $P(3 < X \leq 5) = F(5) - F(3)$)
+\end{enumerate}
+\end{aufgabe}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Verteilungsfunktion -- Studenten]
+Gegeben ist die Wahrscheinlichkeitsfunktion aus Aufgabe 3 (Studenten):
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+$x$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+$p(x)$ & 0,15 & 0,15 & 0,15 & 0,15 & 0,2 & 0,2
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie die Verteilungsfunktion $F(4) = P(X \leq 4)$.
+\item Berechnen Sie $F(6)$.
+\item Nutzen Sie die Verteilungsfunktion, um $P(2 \leq X \leq 5)$ zu berechnen.\\
+(Hinweis: $P(2 \leq X \leq 5) = F(5) - F(1)$)
+\end{enumerate}
+\end{aufgabe}
+
+\newpage
+\section*{Aufgabenpaar 5: Gleichverteilung (stetig)}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Gleichverteilung -- Tafel]
+Die Wartezeit auf einen Bus ist gleichverteilt zwischen 0 und 10 Minuten. Die Dichtefunktion lautet:
+\[f(x) = \begin{cases}
+\frac{1}{10} & \text{für } 0 \leq x \leq 10 \\
+0 & \text{sonst}
+\end{cases}\]
+
+\begin{enumerate}[label=\alph*)]
+\item Überprüfen Sie, dass $\int_{0}^{10} f(x) \, dx = 1$ gilt.
+\item Berechnen Sie die Wahrscheinlichkeit, dass Sie höchstens 4 Minuten warten:
+\[P(X \leq 4) = \int_{0}^{4} \frac{1}{10} \, dx\]
+\item Wie groß ist $P(X = 5)$? Warum?
+\end{enumerate}
+\end{aufgabe}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Gleichverteilung -- Studenten]
+Die Ankunftszeit eines Zuges ist gleichverteilt zwischen 0 und 8 Minuten nach der geplanten Zeit. Die Dichtefunktion lautet:
+\[f(x) = \begin{cases}
+\frac{1}{8} & \text{für } 0 \leq x \leq 8 \\
+0 & \text{sonst}
+\end{cases}\]
+
+\begin{enumerate}[label=\alph*)]
+\item Überprüfen Sie, dass $\int_{0}^{8} f(x) \, dx = 1$ gilt.
+\item Berechnen Sie die Wahrscheinlichkeit, dass der Zug höchstens 3 Minuten verspätet ist:
+\[P(X \leq 3) = \int_{0}^{3} \frac{1}{8} \, dx\]
+\item Berechnen Sie $P(2 \leq X \leq 6)$.
+\end{enumerate}
+\end{aufgabe}
+
+\newpage
+\section*{Aufgabenpaar 6: Erwartungswert (diskret)}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Erwartungswert -- Tafel]
+Ein einfaches Glücksrad hat folgende Gewinnverteilung:
+
+\begin{center}
+\begin{tabular}{c|ccc}
+Gewinn (€) & 0 & 5 & 10 \\
+\hline
+Wahrscheinlichkeit & 0,6 & 0,3 & 0,1
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie den erwarteten Gewinn $\E[X] = \sum x \cdot p(x)$.
+\item Interpretieren Sie das Ergebnis: Was bedeutet dieser Wert praktisch?
+\end{enumerate}
+\end{aufgabe}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Erwartungswert -- Studenten]
+Ein anderes Glücksrad hat folgende Gewinnverteilung:
+
+\begin{center}
+\begin{tabular}{c|cccc}
+Gewinn (€) & 0 & 2 & 5 & 20 \\
+\hline
+Wahrscheinlichkeit & 0,5 & 0,3 & 0,15 & 0,05
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+\item Überprüfen Sie zunächst, dass es sich um eine gültige Wahrscheinlichkeitsfunktion handelt.
+\item Berechnen Sie den erwarteten Gewinn $\E[X]$.
+\item Interpretieren Sie das Ergebnis.
+\end{enumerate}
+\end{aufgabe}
+
+\newpage
+\section*{Aufgabenpaar 7: Varianz (diskret)}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Varianz -- Tafel]
+Verwenden Sie die Gewinnverteilung aus Aufgabe 6 (Tafel):
+
+\begin{center}
+\begin{tabular}{c|ccc}
+Gewinn (€) & 0 & 5 & 10 \\
+\hline
+Wahrscheinlichkeit & 0,6 & 0,3 & 0,1
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie $\E[X^2] = \sum x^2 \cdot p(x)$.
+\item Berechnen Sie die Varianz: $\Var(X) = \E[X^2] - (\E[X])^2$.
+\item Berechnen Sie die Standardabweichung $\sigma = \sqrt{\Var(X)}$.
+\end{enumerate}
+\end{aufgabe}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Varianz -- Studenten]
+Verwenden Sie die Gewinnverteilung aus Aufgabe 6 (Studenten):
+
+\begin{center}
+\begin{tabular}{c|cccc}
+Gewinn (€) & 0 & 2 & 5 & 20 \\
+\hline
+Wahrscheinlichkeit & 0,5 & 0,3 & 0,15 & 0,05
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie $\E[X^2] = \sum x^2 \cdot p(x)$.
+\item Berechnen Sie die Varianz: $\Var(X) = \E[X^2] - (\E[X])^2$.\\
+(Aus Aufgabe 6 wissen Sie: $\E[X] = 2{,}35$ €)
+\item Berechnen Sie die Standardabweichung $\sigma = \sqrt{\Var(X)}$.
+\end{enumerate}
+\end{aufgabe}
+
+\newpage
+\section*{Aufgabenpaar 8: Erwartungswert (stetig)}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Erwartungswert stetig -- Tafel]
+Die Wartezeit aus Aufgabe 5 (Tafel) ist gleichverteilt auf $[0, 10]$ mit $f(x) = \frac{1}{10}$.
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie den Erwartungswert:
+\[\E[X] = \int_{0}^{10} x \cdot \frac{1}{10} \, dx\]
+\item Ist das Ergebnis plausibel? Begründen Sie intuitiv.
+\end{enumerate}
+\end{aufgabe}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Erwartungswert stetig -- Studenten]
+Die Ankunftszeit aus Aufgabe 5 (Studenten) ist gleichverteilt auf $[0, 8]$ mit $f(x) = \frac{1}{8}$.
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie den Erwartungswert:
+\[\E[X] = \int_{0}^{8} x \cdot \frac{1}{8} \, dx\]
+\item Vergleichen Sie das Ergebnis mit dem Erwartungswert der Gleichverteilung auf $[0, 10]$ aus der Tafelaufgabe. Was fällt auf?
+\end{enumerate}
+\end{aufgabe}
+
+\newpage
+\section*{Aufgabenpaar 9: Empirie vs. Theorie}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Empirie vs. Theorie -- Tafel]
+In einer Vorlesung wurden 100 Studierende nach ihrer Körpergröße befragt. Das arithmetische Mittel beträgt $\bar{x} = 174$ cm, die empirische Standardabweichung $s = 8$ cm.
+
+\begin{enumerate}[label=\alph*)]
+\item Welche theoretischen Parameter der Grundgesamtheit schätzen $\bar{x}$ und $s$?
+\item Welche bekannte Verteilung könnte ein Modell für Körpergrößen sein?
+\item Was würden Sie bei $n = 10.000$ Befragten erwarten?
+\end{enumerate}
+\end{aufgabe}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Empirie vs. Theorie -- Studenten]
+Bei einer Qualitätskontrolle wurden 200 Schrauben gemessen. Die durchschnittliche Länge beträgt $\bar{x} = 50{,}2$ mm, die empirische Standardabweichung $s = 0{,}3$ mm.
+
+\begin{enumerate}[label=\alph*)]
+\item Welche theoretischen Parameter der Grundgesamtheit schätzen $\bar{x}$ und $s$?
+\item Angenommen, die Schraubenlängen folgen einer Normalverteilung $N(\mu, \sigma^2)$. Schätzen Sie die Parameter $\mu$ und $\sigma$ basierend auf den Daten.
+\item Was würden Sie bei $n = 5.000$ gemessenen Schrauben erwarten?
+\end{enumerate}
+\end{aufgabe}
+
+\newpage
+\section*{Aufgabenpaar 10: Verteilungsfunktion (stetig)}
+
+\subsection*{Tafelaufgabe}
+
+\begin{aufgabe}[Verteilungsfunktion stetig -- Tafel]
+Für die Gleichverteilung aus Aufgabe 5 (Tafel) gilt:
+\[F(x) = P(X \leq x) = \int_{0}^{x} \frac{1}{10} \, dt\]
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie $F(x)$ für $x \in [0, 10]$.
+\item Berechnen Sie $F(7)$ und interpretieren Sie das Ergebnis.
+\item Berechnen Sie $P(3 \leq X \leq 7)$ mithilfe von $F(x)$.
+\end{enumerate}
+\end{aufgabe}
+
+\subsection*{Studentenaufgabe}
+
+\begin{aufgabe}[Verteilungsfunktion stetig -- Studenten]
+Für die Gleichverteilung aus Aufgabe 5 (Studenten) gilt:
+\[F(x) = P(X \leq x) = \int_{0}^{x} \frac{1}{8} \, dt\]
+
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie $F(x)$ für $x \in [0, 8]$.
+\item Berechnen Sie $F(5)$ und interpretieren Sie das Ergebnis.
+\item Berechnen Sie $P(2 \leq X \leq 6)$ mithilfe von $F(x)$.
+\end{enumerate}
+\end{aufgabe}
+
+\end{document}

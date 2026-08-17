@@ -1,0 +1,455 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{float}
+\usepackage{hyperref}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{beispiel}{Beispiel}[section]
+
+\theoremstyle{remark}
+\newtheorem{bemerkung}{Bemerkung}[section]
+
+% Custom boxes
+\newtcolorbox{warningbox}{
+  colback=red!5!white,
+  colframe=red!75!black,
+  fonttitle=\bfseries,
+  title={Wichtiger Unterschied},
+  breakable
+}
+
+\newtcolorbox{practicalbox}{
+  colback=blue!5!white,
+  colframe=blue!75!black,
+  fonttitle=\bfseries,
+  title={Praxis},
+  breakable
+}
+
+\title{YTM vs. Zero Rates vs. Spreads:\\
+Diskontierung in der Praxis}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Das Problem mit YTM}
+
+\subsection{Die YTM-Vereinfachung}
+
+\begin{definition}[Yield to Maturity (YTM)]
+Die YTM ist jener Zinssatz $y$, bei dem der Barwert aller zukünftigen Cash Flows dem aktuellen Marktpreis entspricht:
+\[
+P = \sum_{t=1}^{T} \frac{CF_t}{(1+y)^t}
+\]
+\end{definition}
+
+\begin{warningbox}
+\textbf{Das Problem}: Die YTM unterstellt, dass \textbf{alle} Cash Flows mit demselben Zinssatz diskontiert werden -- unabhängig von ihrer Laufzeit. Dies ist unrealistisch!
+
+In der Realität:
+\begin{itemize}
+    \item Kurzfristige Zinsen $\neq$ langfristige Zinsen (Zinsstrukturkurve)
+    \item Verschiedene Emittenten haben unterschiedliche Kreditrisiken
+    \item Liquiditätsprämien variieren
+\end{itemize}
+\end{warningbox}
+
+\subsection{Warum wird YTM trotzdem verwendet?}
+
+\begin{itemize}
+    \item \textbf{Einfachheit}: Eine einzige Zahl beschreibt die Rendite
+    \item \textbf{Vergleichbarkeit}: Verschiedene Anleihen lassen sich leicht vergleichen
+    \item \textbf{Konvention}: Marktstandard für Quotierung
+    \item \textbf{Approximation}: Für kleine Zinsänderungen oft ausreichend genau
+\end{itemize}
+
+\textbf{Aber}: Für präzise Bewertung und Risikomanagement reicht YTM nicht!
+
+\section{Zero Rates (Spot Rates)}
+
+\subsection{Definition und Motivation}
+
+\begin{definition}[Zero Rate / Spot Rate]
+Die Zero Rate $z_t$ für Laufzeit $t$ ist der Zinssatz für eine Zero-Coupon-Anleihe mit genau dieser Laufzeit:
+\[
+P_{\text{Zero}, t} = \frac{100}{(1+z_t)^t}
+\]
+\end{definition}
+
+\begin{practicalbox}
+\textbf{Prinzip}: Jeder Cash Flow wird mit dem Zinssatz diskontiert, der für genau diese Laufzeit gilt. Dies ist theoretisch korrekt, da es Arbitragefreiheit gewährleistet.
+\end{practicalbox}
+
+\subsection{Bewertung mit Zero Rates}
+
+\begin{definition}[Bewertung mit Spot Rates]
+Der faire Preis einer Anleihe ist:
+\[
+P = \sum_{t=1}^{T} \frac{CF_t}{(1+z_t)^t}
+\]
+wobei $z_t$ die Zero Rate für Laufzeit $t$ ist.
+\end{definition}
+
+\begin{beispiel}[Unterschied YTM vs. Zero Rates]
+Betrachten wir eine 3-jährige Anleihe mit 5\% Coupon (jährlich), Nominal 100:
+
+\textbf{Gegebene Zero Rates}:
+\begin{itemize}
+    \item $z_1 = 2\%$
+    \item $z_2 = 3\%$
+    \item $z_3 = 4\%$
+\end{itemize}
+
+\textbf{Bewertung mit Zero Rates}:
+\[
+P = \frac{5}{1{,}02} + \frac{5}{1{,}03^2} + \frac{105}{1{,}04^3}
+\]
+\[
+P = 4{,}902 + 4{,}717 + 93{,}350 = 102{,}969
+\]
+
+\textbf{Implizite YTM} (durch Rückrechnung):
+
+Wenn wir $y$ suchen mit:
+\[
+102{,}969 = \frac{5}{(1+y)} + \frac{5}{(1+y)^2} + \frac{105}{(1+y)^3}
+\]
+
+Ergibt: $y \approx 3{,}67\%$
+
+\textbf{Vergleich}:
+\begin{itemize}
+    \item Zero Rates: 2\%, 3\%, 4\% (laufzeitabhängig)
+    \item YTM: 3,67\% (ein Durchschnitt)
+\end{itemize}
+\end{beispiel}
+
+\subsection{Zinsstrukturkurve (Term Structure)}
+
+\begin{definition}[Zinsstrukturkurve]
+Die Zinsstrukturkurve (yield curve) ist die Funktion $z(t)$, die jedem Zeitpunkt $t$ die entsprechende Zero Rate zuordnet.
+
+Typische Formen:
+\begin{itemize}
+    \item \textbf{Normal}: Ansteigend ($z_1 < z_2 < \ldots < z_T$)
+    \item \textbf{Invers}: Fallend ($z_1 > z_2 > \ldots > z_T$)
+    \item \textbf{Flach}: Konstant ($z_1 \approx z_2 \approx \ldots \approx z_T$)
+\end{itemize}
+\end{definition}
+
+\begin{bemerkung}[YTM als Durchschnitt]
+Die YTM ist ein gewichteter Durchschnitt der Zero Rates entlang der Zinsstrukturkurve, wobei die Gewichte von den Cash Flow-Größen abhängen.
+\end{bemerkung}
+
+\section{Credit Spreads}
+
+\subsection{Definition und Motivation}
+
+\begin{definition}[Credit Spread]
+Der Credit Spread $s$ ist die zusätzliche Rendite, die ein Investor für das Kreditrisiko eines Emittenten verlangt:
+\[
+\text{Risky Yield} = \text{Risk-free Rate} + \text{Credit Spread}
+\]
+\end{definition}
+
+\begin{practicalbox}
+\textbf{Intuition}:
+\begin{itemize}
+    \item Staatsanleihen (AAA): Spread $\approx 0$ (risikofreie Benchmark)
+    \item Unternehmensanleihen (A-Rating): Spread $\approx$ 50-100 bps
+    \item High-Yield Bonds (BB): Spread $\approx$ 300-500 bps
+\end{itemize}
+
+1 Basispunkt (bp) = 0,01\%
+\end{practicalbox}
+
+\subsection{Spread-adjustierte Diskontierung}
+
+\begin{definition}[Bewertung mit Spreads]
+Eine Corporate Bond wird mit spread-adjustierten Zero Rates diskontiert:
+\[
+P = \sum_{t=1}^{T} \frac{CF_t}{(1+z_t + s_t)^t}
+\]
+wobei $z_t$ die risikofreie Zero Rate und $s_t$ der Credit Spread für Laufzeit $t$ ist.
+\end{definition}
+
+\begin{beispiel}[Corporate Bond mit Credit Spread]
+Gleiche Anleihe wie vorher (3 Jahre, 5\% Coupon), aber jetzt Corporate Bond mit konstantem Spread $s = 1{,}5\%$:
+
+\textbf{Spread-adjustierte Rates}:
+\begin{itemize}
+    \item Jahr 1: $z_1 + s = 2\% + 1{,}5\% = 3{,}5\%$
+    \item Jahr 2: $z_2 + s = 3\% + 1{,}5\% = 4{,}5\%$
+    \item Jahr 3: $z_3 + s = 4\% + 1{,}5\% = 5{,}5\%$
+\end{itemize}
+
+\textbf{Bewertung}:
+\[
+P = \frac{5}{1{,}035} + \frac{5}{1{,}045^2} + \frac{105}{1{,}055^3}
+\]
+\[
+P = 4{,}831 + 4{,}578 + 89{,}524 = 98{,}933
+\]
+
+\textbf{Interpretation}: Die Corporate Bond ist weniger wert als die risikofreie Anleihe (102,969 vs. 98,933), weil das Kreditrisiko eingepreist wird.
+\end{beispiel}
+
+\subsection{Spread-Typen}
+
+\begin{itemize}
+    \item \textbf{Z-Spread (Zero-volatility Spread)}: Konstanter Spread über die gesamte Zinsstruktur
+    \[
+    P = \sum_{t=1}^{T} \frac{CF_t}{(1+z_t + s)^t}
+    \]
+
+    \item \textbf{Option-Adjusted Spread (OAS)}: Adjustiert für eingebettete Optionen (z.B. Kündigungsrecht)
+
+    \item \textbf{Asset Swap Spread}: Spread über LIBOR/EURIBOR
+\end{itemize}
+
+\section{Duration und Convexity mit verschiedenen Diskontierungsmethoden}
+
+\subsection{Das Problem}
+
+\begin{warningbox}
+\textbf{Wichtig}: Die Duration-Formeln aus dem vorherigen Dokument verwenden YTM. In der Praxis muss man entscheiden:
+
+\begin{enumerate}
+    \item \textbf{Für welche Zinsänderung} misst man die Sensitivität?
+    \begin{itemize}
+        \item Parallel-Shift der Zero Rates?
+        \item Änderung des Credit Spreads?
+        \item Änderung der YTM?
+    \end{itemize}
+
+    \item \textbf{Welches Risiko} will man hedgen?
+\end{enumerate}
+\end{warningbox}
+
+\subsection{Key Rate Duration}
+
+\begin{definition}[Key Rate Duration]
+Die Key Rate Duration $D_k$ misst die Preissensitivität bzgl. einer Änderung der Zero Rate an einem spezifischen Punkt $k$ der Zinskurve:
+\[
+D_k = -\frac{1}{P} \cdot \frac{\partial P}{\partial z_k}
+\]
+\end{definition}
+
+\begin{practicalbox}
+\textbf{Anwendung}: Statt einer einzigen Duration hat man mehrere Key Rate Durations (z.B. für 2Y, 5Y, 10Y, 30Y), die zeigen, wie sensitiv die Anleihe auf Änderungen an verschiedenen Punkten der Zinskurve reagiert.
+
+Dies erlaubt präziseres Hedging!
+\end{practicalbox}
+
+\subsection{Spread Duration}
+
+\begin{definition}[Spread Duration / Credit Duration]
+Die Spread Duration misst die Preissensitivität bzgl. Änderungen des Credit Spreads:
+\[
+D_{\text{spread}} = -\frac{1}{P} \cdot \frac{\partial P}{\partial s}
+\]
+
+Mit spread-adjustierter Diskontierung:
+\[
+P(s) = \sum_{t=1}^{T} \frac{CF_t}{(1+z_t + s)^t}
+\]
+\end{definition}
+
+\begin{beispiel}[Spread Duration]
+Für eine Corporate Bond gilt oft:
+\[
+D_{\text{spread}} \approx D_{\text{mod}}
+\]
+
+d.h., die Sensitivität bzgl. Spread-Änderungen ist ähnlich wie bzgl. Zinsänderungen.
+
+\textbf{Aber}: Dies gilt nur, wenn der Spread konstant über alle Laufzeiten ist!
+\end{beispiel}
+
+\section{Praktische Anwendung}
+
+\subsection{Welche Methode wann?}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lp{10cm}}
+\toprule
+\textbf{Methode} & \textbf{Verwendung} \\
+\midrule
+\textbf{YTM} &
+\begin{itemize}
+    \item Schnelle Vergleiche zwischen Anleihen
+    \item Quotierung am Markt
+    \item Erste Approximation
+    \item Einfache Duration-Berechnungen
+\end{itemize} \\[0.5cm]
+
+\textbf{Zero Rates} &
+\begin{itemize}
+    \item Präzise Bewertung (mark-to-market)
+    \item Arbitrage-freie Preisbildung
+    \item Derivate-Bewertung (Swaps, Futures)
+    \item Portfolio-Konstruktion
+\end{itemize} \\[0.5cm]
+
+\textbf{Spreads} &
+\begin{itemize}
+    \item Credit-Analyse
+    \item Corporate Bonds, High-Yield
+    \item Kreditrisiko-Hedging
+    \item Relative Value Trading
+\end{itemize} \\[0.5cm]
+
+\textbf{Key Rate Duration} &
+\begin{itemize}
+    \item Komplexes Zinsrisiko-Management
+    \item Immunisierung von Portfolios
+    \item Hedging mit mehreren Instrumenten
+\end{itemize} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hierarchie der Genauigkeit}
+
+\[
+\boxed{\text{YTM}} \quad < \quad \boxed{\text{Zero Rates}} \quad < \quad \boxed{\text{Zero Rates + Spreads}} \quad < \quad \boxed{\text{Key Rate Durations}}
+\]
+
+Von links nach rechts: Zunehmende Genauigkeit, aber auch zunehmende Komplexität.
+
+\section{Mathematischer Zusammenhang}
+
+\subsection{Von Zero Rates zu YTM}
+
+\begin{definition}[Implizite YTM aus Zero Rates]
+Gegeben Zero Rates $z_t$ und Cash Flows $CF_t$, ist die YTM definiert durch:
+\[
+\sum_{t=1}^{T} \frac{CF_t}{(1+z_t)^t} = \sum_{t=1}^{T} \frac{CF_t}{(1+y)^t}
+\]
+
+Die YTM $y$ ist also jener Zinssatz, der -- konstant angewandt -- denselben Preis liefert wie die laufzeitabhängigen Zero Rates.
+\end{definition}
+
+\subsection{Approximation bei flacher Zinskurve}
+
+\begin{bemerkung}[Spezialfall: Flache Zinskurve]
+Wenn die Zinskurve flach ist ($z_1 = z_2 = \ldots = z_T = z$), dann gilt:
+\[
+y = z
+\]
+
+In diesem Fall sind YTM-basierte Duration-Berechnungen exakt!
+
+\textbf{In der Praxis}: Dies ist selten der Fall, aber für kleine Änderungen oft eine akzeptable Approximation.
+\end{bemerkung}
+
+\section{Duration-Berechnung in der Praxis}
+
+\subsection{Exakte Methode mit Zero Rates}
+
+\begin{definition}[Modified Duration mit Zero Rates]
+Die korrekte Modified Duration bzgl. einer Parallel-Verschiebung der Zero-Kurve ist:
+\[
+D_{\text{mod}}^{\text{Zero}} = -\frac{1}{P} \cdot \sum_{t=1}^{T} t \cdot \frac{CF_t}{(1+z_t)^{t+1}} \cdot \frac{\partial z_t}{\partial y}
+\]
+
+Bei parallelem Shift ($\frac{\partial z_t}{\partial y} = 1$):
+\[
+D_{\text{mod}}^{\text{Zero}} = -\frac{1}{P} \cdot \sum_{t=1}^{T} t \cdot \frac{CF_t}{(1+z_t)^{t+1}}
+\]
+\end{definition}
+
+\begin{beispiel}[Vergleich: YTM-Duration vs. Zero-Duration]
+Für unsere 3-jährige Anleihe (5\% Coupon):
+
+\textbf{Mit YTM} ($y = 3{,}67\%$):
+\[
+D_{\text{mod}}^{\text{YTM}} = \frac{1}{102{,}969} \cdot \left[\frac{1 \cdot 5}{1{,}0367^2} + \frac{2 \cdot 5}{1{,}0367^3} + \frac{3 \cdot 105}{1{,}0367^4}\right]
+\]
+\[
+\approx 2{,}85 \text{ Jahre}
+\]
+
+\textbf{Mit Zero Rates}:
+\[
+D_{\text{mod}}^{\text{Zero}} = \frac{1}{102{,}969} \cdot \left[\frac{1 \cdot 5}{1{,}02^2} + \frac{2 \cdot 5}{1{,}03^3} + \frac{3 \cdot 105}{1{,}04^4}\right]
+\]
+\[
+\approx 2{,}83 \text{ Jahre}
+\]
+
+\textbf{Unterschied}: Gering (2,85 vs. 2,83), aber bei steileren Zinskurven oder längeren Laufzeiten wird der Unterschied größer!
+\end{beispiel}
+
+\section{Zusammenfassung}
+
+\subsection{Die drei Ebenen der Diskontierung}
+
+\begin{enumerate}
+    \item \textbf{YTM-Ansatz} (einfach, ungenau):
+    \[
+    P = \sum_{t=1}^{T} \frac{CF_t}{(1+y)^t}
+    \]
+    \textit{Eine Rendite für alle Laufzeiten}
+
+    \item \textbf{Zero-Rate-Ansatz} (genau, arbitragefrei):
+    \[
+    P = \sum_{t=1}^{T} \frac{CF_t}{(1+z_t)^t}
+    \]
+    \textit{Laufzeitabhängige risikofreie Zinsen}
+
+    \item \textbf{Spread-adjustierter Ansatz} (vollständig, für Credit):
+    \[
+    P = \sum_{t=1}^{T} \frac{CF_t}{(1+z_t + s_t)^t}
+    \]
+    \textit{Risikofreie Zinsen + Kreditrisiko-Prämie}
+\end{enumerate}
+
+\subsection{Empfehlungen}
+
+\begin{itemize}
+    \item \textbf{Für Lehrzwecke und erste Berechnungen}: YTM ist ausreichend und intuitiv
+
+    \item \textbf{Für Bewertung und Trading}: Zero Rates sind Standard (insbesondere bei Swaps und Treasuries)
+
+    \item \textbf{Für Corporate Bonds}: Zero Rates + Credit Spreads
+
+    \item \textbf{Für Hedging}: Key Rate Durations für präzises Risikomanagement
+\end{itemize}
+
+\subsection{Verbindung zu Duration-Formeln}
+
+Die Duration-Formeln aus dem vorherigen Dokument basieren auf YTM, weil:
+\begin{enumerate}
+    \item Sie didaktisch einfacher sind
+    \item Sie die Grundprinzipien gut illustrieren
+    \item In der Praxis werden sie oft als Approximation verwendet
+\end{enumerate}
+
+\textbf{Aber}: Für präzise Berechnungen sollte man die Zero-Rate-Struktur verwenden und ggf. Spread-Sensitivitäten separat berechnen!
+
+\end{document}

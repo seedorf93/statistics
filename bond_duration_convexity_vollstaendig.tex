@@ -1,0 +1,1079 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage[svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{listings}
+
+% Page geometry
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Custom commands (from main script)
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Cov}{\text{Cov}}
+
+% ==== STATISTICS (BLUE) STYLES ====
+\definecolor{StatBack}{RGB}{232,242,254}
+\definecolor{StatBackLight}{RGB}{248,251,254}
+\definecolor{StatLine}{RGB}{0,84,164}
+
+\tcbset{
+  statstyle/.style={
+    colback=Blue!6, colframe=Blue!60!black,
+    boxrule=0.6pt, arc=1.5mm, left=3mm, right=3mm, top=1mm, bottom=1mm
+  }
+}
+
+\newtcolorbox{statbox}[1][]{statstyle, title={#1}}
+
+% Statistics Definition
+\newtcbtheorem[number within=section]{statdef}{Definition}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statdef}
+
+% Statistics Theorem
+\newtcbtheorem[number within=section]{stattheorem}{Satz}{%
+  enhanced, breakable,
+  colback=StatBack,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statthm}
+
+% Statistics Example
+\newtcbtheorem[number within=section]{statbeispiel}{Beispiel}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbsp}
+
+% Statistics Remark
+\newtcbtheorem[number within=section]{statbemerkung}{Bemerkung}{%
+  enhanced, breakable,
+  colback=StatBackLight,
+  colframe=StatLine,
+  colbacktitle=StatLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled
+}{statbem}
+
+% Statistics Proof (gray background)
+\definecolor{ProofBack}{RGB}{245,245,245}
+\definecolor{ProofLine}{RGB}{120,120,120}
+
+\newtcbtheorem[use counter from=stattheorem]{statbeweis}{Beweis}{%
+  enhanced, breakable,
+  colback=ProofBack,
+  colframe=ProofLine,
+  colbacktitle=ProofLine,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title filled,
+  after upper={\hfill$\square$}
+}{statbew}
+
+% R code style
+\lstset{
+  language=R,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  stringstyle=\color{red},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!10}
+}
+
+\title{Duration und Convexity:\\
+Theorie, Berechnung und Diskontierung}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Einführung}
+
+Duration und Convexity sind fundamentale Risikomaße für festverzinsliche Wertpapiere (Anleihen). Sie messen, wie sensitiv der Preis einer Anleihe auf Zinsänderungen reagiert. Dieses Dokument behandelt drei Aspekte:
+
+\begin{enumerate}
+    \item \textbf{Mathematische Herleitung}: Präzise Definitionen und Beweise
+    \item \textbf{Berechnungsmethoden}: Praktische Ansätze (Approximation, exakt, numerisch)
+    \item \textbf{Diskontierung}: YTM vs. Zero Rates vs. Spreads
+\end{enumerate}
+
+\section{Grundlagen der Anleihenbewertung}
+
+\subsection{Notation und Variablen}
+
+Wir verwenden durchgehend folgende Notation:
+
+\begin{itemize}
+    \item $P$ = Preis (Present Value) der Anleihe
+    \item $CF_t$ = Cash Flow zum Zeitpunkt $t$ (Coupon-Zahlung oder Nominal + Coupon)
+    \item $t$ = Zeitpunkt (in Jahren), $t = 1, 2, \ldots, T$
+    \item $T$ = Laufzeit der Anleihe (Maturity)
+    \item $y$ = Yield to Maturity (YTM), die interne Rendite
+    \item $z_t$ = Zero Rate (Spot Rate) für Laufzeit $t$
+    \item $s$ oder $s_t$ = Credit Spread für Laufzeit $t$
+    \item $c$ = Coupon-Rate (z.B. 0,05 für 5\%)
+    \item $N$ = Nominalwert (Face Value), meist 100
+\end{itemize}
+
+\subsection{Barwert einer Anleihe}
+
+\begin{statdef}{Barwert mit YTM}{barwert_ytm}
+Der Barwert (Present Value) einer Anleihe mit Cash Flows $CF_t$ zu Zeitpunkten $t = 1, 2, \ldots, T$ und Yield to Maturity $y$ ist:
+\begin{equation}\label{eq:preisfunktion}
+P(y) = \sum_{t=1}^{T} \frac{CF_t}{(1+y)^t}
+\end{equation}
+
+\textbf{Variablen}:
+\begin{itemize}
+    \item $P(y)$ = Preis als Funktion der YTM (Preisfunktion)
+    \item $CF_t$ = Cash Flow zum Zeitpunkt $t$
+    \item $y$ = Yield to Maturity (Diskontierungssatz)
+    \item $t$ = Zeitindex
+    \item $T$ = Endzeitpunkt (Maturity)
+\end{itemize}
+\end{statdef}
+
+\begin{statbeispiel}{Einfache Coupon-Anleihe}{beispiel_coupon}
+Eine 3-jährige Anleihe mit 5\% jährlichem Coupon, Nominal 100 EUR, hat folgende Cash Flows:
+\begin{itemize}
+    \item $CF_1 = 5$ EUR (Coupon Jahr 1)
+    \item $CF_2 = 5$ EUR (Coupon Jahr 2)
+    \item $CF_3 = 105$ EUR (Coupon + Nominal)
+\end{itemize}
+
+Bei YTM $y = 4\%$ ist der Preis:
+\[
+P = \frac{5}{1{,}04} + \frac{5}{1{,}04^2} + \frac{105}{1{,}04^3} = 4{,}808 + 4{,}623 + 93{,}351 = 102{,}782 \text{ EUR}
+\]
+
+Die Anleihe handelt über Pari ($>100$), weil der Coupon (5\%) höher ist als die YTM (4\%).
+\end{statbeispiel}
+
+\begin{statbemerkung}{Differenzierbarkeit der Preisfunktion}{differenzierbarkeit_preisfunktion}
+Die Barwertfunktion $P(y) = \sum_{t=1}^{T} \frac{CF_t}{(1+y)^t}$ ist für $y > -1$ unendlich oft differenzierbar, da sie eine endliche Summe von Termen der Form $CF_t \cdot (1+y)^{-t}$ ist. Jeder dieser Terme ist eine Potenzfunktion, die für $y > -1$ beliebig oft differenzierbar ist. Da endliche Summen differenzierbarer Funktionen wieder differenzierbar sind, erfüllt die Preisfunktion alle Voraussetzungen für die Taylor-Entwicklung.
+
+\textbf{Praktische Konsequenz}: Die nachfolgenden Ableitungen und die Taylor-Approximation sind mathematisch zulässig, da die benötigten ersten und zweiten Ableitungen existieren und stetig sind.
+\end{statbemerkung}
+
+\section{Macaulay Duration}
+
+\subsection{Motivation und Definition}
+
+Die zentrale Frage lautet: \textbf{Wie reagiert der Anleihenpreis auf Zinsänderungen?}
+
+\begin{statdef}{Macaulay Duration}{macaulay_duration}
+Die Macaulay Duration ist definiert als der gewichtete Durchschnitt der Zeitpunkte, zu denen Cash Flows anfallen, wobei die Gewichte die Barwerte der Cash Flows sind:
+\[
+D_{\text{mac}} = \frac{1}{P} \sum_{t=1}^{T} t \cdot \frac{CF_t}{(1+y)^t}
+\]
+
+\textbf{Variablen}:
+\begin{itemize}
+    \item $D_{\text{mac}}$ = Macaulay Duration (in Jahren)
+    \item $P$ = Aktueller Preis der Anleihe
+    \item $t$ = Zeitpunkt des Cash Flows
+    \item $CF_t$ = Cash Flow zum Zeitpunkt $t$
+    \item $y$ = Yield to Maturity
+\end{itemize}
+
+\textbf{Interpretation}: Die Macaulay Duration ist der \glqq Schwerpunkt\grqq{} der Cash Flows, gewichtet nach ihren Barwerten. Sie misst die durchschnittliche Zeit bis zum Erhalt der Cash Flows.
+
+\textbf{Wichtig}: Diese scheinbar rein zeitliche Interpretation ist zugleich die Brücke zur Zinsempfindlichkeit -- wie wir gleich sehen werden.
+\end{statdef}
+
+\subsection{Herleitung: Die Brücke zur Zinsempfindlichkeit}
+
+\begin{stattheorem}{Macaulay Duration und Zinsempfindlichkeit}{duration_ableitung}
+Die Macaulay Duration -- der gewichtete Durchschnitt der Zahlungszeitpunkte -- ist mathematisch äquivalent zur relativen Zinsempfindlichkeit $\cfrac{\frac{dP}{P}}{dy}$ des Anleihenpreises, multipliziert mit dem Faktor $(1+y)$:
+\[
+D_{\text{mac}} = -\frac{1}{P} \cdot \frac{dP}{dy} \cdot (1+y)
+\]
+
+\textbf{Variablen}:
+\begin{itemize}
+    \item $\frac{dP}{dy}$ = Absolute Zinsempfindlichkeit (erste Ableitung des Preises nach der YTM)
+    \item $\frac{1}{P} \cdot \frac{dP}{dy}$ = Relative Zinsempfindlichkeit (prozentuale Preisänderung pro Zinsänderung)
+    \item $(1+y)$ = Zusätzlicher Faktor, der die Macaulay Duration von der Modified Duration unterscheidet
+\end{itemize}
+\end{stattheorem}
+
+\begin{statbeweis}{Herleitung der Macaulay Duration}{beweis_macaulay_duration}
+Wir beginnen mit der Preisfunktion (Barwertfunktion, Gleichung \eqref{eq:preisfunktion}):
+\[
+P(y) = \sum_{t=1}^{T} \frac{CF_t}{(1+y)^{t}} = \sum_{t=1}^{T} CF_t \cdot (1+y)^{-t}
+\]
+
+\textbf{Schritt 1: Ableitung nach $y$}
+
+Mit der Kettenregel:
+\[
+\frac{d}{dy}\left[(1+y)^{-t}\right] = -t \cdot (1+y)^{-t-1}
+\]
+
+Also:
+\[
+\frac{dP}{dy} = \sum_{t=1}^{T} CF_t \cdot (-t) \cdot (1+y)^{-t-1} = -\sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t-1}
+\]
+
+\textbf{Schritt 2: Umformung}
+
+Wir können $(1+y)^{-t-1} = \frac{1}{1+y} \cdot (1+y)^{-t}$ schreiben:
+\[
+\frac{dP}{dy} = -\frac{1}{1+y} \sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+\textbf{Schritt 3: Umstellung nach Duration}
+
+Multiplikation mit $-\frac{1+y}{P}$:
+\[
+-\frac{1}{P} \cdot \frac{dP}{dy} \cdot (1+y) = \frac{1}{P} \sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t} = D_{\text{mac}}
+\]
+\end{statbeweis}
+
+%\begin{statbeispiel}{Was bedeutet \glqq Zinsempfindlichkeit\grqq{} konkret?}{zinsempfindlichkeit_beispiel}
+%Betrachten wir eine 5-jährige Anleihe mit:
+%\begin{itemize}
+%    \item Nominal: 100 EUR
+%    \item Coupon: 4\% jährlich (4 EUR pro Jahr)
+%    \item Aktuelle YTM: 5\%
+%\end{itemize}
+%
+%\textbf{Aktueller Preis bei YTM = 5\%}:
+%
+%\begin{table}[H]
+%\centering
+%\begin{tabular}{ccc}
+%\toprule
+%Jahr & Cash Flow & Barwert \\
+%\midrule
+%1 & 4 EUR & 3,810 EUR \\
+%2 & 4 EUR & 3,628 EUR \\
+%3 & 4 EUR & 3,455 EUR \\
+%4 & 4 EUR & 3,290 EUR \\
+%5 & 104 EUR & 81,405 EUR \\
+%\midrule
+%\textbf{Summe} & & \textbf{95,588 EUR} \\
+%\bottomrule
+%\end{tabular}
+%\end{table}
+%
+%\textbf{Macaulay Duration}: $D_{\text{mac}} = 4{,}62$ Jahre
+%
+%\vspace{0.3cm}
+%
+%\textbf{Was bedeutet $D_{\text{mac}} = 4{,}62$ Jahre?}
+%
+%Die Macaulay Duration misst die Zinsempfindlichkeit über die Beziehung:
+%\[
+%D_{\text{mac}} = -\frac{1}{P} \cdot \frac{dP}{dy} \cdot (1+y)
+%\]
+%
+%Umgestellt:
+%\[
+%\frac{dP}{dy} = -\frac{D_{\text{mac}} \cdot P}{1+y}
+%\]
+%
+%Das bedeutet: Bei einer Zinsänderung $\Delta y$ ändert sich der Preis um:
+%\[
+%\Delta P \approx -\frac{D_{\text{mac}} \cdot P}{1+y} \cdot \Delta y
+%\]
+%
+%Relativ (in Prozent):
+%\[
+%\frac{\Delta P}{P} \approx -\frac{D_{\text{mac}}}{1+y} \cdot \Delta y
+%\]
+%
+%\vspace{0.3cm}
+%
+%\textbf{Modified Duration als vereinfachte Form}:
+%
+%Da $\frac{D_{\text{mac}}}{1+y}$ häufig vorkommt, definiert man:
+%
+%\[
+%D_{\text{mod}} = \frac{D_{\text{mac}}}{1+y} = \frac{4{,}62}{1{,}05} = 4{,}40
+%\]
+%
+%Damit wird die Formel einfacher:
+%\[
+%\frac{\Delta P}{P} \approx -D_{\text{mod}} \cdot \Delta y
+%\]
+%
+%\vspace{0.3cm}
+%
+%\textbf{Zusammenhang}:
+%\begin{itemize}
+%    \item \textbf{Macaulay Duration} ($D_{\text{mac}} = 4{,}62$): Der gewichtete Durchschnitt der Zahlungszeitpunkte UND das Maß für Zinsempfindlichkeit (mit $(1+y)$-Korrektur)
+%    \item \textbf{Modified Duration} ($D_{\text{mod}} = 4{,}40$): Die direkte, praktische Form für Preisänderungsberechnungen
+%\end{itemize}
+%
+%\vspace{0.3cm}
+%
+%\textbf{Praktische Anwendung mit $D_{\text{mod}} = 4{,}40$}:
+%
+%\vspace{0.3cm}
+%
+%\textbf{Szenario 1: Zinsen steigen um 1\%} (von 5\% auf 6\%)
+%
+%\[
+%\frac{\Delta P}{P} \approx -4{,}40 \times 0{,}01 = -0{,}044 = -4{,}4\%
+%\]
+%
+%\begin{itemize}
+%    \item Alter Preis: 95,588 EUR
+%    \item Vorhergesagter neuer Preis: $95{,}588 \times (1 - 0{,}044) = 91{,}38$ EUR
+%    \item Exakter Preis bei YTM = 6\%: \textbf{91,578 EUR}
+%    \item Fehler: nur 0,20 EUR!
+%\end{itemize}
+%
+%\textbf{Szenario 2: Zinsen sinken um 1\%} (von 5\% auf 4\%)
+%
+%\[
+%\frac{\Delta P}{P} \approx -4{,}40 \times (-0{,}01) = +0{,}044 = +4{,}4\%
+%\]
+%
+%\begin{itemize}
+%    \item Alter Preis: 95,588 EUR
+%    \item Vorhergesagter neuer Preis: $95{,}588 \times (1 + 0{,}044) = 99{,}80$ EUR
+%    \item Exakter Preis bei YTM = 4\%: \textbf{100,00 EUR}
+%    \item Fehler: nur 0,20 EUR!
+%\end{itemize}
+%
+%\vspace{0.3cm}
+%
+%\textbf{Interpretation}: Die Duration von 4,40 bedeutet, dass bei 1\% Zinsänderung der Preis um ca. 4,4\% in die \textbf{entgegengesetzte Richtung} ändert:
+%\begin{itemize}
+%    \item Zinsen $\uparrow$ 1\% $\Rightarrow$ Preis $\downarrow$ 4,4\%
+%    \item Zinsen $\downarrow$ 1\% $\Rightarrow$ Preis $\uparrow$ 4,4\%
+%\end{itemize}
+%
+%\textbf{Duration ist also ein Maß für das Zinsrisiko}: Hohe Duration = hohe Zinsempfindlichkeit = hohes Risiko bei Zinsänderungen.
+%\end{statbeispiel}
+
+\subsection{Modified Duration}
+
+\begin{statdef}{Modified Duration}{modified_duration_def}
+Die \textbf{Modified Duration} $D_{\text{mod}}$ ist die Macaulay Duration dividiert durch $(1+y)$:
+\[
+D_{\text{mod}} = \frac{D_{\text{mac}}}{1+y}
+\]
+
+\textbf{Variablen}:
+\begin{itemize}
+    \item $D_{\text{mac}}$ = Macaulay Duration (gewichteter Durchschnitt der Zahlungszeitpunkte)
+    \item $y$ = Yield to Maturity (pro Periode)
+\end{itemize}
+
+\textbf{Interpretation}: Die Modified Duration misst die direkte relative Zinsempfindlichkeit des Anleihenpreises.
+\end{statdef}
+
+\begin{stattheorem}{Modified Duration als direkte Zinsempfindlichkeit}{modified_duration_herleitung}
+Die Modified Duration ist mathematisch äquivalent zur relativen Zinsempfindlichkeit:
+\begin{equation}\label{eq:modified_duration_def}
+D_{\text{mod}} = -\frac{1}{P} \cdot \frac{dP}{dy}
+\end{equation}
+
+Das heißt: Die prozentuale Preisänderung bei einer Zinsänderung $\Delta y$ ist:
+\begin{equation}\label{eq:modified_duration_approx}
+\frac{\Delta P}{P} \approx -D_{\text{mod}} \cdot \Delta y
+\end{equation}
+\end{stattheorem}
+
+\begin{statbeweis}{Herleitung der Modified Duration}{beweis_modified_duration}
+Wir beginnen mit der Macaulay Duration:
+\[
+D_{\text{mac}} = -\frac{1}{P} \cdot \frac{dP}{dy} \cdot (1+y)
+\]
+
+\textbf{Schritt 1: Division durch $(1+y)$}
+
+Dividieren wir beide Seiten durch $(1+y)$:
+\[
+\frac{D_{\text{mac}}}{1+y} = -\frac{1}{P} \cdot \frac{dP}{dy}
+\]
+
+\textbf{Schritt 2: Definition der Modified Duration}
+
+Die linke Seite ist per Definition die Modified Duration:
+\[
+D_{\text{mod}} = \frac{D_{\text{mac}}}{1+y} = -\frac{1}{P} \cdot \frac{dP}{dy}
+\]
+
+\textbf{Schritt 3: Interpretation}
+
+Der Ausdruck $-\frac{1}{P} \cdot \frac{dP}{dy}$ ist die relative Ableitung des Preises nach der Rendite. Bei kleinen Änderungen $\Delta y$ gilt:
+\[
+\frac{\Delta P}{P} \approx -\frac{1}{P} \cdot \frac{dP}{dy} \cdot \Delta y = D_{\text{mod}} \cdot \Delta y
+\]
+
+Das Minuszeichen zeigt: Preise und Zinsen bewegen sich in entgegengesetzte Richtungen.
+\end{statbeweis}
+
+\vspace{0.3cm}
+
+\textbf{Warum definiert man die Modified Duration so?}
+
+Die Macaulay Duration hat die Form $-\frac{1}{P} \cdot \frac{dP}{dy} \cdot (1+y)$ -- also die relative Zinsempfindlichkeit \textbf{multipliziert} mit dem Faktor $(1+y)$.
+
+Für die praktische Anwendung möchte man aber die \textbf{direkte} relative Zinsempfindlichkeit, also:
+\[
+-\frac{1}{P} \cdot \frac{dP}{dy}
+\]
+
+Daher entfernt man den Faktor $(1+y)$ durch Division und erhält die Modified Duration:
+\[
+D_{\text{mod}} = \frac{D_{\text{mac}}}{1+y}
+\]
+
+Diese sagt dann direkt: "Bei 1\% Zinsänderung ändert sich der Preis um $D_{\text{mod}}$\%".
+
+
+\begin{statbeispiel}{Duration-Berechnung}{beispiel_duration}
+Für unsere 3-jährige Anleihe (5\% Coupon, YTM 4\%, Preis 102,782):
+
+\begin{table}[H]
+\centering
+\begin{tabular}{cccc}
+\toprule
+$t$ & $CF_t$ & $\text{PV}(CF_t)$ & $t \times \text{PV}(CF_t)$ \\
+\midrule
+1 & 5 & 4,808 & 4,808 \\
+2 & 5 & 4,623 & 9,246 \\
+3 & 105 & 93,351 & 280,053 \\
+\midrule
+Summe & & 102,782 & 294,107 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\[
+D_{\text{mac}} = \frac{294{,}107}{102{,}782} = 2{,}861 \text{ Jahre}
+\]
+
+\[
+D_{\text{mod}} = \frac{2{,}861}{1{,}04} = 2{,}751 \text{ Jahre}
+\]
+
+\textbf{Interpretation}: Bei einem Zinsanstieg von 1\% (von 4\% auf 5\%) fällt der Preis um ca. 2,75\%.
+\end{statbeispiel}
+
+\section{Taylor-Approximation: Die mathematische Begründung}
+
+\textbf{Die fundamentale Frage}: Wie ändert sich der Anleihenpreis, wenn sich die Rendite ändert?
+
+\subsection{Die Taylor-Reihe}
+
+\begin{statdef}{Taylor-Reihe}{taylor_reihe_vollstaendig}
+Sei $f(x)$ eine unendlich oft differenzierbare Funktion. Die Taylor-Reihe um den Punkt $x_0$ ist die unendliche Reihe:
+\begin{equation}\label{eq:taylor_vollstaendig}
+f(x_0 + h) = f(x_0) + f'(x_0) \cdot h + \frac{1}{2!} f''(x_0) \cdot h^2 + \frac{1}{3!} f'''(x_0) \cdot h^3 + \ldots = \sum_{n=0}^{\infty} \frac{f^{(n)}(x_0)}{n!} h^n
+\end{equation}
+
+\textbf{Variablen}:
+\begin{itemize}
+    \item $f(x)$ = Die zu approximierende Funktion
+    \item $x_0$ = Entwicklungspunkt
+    \item $h$ = Änderung (hier: $h = x - x_0$)
+    \item $f^{(n)}(x_0)$ = $n$-te Ableitung an der Stelle $x_0$
+    \item $n!$ = Fakultät von $n$
+\end{itemize}
+
+\textbf{Interpretation}: Die Taylor-Reihe stellt eine Funktion als unendliche Summe von Potenzen dar. Jeder Term höherer Ordnung erfasst zusätzliche Krümmungsinformationen.
+\end{statdef}
+
+\subsection{Approximation zweiter Ordnung}
+
+In der Praxis verwenden wir nur die ersten drei Terme der Taylor-Reihe (Gleichung \eqref{eq:taylor_vollstaendig}):
+
+\begin{statdef}{Taylor-Approximation zweiter Ordnung}{taylor_approx_zweiter_ordnung}
+\begin{equation}\label{eq:taylor_zweiter_ordnung}
+f(x_0 + h) \approx f(x_0) + f'(x_0) \cdot h + \frac{1}{2} f''(x_0) \cdot h^2
+\end{equation}
+
+Dies ist die Approximation, bei der wir nach dem quadratischen Term abbrechen. Für die Preisfunktion sind die benötigten Ableitungen vorhanden (siehe Bemerkung \ref{statbem:differenzierbarkeit_preisfunktion}).
+\end{statdef}
+
+\textbf{Warum ist diese Approximation gerechtfertigt?}
+
+Der Restterm (Fehler) der Taylor-Approximation zweiter Ordnung ist von der Ordnung $O(h^3)$:
+
+\[
+\text{Restterm} = \frac{1}{3!} f'''(\xi) \cdot h^3 \quad \text{für ein } \xi \in (x_0, x_0 + h)
+\]
+
+Das bedeutet:
+\begin{itemize}
+    \item Für \textit{kleine Änderungen} $h$ (z.B. $h = 0{,}01$ für 1\% Zinsänderung) ist $h^3 = 0{,}000001$ extrem klein
+    \item Der Fehler durch Weglassen der höheren Terme ist \textit{vernachlässigbar} klein
+    \item Die Terme erster und zweiter Ordnung erfassen bereits die wesentliche Dynamik
+\end{itemize}
+
+\begin{statbemerkung}{Praktische Rechtfertigung}{taylor_rechtfertigung}
+Für typische Zinsänderungen im Bereich von $\pm 1$--$2$\% ($h = 0{,}01$ bis $0{,}02$) gilt:
+\begin{itemize}
+    \item Linearer Term: $\propto h$ (Größenordnung $10^{-2}$)
+    \item Quadratischer Term: $\propto h^2$ (Größenordnung $10^{-4}$)
+    \item Kubischer Term: $\propto h^3$ (Größenordnung $10^{-6}$)
+\end{itemize}
+
+Der kubische Term ist um den Faktor 100 kleiner als der quadratische und kann daher vernachlässigt werden. Die Approximation zweiter Ordnung liefert eine sehr präzise Beschreibung der Preisänderung.
+\end{statbemerkung}
+
+\subsection{Anwendung auf die Preisfunktion}
+
+Wir wenden die Taylor-Approximation auf die Preisfunktion der Anleihe (Gleichung \eqref{eq:preisfunktion}) an. Die Preisfunktion ist für alle relevanten Zinssätze beliebig oft differenzierbar (siehe Bemerkung \ref{statbem:differenzierbarkeit_preisfunktion}):
+
+\[
+P(y) = \sum_{t=1}^{T} \frac{CF_t}{(1+y)^t}
+\]
+
+Wir setzen:
+\begin{itemize}
+    \item $f(y) = P(y)$ (Preisfunktion der Anleihe, siehe Gleichung \eqref{eq:preisfunktion})
+    \item $x_0 = y$ (aktueller Zinssatz)
+    \item $h = \Delta y$ (Zinsänderung)
+\end{itemize}
+
+Die Taylor-Entwicklung der Preisfunktion $P(y)$ um den aktuellen Zinssatz $y$ lautet (Anwendung von Gleichung \eqref{eq:taylor_zweiter_ordnung} auf Gleichung \eqref{eq:preisfunktion}):
+
+\begin{equation}\label{eq:preis_taylor}
+P(y + \Delta y) \approx P(y) + \frac{dP}{dy} \Delta y + \frac{1}{2} \frac{d^2P}{dy^2} (\Delta y)^2
+\end{equation}
+
+Umgestellt nach der Preisänderung $\Delta P = P(y + \Delta y) - P(y)$:
+
+\begin{equation}\label{eq:preis_aenderung_absolut}
+\Delta P \approx \frac{dP}{dy} \Delta y + \frac{1}{2} \frac{d^2P}{dy^2} (\Delta y)^2
+\end{equation}
+
+Division durch $P$ ergibt die \textit{relative Preisänderung}:
+
+\begin{equation}\label{eq:preis_aenderung_relativ}
+\frac{\Delta P}{P} \approx \frac{1}{P} \cdot \frac{dP}{dy} \Delta y + \frac{1}{2P} \cdot \frac{d^2P}{dy^2} (\Delta y)^2
+\end{equation}
+
+\subsection{Verbindung zur Modified Duration}
+
+Wir haben bereits die Modified Duration definiert (Gleichung \eqref{eq:modified_duration_def}):
+
+\begin{equation}\label{eq:modified_duration_recall}
+D_{\text{mod}} = -\frac{1}{P} \cdot \frac{dP}{dy}
+\end{equation}
+
+Das bedeutet: Der \textit{erste Term} in Gleichung \eqref{eq:preis_aenderung_relativ} ist exakt die Modified Duration:
+
+\[
+\frac{1}{P} \cdot \frac{dP}{dy} = -D_{\text{mod}}
+\]
+
+Eingesetzt in die Taylor-Formel (Gleichung \eqref{eq:preis_aenderung_relativ}):
+
+\[
+\frac{\Delta P}{P} \approx -D_{\text{mod}} \cdot \Delta y + \frac{1}{2P} \cdot \frac{d^2P}{dy^2} (\Delta y)^2
+\]
+
+\subsection{Notwendigkeit eines zweiten Terms}
+
+Die Modified Duration allein (erster Term) liefert nur eine \textit{lineare Approximation}. Für größere Zinsänderungen wird diese ungenau, weil die Preis-Zins-Beziehung \textit{nicht linear} ist, sondern gekrümmt (konvex).
+
+Der \textit{zweite Term} der Taylor-Entwicklung erfasst genau diese Krümmung. Er enthält die zweite Ableitung $\frac{d^2P}{dy^2}$ und motiviert die Definition der \textit{Convexity}.
+
+\section{Convexity}
+
+\subsection{Definition}
+
+Um den zweiten Term der Taylor-Entwicklung handhabbar zu machen, definieren wir die Convexity als die normalisierte zweite Ableitung:
+
+\begin{statdef}{Convexity}{convexity_def}
+Die Convexity ist definiert als:
+\begin{equation}\label{eq:convexity_def}
+C = \frac{1}{P} \cdot \frac{d^2P}{dy^2}
+\end{equation}
+
+Mit expliziter Formel:
+\begin{equation}\label{eq:convexity_explizit}
+C = \frac{1}{P} \cdot \frac{1}{(1+y)^2} \cdot \sum_{t=1}^{T} t(t+1) \cdot CF_t \cdot (1+y)^{-t}
+\end{equation}
+
+\textbf{Variablen}:
+\begin{itemize}
+    \item $C$ = Convexity (dimensionslos)
+    \item $\frac{d^2P}{dy^2}$ = Zweite Ableitung des Preises nach der YTM
+    \item $t(t+1)$ = Zeitgewichtung (beachte: $t$ mal $(t+1)$, nicht $t^2$)
+\end{itemize}
+\end{statdef}
+
+\subsection{Herleitung der Convexity-Formel}
+
+\begin{statbeweis}{Herleitung der Convexity-Formel}{beweis_convexity}
+Ausgehend von der ersten Ableitung:
+\[
+\frac{dP}{dy} = -\frac{1}{1+y} \sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+Bilden wir die zweite Ableitung mit der Produktregel:
+\[
+\frac{d^2P}{dy^2} = \frac{d}{dy}\left[-\frac{1}{1+y}\right] \cdot \sum t \cdot CF_t \cdot (1+y)^{-t} + \left[-\frac{1}{1+y}\right] \cdot \frac{d}{dy}\left[\sum t \cdot CF_t \cdot (1+y)^{-t}\right]
+\]
+
+\textbf{Term 1}:
+\[
+\frac{1}{(1+y)^2} \sum_{t=1}^{T} t \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+\textbf{Term 2}:
+\[
+\frac{1}{(1+y)^2} \sum_{t=1}^{T} t^2 \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+Kombination:
+\[
+\frac{d^2P}{dy^2} = \frac{1}{(1+y)^2} \sum_{t=1}^{T} (t + t^2) \cdot CF_t \cdot (1+y)^{-t} = \frac{1}{(1+y)^2} \sum_{t=1}^{T} t(t+1) \cdot CF_t \cdot (1+y)^{-t}
+\]
+
+Division durch $P$ ergibt die Convexity-Formel.
+\end{statbeweis}
+
+\subsection{Die vollständige Preisänderungsformel}
+
+Mit den Definitionen von Modified Duration (Gleichung \eqref{eq:modified_duration_def}) und Convexity (Gleichung \eqref{eq:convexity_def}) können wir nun die Taylor-Entwicklung (Gleichung \eqref{eq:preis_aenderung_relativ}) kompakt schreiben:
+
+\begin{stattheorem}{Preisänderungsformel}{taylor_approx}
+Für eine Zinsänderung $\Delta y$ lässt sich die Preisänderung approximieren durch:
+\begin{equation}\label{eq:preis_aenderung_final}
+\frac{\Delta P}{P} \approx -D_{\text{mod}} \cdot \Delta y + \frac{1}{2} \cdot C \cdot (\Delta y)^2
+\end{equation}
+
+\textbf{Variablen}:
+\begin{itemize}
+    \item $\Delta P$ = Preisänderung
+    \item $\Delta y$ = Zinsänderung (z.B. 0,01 für 1\%)
+    \item $D_{\text{mod}}$ = Modified Duration (linearer Term = erste Ableitung, siehe Gleichung \eqref{eq:modified_duration_def})
+    \item $C$ = Convexity (quadratischer Korrekturterm = zweite Ableitung, siehe Gleichung \eqref{eq:convexity_def})
+\end{itemize}
+
+\textbf{Interpretation}: Die Modified Duration erfasst die lineare Zinsempfindlichkeit (1. Ordnung), die Convexity erfasst die Krümmung (2. Ordnung). Zusammen liefern sie eine präzise Approximation der Preisänderung, die direkt aus der Taylor-Entwicklung (Gleichung \eqref{eq:taylor_zweiter_ordnung}) folgt.
+\end{stattheorem}
+
+\begin{statbemerkung}{Positive Convexity als Vorteil}{convexity_vorteil}
+Da $C > 0$ für normale Anleihen, wirkt der Convexity-Term immer positiv -- egal ob Zinsen steigen oder fallen:
+
+\begin{itemize}
+    \item Bei Zinssteigerung ($\Delta y > 0$): Der Preis fällt weniger stark als durch Duration vorhergesagt
+    \item Bei Zinssenkung ($\Delta y < 0$): Der Preis steigt stärker als durch Duration vorhergesagt
+\end{itemize}
+
+Dies ist der "Convexity-Vorteil": Die Preis-Zins-Beziehung ist konvex (gekrümmt), nicht linear.
+\end{statbemerkung}
+
+\begin{statbeispiel}{Convexity-Berechnung}{beispiel_convexity}
+Für unsere 3-jährige Anleihe:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$t$ & $t(t+1)$ & $CF_t$ & $\text{PV}(CF_t)$ & $t(t+1) \times \text{PV}(CF_t)$ \\
+\midrule
+1 & 2 & 5 & 4,808 & 9,615 \\
+2 & 6 & 5 & 4,623 & 27,738 \\
+3 & 12 & 105 & 93,351 & 1120,212 \\
+\midrule
+Summe & & & 102,782 & 1157,565 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\[
+C = \frac{1157{,}565}{102{,}782 \times 1{,}04^2} = \frac{1157{,}565}{111{,}383} = 10{,}393
+\]
+
+\textbf{Preisänderung bei 1\% Zinsanstieg} ($\Delta y = 0{,}01$):
+\[
+\frac{\Delta P}{P} \approx -2{,}751 \times 0{,}01 + \frac{1}{2} \times 10{,}393 \times (0{,}01)^2
+\]
+\[
+= -0{,}02751 + 0{,}00052 = -0{,}02699 = -2{,}70\%
+\]
+
+Ohne Convexity hätten wir -2,75\% vorhergesagt. Die Convexity reduziert den Verlust um 0,05\%.
+\end{statbeispiel}
+
+\section{Berechnungsmethoden}
+
+Es gibt drei praktische Methoden zur Berechnung von Duration und Convexity:
+
+\subsection{Methode 1: Approximationsformeln}
+
+\begin{statbemerkung}{Approximationsformeln -- schnell aber weniger genau}{approx_methode}
+Diese Methode verwendet analytische Näherungsformeln ohne explizite Cash Flow-Iteration.
+
+\textbf{Für Zero-Coupon Bonds}:
+\[
+D_{\text{mod}} = \frac{T}{1+y}
+\]
+
+wobei $T$ = Laufzeit.
+
+\textbf{Für Coupon Bonds (Approximation)}:
+\[
+D_{\text{mac}} = \frac{1+y}{y} - \frac{1 + y + T(c - y)}{c \cdot ((1+y)^T - 1) + y}
+\]
+
+wobei $c$ = Coupon-Rate.
+
+\[
+D_{\text{mod}} = \frac{D_{\text{mac}}}{1+y}
+\]
+
+\textbf{Convexity (Approximation)}:
+\[
+C \approx \frac{D_{\text{mac}}^2 + D_{\text{mac}} + T}{(1+y)^2}
+\]
+
+\textbf{Vorteil}: Sehr schnell, keine Iteration nötig\\
+\textbf{Nachteil}: Bei unregelmäßigen Coupons oder eingebetteten Optionen ungenau
+\end{statbemerkung}
+
+\subsection{Methode 2: Exakte Formeln}
+
+Dies ist die Methode aus den Abschnitten 2 und 3 -- vollständige Berechnung mit allen Cash Flows. Siehe Beispiele oben.
+
+\subsection{Methode 3: Numerische Approximation}
+
+\begin{statdef}{Numerische Duration (Finite Differenzen)}{numeric_duration}
+\[
+D_{\text{mod}} \approx \frac{P(y - \Delta y) - P(y + \Delta y)}{2 \cdot P(y) \cdot \Delta y}
+\]
+
+\textbf{Variablen}:
+\begin{itemize}
+    \item $P(y)$ = Preis bei aktuellem Zins $y$
+    \item $P(y - \Delta y)$ = Preis bei leicht niedrigerem Zins
+    \item $P(y + \Delta y)$ = Preis bei leicht höherem Zins
+    \item $\Delta y$ = Kleine Zinsänderung (z.B. 0,0001 = 1 Basispunkt)
+\end{itemize}
+
+\textbf{Algorithmus}:
+\begin{enumerate}
+    \item Berechne $P(y)$
+    \item Berechne $P(y - 0{,}0001)$
+    \item Berechne $P(y + 0{,}0001)$
+    \item Duration = $\frac{P(y-\Delta y) - P(y+\Delta y)}{2 \times P(y) \times \Delta y}$
+\end{enumerate}
+\end{statdef}
+
+\begin{statdef}{Numerische Convexity}{numeric_convexity}
+\[
+C \approx \frac{P(y - \Delta y) + P(y + \Delta y) - 2 \cdot P(y)}{P(y) \cdot (\Delta y)^2}
+\]
+
+\textbf{Algorithmus}: Gleich wie bei Duration, aber andere Formel.
+\end{statdef}
+
+\textbf{R-Code Beispiel}:
+\begin{lstlisting}
+calculate_duration_numeric <- function(bond, ytm, delta_y = 0.0001) {
+  p_base <- price_bond(bond, ytm)
+  p_down <- price_bond(bond, ytm - delta_y)
+  p_up   <- price_bond(bond, ytm + delta_y)
+
+  duration <- (p_down - p_up) / (2 * p_base * delta_y)
+  return(duration)
+}
+
+calculate_convexity_numeric <- function(bond, ytm, delta_y = 0.0001) {
+  p_base <- price_bond(bond, ytm)
+  p_down <- price_bond(bond, ytm - delta_y)
+  p_up   <- price_bond(bond, ytm + delta_y)
+
+  convexity <- (p_down + p_up - 2 * p_base) / (p_base * delta_y^2)
+  return(convexity)
+}
+\end{lstlisting}
+
+\section{Diskontierung: YTM vs. Zero Rates vs. Spreads}
+
+\subsection{Das Problem mit YTM}
+
+\begin{statbemerkung}{YTM-Vereinfachung}{ytm_problem}
+Die YTM unterstellt, dass \textbf{alle} Cash Flows mit demselben Zinssatz diskontiert werden -- unabhängig von ihrer Laufzeit. Dies ist unrealistisch!
+
+In der Realität:
+\begin{itemize}
+    \item Kurzfristige Zinsen $\neq$ langfristige Zinsen (Zinsstrukturkurve)
+    \item Verschiedene Emittenten haben unterschiedliche Kreditrisiken
+    \item Liquiditätsprämien variieren
+\end{itemize}
+
+\textbf{Warum YTM trotzdem?}
+\begin{itemize}
+    \item Einfachheit: Eine Zahl beschreibt die Rendite
+    \item Vergleichbarkeit: Marktstandard
+    \item Approximation: Oft ausreichend genau
+\end{itemize}
+\end{statbemerkung}
+
+\subsection{Zero Rates (Spot Rates)}
+
+\begin{statdef}{Zero Rate / Spot Rate}{zero_rate}
+Die Zero Rate $z_t$ für Laufzeit $t$ ist der Zinssatz für eine Zero-Coupon-Anleihe mit genau dieser Laufzeit:
+\[
+P_{\text{Zero}, t} = \frac{N}{(1+z_t)^t}
+\]
+
+\textbf{Variablen}:
+\begin{itemize}
+    \item $z_t$ = Zero Rate für Laufzeit $t$ (auch Spot Rate genannt)
+    \item $N$ = Nominalwert (Face Value)
+    \item $P_{\text{Zero}, t}$ = Preis eines Zero-Coupon Bonds mit Laufzeit $t$
+\end{itemize}
+
+\textbf{Bewertung mit Spot Rates}:
+\[
+P = \sum_{t=1}^{T} \frac{CF_t}{(1+z_t)^t}
+\]
+
+Jeder Cash Flow wird mit dem Zinssatz diskontiert, der für genau diese Laufzeit gilt.
+\end{statdef}
+
+\begin{statbeispiel}{YTM vs. Zero Rates}{ytm_vs_zero}
+3-jährige Anleihe, 5\% Coupon, Nominal 100:
+
+\textbf{Gegebene Zero Rates}:
+$z_1 = 2\%$, $z_2 = 3\%$, $z_3 = 4\%$
+
+\textbf{Bewertung mit Zero Rates}:
+\[
+P = \frac{5}{1{,}02} + \frac{5}{1{,}03^2} + \frac{105}{1{,}04^3} = 4{,}902 + 4{,}717 + 93{,}350 = 102{,}969
+\]
+
+\textbf{Implizite YTM} (Rückrechnung): $y \approx 3{,}67\%$
+
+\textbf{Interpretation}: Die YTM (3,67\%) ist ein gewichteter Durchschnitt der Zero Rates (2\%, 3\%, 4\%).
+\end{statbeispiel}
+
+\subsection{Credit Spreads}
+
+\begin{statdef}{Credit Spread}{credit_spread}
+Der Credit Spread $s$ ist die zusätzliche Rendite, die ein Investor für das Kreditrisiko eines Emittenten verlangt:
+\[
+\text{Risky Yield} = \text{Risk-free Rate} + \text{Credit Spread}
+\]
+
+\textbf{Variablen}:
+\begin{itemize}
+    \item $s$ oder $s_t$ = Credit Spread (in Prozent oder Basispunkten)
+    \item 1 Basispunkt (bp) = 0,01\%
+\end{itemize}
+
+\textbf{Bewertung mit Spreads}:
+\[
+P = \sum_{t=1}^{T} \frac{CF_t}{(1+z_t + s_t)^t}
+\]
+
+wobei $z_t$ die risikofreie Zero Rate und $s_t$ der Credit Spread ist.
+\end{statdef}
+
+\begin{statbeispiel}{Corporate Bond mit Spread}{corporate_spread}
+Gleiche Anleihe, aber Corporate Bond mit konstantem Spread $s = 1{,}5\%$:
+
+\textbf{Spread-adjustierte Rates}:
+\begin{itemize}
+    \item Jahr 1: $2\% + 1{,}5\% = 3{,}5\%$
+    \item Jahr 2: $3\% + 1{,}5\% = 4{,}5\%$
+    \item Jahr 3: $4\% + 1{,}5\% = 5{,}5\%$
+\end{itemize}
+
+\textbf{Bewertung}:
+\[
+P = \frac{5}{1{,}035} + \frac{5}{1{,}045^2} + \frac{105}{1{,}055^3} = 4{,}831 + 4{,}578 + 89{,}524 = 98{,}933
+\]
+
+\textbf{Interpretation}: Die Corporate Bond ist weniger wert (98,933 vs. 102,969), weil Kreditrisiko eingepreist wird.
+\end{statbeispiel}
+
+\subsection{Verschiedene Duration-Typen}
+
+\begin{statdef}{Key Rate Duration}{key_rate_duration}
+Die Key Rate Duration $D_k$ misst die Preissensitivität bzgl. einer Änderung der Zero Rate an einem spezifischen Punkt $k$ der Zinskurve:
+\[
+D_k = -\frac{1}{P} \cdot \frac{\partial P}{\partial z_k}
+\]
+
+\textbf{Variablen}:
+\begin{itemize}
+    \item $D_k$ = Key Rate Duration für Laufzeit $k$
+    \item $z_k$ = Zero Rate an Punkt $k$ (z.B. 2Y, 5Y, 10Y)
+    \item $\frac{\partial P}{\partial z_k}$ = Partielle Ableitung (nur $z_k$ ändert sich)
+\end{itemize}
+
+\textbf{Anwendung}: Mehrere Key Rate Durations (z.B. für 2Y, 5Y, 10Y) zeigen, wie sensitiv die Anleihe auf Änderungen an verschiedenen Punkten der Zinskurve reagiert.
+\end{statdef}
+
+\begin{statdef}{Spread Duration}{spread_duration}
+Die Spread Duration misst die Preissensitivität bzgl. Änderungen des Credit Spreads:
+\[
+D_{\text{spread}} = -\frac{1}{P} \cdot \frac{\partial P}{\partial s}
+\]
+
+\textbf{Variablen}:
+\begin{itemize}
+    \item $D_{\text{spread}}$ = Spread Duration
+    \item $s$ = Credit Spread
+\end{itemize}
+
+Oft gilt: $D_{\text{spread}} \approx D_{\text{mod}}$
+\end{statdef}
+
+\section{Zusammenfassung und Vergleich}
+
+\subsection{Methodenvergleich}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Kriterium} & \textbf{Approximation} & \textbf{Exakt} & \textbf{Numerisch} \\
+\midrule
+Genauigkeit & Mittel & Hoch & Hoch \\
+Geschwindigkeit & Sehr schnell & Mittel & Langsam \\
+Komplexität & Niedrig & Mittel & Niedrig \\
+Flexibilität & Niedrig & Mittel & Hoch \\
+Per Hand & Ja & Ja (aufwändig) & Nein \\
+Für irreguläre CF & Nein & Ja & Ja \\
+\bottomrule
+\end{tabular}
+\caption{Vergleich der Berechnungsmethoden}
+\end{table}
+
+\subsection{Diskontierungsmethoden}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lp{10cm}}
+\toprule
+\textbf{Methode} & \textbf{Verwendung} \\
+\midrule
+\textbf{YTM} &
+Schnelle Vergleiche, Quotierung, erste Approximation \\[0.3cm]
+
+\textbf{Zero Rates} &
+Präzise Bewertung, Arbitrage-freie Preisbildung, Derivate \\[0.3cm]
+
+\textbf{Spreads} &
+Credit-Analyse, Corporate Bonds, Kreditrisiko-Hedging \\[0.3cm]
+
+\textbf{Key Rate Duration} &
+Komplexes Zinsrisiko-Management, Immunisierung \\
+\bottomrule
+\end{tabular}
+\caption{Anwendungsgebiete der Diskontierungsmethoden}
+\end{table}
+
+\subsection{Hierarchie der Genauigkeit}
+
+\[
+\boxed{\text{YTM}} \quad < \quad \boxed{\text{Zero Rates}} \quad < \quad \boxed{\text{Zero Rates + Spreads}} \quad < \quad \boxed{\text{Key Rate Durations}}
+\]
+
+Von links nach rechts: Zunehmende Genauigkeit, aber auch zunehmende Komplexität.
+
+\subsection{Die wichtigsten Formeln}
+
+\begin{statbox}[Kern-Formeln für Duration und Convexity]
+\begin{align*}
+\text{Barwert:} \quad & P = \sum_{t=1}^{T} \frac{CF_t}{(1+y)^t} \\[0.3cm]
+\text{Macaulay Duration:} \quad & D_{\text{mac}} = \frac{1}{P} \sum_{t=1}^{T} t \cdot \frac{CF_t}{(1+y)^t} \\[0.3cm]
+\text{Modified Duration:} \quad & D_{\text{mod}} = \frac{D_{\text{mac}}}{1+y} = -\frac{1}{P} \frac{dP}{dy} \\[0.3cm]
+\text{Convexity:} \quad & C = \frac{1}{P(1+y)^2} \sum_{t=1}^{T} t(t+1) \cdot \frac{CF_t}{(1+y)^t} \\[0.3cm]
+\text{Preisänderung:} \quad & \frac{\Delta P}{P} \approx -D_{\text{mod}} \cdot \Delta y + \frac{1}{2} C \cdot (\Delta y)^2
+\end{align*}
+\end{statbox}
+
+\section{Spezialfälle}
+
+\subsection{Zero-Coupon Bond}
+
+\begin{stattheorem}{Duration eines Zero-Coupon Bonds}{zero_duration}
+Für einen Zero-Coupon Bond mit Laufzeit $T$ gilt:
+\[
+D_{\text{mac}} = T \quad \text{und} \quad D_{\text{mod}} = \frac{T}{1+y}
+\]
+
+\textbf{Begründung}: Ein Zero-Coupon Bond hat nur einen einzigen Cash Flow zum Zeitpunkt $T$, daher ist der gewichtete Durchschnitt der Zeitpunkte genau $T$.
+\end{stattheorem}
+
+\begin{stattheorem}{Convexity eines Zero-Coupon Bonds}{zero_convexity}
+Für einen Zero-Coupon Bond mit Laufzeit $T$ gilt:
+\[
+C = \frac{T(T+1)}{(1+y)^2}
+\]
+\end{stattheorem}
+
+\subsection{Portfolio-Duration}
+
+\begin{stattheorem}{Additivität der Duration}{portfolio_duration}
+Für ein Portfolio mit Gewichten $w_i$ und Einzel-Durations $D_i$ gilt:
+\[
+D_{\text{Portfolio}} = \sum_{i=1}^{n} w_i \cdot D_i
+\]
+
+wobei $w_i = \frac{P_i}{P_{\text{Portfolio}}}$ (Anteil am Gesamtwert) und $\sum_{i=1}^{n} w_i = 1$.
+
+\textbf{Variablen}:
+\begin{itemize}
+    \item $w_i$ = Gewicht der Anleihe $i$ im Portfolio
+    \item $D_i$ = Duration der Anleihe $i$
+    \item $P_i$ = Preis der Anleihe $i$
+    \item $P_{\text{Portfolio}}$ = Gesamtwert des Portfolios
+\end{itemize}
+\end{stattheorem}
+
+\section{Schlussbemerkung}
+
+Duration und Convexity sind nicht nur praktische Risikomaße, sondern haben eine solide mathematische Grundlage in der Differentialrechnung:
+
+\begin{itemize}
+    \item \textbf{Duration} = Erste Ableitung des Preises nach dem Zins (normiert)
+    \item \textbf{Convexity} = Zweite Ableitung des Preises nach dem Zins (normiert)
+    \item \textbf{Preisänderungsformel} = Taylor-Approximation zweiter Ordnung
+\end{itemize}
+
+Diese Konzepte sind fundamental für Zinsrisikomanagement, Portfolio-Immunisierung und Anleihenhandel in der Finanzwirtschaft.
+
+\end{document}

@@ -1,0 +1,98 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\geometry{margin=2.5cm}
+
+% Kopf- und Fußzeile
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Übungsaufgaben: Exponentialverteilung}
+\fancyhead[R]{Seite \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Math operators
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+
+\begin{document}
+
+\begin{center}
+{\Huge\bfseries Übungsaufgaben}\\[0.5cm]
+{\LARGE Exponentialverteilung}\\[1cm]
+{\large Prüfungsvorbereitung Statistik}
+\end{center}
+
+\vspace{1cm}
+
+\section*{Wichtige Formeln}
+
+\textbf{Exponentialverteilung} $X \sim \text{Exp}(\lambda)$:
+
+\begin{itemize}
+\item \textbf{Dichtefunktion}: $f(x) = \lambda e^{-\lambda x}$ für $x \geq 0$
+\item \textbf{Verteilungsfunktion}: $F(x) = P(X \leq x) = 1 - e^{-\lambda x}$ für $x \geq 0$
+\item \textbf{Erwartungswert}: $\E[X] = \frac{1}{\lambda}$
+\item \textbf{Varianz}: $\Var(X) = \frac{1}{\lambda^2}$
+\item \textbf{Wahrscheinlichkeit}: $P(X > x) = e^{-\lambda x}$
+\item \textbf{Gedächtnislosigkeit}: $P(X > s + t \mid X > s) = P(X > t)$
+\end{itemize}
+
+\textbf{Wichtig}: Der Parameter $\lambda$ ist die \textbf{Rate} (z.B. Ereignisse pro Zeiteinheit), während $\frac{1}{\lambda}$ die \textbf{mittlere Wartezeit} ist.
+
+\vspace{1cm}
+
+\section*{Aufgaben}
+
+\subsection*{Aufgabe 1: Wartezeit an der Bushaltestelle}
+
+An einer Bushaltestelle kommt durchschnittlich alle 10 Minuten ein Bus. Die Wartezeit $X$ (in Minuten) bis zum nächsten Bus ist exponentialverteilt.
+
+\begin{enumerate}
+\item[(a)] Bestimmen Sie den Parameter $\lambda$ der Exponentialverteilung.
+\item[(b)] Wie groß ist die Wahrscheinlichkeit, dass Sie höchstens 5 Minuten warten müssen?
+\item[(c)] Wie groß ist die Wahrscheinlichkeit, dass Sie länger als 15 Minuten warten müssen?
+\item[(d)] Sie warten bereits 8 Minuten. Wie groß ist die Wahrscheinlichkeit, dass Sie noch mindestens weitere 10 Minuten warten müssen?
+\end{enumerate}
+
+\vspace{5cm}
+
+\subsection*{Aufgabe 2: Lebensdauer von LED-Lampen}
+
+Die Lebensdauer von LED-Lampen folgt einer Exponentialverteilung mit einer durchschnittlichen Lebensdauer von 20.000 Stunden.
+
+\begin{enumerate}
+\item[(a)] Bestimmen Sie den Parameter $\lambda$ und berechnen Sie die Varianz der Lebensdauer.
+\item[(b)] Wie groß ist die Wahrscheinlichkeit, dass eine LED-Lampe mindestens 25.000 Stunden funktioniert?
+\item[(c)] Ein Hersteller möchte eine Garantiezeit festlegen, sodass höchstens 10\% der Lampen innerhalb der Garantiezeit ausfallen. Wie lang sollte die Garantiezeit sein?
+\end{enumerate}
+
+\vspace{5cm}
+
+\subsection*{Aufgabe 3: Kundenankünfte im Restaurant}
+
+In einem Restaurant kommen durchschnittlich 4 Kunden pro Stunde an. Die Zeit $T$ (in Minuten) zwischen zwei aufeinanderfolgenden Kundenankünften ist exponentialverteilt.
+
+\begin{enumerate}
+\item[(a)] Bestimmen Sie den Parameter $\lambda$ (beachten Sie die Einheit: Minuten!).
+\item[(b)] Wie groß ist die Wahrscheinlichkeit, dass zwischen zwei Kunden mehr als 20 Minuten vergehen?
+\item[(c)] In einem Zeitraum von 30 Minuten kamen bereits 3 Kunden. Der letzte Kunde kam vor genau 10 Minuten. Wie groß ist die Wahrscheinlichkeit, dass der nächste Kunde in den kommenden 5 Minuten kommt?
+\end{enumerate}
+
+\vspace{5cm}
+
+\section*{Hinweise zur Bearbeitung}
+
+\begin{itemize}
+\item Achten Sie auf die Einheiten! Wenn $\lambda$ in „pro Minute" angegeben ist, müssen auch alle Zeiten in Minuten sein.
+\item Die Exponentialverteilung ist \textbf{gedächtnislos}: Bereits vergangene Wartezeiten beeinflussen die zukünftige Wartezeit nicht.
+\item Verwenden Sie $e \approx 2{,}71828$ oder die e-Taste Ihres Taschenrechners.
+\item Für $P(X > x)$ gilt die einfache Formel: $P(X > x) = e^{-\lambda x}$
+\item Für $P(X \leq x)$ gilt: $P(X \leq x) = 1 - e^{-\lambda x}$
+\end{itemize}
+
+\end{document}
