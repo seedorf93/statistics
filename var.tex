@@ -21,6 +21,7 @@
 \usepackage{xcolor}
 \usepackage{multirow}
 \usepackage{array}
+\usepackage{longtable}
 \usepackage{caption}
 \usepackage{subcaption}
 
@@ -261,6 +262,58 @@ Denken und Methoden zu vermitteln und sie sowohl für praktische Anwendungen als
 weiterführende Studien in der Statistik oder verwandten Bereichen zu qualifizieren.
 
 \tableofcontents
+
+\chapter*{Rechtsrahmen}
+\addcontentsline{toc}{chapter}{Rechtsrahmen}
+
+Die folgenden Rechtsakte und Leitlinien bilden den für dieses Skript relevanten Rahmen für die Risikomessung in OGAW und AIF.
+
+\subsection*{Europäische Rechtsakte}
+
+\begin{longtable}{@{}p{4cm}p{11cm}@{}}
+\textit{OGAW-Richtlinie} &
+Richtlinie 2009/65/EG des Europäischen Parlaments und des Rates zur Koordinierung der Rechts- und Verwaltungsvorschriften betreffend bestimmte Organismen für gemeinsame Anlagen in Wertpapieren (OGAW)
+\par\smallskip
+{\small\itshape Relevanz: Grundgesetz der OGAW-Welt. Art.\,51 Abs.\,3 verpflichtet zur Begrenzung des mit Derivaten verbundenen Gesamtrisikos -- der Rechtsgrund, aus dem OGAW überhaupt ein Marktrisikomaß wie den VaR berechnen müssen.} \\[0.9em]
+\textit{OGAW-Durchführungs\-richtlinie} &
+Richtlinie 2010/43/EU der Kommission zur Durchführung der Richtlinie 2009/65/EG des Europäischen Parlaments und des Rates im Hinblick auf organisatorische Anforderungen, Interessenkonflikte, Wohlverhalten, Risikomanagement und den Inhalt der Vereinbarung zwischen Verwahrstelle und Verwaltungsgesellschaft
+\par\smallskip
+{\small\itshape Relevanz: Konkretisiert für OGAW die Anforderungen an Risikomanagement-Grundsätze, die Messung des Gesamtrisikos und das Liquiditätsrisikomanagement einschließlich Stresstests -- der Prozessrahmen, in dem VaR und LST betrieben werden.} \\[0.9em]
+\textit{AIFMD} &
+Richtlinie 2011/61/EU des Europäischen Parlaments und des Rates über die Verwalter alternativer Investmentfonds und zur Änderung der Richtlinien 2003/41/EG und 2009/65/EG und der Verordnungen (EG) Nr.\,1060/2009 und (EU) Nr.\,1095/2010
+\par\smallskip
+{\small\itshape Relevanz: Pendant zur OGAW-Richtlinie für die AIF-Seite unseres Hauses. Art.\,15 verlangt ein funktional getrenntes Risikomanagement mit Risikolimits, Art.\,16 ein Liquiditätsmanagement mit regelmäßigen Stresstests.} \\[0.9em]
+\textit{AIFM-Verordnung} &
+Delegierte Verordnung (EU) Nr.\,231/2013 der Kommission zur Ergänzung der Richtlinie 2011/61/EU des Europäischen Parlaments und des Rates im Hinblick auf Ausnahmen, die Bedingungen für die Ausübung der Tätigkeit, Verwahrstellen, Hebelfinanzierung, Transparenz und Beaufsichtigung
+\par\smallskip
+{\small\itshape Relevanz: Operationalisiert die AIFMD -- unter anderem Risikomess-Systeme und Risikolimits (Art.\,38\,ff.), Liquiditätsmanagement und Stresstests (Art.\,46\,ff.) sowie die Methoden der Hebelfinanzierungsberechnung (Brutto- und Commitment-Methode).} \\
+\end{longtable}
+
+\subsection*{Leitlinien}
+
+\begin{longtable}{@{}p{4cm}p{11cm}@{}}
+\textit{CESR-Leitlinien} &
+CESR/10-788: Guidelines on Risk Measurement and the Calculation of Global Exposure and Counterparty Risk for UCITS (28.\,Juli 2010)
+\par\smallskip
+{\small\itshape Relevanz: Die operativen VaR-Vorgaben für OGAW -- relativer und absoluter VaR, Konfidenzniveau und Haltedauer, Mindesthistorie, Backtesting, Stresstests. An diesen Parametern muss sich die in diesem Skript entwickelte VaR-Methodik messen lassen.} \\[0.9em]
+\textit{LST-Leitlinien} &
+ESMA34-39-897: Leitlinien zu Liquiditätsstresstests in OGAW und AIF (2.\,September 2019)
+\par\smallskip
+{\small\itshape Relevanz: Unmittelbarer Anlass des Fachkonzepts. Geben Ausgestaltung, Frequenz, Szenarien und Governance der Liquiditätsstresstests auf Aktiv- und Passivseite vor; die hier entwickelten statistischen Werkzeuge (Verteilungen, Quantile, historische Szenarien) sind deren methodisches Fundament.} \\
+\end{longtable}
+
+\subsection*{Nationale Umsetzung (Deutschland)}
+
+\begin{longtable}{@{}p{4cm}p{11cm}@{}}
+\textit{KAGB} &
+Kapitalanlagegesetzbuch -- deutsche Umsetzung der OGAW-Richtlinie und der AIFMD
+\par\smallskip
+{\small\itshape Relevanz: Die für uns unmittelbar verbindliche Rechtsgrundlage -- insbesondere Risikomanagement (\S\,29) und Liquiditätsmanagement einschließlich regelmäßiger Stresstests (\S\,30).} \\[0.9em]
+\textit{DerivateV} &
+Verordnung über Risikomanagement und Risikomessung beim Einsatz von Derivaten, Wertpapier-Darlehen und Pensionsgeschäften in Investmentvermögen nach dem Kapitalanlagegesetzbuch (Derivateverordnung)
+\par\smallskip
+{\small\itshape Relevanz: Überführt die CESR-Vorgaben in deutsches Recht und regelt den einfachen und den qualifizierten Ansatz zur Marktrisikobegrenzung -- der qualifizierte Ansatz ist der VaR mit konkreten Parametern (potenzieller Risikobetrag, Konfidenzniveau, Haltedauer, Beobachtungszeitraum, Backtesting).} \\
+\end{longtable}
 
 \mainmatter
 \chapter{Einführung}\label{chap:einfuehrung}
@@ -1388,6 +1441,20 @@ so gilt für alle $\alpha \in (0,1)$:
 \]
 Das Infimum über alle solchen $x$ ist also genau $Z_{(\lceil N\alpha \rceil)}$. Die Formel gilt \textbf{ohne Fallunterscheidung} -- auch wenn $N\alpha$ ganzzahlig ist, denn dann ist $\lceil N\alpha \rceil = N\alpha$.
 \end{statlemma}
+
+\begin{statbemerkung}{Was aus der Gleichgewichtung folgt}{var-gleichgew-folgt}
+Die Formel $k = \lceil N\alpha \rceil$ ist kein allgemeines Quantilgesetz, sondern die \textbf{Gleichgewichtung in Aktion}. Weil jede Beobachtung exakt die Wahrscheinlichkeitsmasse $\frac{1}{N}$ trägt, steigt die Treppenfunktion $\hat{F}_N$ in lauter gleich hohen Stufen -- Wahrscheinlichkeit gibt es nur in ganzen $\frac{1}{N}$-Paketen. $N\alpha$ ist die „erwartete Anzahl der Tail-Tage``; da es keine halben Tage gibt, wird aufgerundet. Bei $N = 250$ und $\alpha = 0{,}01$ existieren keine $2{,}5$ schlechtesten Tage: Es entscheidet der dritte.
+
+Das löst zugleich das Versprechen aus Bemerkung „Was bedeutet die Gleichgewichtung?`` ein, dass alternative Gewichtungen nur das Maß $P$ ersetzen. Erhält Tag $t$ das Gewicht $w_t$ mit $\sum_{t=1}^{N} w_t = 1$ (z.\,B.\ exponentiell abnehmend für ältere Beobachtungen, Boudoukh--Richardson--Whitelaw), so sortiert man die $Z_{(i)}$ wie gehabt und kumuliert die zugehörigen Gewichte, bis $\alpha$ erreicht ist:
+\[
+k^* = \min\Big\{k : \sum_{i=1}^{k} w_{(i)} \ge \alpha\Big\},
+\qquad
+\widehat{\text{VaR}}_{1-\alpha} = -Z_{(k^*)},
+\]
+wobei $w_{(i)}$ das Gewicht des Tages ist, der die Ordnungsstatistik $Z_{(i)}$ geliefert hat. Mit $w_t = \frac{1}{N}$ wird die Summe zu $\frac{k}{N}$, und die Bedingung $\frac{k}{N} \ge \alpha$ liefert exakt $k = \lceil N\alpha \rceil$ -- das Lemma ist der Spezialfall gleicher Gewichte. Im praktischen Rezept ändert sich dabei nur Schritt~4: Aus „Abzählen`` wird „Gewichte kumulieren``.
+
+Eine Nebenkonsequenz beider Varianten: Das Quantil fällt immer auf eine Ordnungsstatistik. Der historische VaR ist also stets ein \emph{tatsächlich simulierter} Wert und kann sich von Tag zu Tag nur sprunghaft ändern, nie kontinuierlich -- fällt etwa ein Extremtag aus dem Beobachtungsfenster, springt der VaR abrupt auf die nächste Ordnungsstatistik (die \emph{Ghost Effects} aus Abschnitt~\ref{sec:var-staerken-schwaechen}).
+\end{statbemerkung}
 
 \begin{statbemerkung}{Das praktische Rezept}{var-rezept}
 Mit dem Lemma ist aus der abstrakten Definition eine konkrete Rechenvorschrift geworden -- kein Integral, keine Verteilungsannahme, nur Sortieren und Abzählen. Der komplette historische VaR in vier Schritten:
