@@ -8,6 +8,7 @@
 \usetikzlibrary{math}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{tabularx}
 \usepackage{float}
 \usepackage{hyperref}
 \usepackage{enumitem}
@@ -82,6 +83,7 @@
 \newcommand{\WC}{\text{WC}}
 \newcommand{\ES}{\text{ES}}
 \newcommand{\VaR}{\text{VaR}}
+\newcommand{\KVaR}{\text{KVaR}}
 
 % ==== Modell-Definitionen (GRÜN) ====
 \newtcbtheorem[number within=chapter]{probdef}{Definition}{%
@@ -229,15 +231,8 @@
 
 \maketitle
 
-\chapter*{Vorwort}
-
-Dieses Skript dokumentiert die Methodik der Liquiditätsrisikomessung für Investmentvermögen -- vom allgemeinen Begriff des Liquiditätsrisikos bis zu den konkreten Rechenvorschriften, Schwellenwerten und Stress-Szenarien der implementierten Modelle. Es folgt in Aufbau und Notation dem Schwesterskript zum \emph{Value at Risk}: Zuerst wird jede Größe allgemein und modellfrei definiert, dann wird gezeigt, mit welchen Daten und welchen Annahmen sie konkret geschätzt wird.
-
-Die Farbgebung übernimmt die bewährte Trennung: \probtext{Grüne Kästen} enthalten die \probtext{Modelldefinitionen} -- Begriffe, Konstruktionen und Szenariodefinitionen, die unabhängig von konkreten Daten gelten. \stattext{Blaue Kästen} enthalten die \stattext{statistische Umsetzung} -- Schätzer, empirische Kennzahlen und durchgerechnete Beispiele. Ein durchgängiger \emph{Beispielfonds} begleitet alle Kapitel, sodass am Ende jede Kennzahl des Berichtswesens einmal von Hand nachgerechnet wurde.
-
-\tableofcontents
-
 \chapter*{Rechtsrahmen}
+\phantomsection\label{front:rechtsrahmen}
 \addcontentsline{toc}{chapter}{Rechtsrahmen}
 
 Die folgenden Rechtsakte und Leitlinien bilden den für dieses Konzept relevanten Rahmen der Liquiditätsrisikomessung in OGAW und AIF; die kursiven Kurzbezeichnungen werden im gesamten Dokument verwendet.
@@ -297,6 +292,15 @@ BaFin-Rundschreiben 01/2017 (WA) -- Mindestanforderungen an das Risikomanagement
 
 Zwei Rechtsakte aus dem Rechtsrahmen der ESMA-Leitlinien sind hier bewusst \emph{nicht} aufgenommen. Die Delegierte Verordnung (EU) 2016/438 regelt die Pflichten der \emph{Verwahrstellen} -- sie begründet deren Kontrollrecht am LST-Rahmenwerk, enthält aber keine Anforderungen an die Messmethodik der KVG. Die Geldmarktfonds-Verordnung (EU) 2017/1131 mit ihrem eigenen, vorrangigen Liquiditäts- und Stresstestregime ist nur einschlägig, solange Geldmarktfonds verwaltet werden -- derzeit nicht der Fall; bei Auflage eines Geldmarktfonds ist dieses Konzept entsprechend zu erweitern.
 
+
+\chapter*{Vorwort}
+
+Dieses Skript dokumentiert die Methodik der Liquiditätsrisikomessung für Investmentvermögen -- vom allgemeinen Begriff des Liquiditätsrisikos bis zu den konkreten Rechenvorschriften, Schwellenwerten und Stress-Szenarien der implementierten Modelle. Es folgt in Aufbau und Notation dem Schwesterskript zum \emph{Value at Risk}: Zuerst wird jede Größe allgemein und modellfrei definiert, dann wird gezeigt, mit welchen Daten und welchen Annahmen sie konkret geschätzt wird.
+
+Die Farbgebung übernimmt die bewährte Trennung: \probtext{Grüne Kästen} enthalten die \probtext{Modelldefinitionen} -- Begriffe, Konstruktionen und Szenariodefinitionen, die unabhängig von konkreten Daten gelten. \stattext{Blaue Kästen} enthalten die \stattext{statistische Umsetzung} -- Schätzer, empirische Kennzahlen und durchgerechnete Beispiele. Ein durchgängiger \emph{Beispielfonds} begleitet alle Kapitel, sodass am Ende jede Kennzahl des Berichtswesens einmal von Hand nachgerechnet wurde.
+
+\tableofcontents
+
 \mainmatter
 \chapter{Einführung: Liquiditätsrisiko in Investmentvermögen}\label{chap:einfuehrung}
 
@@ -315,11 +319,17 @@ Es hat zwei Seiten, die getrennt gemessen und anschließend zusammengeführt wer
 Das Risiko materialisiert sich im \emph{Zusammenspiel} beider Seiten: Kritisch ist nicht ein illiquides Portfolio an sich und nicht ein hoher Abfluss an sich, sondern ein Abfluss, den die liquiden Mittel nicht decken.
 \end{probdef}
 
-\begin{probbemerkung}{Abgrenzung zum Marktrisiko}{}
-Der VaR misst eine \emph{Wertdimension}: die Verteilung der Wertänderung $Z$ über eine feste Haltedauer. Das Liquiditätsrisiko misst primär eine \emph{Zeit- und Mengendimension}: Wie viele Handelstage braucht die Liquidation einer Position, und welcher Anteil des Fondsvermögens kann kurzfristig abgezogen werden? Beide Risiken hängen zusammen -- in Stressphasen fallen Preise \emph{und} versiegt die Handelbarkeit --, werden aber methodisch getrennt erfasst. Die Brücke schlagen die Stresstests in Kapitel~\ref{chap:stress}, die Marktereignisse (Ratingverschlechterung, Marktrückgang) in Liquiditätswirkungen übersetzen.
+\begin{probbemerkung}{Abgrenzung zum Marktrisiko -- und das Korrelationsrisiko}{}
+Der VaR misst eine \emph{Wertdimension}: die Verteilung der Wertänderung $Z$ über eine feste Haltedauer. Das Liquiditätsrisiko misst primär eine \emph{Zeit- und Mengendimension}: Wie viele Handelstage braucht die Liquidation einer Position, und welcher Anteil des Fondsvermögens kann kurzfristig abgezogen werden?
+
+Beide Risiken hängen zusammen, und zwar auf die unangenehmste Art: Sie sind in Stressphasen \emph{advers korreliert} (\textbf{Korrelationsrisiko}). Fallende Märkte lösen Anteilscheinrückgaben aus (Passivseite), während gleichzeitig Handelsvolumen und Käuferbasis wegbrechen (Aktivseite) -- der Liquiditätsbedarf ist genau dann am größten, wenn die Liquidierbarkeit am geringsten ist. Im Extrem verstärkt sich beides zur \emph{Liquiditätsspirale}: Notverkäufe drücken die Preise, sinkende Preise lösen weitere Rückgaben aus. Ein ruhiger Markt liefert für dieses Zusammentreffen keine Evidenz -- weshalb die Messung im Normalbild allein nie genügt.
+
+Methodisch werden beide Risiken dennoch getrennt erfasst. Die Brücke schlagen die Stresstests in Kapitel~\ref{chap:stress}, die Marktereignisse (Ratingverschlechterung, Marktrückgang) in Liquiditätswirkungen übersetzen, sowie die gestressten Liquiditätskennzahlen (Kapitel~\ref{chap:lk}), die Aktiv-Stress und Abflussszenarien gegenüberstellen, ohne die zeitliche Korrelation schätzen zu müssen -- sie unterstellen das Zusammentreffen schlicht.
 \end{probbemerkung}
 
 \section{Regulatorischer Rahmen}
+
+Die zugrunde liegenden Rechtsakte sind -- mit Volltitel, Fundstelle und ihrer jeweiligen Relevanz für dieses Konzept -- im Verzeichnis \hyperref[front:rechtsrahmen]{\emph{Rechtsrahmen}} zu Beginn dieses Dokuments (S.~\pageref{front:rechtsrahmen}) zusammengestellt; die dort definierten Kurzbezeichnungen werden im Folgenden verwendet.
 
 Die Messung ist in das Risikomanagement der Kapitalverwaltungsgesellschaft nach den Anforderungen des \textbf{KAGB} eingebettet. Für die Stresstest-Komponente sind die \textbf{ESMA-Leitlinien zu Liquiditätsstresstests in OGAW und AIF} (ESMA34-39-897, anzuwenden seit dem 30.09.2020) maßgeblich: Sie verlangen regelmäßige Liquiditätsstresstests sowohl der Aktivseite (Vermögensgegenstände) als auch der Passivseite (Rückgabeverhalten der Anleger). Die hier beschriebene Abflussanalyse (Kapitel~\ref{chap:tm2}) ist die Umsetzung dieser Leitlinien für die Passivseite; die aktivseitigen Stress-Szenarien (Kapitel~\ref{chap:stress}) decken die Vermögensseite ab.
 
@@ -338,7 +348,7 @@ Die vollständige Normenkette -- welche Frequenzen \emph{gesetzlich} gefordert, 
 
 \chapter{Regulatorische Verankerung und Berichtswesen}\label{chap:regulatorik}
 
-Bevor wir in die Methodik einsteigen, klären wir, \emph{was} eigentlich rechtlich gefordert ist -- und trennen dabei sorgfältig drei Ebenen, die in der Praxis oft vermischt werden: die \textbf{gesetzliche Pflicht} (KAGB, EU-Verordnung), die \textbf{aufsichtliche Erwartung} (ESMA-Leitlinien, BaFin-Verwaltungspraxis) und die \textbf{interne Festlegung} (dieses Konzept). Frequenzangaben wie „monatlich`` oder „vierteljährlich`` haben auf jeder dieser Ebenen einen anderen Verbindlichkeitsgrad.
+Bevor wir in die Methodik einsteigen, klären wir, \emph{was} eigentlich rechtlich gefordert ist -- und trennen dabei sorgfältig drei Ebenen, die in der Praxis oft vermischt werden: die \textbf{gesetzliche Pflicht} (KAGB, EU-Verordnung), die \textbf{aufsichtliche Erwartung} (ESMA-Leitlinien, BaFin-Verwaltungspraxis) und die \textbf{interne Festlegung} (dieses Konzept). Frequenzangaben wie „monatlich`` oder „vierteljährlich`` haben auf jeder dieser Ebenen einen anderen Verbindlichkeitsgrad. Volltitel, Fundstellen und Relevanz aller herangezogenen Rechtsakte: Verzeichnis \hyperref[front:rechtsrahmen]{\emph{Rechtsrahmen}}, S.~\pageref{front:rechtsrahmen}.
 
 \section{Die Normenkette}
 
@@ -384,8 +394,7 @@ Vor diesem Hintergrund ordnet sich das interne Berichtswesen wie folgt ein:
 \end{itemize}
 
 \begin{statübersicht}{Frequenzvorgaben im Überblick -- wer fordert was?}{frequenzen}
-\begin{center}
-\begin{tabular}{p{4.2cm}p{4.6cm}p{5.6cm}}
+\noindent\begin{tabularx}{\linewidth}{@{}p{3.6cm}p{4.2cm}X@{}}
 \toprule
 Ebene & Quelle & Frequenzvorgabe \\
 \midrule
@@ -396,8 +405,7 @@ BaFin-Verwaltungspraxis & KAMaRisk 4.8 Tz.~6--7 & „periodisch``; offene Immobi
 Risikoberichterstattung & Art.~60 Abs.~4, Art.~39 Abs.~1 Buchst.~e VO (EU) 231/2013 & schriftlich „häufig, mindestens aber einmal jährlich``; „regelmäßig`` über Risikostand und Limitüberschreitungen \\
 Interne Festlegung & dieses Konzept & \textbf{monatlich} je Sondervermögen; Stresstests \textbf{vierteljährlich sowie anlassbezogen} \\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabularx}
 \end{statübersicht}
 
 \chapter{Teilmodell I: Liquiditätsmessung der Aktivseite}\label{chap:tm1}
@@ -406,34 +414,45 @@ Teilmodell I beantwortet die Frage: \emph{Welcher Anteil des Fondsvermögens ist
 
 \section{Positionsebene: Die Liquidationsdauer}
 
-Wir betrachten ein Portfolio aus $n$ Positionen. Position $i$ besteht aus $q_i$ Stück eines Instruments mit letztem Kurs $P_i$; ihr Marktwert ist
+Wir betrachten ein Portfolio aus $n$ Positionen. Position $i$ besteht aus $q_i$ Stück eines Instruments mit letztem Kurs $P_i$; ihr Marktwert ist im einfachsten Fall (Stücknotiz)
 \[
 MW_i = q_i \cdot P_i.
 \]
+Tatsächlich liefert die NAV-Bewertung die $MW_i$ mit allen Konventionen -- Prozentnotiz bei Renten, Stückzinsen (dirty), Umrechnung in die Fondswährung (Definition~\ref{statdef:quoten}). Für die Liquidationsdauer spielt das keine Rolle: Sie ist ein reines Mengenverhältnis in Stück.
 
 \begin{statdef}{Average Daily Volume (ADV)}{adv}
-Das \emph{Average Daily Volume} $D_i$ einer Position ist das durchschnittliche tägliche Handelsvolumen des Instruments \emph{in Stück} über die letzten $30$ Handelstage:
+Das \emph{Average Daily Volume} $D_i$ einer Position ist das durchschnittliche Handelsvolumen des Instruments über die letzten $30$ Handelstage. Es ist eine \emph{Rate} mit der Einheit \textbf{Stück je Handelstag}:
 \[
-D_i = \frac{1}{30} \sum_{s=1}^{30} \text{Vol}_{i,\,t_0 - s},
+D_i = \frac{1}{30} \sum_{k=1}^{30} \text{Vol}_{i,\,t_0 - k}
+\qquad \left[\tfrac{\text{Stück}}{\text{Handelstag}}\right],
 \]
-wobei $\text{Vol}_{i,s}$ das an Handelstag $s$ gehandelte Stückvolumen ist und der Endpunkt des Fensters der dem Stichtag $t_0$ vorangegangene Handelstag. Der Wert wird nicht selbst berechnet, sondern als fertiges Datenfeld des Marktdatenanbieters bezogen (Bloomberg \texttt{VOLUME\_AVG\_30D}); die exakte Feldsemantik samt assetklassenspezifischer Besonderheiten, der Datenweg und die Datenqualitätsaspekte sind in Kapitel~\ref{chap:implementierung} dokumentiert. In Geldeinheiten ausgedrückt ist das handelbare Tagesvolumen $D_i \cdot P_i$.
+wobei $\text{Vol}_{i,k}$ $[\text{Stück}]$ die an Handelstag $k$ gehandelte Stückzahl ist und der Endpunkt des Fensters der dem Stichtag $t_0$ vorangegangene Handelstag. Der Wert wird nicht selbst berechnet, sondern als fertiges Datenfeld des Marktdatenanbieters bezogen (Bloomberg \texttt{VOLUME\_AVG\_30D}); die exakte Feldsemantik samt assetklassenspezifischer Besonderheiten, der Datenweg und die Datenqualitätsaspekte sind in Kapitel~\ref{chap:implementierung} dokumentiert. In Geldeinheiten ausgedrückt ist das handelbare Tagesvolumen $D_i \cdot P_i$ $[\text{EUR}/\text{Handelstag}]$.
 \end{statdef}
 
 \begin{probdef}{Liquidationsdauer einer Position}{mwadv}
-Die zentrale Kennzahl des Teilmodells I ist die \emph{Liquidationsdauer} $R_i$ in Handelstagen. Sie hängt neben Bestand $q_i$ und ADV $D_i$ von zwei Modellparametern ab:
+Die zentrale Kennzahl des Teilmodells I ist die \emph{Liquidationsdauer} $R_i$ in Handelstagen. Sie setzt zwei Größen ins Verhältnis:
 \begin{itemize}
-    \item der \emph{Partizipationsrate} $p \in (0,1]$ -- dem Anteil des Tagesvolumens, den der Fonds ohne wesentliche Marktbeeinflussung selbst stellen kann;
-    \item dem \emph{Liquidationsanteil} $s \in (0,1]$ -- dem Anteil der Position, dessen Veräußerung für den Betrachtungshorizont unterstellt wird.
+    \item das \emph{absetzbare Tagesvolumen} $A_i = p \cdot D_i$ $[\text{Stück}/\text{Handelstag}]$ -- die Stückzahl, die der Fonds pro Handelstag ohne wesentliche Marktbeeinflussung verkaufen kann. Die \emph{Partizipationsrate} $p \in (0,1]$ (dimensionslos) ist der Anteil am üblichen Tagesumsatz $D_i$ des Marktes, den die eigenen Verkäufe dabei höchstens ausmachen;
+    \item die \emph{Liquidationstranche} $T_i = s \cdot q_i$ $[\text{Stück}]$ -- der Teil der Position, dessen Veräußerung für den Betrachtungshorizont unterstellt wird; der \emph{Liquidationsanteil} $s \in (0,1]$ (dimensionslos) ist der unterstellte Anteil am Bestand $q_i$ $[\text{Stück}]$.
 \end{itemize}
-Damit ist
+Die Liquidationsdauer ist die Tranche in Tagesraten:
 \[
-R_i = \left\lceil \frac{s \cdot q_i}{p \cdot D_i} \right\rceil \ \text{Handelstage}.
+R_i = \left\lceil \frac{T_i}{A_i} \right\rceil
+    = \left\lceil \frac{s \cdot q_i}{p \cdot D_i} \right\rceil \ \text{Handelstage}.
 \]
-Das implementierte Modell verwendet $s = 10\,\%$ und $p = 25\,\%$, also $R_i = \lceil 0{,}4\, q_i / D_i \rceil$; beide Werte liegen als Konfigurationsdaten vor und sind je Fonds übersteuerbar (Kapitel~\ref{chap:implementierung}). Der Kurs geht nicht ein -- die Kennzahl ist ein reines Mengenverhältnis (Stück zu Stückvolumen). Die Aufrundung zählt jeden angefangenen Handelstag voll.
+Das implementierte Modell verwendet $s = 10\,\%$ und $p = 25\,\%$, also $R_i = \lceil 0{,}4\, q_i / D_i \rceil$; beide Werte liegen als Konfigurationsdaten vor und sind je Fonds übersteuerbar (Kapitel~\ref{chap:implementierung}). Der Kurs geht nicht ein -- die Kennzahl ist ein reines Mengenverhältnis. Die Aufrundung zählt jeden angefangenen Handelstag voll.
+
+\textbf{Einheitenprobe}: $D_i$ ist eine Rate (Stück \emph{je Handelstag}), $p$ und $s$ sind dimensionslos. Also trägt $A_i$ die Einheit Stück/Handelstag, $T_i$ die Einheit Stück, und der Quotient liefert
+\[
+R_i = \frac{[\text{Stück}]}{[\text{Stück}/\text{Handelstag}]} = [\text{Handelstage}]
+\]
+
 \end{probdef}
 
 \begin{probbemerkung}{Partizipationsrate und Liquidationsanteil -- die zwei Regler}{partizipation}
-\textbf{Die Partizipationsrate $p$} beantwortet die Frage: \emph{Welchen Anteil des täglichen Handelsvolumens kann der Fonds mit eigenen Verkäufen stellen, ohne den Preis zu bewegen?} Das ADV $D_i$ ist das Volumen \emph{aller} Marktteilnehmer zusammen -- Käufer wie Verkäufer, die ohnehin handeln wollen. $p = 1$ würde unterstellen, der Fonds könne das gesamte Tagesvolumen selbst absorbieren -- wer das versucht, verdoppelt die übliche Verkaufsseite und drückt den Preis; genau die „Veräußerung ohne wesentliche Abschläge`` aus der Kategoriedefinition wäre gefährdet. Das implementierte $p = 25\,\%$ bedeutet: Der Fonds fädelt sich mit höchstens einem Viertel des üblichen Volumens in den laufenden Handel ein -- am oberen Rand der in Liquidationskosten-Betrachtungen marktüblichen $10$--$30\,\%$.
+\textbf{Die Partizipationsrate $p$} beantwortet eine einzige Frage: \emph{Wie viel vom normalen Tagesgeschäft eines Instruments darf der Fonds selbst sein, ohne aufzufallen?} Der Börsenhandel in einer Aktie ist wie ein Marktplatz, auf dem jeden Tag ungefähr gleich viel umgesetzt wird -- das ADV $D_i$. Diese Stückzahl ist das Geschäft \emph{aller} Teilnehmer zusammen, und sie ist ein Gleichgewicht: ungefähr so viel Kauf- wie Verkaufsinteresse. Wer eine große Position loswerden will, hat zwei Möglichkeiten. \emph{Alles auf einmal auf den Markt werfen}: Dann ist er ein riesiger zusätzlicher Verkäufer, für den es keine zusätzlichen Käufer gibt -- der Preis gibt nach, und genau die „Veräußerung ohne wesentliche Abschläge`` aus der Kategoriedefinition ist dahin. Oder \emph{sich unauffällig einfädeln}: jeden Tag nur einen kleinen Teil verkaufen und die Orders im normalen Handelsstrom untergehen lassen -- die Käufer, die ohnehin da sind, nehmen die Stücke auf, dafür dauert es länger. $p$ ist die Stellschraube zwischen diesen beiden Welten. Das implementierte $p = 25\,\%$ heißt: Höchstens jedes vierte gehandelte Stück kommt vom Fonds -- spürbar, aber vom normalen Orderfluss noch zu schlucken, am oberen Rand der in Liquidationskosten-Betrachtungen marktüblichen $10$--$30\,\%$.
+
+Zwei Dinge, die $p$ \emph{nicht} ist: Es sagt nichts über die Position -- ob der Fonds eine Million oder zehntausend Stück hält, ändert $p$ nicht, denn es beschreibt allein die tägliche Aufnahmefähigkeit des Marktes. Und $p = 1$ wäre nicht etwa „alles ist sofort verkäuflich``, sondern die Behauptung, der Fonds könne pro Tag so viel verkaufen, wie der ganze Markt üblicherweise \emph{insgesamt} handelt, ohne dass der Preis reagiert -- eine Verdopplung des üblichen Angebots ohne Preisreaktion, die niemand glaubt. Deshalb liegt $p$ deutlich unter $100\,\%$.
 
 \textbf{Der Liquidationsanteil $s$} legt fest, \emph{wie viel} der Position für den Horizont veräußert werden soll: nicht die Vollliquidation, sondern eine Tranche von $10\,\%$. Die Kennzahl misst damit die \emph{Reaktionsfähigkeit} -- wie schnell kann der Fonds ein Zehntel der Position zu Geld machen? Eine Vollliquidation dauert entsprechend das $1/s$-fache, hier also das Zehnfache.
 
@@ -443,36 +462,28 @@ Beide Parameter sind gegenläufige Stellschrauben derselben Kennzahl: Ein höher
 \begin{probbeispiel}{Liquidationsdauer mit beiden Reglern}{partizipation-bsp}
 In einer Aktie werden im Schnitt $D_i = 100\,000$ Stück pro Tag gehandelt; der Fonds hält $q_i = 1\,000\,000$ Stück -- den zehnfachen Tagesumsatz.
 
-\textbf{Was kann der Fonds pro Tag verkaufen?} Er darf höchstens ein Viertel des üblichen Tagesvolumens selbst stellen, ohne den Preis zu bewegen (Partizipationsrate $p = 25\,\%$):
+\textbf{Was kann der Fonds pro Tag verkaufen?} Er darf höchstens ein Viertel des üblichen Tagesvolumens selbst stellen, ohne den Preis zu bewegen (Partizipationsrate $p = 25\,\%$) -- das absetzbare Tagesvolumen ist
 \[
-p \cdot D_i = 0{,}25 \cdot 100\,000 = 25\,000 \ \text{Stück pro Tag}.
+A_i = p \cdot D_i = 0{,}25 \cdot 100\,000 = 25\,000 \ \text{Stück pro Tag}.
 \]
 
-\textbf{Wie viel muss er verkaufen?} Unterstellt wird nicht die Vollliquidation, sondern der Verkauf eines Zehntels der Position (Liquidationsanteil $s = 10\,\%$):
+\textbf{Wie viel muss er verkaufen?} Unterstellt wird nicht die Vollliquidation, sondern der Verkauf eines Zehntels der Position (Liquidationsanteil $s = 10\,\%$) -- die Liquidationstranche ist
 \[
-s \cdot q_i = 0{,}10 \cdot 1\,000\,000 = 100\,000 \ \text{Stück}.
+T_i = s \cdot q_i = 0{,}10 \cdot 1\,000\,000 = 100\,000 \ \text{Stück}.
 \]
 
 \textbf{Wie lange dauert das?} $100\,000$ Stück in Tagesraten zu $25\,000$ Stück:
 \[
-R_i = \left\lceil \frac{s \cdot q_i}{p \cdot D_i} \right\rceil = \lceil 100\,000 / 25\,000 \rceil = 4 \ \text{Handelstage}
+R_i = \left\lceil \frac{T_i}{A_i} \right\rceil = \lceil 100\,000 / 25\,000 \rceil = 4 \ \text{Handelstage}
 \quad\Rightarrow\quad \text{unter Beobachtung (Definition~\ref{probdef:kategorien})}.
 \]
 \end{probbeispiel}
-
-\begin{probbemerkung}{Warum gerade $p = 25\,\%$ und $s = 10\,\%$?}{parameter-begruendung}
-\textbf{Partizipationsrate $25\,\%$ -- die Marktseite.} Ein Verkäufer bleibt unauffällig, solange seine Orders im üblichen Orderfluss untergehen. In der Handelspraxis arbeiten Ausführungsalgorithmen (Participation-of-Volume, VWAP) typischerweise mit Zielquoten von $10$--$30\,\%$ des laufenden Volumens: Darunter ist der Abverkauf praktisch unsichtbar, darüber \emph{stellt} der Fonds zunehmend selbst den Markt -- bei $25\,\%$ stammt bereits jedes vierte gehandelte Stück von ihm. Die Wahl liegt also am oberen Rand dessen, was noch als „Veräußerung ohne wesentliche Abschläge`` (Definition~\ref{probdef:kategorien}) gelten kann: ambitioniert genug, um die Liquidationsdauern nicht künstlich aufzublähen, aber weit entfernt von der unhaltbaren Annahme $p = 1$, die ESMA Rn.~39 gerade untersagt.
-
-\textbf{Liquidationsanteil $10\,\%$ -- die Fondsseite.} Die Messgröße ist auf das \emph{Rückgaberisiko} zugeschnitten, nicht auf eine Fondsauflösung: Ein Fonds muss selten Positionen vollständig liquidieren, wohl aber eine Rückgabewelle bedienen. Unterstellt wird dafür eine \emph{anteilige} Veräußerung über alle Positionen hinweg (Pro-rata- bzw.\ „Vertical-Slice``-Liquidation): Jede Position gibt denselben Anteil ab, die Portfoliostruktur bleibt erhalten, und die verbleibenden Anleger werden nicht dadurch benachteiligt, dass zuerst die liquiden Titel verkauft würden -- genau die Anforderung, Liquidationsannahmen an der Verwaltung im Interesse \emph{aller} Anleger zu messen, stellen auch die ESMA-Leitlinien (Kapitel~\ref{chap:regulatorik}). $s = 10\,\%$ beantwortet damit die Frage: \emph{Wie schnell kann der Fonds eine Rückgabe von $10\,\%$ seines Volumens pro-rata bedienen?} Die Größenordnung passt zur gemessenen Passivseite: Die historischen Ein-Tages-Worst-Cases und Abfluss-VaR liegen typischerweise im hohen einstelligen Prozentbereich, die Ein-Tages-Stress-Szenarien bei $15$--$30\,\%$ (Kapitel~\ref{chap:tm2}) -- eine $10\,\%$-Tranche ist also ein schwerer, aber realistischer Abflussschock.
-
-Zusammen gelesen beantwortet $R_i$ die Frage: \emph{Kann diese Position ihren Beitrag zu einer $10\,\%$-Rückgabewelle leisten, ohne dass der Fonds den Markt bewegt -- und wie viele Handelstage braucht das?} Beide Werte bleiben gleichwohl Konventionen -- in der Konfiguration mit Quellenvermerk hinterlegt und vom Fachbereich zu bestätigen. Wer die Kategorie \emph{liquide} stattdessen als „Vollliquidation an einem Tag`` lesen will, muss $s = 1$ setzen und die Kategoriegrenzen neu kalibrieren.
-\end{probbemerkung}
 
 \begin{probbemerkung}{Was die Kennzahl annimmt -- und was nicht}{}
 $R_i$ ist ein reines \emph{Zeitmaß}, kein Kostenmaß. Implizit stecken drei Annahmen darin:
 \begin{itemize}
     \item \textbf{Volumenannahme}: Das künftige Handelsvolumen entspricht dem 30-Tage-Durchschnitt der Vergangenheit. In Stressphasen ist das optimistisch -- genau dann bricht das Volumen typischerweise ein.
-    \item \textbf{Parametrierung als Konvention}: Partizipationsrate ($25\,\%$) und Liquidationsanteil ($10\,\%$) sind gesetzte, nicht empirisch kalibrierte Werte (Bemerkung~\ref{probbem:partizipation}); die Konfiguration vermerkt sie ausdrücklich als vom Fachbereich zu bestätigen.
+    \item \textbf{Parametrierung als Konvention}: Partizipationsrate ($25\,\%$) und Liquidationsanteil ($10\,\%$) sind gesetzte, nicht empirisch kalibrierte Werte (Bemerkung~\ref{probbem:partizipation}).
     \item \textbf{Keine Preisdimension}: Geld-Brief-Spannen, Market Impact und Notverkaufsabschläge gehen nicht ein. Die Kategoriedefinition „ohne wesentliche Abschläge veräußerbar`` wird also allein über die Zeitachse operationalisiert.
 \end{itemize}
 Diese Vereinfachungen sind der Preis für eine Kennzahl, die für jedes börsengehandelte Instrument aus zwei Datenpunkten (Bestand, Volumen) berechenbar und vollständig nachvollziehbar ist. Aufsichtlich ist genau diese Stelle markiert -- Rn.~39 der ESMA-Leitlinien (ESMA34-39-897, vgl.\ Kapitel~\ref{chap:regulatorik}) formuliert wörtlich:
@@ -501,18 +512,16 @@ K_i =
     \item \emph{unter Beobachtung}: Die Liquidation dauert \textbf{bis zu 30} Handelstage.
     \item \emph{illiquide}: Die Liquidation dauert \textbf{mehr als 30} Handelstage.
 \end{itemize}
-Die Grenze von $30$ Handelstagen ist der Liquiditätshorizont des \S~193 KAGB (Schlusssatz Buchst.~e) -- dieselbe Grenze, die auch der KAGB-Compliance-Pfad verwendet; die Ein-Tages-Grenze ist in der Konfiguration als Vorschlag des Risikomanagements vermerkt und vom Fachbereich zu bestätigen.
-
 Handelbare Positionen \emph{ohne} Datengrundlage erhalten keine Kategorie, sondern eine Fehlermarkierung: \textsc{approximated} (kein gemeldetes Handelsvolumen) bzw.\ \textsc{no\_price} (kein Kurs zum Stichtag). Solche Positionen gehen in keine Quote ein: Der betroffene Fonds wird von der Quotenrechnung ausgenommen und mit Namen und Grund benannt (Kapitel~\ref{chap:implementierung}).
 \end{probdef}
 
 \begin{probbeispiel}{Dieselbe Aktie, vier Kategorien}{kategorien-bsp}
-Vier Fonds halten dieselbe Aktie mit einem ADV von $D = 100\,000$ Stück -- nur die Positionsgröße unterscheidet sich. Mit der Partizipationsrate $p = 25\,\%$ sind pro Handelstag ohne Marktwirkung $p \cdot D = 0{,}25 \cdot 100\,000 = 25\,000$ Stück absetzbar; mit dem Liquidationsanteil $s = 10\,\%$ ist jeweils die Tranche $s \cdot q = 0{,}1\, q$ zu veräußern:
+Vier Fonds halten dieselbe Aktie mit einem ADV von $D = 100\,000$ Stück -- nur die Positionsgröße $q$ unterscheidet sich. Das absetzbare Tagesvolumen ist für alle gleich, $A = 0{,}25 \cdot 100\,000 = 25\,000$ Stück ($p = 25\,\%$); zu veräußern ist jeweils die Tranche $T = 0{,}1 \cdot q$ ($s = 10\,\%$):
 
 \begin{center}
 \begin{tabular}{lrcl}
 \toprule
- & $q$ (Stück) & $R = \lceil 0{,}1\,q \,/\, 25\,000 \rceil$ & Kategorie \\
+ & $q$ (Stück) & $R = \lceil 0{,}1\cdot q \,/\, 25\,000 \rceil \ (\text{Tage})$ & Kategorie \\
 \midrule
 Fonds A & $200\,000$ & $\lceil 0{,}8 \rceil = 1$ & liquide \\
 Fonds B & $250\,000$ & $\lceil 1{,}0 \rceil = 1$ & liquide \emph{(Grenzfall: $R \le 1$)} \\
@@ -531,8 +540,7 @@ Die Liquidationsdauer-Regel ist ein \emph{volumenbasiertes} Kriterium -- sie tr�
 
 \begin{probdef}{Typregeln für nicht handelbare Instrumente}{vorschaltregeln}
 Je Instrumententyp ist als Konfigurationsdatum hinterlegt, ob er \emph{handelbar} ist -- ob es also einen Markt mit Tagesvolumen gibt, für den die ADV-Kennzahl sinnvoll ist. Nur für handelbare Typen (Aktien, ETFs, Anleihen, Zielfonds, börsengehandelte Optionen und Futures, \dots) greift die Liquidationsdauer aus Definition~\ref{probdef:mwadv}. Für nicht handelbare Typen entscheidet der Typ selbst; maßgeblich ist die vertragliche Verfügbarkeit:
-\begin{center}
-\begin{tabular}{p{5.4cm}p{2.8cm}p{6.0cm}}
+\noindent\begin{tabularx}{\linewidth}{@{}p{4.6cm}p{2.6cm}X@{}}
 \toprule
 Instrumententyp & Kategorie & Begründung \\
 \midrule
@@ -544,19 +552,18 @@ Schuldscheindarlehen & illiquide & kein Sekundärmarkt mit Tagesvolumen \\
 OTC-Derivate (Swaps, Forwards) & illiquide & kein Tagesvolumen \\
 Sonstige / Sammelposten & illiquide & konservativ \\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabularx}
 Bankguthaben werden dafür als eigene Positionen mit einer \emph{Einlagenklasse} (\texttt{deposit\_class}: \texttt{SETTLEMENT}, \texttt{CALL}, \texttt{TERM}) geführt; Termingelder tragen verpflichtend ein Fälligkeitsdatum. Positionen der Verbindlichkeitsseite gelten als liquide -- sie sind kein Veräußerungsobjekt.
 \end{probdef}
 
 \begin{probbemerkung}{Regeln als Daten -- Governance}{vorschalt-ist}
-Typregeln, Handelbarkeit und sämtliche Schwellen liegen als Konfigurationsdaten in der Datenhaltung (Kapitel~\ref{chap:implementierung}) -- je Wert mit Quellenvermerk, Gültigkeitszeitraum und der Möglichkeit fondsindividueller Übersteuerung. Einzelne Typzuordnungen tragen ein Prüf-Kennzeichen (\emph{needs review}) und sind vom Fachbereich zu bestätigen, derzeit etwa die Berichtsgruppierung von Edelmetallen und Krypto-Assets sowie die Einstufung von Wertpapierleihe- und Repo-Geschäften.
+Typregeln, Handelbarkeit und sämtliche Schwellen liegen als Konfigurationsdaten in der Datenhaltung (Kapitel~\ref{chap:implementierung}) -- je Wert mit Quellenvermerk, Gültigkeitszeitraum und der Möglichkeit fondsindividueller Übersteuerung. Einzelne Typzuordnungen tragen ein Prüf-Kennzeichen (\emph{needs review}) -- derzeit etwa die Berichtsgruppierung von Edelmetallen und Krypto-Assets sowie die Einstufung von Wertpapierleihe- und Repo-Geschäften.
 \end{probbemerkung}
 
 \section{Fondsebene: Quoten und Ampellogik}
 
 \begin{statdef}{Liquiditätsquote, Beobachtungsquote, Illiquiditätsquote}{quoten}
-Sei $MW_{\text{ges}} = \sum_{i=1}^n MW_i$ der Gesamtmarktwert des Portfolios. Die drei Quoten sind die marktwertgewichteten Anteile der Kategorien:
+Sei $MW_{\text{ges}} = \sum_{i=1}^n MW_i$ der \emph{Gesamtmarktwert der im Portfolio gehaltenen Vermögensgegenstände}. Die drei Quoten sind die marktwertgewichteten Anteile der Kategorien:
 \[
 \LQ = \frac{\displaystyle\sum_{i:\,K_i = \text{liquide}} MW_i}{MW_{\text{ges}}},
 \qquad
@@ -567,8 +574,10 @@ Sei $MW_{\text{ges}} = \sum_{i=1}^n MW_i$ der Gesamtmarktwert des Portfolios. Di
 Es gilt $\LQ + \BQ + \IQ = 1$. Die \emph{Liquiditätsquote} $\LQ$ ist zugleich der Zähler der Liquiditätskennzahl in Kapitel~\ref{chap:lk}: der als \emph{liquide} eingestufte Anteil des Portfolios. Positionen mit Fehlermarkierung (\textsc{approximated}, \textsc{no\_price}) gehen in keine Quote ein -- statt einer Quote mit unterschlagenem Nenner wird für den betroffenen Fonds keine Quote ausgewiesen.
 \end{statdef}
 
-\begin{statbemerkung}{Marktwert oder NAV im Nenner?}{}
-Die Quoten beziehen sich auf den \textbf{Portfoliomarktwert} $MW_{\text{ges}}$, nicht auf den Nettoinventarwert (NAV) des Fonds. Seit Bankguthaben als eigene Positionen geführt werden (Definition~\ref{probdef:vorschaltregeln}), zählt auch die Kasse im Marktwert mit; Restdifferenzen zum NAV (etwa Abgrenzungen und Forderungen) bleiben möglich. Bei den Konzentrations-Stresstests in Kapitel~\ref{chap:stress} ist die Bezugsgröße dagegen der NAV; beim Quervergleich von Quoten ist auf den Nenner zu achten.
+\begin{statbemerkung}{Bewertung der Marktwerte -- und Marktwert oder NAV im Nenner?}{}
+Die Marktwerte $MW_i$ stammen aus der NAV-Bewertung -- derselben Bewertungslogik, die den Nettoinventarwert bildet: in Fondswährung umgerechnet, und für Renten \emph{dirty}, also einschließlich Stückzinsen (Dirty-Preis, wo verfügbar; sonst Clean-Preis plus Stückzinsen).
+
+Die Quoten beziehen sich dabei auf den \textbf{Portfoliomarktwert} $MW_{\text{ges}}$, nicht auf den Nettoinventarwert (NAV) des Fonds. Seit Bankguthaben als eigene Positionen geführt werden (Definition~\ref{probdef:vorschaltregeln}), zählt auch die Kasse im Marktwert mit; Restdifferenzen zum NAV (etwa Abgrenzungen und Forderungen) bleiben möglich. Bei den Konzentrations-Stresstests in Kapitel~\ref{chap:stress} ist die Bezugsgröße dagegen der NAV; beim Quervergleich von Quoten ist auf den Nenner zu achten.
 \end{statbemerkung}
 
 \begin{statdef}{Ampellogik des Teilmodells I}{ampel-tm1}
@@ -598,23 +607,24 @@ A_{\text{illiq}} =
 \end{statdef}
 
 \begin{statbeispiel}{Teilmodell I von Hand -- der Beispielfonds}{tm1-bsp}
-Unser Beispielfonds hält drei Aktienpositionen. Die Volumina $D_i$ sind die 30-Tage-Durchschnitte gemäß Definition~\ref{statdef:adv}:
+Unser Beispielfonds hält vier Positionen: drei Aktien und eine Unternehmensanleihe mit Rating BBB (das Rating spielt im Normalbild keine Rolle -- es wird erst in den Stresstests von Kapitel~\ref{chap:stress} relevant). Die Volumina $D_i$ sind die 30-Tage-Durchschnitte gemäß Definition~\ref{statdef:adv}; bei der Anleihe sind Bestand und Volumen Nominalstücke, der Kurs eine Prozentnotiz:
 
 \begin{center}
 \begin{tabular}{lrrrrrl}
 \toprule
-Position & $q_i$ (Stück) & $P_i$ (EUR) & $MW_i$ (EUR) & $D_i$ (Stück) & $R_i$ (Tage) & Kategorie \\
+Position & $q_i$ & $P_i$ & $MW_i$ (EUR) & $D_i$ & $R_i$ (Tage) & Kategorie \\
 \midrule
-Aktie A & $70\,000$ & $20$ & $1\,400\,000$ & $30\,000$ & $1$ & liquide \\
-Aktie B & $100\,000$ & $10$ & $1\,000\,000$ & $2\,000$ & $20$ & unter Beobachtung \\
-Aktie C & $65\,000$ & $40$ & $2\,600\,000$ & $500$ & $52$ & illiquide \\
+Aktie A & $35\,000$ & $20$ EUR & $700\,000$ & $15\,000$ & $1$ & liquide \\
+Anleihe B (BBB) & $700\,000$ (Nom.) & $100\,\%$ & $700\,000$ & $280\,000$ & $1$ & liquide \\
+Aktie C & $100\,000$ & $10$ EUR & $1\,000\,000$ & $2\,000$ & $20$ & unter Beobachtung \\
+Aktie D & $65\,000$ & $40$ EUR & $2\,600\,000$ & $500$ & $52$ & illiquide \\
 \midrule
 Summe & & & $5\,000\,000$ & & & \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Exemplarisch für Aktie B (Liquidationsanteil $s = 10\,\%$, Partizipationsrate $p = 25\,\%$): $R_B = \lceil 0{,}1 \cdot 100\,000 \,/\, (0{,}25 \cdot 2\,000) \rceil = \lceil 10\,000 / 500 \rceil = 20$ Handelstage -- unter Beobachtung. Aktie A schafft ihre Tranche knapp an einem Tag ($\lceil 7\,000/7\,500 \rceil = 1$), die markt\-enge Aktie C braucht $52$ Tage.
+Exemplarisch für Aktie C (Liquidationsanteil $s = 10\,\%$, Partizipationsrate $p = 25\,\%$): $R_C = \lceil 0{,}1 \cdot 100\,000 \,/\, (0{,}25 \cdot 2\,000) \rceil = \lceil 10\,000 / 500 \rceil = 20$ Handelstage -- unter Beobachtung. Aktie A schafft ihre Tranche knapp an einem Tag ($\lceil 3\,500/3\,750 \rceil = 1$), Anleihe B landet exakt auf dem Grenzfall ($70\,000 / 70\,000 = 1$), und die markt\-enge Aktie D braucht $52$ Tage.
 
 \textbf{Quoten} (Definition~\ref{statdef:quoten}):
 \[
@@ -653,6 +663,32 @@ o_t = -\,\frac{S_t - S_{t-1}}{S_{t-1}}, \qquad t = 1, \dots, N.
 Die Bezugsgröße ist der \emph{Vortagesbestand} $S_{t-1}$ (\emph{dynamische Methode}), nicht ein fester Anfangsbestand. Mehrtägige Abflüsse kumulieren deshalb \textbf{geometrisch}: Zwei aufeinanderfolgende Abflüsse von je $10\,\%$ reduzieren den Bestand auf $0{,}9 \times 0{,}9 = 81\,\%$, der kumulierte Abfluss ist $19\,\%$, nicht $20\,\%$.
 \end{probdef}
 
+\begin{probbeispiel}{Nettomittelflüsse von Hand}{fluss-bsp}
+Ein Fonds hat über sechs Bewertungstage die folgenden Anteilscheinbestände:
+
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+Tag $t$ & 0 & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+$S_t$ (Stück) & $500\,000$ & $490\,000$ & $490\,000$ & $465\,500$ & $479\,465$ & $455\,492$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Daraus die täglichen Nettorückgabequoten, jeweils auf den \emph{Vortagesbestand} bezogen:
+\[
+o_1 = -\frac{490\,000 - 500\,000}{500\,000} = +2{,}0\,\%, \qquad
+o_2 = 0, \qquad
+o_3 = -\frac{465\,500 - 490\,000}{490\,000} = +5{,}0\,\%,
+\]
+\[
+o_4 = -\frac{479\,465 - 465\,500}{465\,500} = -3{,}0\,\% \ (\text{Zufluss, } \iota_4 = 3{,}0\,\%), \qquad
+o_5 \approx +5{,}0\,\%.
+\]
+Positive Werte sind Abflüsse, negative Zuflüsse. Die geometrische Kumulation zeigt die dynamische Methode: Über alle fünf Tage ist der Bestand auf $S_5 / S_0 = 455\,492 / 500\,000 = 91{,}1\,\%$ gefallen -- der kumulierte Nettoabfluss beträgt $8{,}9\,\%$ und \emph{nicht} $2 + 0 + 5 - 3 + 5 = 9{,}0\,\%$, weil jede Tagesquote auf dem jeweils schon veränderten Vortagesbestand wirkt.
+\end{probbeispiel}
+
 \begin{probbemerkung}{Warum Anteilscheine und nicht das Fondsvolumen?}{}
 Die Änderung des Fondsvolumens (NAV $\times$ Anteile) mischt zwei Effekte: Marktwertänderungen der Vermögensgegenstände und tatsächliche Mittelbewegungen der Anleger. Ein Kursrutsch von $5\,\%$ ohne eine einzige Rückgabe sähe im Fondsvolumen wie ein Abfluss aus. Die Anzahl der umlaufenden Anteilscheine ändert sich dagegen \emph{ausschließlich} durch Ausgabe und Rücknahme -- sie ist die saubere Messgröße für das Anlegerverhalten und trennt das Rückgaberisiko exakt vom Marktrisiko.
 \end{probbemerkung}
@@ -689,6 +725,20 @@ also der Anteil der Tage mit Nettoabfluss sowie Mittelwert und Standardabweichun
 \]
 \end{statdef}
 
+\begin{statbeispiel}{Basisstatistik der Miniatur-Historie}{basisstat-bsp}
+Für die Flussreihe aus Beispiel~\ref{probbsp:fluss-bsp} ($N = 5$ Flusstage mit $o = (+2\,\%,\ 0,\ +5\,\%,\ -3\,\%,\ +5\,\%)$) ist die Menge der Abflusstage $\mathcal{O} = \{1, 3, 5\}$:
+\[
+\text{Anteil Abflusstage} = \frac{3}{5} = 60\,\%, \qquad
+\bar{o} = \frac{2\,\% + 5\,\% + 5\,\%}{3} = 4{,}0\,\%, \qquad
+s_o \approx 1{,}7\ \text{Prozentpunkte}.
+\]
+Der Nullfluss-Tag 2 und der Zuflusstag 4 zählen \emph{nicht} zu $\mathcal{O}$; in Mittelwert und Streuung gehen nur die drei Abflusstage ein. Die Worst Cases sind
+\[
+\WC_1 = 5{,}0\,\% \ (\text{Tag 3}), \qquad \WC_2 = 5{,}0\,\% \ (\text{Tag 5}), \qquad \WC_3 = 2{,}0\,\% \ (\text{Tag 1}).
+\]
+Mit $N = 5$ ist das statistisch natürlich eine Miniatur (real: mindestens zwei Jahre Historie) -- sie zeigt aber schon die Sortierung der Kennzahlen: Der Anteil Abflusstage von $60\,\%$ läge über der $33\,\%$-Warnschwelle aus Kapitel~\ref{chap:lk}, hätte bei fünf Beobachtungen aber keinerlei Aussagekraft.
+\end{statbeispiel}
+
 \section{VaR und Expected Shortfall der Abflüsse}
 
 \begin{statdef}{Abfluss-VaR und Abfluss-ES als Plug-in-Schätzer}{abfluss-var}
@@ -705,6 +755,25 @@ Berechnet werden beide Größen für die Konfidenzniveaus
 \alpha \in \{0{,}95;\ 0{,}992;\ 0{,}996;\ 0{,}998\}.
 \]
 \end{statdef}
+
+\begin{statbeispiel}{Abfluss-VaR und ES von Hand}{abflussvar-bsp}
+Ein Fonds habe $N = 10$ Tagesflüsse (Miniatur; real mindestens zwei Jahre). Aufsteigend sortiert -- Zuflüsse negativ, denn quantilisiert wird über \emph{alle} Tage:
+\[
+o_{(1)}, \dots, o_{(10)} = -2\,\%,\ -1\,\%,\ 0,\ +1\,\%,\ +1\,\%,\ +2\,\%,\ +3\,\%,\ +4\,\%,\ +6\,\%,\ +8\,\%.
+\]
+
+\textbf{Abfluss-VaR zum Niveau $95\,\%$}: Der interpolierende Quantilschätzer sucht die Position $h = (N-1)\,\alpha + 1 = 9 \cdot 0{,}95 + 1 = 9{,}55$ -- also $55\,\%$ des Wegs zwischen der neunten und zehnten Ordnungsstatistik:
+\[
+\VaR_{0{,}95}^{\text{Abfluss}} = o_{(9)} + 0{,}55 \cdot \bigl(o_{(10)} - o_{(9)}\bigr) = 6\,\% + 0{,}55 \cdot 2\,\% = 7{,}1\,\%.
+\]
+
+\textbf{Abfluss-ES zum Niveau $95\,\%$}: der Mittelwert aller Flüsse ab dem VaR --
+\[
+\ES_{0{,}95}^{\text{Abfluss}} = \operatorname{mean}\{o_t : o_t \ge 7{,}1\,\%\} = 8{,}0\,\%.
+\]
+
+\textbf{Interpretation}: Ein Tagesabfluss oberhalb von $7{,}1\,\%$ tritt im Mittel einmal je $1/(1-0{,}95) = 20$ Handelstage auf -- etwa einmal im Monat; wenn er eintritt, beträgt er im Durchschnitt $8{,}0\,\%$. Und das Beispiel zeigt zugleich die Grenze kurzer Historien: Das $99{,}8\,\%$-Quantil läge bei $h = 9 \cdot 0{,}998 + 1 = 9{,}98$, also praktisch auf dem größten beobachteten Wert -- die hohen Konfidenzniveaus kleben bei wenigen Beobachtungen am Maximum der Stichprobe. Genau deshalb verlangt das Modell mindestens zwei Jahre Historie und arbeitet darunter mit den konservativen Floors.
+\end{statbeispiel}
 
 \begin{statbemerkung}{Wiederkehrperioden -- die Übersetzung in Kalenderintuition}{wiederkehr}
 Weil das Quantil über \emph{alle} $N$ Handelstage gebildet wird, hat jedes Konfidenzniveau eine direkte Häufigkeitsinterpretation: Ein Tagesabfluss oberhalb von $\VaR_\alpha^{\text{Abfluss}}$ tritt im Mittel einmal je
@@ -836,6 +905,23 @@ Reicht die Historie nicht einmal für ein einziges Fenster ($N < w$), werden Wor
 Ein junger Fonds hat schlicht noch keine Krise erlebt -- seine empirischen Worst Cases sind systematisch zu mild. Die Floors ersetzen die fehlende Empirie durch harte Mindestannahmen: Ein Fonds mit weniger als sechs Monaten Historie muss auf 20-Tages-Sicht mit dem Verlust von $95\,\%$ seiner Anteilscheine planen. Das ist bewusst drakonisch; mit wachsender Historie lösen die tatsächlichen Beobachtungen die Floors ab. Fehlen einzelne Quantilkennzahlen mangels Historie, können ersatzweise plausibilisierte Alternativwerte angesetzt werden -- dokumentationspflichtig und nur solange die Datenlage es erzwingt.
 \end{probbemerkung}
 
+\begin{probbeispiel}{Mehr-Tages-Stress des Beispielfonds}{stress-multiday-bsp}
+Wir bleiben beim Beispielfonds aus Beispiel~\ref{statbsp:stress-bsp} ($N = 500$ Handelstage Historie). Die Auswertung aller rollierenden 5-Tages-Fenster ergebe als Intra-Perioden-Maximum
+\[
+\WC^{(5)} = 12{,}0\,\% \qquad (\text{Fensterstart: der Tag vor den drei schwersten Abflusstagen}).
+\]
+Für das Stress-Szenario kehren die \emph{fünf} größten historischen Zuflüsse um, $I = (5\,\%,\ 4\,\%,\ 3\,\%,\ 3\,\%,\ 2\,\%)$:
+\[
+\prod_{k=1}^{5} (1 + I_k) = 1{,}05 \cdot 1{,}04 \cdot 1{,}03 \cdot 1{,}03 \cdot 1{,}02 = 1{,}1817,
+\qquad
+\text{Stress}^{(5)} = 1 - \frac{1 - 0{,}12}{1{,}1817} = 1 - 0{,}7447 = 25{,}5\,\%.
+\]
+
+\textbf{Floors}: Mit zwei Jahren Historie greift kein Floor -- maßgeblich sind die $25{,}5\,\%$. Wäre die Historie kürzer als sechs Monate, würde der 5-Tages-Floor ziehen: $\max(25{,}5\,\%;\ 75\,\%) = 75\,\%$ -- die Empirie eines jungen Fonds dürfte das Szenario nicht mildern.
+
+\textbf{Einordnung}: Das 5-Tages-Szenario ($25{,}5\,\%$) liegt nahe am Ein-Tages-$\text{Stress}_3$ ($26{,}95\,\%$) -- beim Beispielfonds dominiert also weiterhin die Deckung des Ein-Tages-Szenarios die Gesamtampel; die Mehr-Tages-Sicht bestätigt hier das Bild, statt es zu verschärfen. Ein Fonds mit schleichenden, anhaltenden Abflüssen sähe das Gegenteil.
+\end{probbeispiel}
+
 \chapter{Die Liquiditätskennzahl: Verknüpfung von Aktiv und Passiv}\label{chap:lk}
 
 Teilmodell I liefert, \emph{was da ist} (die Liquiditätsquote $\LQ$), Teilmodell II, \emph{was gehen könnte} (die Abflussgrößen). Die Liquiditätskennzahl setzt beides ins Verhältnis -- sie ist das Herzstück des Berichts und trägt die Gesamtampel des Fonds.
@@ -849,6 +935,23 @@ das Verhältnis des als liquide eingestuften Portfolioanteils (Liquidationsdauer
 
 Die Kennzahl wird für sämtliche Abflussgrößen gebildet: Mittelwert der Abflüsse, $\WC_1$--$\WC_3$, $\VaR_\alpha$ und $\ES_\alpha$ für alle vier Konfidenzniveaus, $\text{Stress}_1$--$\text{Stress}_3$ sowie $\WC^{(w)}$ und $\text{Stress}^{(w)}$ für $w \in \{5, 10, 20\}$ -- insgesamt 21 Deckungsquoten je Fonds.
 \end{probdef}
+
+\begin{probbeispiel}{Die Mechanik der Deckungsquote}{lk-mechanik-bsp}
+Ein Fonds habe die Liquiditätsquote $\LQ = 40\,\%$. Gegen vier Abflussgrößen gerechnet:
+
+\noindent\begin{tabularx}{\linewidth}{@{}lccX@{}}
+\toprule
+Abflussgröße $x$ & $\LK_x = \LQ / x$ & Deckung & Lesart \\
+\midrule
+$8\,\%$  & $5{,}0$   & fünffach       & Abfluss fünfmal aus den liquiden Mitteln bedienbar \\
+$40\,\%$ & $1{,}0$   & gerade eben    & liquide Mittel und Abfluss exakt gleich groß \\
+$50\,\%$ & $0{,}8$   & Unterdeckung   & nur $80\,\%$ des Abflusses taggleich bedienbar \\
+$x \le 0$ & $\infty$ & gegenstandslos & kein Abfluss, nichts zu decken \\
+\bottomrule
+\end{tabularx}
+
+Wichtig für die Lesart der Unterdeckung: $\LK < 1$ heißt nicht Zahlungsunfähigkeit -- der Fonds müsste die Lücke aus den Kategorien \emph{unter Beobachtung} und \emph{illiquide} schließen, also länger brauchende Positionen anverkaufen und dabei Zeitverzug oder Abschläge in Kauf nehmen. Genau dieses „es ginge, aber nicht mehr geordnet`` markiert die rote Ampel.
+\end{probbeispiel}
 
 \begin{statdef}{Ampellogik der Abflussanalyse}{ampel-tm2}
 \textbf{Liquiditätskennzahlen} (höher ist besser):
@@ -888,12 +991,12 @@ $\text{Stress}_3$ (inkl.\ Zuflussumkehr) & $26{,}95\,\%$ & $1{,}04$ & gelb \\
 \end{tabular}
 \end{center}
 
-\textbf{Lesart}: Den schlimmsten je beobachteten Einzeltag deckt der Fonds dreieinhalbfach -- komfortabel. Im Stress-3-Szenario schmilzt die Deckung auf $1{,}04$: Die taggleich liquidierbaren Mittel reichen \emph{gerade eben}. Die Gesamtampel des Fonds ($\LK_{\text{Stress}_3} = 1{,}04 < 2$) steht auf \textbf{gelb} -- konsistent mit dem Befund der Aktivseite aus Beispiel~\ref{statbsp:tm1-bsp}. Handlungsimpuls für das Risikomanagement: Liquiditätsquote erhöhen oder die Konzentration der illiquiden Position C reduzieren, \emph{bevor} ein Stress-Szenario eintritt.
+\textbf{Lesart}: Den schlimmsten je beobachteten Einzeltag deckt der Fonds dreieinhalbfach -- komfortabel. Im Stress-3-Szenario schmilzt die Deckung auf $1{,}04$: Die taggleich liquidierbaren Mittel reichen \emph{gerade eben}. Die Gesamtampel des Fonds ($\LK_{\text{Stress}_3} = 1{,}04 < 2$) steht auf \textbf{gelb} -- konsistent mit dem Befund der Aktivseite aus Beispiel~\ref{statbsp:tm1-bsp}. Handlungsimpuls für das Risikomanagement: Liquiditätsquote erhöhen oder die Konzentration der illiquiden Position D reduzieren, \emph{bevor} ein Stress-Szenario eintritt.
 \end{statbeispiel}
 
 \chapter{Stresstests der Aktivseite}\label{chap:stress}
 
-Die bisherigen Kennzahlen stressen die \emph{Passivseite} (Abflüsse). Die ESMA-Leitlinien verlangen zusätzlich Stresstests der \emph{Aktivseite}: Was passiert mit der Liquiditätsquote, wenn Marktereignisse die Liquidierbarkeit von Positionen schlagartig verschlechtern? Alle Szenarien folgen demselben Muster. Die vier ereignisgetriebenen Szenarien dieses Kapitels sind \textbf{produktiv umgesetzt}: Sie laufen je Fonds als eigener Schritt des Teilmodell-I-Laufs auf dem klassifizierten Portfolio; berichtet werden je Szenario die Quotenveränderung, die betroffenen Positionen und der Worst Case je Fonds. Die marktbezogenen VaR-Szenarien (Abschnitt~\ref{sec:stress-markt}) stehen noch aus (Kapitel~\ref{chap:staerken}); wo fachliche Festlegungen zu bestätigen sind, sind sie ausgewiesen.
+Die bisherigen Kennzahlen stressen die \emph{Passivseite} (Abflüsse). Die ESMA-Leitlinien verlangen zusätzlich Stresstests der \emph{Aktivseite}: Was passiert mit der Liquiditätsquote, wenn Marktereignisse die Liquidierbarkeit von Positionen schlagartig verschlechtern? Die vier ereignisgetriebenen Szenarien sind rein \emph{deterministische Stammdaten-Regeln} und folgen demselben Muster: betroffene Positionen wandern in die Kategorie \emph{illiquide} -- anders als die Kennzahlen der Passivseite kommen sie ohne Verteilung, Quantil oder VaR aus. Der Value at Risk tritt in diesem Kapitel nur bei den marktbezogenen Szenarien (Abschnitt~\ref{sec:stress-markt}) auf, wo er das Marktszenario \emph{liefert}; dort verschieben sich die Marktwerte, nicht die Kategorien. Alle sechs Szenarien laufen je Fonds als eigener Schritt des Teilmodell-I-Laufs auf dem klassifizierten Portfolio; berichtet werden je Szenario die Quotenveränderung, die betroffenen Positionen und der Worst Case je Fonds, und die Ergebnisse werden je Fonds, Stichtag und Szenario in der Datenhaltung abgelegt. Offene Festlegungen sind ausgewiesen.
 
 \begin{probdef}{Aktivseitiger Stresstest (allgemeines Schema)}{stress-schema}
 Ein aktivseitiger Stresstest ist eine Abbildung, die eine Teilmenge $\mathcal{S} \subseteq \{1, \dots, n\}$ der Positionen (die \emph{betroffenen} Positionen) in die Kategorie \emph{illiquide} umklassifiziert:
@@ -915,7 +1018,7 @@ die Anzahl betroffener Positionen sowie die gestressten Liquiditätskennzahlen $
 \begin{enumerate}
     \item \textbf{Sie stresst die blinde Stelle der ADV-Kennzahl.} Teilmodell~I ist rückwärtsgewandt: $D_i$ ist ein 30-Tage-Durchschnitt. Marktliquidität verschwindet aber nicht graduell, sondern \emph{ereignisgetrieben} -- ein Downgrade, eine Gattung fällt in Ungnade, ein Emittent gerät in Schieflage. Bis das im Volumendurchschnitt ankommt, vergehen Wochen; die Szenarien nehmen die Wirkung vorweg. Aktiv- und Passivseite sind damit symmetrisch behandelt: Teilmodell~II verkettet historische Extrem\emph{tage} zu Abflussszenarien, dieses Kapitel tut dasselbe mit Extrem\emph{ereignissen} auf der Vermögensseite.
     \item \textbf{Ceteris paribus macht die Ergebnisse zurechenbar.} Jedes Szenario dreht genau \emph{eine} Ursache; jede Veränderung ist eindeutig attribuierbar -- $\Delta\IQ$ des Rating-Szenarios \emph{ist} die Rating-Abhängigkeit der Liquiditätsquote. Kombinierte Szenarien wären realistischer, aber nicht mehr erklärbar; Erklärbarkeit gegenüber Fachbereich und Aufsicht ist hier der Zweck (die fehlende Kombination ist als bewusste Einschränkung in Kapitel~\ref{chap:staerken} vermerkt).
-    \item \textbf{Das Ergebnis ist ein Fragilitätsmaß, keine Prognose.} Die Szenarien tragen bewusst keine Wahrscheinlichkeit. Sie beantworten nicht „Was wird passieren?``, sondern: \emph{Worauf ruht die ausgewiesene Liquidität?} Zwei Fonds mit identischem $\LQ$ -- einer breit gestreut und hoch geratet, einer mit liquiden Mitteln, die komplett an BBB-Papieren eines Emittenten hängen -- sehen im Normalbild gleich aus; die Szenarien trennen sie. Das ist die Logik hypothetischer Szenarien nach den ESMA-Leitlinien: hinreichend kritisch, plausibel, auf die Verwundbarkeit des konkreten Portfolios zielend.
+    \item \textbf{Das Ergebnis ist ein Fragilitätsmaß, keine Prognose.} Die Szenarien tragen bewusst keine Wahrscheinlichkeit. Sie beantworten nicht \glqq Was wird passieren?\grqq, sondern: \emph{Worauf ruht die ausgewiesene Liquidität?} Zwei Fonds mit identischem $\LQ$ -- einer breit gestreut und hoch geratet, einer mit liquiden Mitteln, die komplett an BBB-Papieren eines Emittenten hängen -- sehen im Normalbild gleich aus; die Szenarien trennen sie. Das ist die Logik hypothetischer Szenarien nach den ESMA-Leitlinien: hinreichend kritisch, plausibel, auf die Verwundbarkeit des konkreten Portfolios zielend.
     \item \textbf{Die Verknüpfung mit der Passivseite stellt die eigentliche Risikofrage.} $\Delta\IQ$ allein ist Buchhaltung; interessant wird es über $\LK^{\text{stress}}$: \emph{Kann der Fonds die Rückgabewelle auch dann bedienen, wenn das Ereignis eintritt?} Liquiditätsrisiko materialisiert sich im Zusammentreffen von Marktereignis und Abflüssen -- genau dieses Zusammentreffen bildet die gestresste Deckungsquote ab, ohne die zeitliche Korrelation der beiden modellieren zu müssen.
     \item \textbf{Die Grobheit ist eine Tugend, solange man sie benennt.} „Betroffene Position $\to$ illiquide`` überzeichnet fast sicher. Aber jede feinere Modellierung (gestresstes ADV, Haircut-Kurven) bräuchte Parameter, die niemand belastbar schätzen kann -- und würde Präzision vortäuschen. Die binäre Regel ist die ehrliche konservative Obergrenze, und weil alle Szenarien dieselbe Mechanik nutzen, sind ihre Ergebnisse untereinander vergleichbar.
 \end{enumerate}
@@ -928,28 +1031,39 @@ Rating und Liquidität hängen über die \emph{Investierbarkeit} zusammen: Ein g
 
 \textbf{Warum die Schwelle bei BBB und nicht erst unterhalb von Investment Grade?} BBB ist die letzte Stufe vor der Kante -- ein einziger Notch. Das Szenario unterstellt eine \emph{breite Ratingmigration um eine Stufe}: Alles, was heute BBB oder schlechter geratet ist, stünde danach unterhalb der IG-Grenze oder steht bereits dort. Die mildere Variante (nur Non-IG-Bestand stressen) misst dagegen nur den Status quo, nicht die Migrationsgefahr; die BBB-Fassung ist die konservative und passt zur ESMA-Anforderung, Szenarien „hinreichend kritisch, aber plausibel`` zu wählen.
 
-\textbf{Zwei Einwände gehören dazu.} Erstens misst ein Rating Kreditqualität, nicht Handelbarkeit -- große BBB-Benchmark-Anleihen zählen im Normalmarkt zu den liquidesten Titeln überhaupt. Das Szenario ist also bewusst überzeichnend; sein Ergebnis $\Delta\IQ$ ist als \emph{Sensitivität} zu lesen („Wie viel der Liquiditätsquote hängt am unteren Rand des Rating-Spektrums?``), nicht als erwartete Wirkung. Zweitens braucht es eine Festlegung für \emph{ungeratete} Titel: Sie konservativ mitzustressen ist vertretbar (kein nachgewiesener IG-Status), kann aber bei strukturbedingt ungerateten Beständen das Szenario dominieren -- dann ist eine gesonderte Würdigung die bessere Wahl.
+\textbf{Zwei Einwände gehören dazu.} Erstens misst ein Rating Kreditqualität, nicht Handelbarkeit -- große BBB-Benchmark-Anleihen zählen im Normalmarkt zu den liquidesten Titeln überhaupt. Das Szenario ist also bewusst überzeichnend; sein Ergebnis $\Delta\IQ$ ist als \emph{Sensitivität} zu lesen (\glqq Wie viel der Liquiditätsquote hängt am unteren Rand des Rating-Spektrums?\grqq), nicht als erwartete Wirkung. Zweitens braucht es eine Festlegung für \emph{ungeratete} Titel: Sie konservativ mitzustressen ist vertretbar (kein nachgewiesener IG-Status), kann aber bei strukturbedingt ungerateten Beständen das Szenario dominieren -- dann ist eine gesonderte Würdigung die bessere Wahl.
 \end{probbemerkung}
 
 \begin{probdef}{Stress-Szenario Rating}{stress-rating}
-Je Instrument wird das jüngste verfügbare Rating herangezogen; liegen Ratings mehrerer Agenturen zum selben Datum vor, zählt konservativ das \textbf{schlechteste}. Die Stressmenge umfasst alle Positionen mit Rating \textbf{BBB oder schlechter}:
+\textbf{Das Szenario}: Alle Positionen in Titeln mit Rating \textbf{BBB oder schlechter} gelten als illiquide,
 \[
-\mathcal{S} = \{\,i : \text{Rating}_i \preceq \text{BBB}\,\}
-\qquad (\preceq: \text{gleich gut oder schlechter}).
+\mathcal{S} = \{\, i : \text{Rating}_i \text{ ist BBB oder schlechter} \,\}.
 \]
-Ungeratete Rentenpositionen können per Parameter zusätzlich einbezogen werden; im Standard werden nur geratete Titel gestresst. Alle Positionen in $\mathcal{S}$ werden gemäß dem Schema aus Definition~\ref{probdef:stress-schema} als illiquide umklassifiziert; $\Delta\IQ$ und die gestressten Liquiditätskennzahlen werden ausgewiesen. Die Ratinghistorie je Instrument (Agentur, Ratingdatum, einheitliche Rangskala) stammt aus der Marktdatenhaltung.
 
-\textbf{Vom Fachbereich zu bestätigende Festlegungen}: Schwelle (BBB vs.\ nur Non-Investment-Grade), Agentur-Aggregation (schlechtestes vs.\ zweitbestes Rating), Einbezug ungerateter Titel (derzeit aus).
+\textbf{Welches Rating zählt}: je Instrument das \emph{jüngste} verfügbare Rating. Damit Ratings verschiedener Agenturen vergleichbar sind, werden sie über eine einheitliche Rangskala geordnet (AAA ist der beste Rang, jede Stufe darunter ein schlechterer); liegen zum jüngsten Datum Ratings mehrerer Agenturen vor, zählt konservativ das \textbf{schlechteste}. Titel ohne Rating werden im Standard \emph{nicht} gestresst; per Parameter lassen sich ungeratete Rentenpositionen zusätzlich einbeziehen.
+
+\textbf{Rechnung}: wie bei jedem Szenario nach Definition~\ref{probdef:stress-schema} -- die Positionen in $\mathcal{S}$ werden illiquide gesetzt, die Quoten und die Liquiditätskennzahlen neu berechnet, ausgewiesen werden $\Delta\IQ$ und die gestresste Deckung (durchgerechnet in Beispiel~\ref{probbsp:stress-rating-bsp}).
+
+\textbf{Offene Festlegungen}: Schwelle (BBB vs.\ nur Non-Investment-Grade), Agentur-Aggregation (schlechtestes vs.\ zweitbestes Rating), Einbezug ungerateter Titel (derzeit aus).
 \end{probdef}
 
 \begin{probbeispiel}{Rating-Stress am Beispielfonds}{stress-rating-bsp}
-Wir variieren den Beispielfonds aus Kapitel~\ref{chap:tm1}: Position~A (als liquide eingestuft, $MW = 1{,}4$ Mio., $28\,\%$ des Portfolios) sei eine BBB-geratete Anleihe. Das Rating-Szenario setzt sie illiquide:
+\textbf{Ausgangslage (Normalbild)}: Die Liquiditätsquote des Beispielfonds (Beispiel~\ref{statbsp:tm1-bsp}) beträgt $\LQ = 28\,\%$ und besteht aus zwei Positionen -- Aktie~A ($14\,\%$) und der BBB-gerateten Anleihe~B ($14\,\%$). Von der Passivseite kennen wir den schärfsten Ein-Tages-Abfluss $\text{Stress}_3 = 26{,}95\,\%$ (Beispiel~\ref{statbsp:stress-bsp}); die Deckung ist $\LK = 28 / 26{,}95 = 1{,}04$ -- gelb, „gerade eben`` (Beispiel~\ref{statbsp:lk-bsp}).
+
+\textbf{Das Szenario}: Alle Titel mit Rating BBB oder schlechter gelten als illiquide. Im Fonds trifft das genau eine Position -- Anleihe~B. Sie wechselt direkt von \emph{liquide} nach \emph{illiquide}; das Schema aus Definition~\ref{probdef:stress-schema} kennt keinen Zwischenschritt.
+
+\textbf{Quoten neu}: B nimmt ihre $14$ Prozentpunkte aus der Liquiditätsquote mit; dieselben Punkte landen in der Illiquiditätsquote:
 \[
-\LQ^{\text{stress}} = 28\,\% - 28\,\% = 0, \qquad \Delta\IQ = +28\ \text{Prozentpunkte},
-\qquad
-\LK^{\text{stress}}_{\text{Stress}_3} = \frac{0}{26{,}95\,\%} = 0 \ \Rightarrow\ \text{rot}.
+\LQ^{\text{stress}} = 28\,\% - 14\,\% = 14\,\%, \qquad \Delta\IQ = +14\ \text{Prozentpunkte}.
 \]
-Die Deckung fällt von „gerade eben ausreichend`` ($\LK = 1{,}04$, Beispiel~\ref{statbsp:lk-bsp}) auf null -- die \emph{gesamte} ausgewiesene Liquidität dieses Fonds hängt an einem einzigen Rating-Ereignis. Ein zweiter Fonds mit identischem Normalbild, dessen liquide Position ein AAA-Titel ist, bliebe im Szenario unverändert bei $\LK = 1{,}04$. Genau diese Unterscheidung -- im Normalbild unsichtbar -- ist der Zweck des Szenarios.
+
+\textbf{Deckung neu}: Der \emph{Nenner bleibt unverändert} -- das Rating-Ereignis ändert nichts daran, wie viel die Anleger zurückgeben könnten. Nur der Zähler ist geschrumpft:
+\[
+\LK^{\text{stress}}_{\text{Stress}_3} = \frac{14\,\%}{26{,}95\,\%} = 0{,}52 \ \Rightarrow\ \text{rot}.
+\]
+Träfen Downgrade und Rückgabewelle zusammen, könnte der Fonds nur noch gut die Hälfte des Abflusses aus liquiden Mitteln bedienen -- ein einziger Rating-Notch entscheidet hier über die Farbe der Gesamtampel. Ein zweiter Fonds mit identischem Normalbild, dessen liquide Titel alle im oberen Investment-Grade-Bereich liegen, bliebe im Szenario unverändert bei $\LK = 1{,}04$. Genau diese Unterscheidung -- im Normalbild unsichtbar -- ist der Zweck des Szenarios.
+
+Der Extremfall zeigt zugleich die bewusste Härte der binären Regel: Läge die \emph{gesamte} liquide Quote in BBB-Titeln, fiele die Deckung auf null. Das ist keine Prognose des Verwertungserlöses -- eine herabgestufte Anleihe wird real nicht wertlos --, sondern die Antwort auf die Frage, \emph{worauf} die ausgewiesene Liquidität ruht (vgl.\ Bemerkung~\ref{probbem:stress-bauart}).
 \end{probbeispiel}
 
 \begin{probdef}{Stress-Szenario Genussscheine}{stress-genuss}
@@ -979,23 +1093,75 @@ Das Szenario \emph{Anleihen-Konzentration} ist wortgleich mit Anleihe- statt Akt
 \textbf{Motivation}: Eine konzentrierte Position lässt sich nicht schnell veräußern, ohne den Preis selbst zu drücken -- die Konzentration \emph{ist} das Liquiditätsrisiko. Bewusst wird nur der größte Emittent gestresst (nicht alle über der Schwelle): Das Szenario isoliert die dominante Konzentration.
 \end{probdef}
 
+\begin{statbeispiel}{Konzentrations-Stresstest des Beispielfonds}{stress-konz-bsp}
+\textbf{Ausgangslage}: Der Beispielfonds habe einen NAV von $5{,}2$ Mio.\ EUR -- Portfoliomarktwert $5{,}0$ Mio.\ plus $0{,}2$ Mio.\ Barmittel. Beachte den Nennerwechsel: Die \emph{Konzentrationsschwelle} wird gegen den NAV geprüft, die \emph{Quoten} laufen weiter über den Marktwert.
+
+\textbf{Schwellenprüfung}: Aktie~D ($MW = 2{,}6$ Mio.) sei die einzige Position ihres Emittenten. Sein Exposure ist
+\[
+E_{j^*} = \frac{2{,}6}{5{,}2} = 50\,\% \ \ge\ 15\,\%
+\quad\Rightarrow\quad
+\text{das Szenario setzt Aktie D illiquide}.
+\]
+
+\textbf{Wirkung}: Aktie~D \emph{ist} im Normalbild aber schon illiquide ($R = 52 > 30$) -- die Umklassifizierung ändert nichts, $\Delta\IQ = 0$. Das ist kein Leerlauf des Tests, sondern seine Aussage: \emph{Die Konzentration steckt bei diesem Fonds bereits sichtbar in der Illiquiditätsquote von $52\,\%$.}
+
+\textbf{Zum Kontrast ein Variantenfonds}: identische Positionen, nur sei Aktie~D dort hochliquide ($R = 1$). Sein Normalbild sieht deutlich besser aus als das des Beispielfonds:
+\[
+\LQ = \frac{0{,}7 + 0{,}7 + 2{,}6}{5{,}0} = 80\,\%, \qquad \IQ = 0\,\%.
+\]
+Die Schwellenprüfung fällt identisch aus ($50\,\% \ge 15\,\%$), das Szenario setzt D illiquide -- und jetzt schlägt es durch: $\LQ$ fällt von $80\,\%$ auf $28\,\%$, $\IQ$ springt von $0\,\%$ auf $52\,\%$. Die komfortabel wirkende Liquidität dieses Fonds hing an einem einzigen Emittenten.
+
+\textbf{Pointe}: Zwei Fonds, gleiche Positionen, gleiche Konzentration -- der Test unterscheidet sie. Beim Beispielfonds meldet er „bereits eingepreist`` ($\Delta\IQ = 0$), beim Variantenfonds deckt er die verborgene Abhängigkeit auf ($\Delta\IQ = +52$ Prozentpunkte). Er misst die \emph{Fragilität} der Liquiditätsquote, nicht ihren Stand.
+\end{statbeispiel}
+
 \section{Marktbezogene Stresstests (VaR-Kopplung)}\label{sec:stress-markt}
 
 \begin{probdef}{Stress-Szenarien Marktrückgang VaR95 und VaR99}{stress-markt}
-Ergänzend zu den ereignisgetriebenen Szenarien sind zwei \emph{marktbezogene} Stresstests vorgesehen: Aus der Marktrisikomessung -- der historischen Simulation über die letzten $500$ Handelstage, wie im VaR-Skript beschrieben -- werden die Portfoliowertänderungen zum Konfidenzniveau $95\,\%$ bzw.\ $99\,\%$ entnommen (gleichzeitige Änderung aller Marktrisikofaktoren: Aktienkurse, Zinsen, Spreads, Wechselkurse). Der jeweilige Marktrückgang wird auf die Positionswerte angewendet und die Wirkung auf die Liquiditätskennzahlen ausgewertet; stehen keine Modellwerte zur Verfügung, werden ersatzweise pauschale Rückgänge von $5\,\%$ (VaR95) bzw.\ $10\,\%$ (VaR99) angesetzt.
+Ergänzend zu den ereignisgetriebenen Szenarien laufen zwei \emph{marktbezogene} Stresstests. Ihr Marktszenario stammt aus der Marktrisikomessung -- der historischen Simulation über die letzten $500$ Handelstage, wie im VaR-Skript beschrieben. Diese liefert je Fonds den Portfolio-VaR (Haltedauer $1$ Tag, Konfidenzniveaus $95\,\%$ und $99\,\%$) und je Position $i$ den \textbf{Komponenten-VaR} $\KVaR_i$: den Beitrag der Position zum Portfolio-VaR, mit der Eigenschaft $\sum_i \KVaR_i = \VaR$. Der Komponenten-VaR ist die richtige Szenariogröße, weil er Diversifikation bereits eingerechnet hat -- eine Position, die im Verluststressfall des Portfolios typischerweise \emph{steigt} (etwa eine Absicherung), trägt einen negativen Komponenten-VaR und gewinnt im Szenario an Wert.
+
+Das Szenario setzt je Position
+\[
+MW_i^{\text{stress}} = MW_i - \KVaR_i
+\]
+und wertet die Quoten (Definition~\ref{statdef:quoten}) auf den gestressten Marktwerten aus. Die \emph{Kategorien} bleiben unverändert: Die Liquidationsdauer $R_i$ hängt an Stückzahl und Handelsvolumen, nicht am Preis -- ein Marktrückgang verschiebt daher die \emph{Gewichte} der Kategorien, nicht die Einstufungen selbst. Gerechnet wird auf zwei Niveaus: Die Marktrisikomessung speichert je Position die Komponenten \emph{beider} Niveaus exakt -- das $95\,\%$-Quantil liegt auf einem anderen Szenariotag als das $99\,\%$-Quantil, die Beitragsstruktur der Positionen unterscheidet sich also und ist kein bloß umskaliertes Abbild der $99$er-Komponenten. Für Altläufe, die nur $99$er-Komponenten tragen, skaliert die Datenschicht ersatzweise mit dem fondsindividuellen Faktor $\VaR_{95}/\VaR_{99}$ und weist die Grundlage je Position aus (exakt oder skaliert). Liegt zum Stichtag kein Marktrisikolauf vor, entfallen die beiden Szenarien für diesen Fonds mit benanntem Grund -- ein pauschaler Ersatzrückgang wird nicht angesetzt, ganz auf der Linie von Bemerkung~\ref{statbem:adv-fallback}; ein \emph{gleichmäßiger} Rückgang wäre in den relativen Quoten ohnehin unsichtbar (siehe Beispiel).
 
 Diese Szenarien schlagen die Brücke zwischen beiden Skripten: Das Marktrisikomodell liefert das \emph{Szenario}, das Liquiditätsmodell misst dessen \emph{Deckungswirkung}.
 \end{probdef}
 
-\begin{statbeispiel}{Konzentrations-Stresstest des Beispielfonds}{stress-konz-bsp}
-Der Beispielfonds habe einen NAV von $5{,}2$ Mio.\ EUR (Portfoliomarktwert $5{,}0$ Mio.\ plus $0{,}2$ Mio.\ Barmittel). Aktie C ($MW = 2{,}6$ Mio.) sei die einzige Position ihres Emittenten:
+\begin{probbeispiel}{Marktrückgangs-Szenario am Beispielfonds}{stress-markt-bsp}
+\textbf{Warum ein pauschaler Rückgang nichts zeigen würde}: Fielen alle Positionswerte gleichmäßig um $10\,\%$, blieben \emph{alle relativen Kennzahlen unverändert} -- Zähler und Nenner der Quoten schrumpfen im gleichen Verhältnis ($\LQ$ bliebe $28\,\%$), die Liquidationsdauern $R_i$ hängen nur an Stückzahlen, und die Abflussquoten der Passivseite sind in Anteilscheinen gemessen. Ein gleichmäßiger Kursrückgang ist in diesem Kennzahlensystem unsichtbar; er verkleinert nur die absoluten Beträge. Der Komponenten-VaR liefert genau die nötige \emph{Differenzierung}: Die Positionen tragen unterschiedlich stark zum Portfolio-VaR bei.
+
+\textbf{Rechnung mit Komponenten-VaR}: Der Marktrisikolauf des Beispielfonds weise zum $99\,\%$-Niveau einen Portfolio-VaR von $0{,}537$ Mio.\ aus (bewusst überzeichnete Zahlen, damit die Verschiebung sichtbar wird), mit den Komponenten $\KVaR_i$ je Position -- die Aktien tragen relativ $12\,\%$ ihres Marktwerts bei, die BBB-Anleihe nur $3\,\%$:
+
+\begin{center}
+\begin{tabular}{lrrcr}
+\toprule
+Position & $MW$ (Mio.) & $\KVaR_i$ (Mio.) & Rechnung & $MW^{\text{stress}}$ (Mio.) \\
+\midrule
+Aktie A (liquide) & $0{,}7$ & $0{,}084$ & $0{,}7 - 0{,}084$ & $0{,}616$ \\
+Anleihe B (liquide) & $0{,}7$ & $0{,}021$ & $0{,}7 - 0{,}021$ & $0{,}679$ \\
+Aktie C (unter Beob.) & $1{,}0$ & $0{,}120$ & $1{,}0 - 0{,}120$ & $0{,}880$ \\
+Aktie D (illiquide) & $2{,}6$ & $0{,}312$ & $2{,}6 - 0{,}312$ & $2{,}288$ \\
+\midrule
+Summe & $5{,}0$ & $0{,}537$ & & $4{,}463$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Die Summenspalte zeigt die Kontrollrechnung: $\sum_i \KVaR_i = 0{,}537$ Mio.\ ist exakt der Portfolio-VaR -- nichts wird doppelt gezählt, die Diversifikation steckt bereits in den Komponenten.
+
+Die Quoten werden wie immer gebildet (Definition~\ref{statdef:quoten}): im Zähler die Marktwerte der jeweiligen Kategorie, im Nenner der neue Gesamtmarktwert --
 \[
-E_{j^*} = \frac{2{,}6}{5{,}2} = 50\,\% \ge 15\,\%
-\quad\Rightarrow\quad
-\text{Aktie C wird illiquide gesetzt}.
+\LQ^{\text{stress}} = \frac{\overbrace{0{,}616 + 0{,}679}^{\text{liquide: A + B}}}{\underbrace{4{,}463}_{\text{Summe aller Positionen}}} = 29{,}0\,\%,
+\qquad
+\BQ = \frac{0{,}880}{4{,}463} = 19{,}7\,\%,
+\qquad
+\IQ = \frac{2{,}288}{4{,}463} = 51{,}3\,\%.
 \]
-Aktie C war aber bereits illiquide ($R = 52 > 30$) -- die Quoten ändern sich nicht: $\Delta\IQ = 0$. Das Szenario zeigt hier also keinen \emph{zusätzlichen} Effekt; die Konzentration ist schon im Normalbild als Illiquidität sichtbar. Anders läge der Fall, wenn C mit $R = 1$ als liquide eingestuft wäre: Dann spränge $\IQ$ von $0\,\%$ auf $52\,\%$ und $\LQ$ fiele von $80\,\%$ auf $28\,\%$ -- der Stresstest deckte auf, dass die ausgewiesene Liquidität an einem einzigen Emittenten hängt. Genau dafür ist er da: Er misst die \emph{Fragilität} der Liquiditätsquote, nicht ihren Stand.
-\end{statbeispiel}
+Die Gewichte verschieben sich -- hier sogar leicht \emph{zugunsten} der Liquiditätsquote (vorher $28\,\%$), weil der kaum fallende liquide Anleiheteil relativ wächst. Bei einem Fonds, dessen liquide Mittel aktienlastig und dessen illiquide Positionen wertstabil sind, kippte es in die Gegenrichtung. Das VaR95-Szenario rechnet identisch mit den Komponenten des $95$er-Quantilszenarios -- dieselbe Mechanik, kleinerer Betrag, und wegen des anderen Szenariotags eine eigene Beitragsstruktur.
+
+\textbf{Einordnung}: Der eigentliche Liquiditätseffekt eines Marktrückgangs läuft in der Praxis über das Korrelationsrisiko (Kapitel~\ref{chap:einfuehrung}) -- fallende Märkte lösen Rückgaben aus und lassen Handelsvolumina einbrechen. Das VaR-Szenario bildet davon die \emph{Bewertungsseite} ab; die Rückgabe- und Volumenseite tragen die Abflussszenarien aus Kapitel~\ref{chap:tm2} bzw.\ die künftige Validierung der ADV-Annahme.
+\end{probbeispiel}
 
 \begin{statübersicht}{Der komplette Berichtsweg eines Fonds}{berichtsweg}
 \begin{enumerate}
@@ -1065,7 +1231,7 @@ Wie im VaR-Skript trennen wir zwei Ebenen: die \emph{Modellansätze} an sich (we
 \begin{itemize}
     \item \textbf{Keine Preisdimension}: Market Impact, Geld-Brief-Spannen und Notverkaufsabschläge fehlen. „Liquidierbar in einem Tag`` heißt nicht „liquidierbar in einem Tag \emph{zum Marktwert}``.
     \item \textbf{Volumen ist prozyklisch}: Der 30-Tage-Durchschnitt spiegelt das jüngste Marktregime. In der Krise fällt das Volumen genau dann, wenn die Liquidität gebraucht wird -- die Kennzahl erkennt das erst mit Verzögerung. Die aktivseitigen Stresstests (Kapitel~\ref{chap:stress}) sind die Antwort darauf.
-    \item \textbf{Parametrierung als Konvention}: Liquidationsanteil ($10\,\%$) und Partizipationsrate ($25\,\%$) sind gesetzte, nicht empirisch kalibrierte Werte; zusammen mit den Kategoriegrenzen bestimmen sie die Schärfe der gesamten Messung und sind fachlich zu bestätigen.
+    \item \textbf{Parametrierung als Konvention}: Liquidationsanteil ($10\,\%$) und Partizipationsrate ($25\,\%$) sind gesetzte, nicht empirisch kalibrierte Werte; zusammen mit den Kategoriegrenzen bestimmen sie die Schärfe der gesamten Messung.
     \item \textbf{Nur volumenbasierte Instrumente}: Für Instrumente ohne Börsenvolumen trägt das Kriterium nicht -- dort greifen die Typregeln aus Definition~\ref{probdef:vorschaltregeln}; handelbare Titel ohne gemeldetes Volumen stoppen den Lauf (\textsc{approximated}). Für Rentenpapiere mit Händlermarkt bleibt das börsliche Volumen eine strukturell schwache Messbasis (Kapitel~\ref{chap:implementierung}).
 \end{itemize}
 \end{probbemerkung}
@@ -1095,9 +1261,9 @@ Wie im VaR-Skript trennen wir zwei Ebenen: die \emph{Modellansätze} an sich (we
 Der Vollständigkeit halber -- und als Arbeitsliste für die Weiterentwicklung -- dokumentieren wir die offenen Stellen:
 
 \begin{enumerate}
-    \item \textbf{Fachliche Bestätigung der Parametrierung}: Die Ein-Tages-Grenze der Kategorie \emph{liquide} ist als „Vorschlag Risk`` vermerkt, Liquidationsanteil ($10\,\%$) und Partizipationsrate ($25\,\%$) sind gesetzte Konventionen (Bemerkung~\ref{probbem:parameter-begruendung}), und einzelne Typzuordnungen tragen ein Prüf-Kennzeichen (Edelmetalle, Krypto, Wertpapierleihe/Repo) -- alles vom Fachbereich formell zu bestätigen und hier zu dokumentieren.
+    \item \textbf{Validierung der Parametrierung}: Die Ein-Tages-Grenze der Kategorie \emph{liquide} ist als „Vorschlag Risk`` vermerkt, die $30$-Tage-Grenze ist die hausinterne Operationalisierung der \S~193-Kriterien (kein Gesetzeswert, vgl.\ Definition~\ref{probdef:kategorien}), Liquidationsanteil ($10\,\%$) und Partizipationsrate ($25\,\%$) sind gesetzte Konventionen, und einzelne Typzuordnungen tragen ein Prüf-Kennzeichen (Edelmetalle, Krypto, Wertpapierleihe/Repo). Als Zahlenbasis liefert jeder Teilmodell-I-Lauf eine Sensitivitätstabelle der Quoten unter $p \in \{10, 25, 50, 100\}\,\%$ und $s \in \{10, 100\}\,\%$ -- sie zeigt je Fonds, wie stark die Klassifikation an der Parameterwahl hängt.
     \item \textbf{Nenner-Konsistenz}: Quoten auf Marktwertbasis, Konzentrationsschwellen auf NAV-Basis (vgl.\ die Bemerkung zu Definition~\ref{statdef:quoten}) -- fachlich begründbar, aber beim Kennzahlenvergleich zu beachten.
-    \item \textbf{Marktbezogene Stresstests und Stress-Festlegungen}: Die VaR95/VaR99-Szenarien (Abschnitt~\ref{sec:stress-markt}) benötigen die Anbindung an das Marktrisikomodell, bis dahin gelten die pauschalen Rückgänge. Beim Rating-Szenario sind Schwelle, Agentur-Aggregation und der Einbezug ungerateter Titel vom Fachbereich zu bestätigen (Definition~\ref{probdef:stress-rating}); offen sind zudem die DB-Persistenz der Stressergebnisse und die Übernahme der gestressten Deckungsquoten in den Abflussanalyse-Bericht.
+    \item \textbf{Stress-Festlegungen}: Beim Rating-Szenario sind Schwelle, Agentur-Aggregation und der Einbezug ungerateter Titel festzulegen (Definition~\ref{probdef:stress-rating}). Offen ist zudem die Übernahme der gestressten Deckungsquoten in den Abflussanalyse-Bericht.
     \item \textbf{Kombinierte Szenarien}: Die aktivseitigen Stresstests laufen einzeln. Ein kombiniertes Szenario (z.\,B.\ Ratingmigration \emph{und} erhöhte Rückgaben) ist nicht definiert -- die Gesamtampel über $\LK_{\text{Stress}_3}$ koppelt Aktiv- und Passivstress nur über das Normalbild der Aktivseite.
 \end{enumerate}
 
